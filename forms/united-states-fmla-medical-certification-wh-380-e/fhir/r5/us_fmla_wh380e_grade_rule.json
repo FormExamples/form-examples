@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "80937f11-2334-5245-be8b-795d697772aa",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:united-states-fmla-medical-certification-wh-380-e",
+          "code": "grading-fired-rule",
+          "display": "General"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:united-states-fmla-medical-certification-wh-380-e:rules",
+        "code": "RULE-001",
+        "display": "Example grading rule"
+      }
+    ]
+  },
+  "severity": "moderate",
+  "subject": {
+    "reference": "Patient/319f6ce3-1a02-5ec6-acda-a30bd7cb4a68"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Example text."
+}

@@ -1,0 +1,128 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: adverse_drug_reaction
+
+syntax = "proto3";
+
+package form_examples.adverse_drug_reaction_report;
+
+enum AdverseDrugReactionStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum AdverseDrugReactionCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INPATIENT_WARD = 1;  // inpatient-ward
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_COMMUNITY_PHARMACY = 3;  // community-pharmacy
+  CARESETTING_EMERGENCY_DEPARTMENT = 4;  // emergency-department
+}
+
+enum AdverseDrugReactionSeriousnessEnum {
+  SERIOUSNESS_UNSPECIFIED = 0;
+  SERIOUSNESS_NON_SERIOUS = 1;  // non-serious
+  SERIOUSNESS_HOSPITALISATION = 2;  // hospitalisation
+  SERIOUSNESS_LIFE_THREATENING = 3;  // life-threatening
+  SERIOUSNESS_FATAL = 4;  // fatal
+  SERIOUSNESS_DISABILITY = 5;  // disability
+  SERIOUSNESS_CONGENITAL_ANOMALY = 6;  // congenital-anomaly
+}
+
+enum AdverseDrugReactionPriorConclusiveReportsEnum {
+  PRIORCONCLUSIVEREPORTS_UNSPECIFIED = 0;
+  PRIORCONCLUSIVEREPORTS_YES = 1;  // yes
+  PRIORCONCLUSIVEREPORTS_NO = 2;  // no
+  PRIORCONCLUSIVEREPORTS_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionAppearedAfterDrugEnum {
+  APPEAREDAFTERDRUG_UNSPECIFIED = 0;
+  APPEAREDAFTERDRUG_YES = 1;  // yes
+  APPEAREDAFTERDRUG_NO = 2;  // no
+  APPEAREDAFTERDRUG_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionImprovedOnDiscontinuationEnum {
+  IMPROVEDONDISCONTINUATION_UNSPECIFIED = 0;
+  IMPROVEDONDISCONTINUATION_YES = 1;  // yes
+  IMPROVEDONDISCONTINUATION_NO = 2;  // no
+  IMPROVEDONDISCONTINUATION_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionReappearedOnRechallengeEnum {
+  REAPPEAREDONRECHALLENGE_UNSPECIFIED = 0;
+  REAPPEAREDONRECHALLENGE_YES = 1;  // yes
+  REAPPEAREDONRECHALLENGE_NO = 2;  // no
+  REAPPEAREDONRECHALLENGE_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionAlternativeCausesPresentEnum {
+  ALTERNATIVECAUSESPRESENT_UNSPECIFIED = 0;
+  ALTERNATIVECAUSESPRESENT_YES = 1;  // yes
+  ALTERNATIVECAUSESPRESENT_NO = 2;  // no
+  ALTERNATIVECAUSESPRESENT_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionReappearedWithPlaceboEnum {
+  REAPPEAREDWITHPLACEBO_UNSPECIFIED = 0;
+  REAPPEAREDWITHPLACEBO_YES = 1;  // yes
+  REAPPEAREDWITHPLACEBO_NO = 2;  // no
+  REAPPEAREDWITHPLACEBO_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionToxicDrugConcentrationEnum {
+  TOXICDRUGCONCENTRATION_UNSPECIFIED = 0;
+  TOXICDRUGCONCENTRATION_YES = 1;  // yes
+  TOXICDRUGCONCENTRATION_NO = 2;  // no
+  TOXICDRUGCONCENTRATION_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionDoseResponseRelationshipEnum {
+  DOSERESPONSERELATIONSHIP_UNSPECIFIED = 0;
+  DOSERESPONSERELATIONSHIP_YES = 1;  // yes
+  DOSERESPONSERELATIONSHIP_NO = 2;  // no
+  DOSERESPONSERELATIONSHIP_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionSimilarPriorReactionEnum {
+  SIMILARPRIORREACTION_UNSPECIFIED = 0;
+  SIMILARPRIORREACTION_YES = 1;  // yes
+  SIMILARPRIORREACTION_NO = 2;  // no
+  SIMILARPRIORREACTION_UNKNOWN = 3;  // unknown
+}
+
+enum AdverseDrugReactionConfirmedByObjectiveEvidenceEnum {
+  CONFIRMEDBYOBJECTIVEEVIDENCE_UNSPECIFIED = 0;
+  CONFIRMEDBYOBJECTIVEEVIDENCE_YES = 1;  // yes
+  CONFIRMEDBYOBJECTIVEEVIDENCE_NO = 2;  // no
+  CONFIRMEDBYOBJECTIVEEVIDENCE_UNKNOWN = 3;  // unknown
+}
+
+message AdverseDrugReaction {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  AdverseDrugReactionStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  AdverseDrugReactionCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  string suspected_drug = 11;  // VARCHAR(120) — max 120 chars
+  AdverseDrugReactionSeriousnessEnum seriousness = 12;  // VARCHAR(25)
+  AdverseDrugReactionPriorConclusiveReportsEnum prior_conclusive_reports = 13;  // VARCHAR(10)
+  AdverseDrugReactionAppearedAfterDrugEnum appeared_after_drug = 14;  // VARCHAR(10)
+  AdverseDrugReactionImprovedOnDiscontinuationEnum improved_on_discontinuation = 15;  // VARCHAR(10)
+  AdverseDrugReactionReappearedOnRechallengeEnum reappeared_on_rechallenge = 16;  // VARCHAR(10)
+  AdverseDrugReactionAlternativeCausesPresentEnum alternative_causes_present = 17;  // VARCHAR(10)
+  AdverseDrugReactionReappearedWithPlaceboEnum reappeared_with_placebo = 18;  // VARCHAR(10)
+  AdverseDrugReactionToxicDrugConcentrationEnum toxic_drug_concentration = 19;  // VARCHAR(10)
+  AdverseDrugReactionDoseResponseRelationshipEnum dose_response_relationship = 20;  // VARCHAR(10)
+  AdverseDrugReactionSimilarPriorReactionEnum similar_prior_reaction = 21;  // VARCHAR(10)
+  AdverseDrugReactionConfirmedByObjectiveEvidenceEnum confirmed_by_objective_evidence = 22;  // VARCHAR(10)
+  string clinical_notes = 23;  // TEXT
+}

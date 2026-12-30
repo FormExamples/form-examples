@@ -1,0 +1,20 @@
+<!ELEMENT sbar_clinical_handover (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,situation,background,assessment,recommendation,urgency_level,read_back_confirmed,critical_results_pending,clinical_notes)>
+<!ATTLIST sbar_clinical_handover xmlns CDATA #FIXED "https://formexamples.github.io/sbar-clinical-handover/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT situation (#PCDATA)>
+<!ELEMENT background (#PCDATA)>
+<!ELEMENT assessment (#PCDATA)>
+<!ELEMENT recommendation (#PCDATA)>
+<!ELEMENT urgency_level (#PCDATA)>
+<!ELEMENT read_back_confirmed (#PCDATA)>
+<!ELEMENT critical_results_pending (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

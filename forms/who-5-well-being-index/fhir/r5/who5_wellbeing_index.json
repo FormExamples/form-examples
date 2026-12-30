@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "a0891df4-8d71-51fb-a99e-16e350775dac",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "Who 5 Well Being Index"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/ec74d105-48e6-580a-a005-69ee8ca5745a"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

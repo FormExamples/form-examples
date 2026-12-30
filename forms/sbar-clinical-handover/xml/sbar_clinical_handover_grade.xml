@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sbar_clinical_handover_grade SYSTEM "sbar_clinical_handover_grade.dtd">
+<sbar_clinical_handover_grade xmlns="https://formexamples.github.io/sbar-clinical-handover/xml">
+<id>e63167de-f84f-5e5f-8cea-a085c824b096</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<sbar_clinical_handover_id>6273b6ef-1281-5d19-803a-79c45de1063b</sbar_clinical_handover_id>
+<score>5</score>
+<risk_band>routine-complete</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</sbar_clinical_handover_grade>

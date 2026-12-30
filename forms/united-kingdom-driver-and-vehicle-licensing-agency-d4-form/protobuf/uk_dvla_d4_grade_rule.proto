@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_dvla_d4_grade_rule
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_driver_and_vehicle_licensing_agency_d4_form;
+
+enum UkDvlaD4GradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_DVLA_D4 = 1;  // dvla-d4
+}
+
+enum UkDvlaD4GradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_MEETS_GROUP2_D4_STANDARDS = 1;  // meets-group2-d4-standards
+  BAND_DVLA_ASSESSMENT_REQUIRED = 2;  // dvla-assessment-required
+  BAND_REFER_DVLA_DO_NOT_DRIVE_GROUP2 = 3;  // refer-dvla-do-not-drive-group2
+}
+
+message UkDvlaD4GradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string uk_dvla_d4_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  UkDvlaD4GradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  UkDvlaD4GradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

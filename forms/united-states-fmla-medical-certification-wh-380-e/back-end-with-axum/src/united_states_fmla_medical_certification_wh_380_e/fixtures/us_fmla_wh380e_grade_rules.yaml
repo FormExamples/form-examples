@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "cf150e3f-3b67-5a18-87e2-f9897fff7532"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "fmla-wh380e"
+  points: 1
+  band: "certified-serious-condition"
+  category: "criterion"
+  description: "Sample grading rule"
+  usFmlaWh380eGradeId: "c494a3f6-fafe-5fa6-9f4e-ad1eb0b4c5cd"

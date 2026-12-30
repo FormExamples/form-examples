@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE findrisc_diabetes_risk_grade_rule SYSTEM "findrisc_diabetes_risk_grade_rule.dtd">
+<findrisc_diabetes_risk_grade_rule xmlns="https://formexamples.github.io/findrisc-type-2-diabetes-risk-score/xml">
+<id>c0361b28-ad53-5deb-812e-02a6eb1e8437</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<findrisc_diabetes_risk_grade_id>d4e79b49-ee98-5484-8988-2b0da717cd80</findrisc_diabetes_risk_grade_id>
+<rule_id>4088f5c4-62a0-5e0e-a880-9b4d6b0c316d</rule_id>
+<instrument>findrisc</instrument>
+<points>1</points>
+<band>low-risk</band>
+<category>General</category>
+<description>Example text.</description>
+</findrisc_diabetes_risk_grade_rule>

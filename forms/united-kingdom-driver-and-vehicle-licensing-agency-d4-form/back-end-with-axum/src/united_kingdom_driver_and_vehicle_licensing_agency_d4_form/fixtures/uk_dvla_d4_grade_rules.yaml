@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ded0e067-1d48-5cee-9be5-ea690e5b3a88"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "dvla-d4"
+  points: 1
+  band: "meets-group2-d4-standards"
+  category: "criterion"
+  description: "Sample grading rule"
+  ukDvlaD4GradeId: "ea34c837-9d79-51c1-9b0d-dbb373a9c13c"

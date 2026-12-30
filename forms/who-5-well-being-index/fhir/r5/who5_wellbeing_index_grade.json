@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "743d88c7-a1a3-5859-931e-4b6ded2ff94e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/ec74d105-48e6-580a-a005-69ee8ca5745a"
+  },
+  "encounter": {
+    "reference": "Encounter/a0891df4-8d71-51fb-a99e-16e350775dac"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Who 5 Well Being Index grading result",
+  "summary": "Score: 5; Risk Band: good-wellbeing; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

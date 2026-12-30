@@ -1,0 +1,16 @@
+#[allow(unused_imports)]
+use crate::{db, seed};
+use axa_test::prelude::*;
+use serial_test::serial;
+use sbar_clinical_handover::app::App;
+
+#[tokio::test]
+#[serial]
+async fn can_get_sbar_clinical_handover_grades() {
+    request::<App, _, _>(|request, _ctx| async move {
+        let res = request.get("/api/sbar-clinical-handover/sbar_clinical_handover_grades").await;
+        assert_eq!(res.status_code(), 200);
+        let content_type = res.headers().get("content-type").and_then(|v| v.to_str().ok()).unwrap_or("");
+        assert!(content_type.contains("json"), "expected JSON, got {content_type:?}");
+    }).await;
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "18734482-954f-54a3-b6e0-1e0bb5292c3f"
+  deletedAt: null
+  score: 4
+  riskBand: "routine-complete"
+  recommendedAction: "Handover complete."
+  gradedAt: "2026-01-01T00:00:00Z"
+  sbarClinicalHandoverId: "862201fa-d6e9-5737-9d0c-659a363b0c3f"
+  provisional: false
+  missingItems: []

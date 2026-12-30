@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3769866f-2ff7-52b4-ac11-9b8c1d44b851"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "depression-screening-positive"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  who5WellbeingIndexGradeId: "f8859fdf-43ef-54d3-8b61-80b98da35b5e"

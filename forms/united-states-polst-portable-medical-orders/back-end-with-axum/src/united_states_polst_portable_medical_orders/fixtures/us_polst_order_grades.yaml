@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c88c3194-2f7c-5332-a6df-3e62935e8b1e"
+  deletedAt: null
+  score: 1
+  riskBand: "valid-dnr-order"
+  recommendedAction: "Place at bedside and upload to registry."
+  gradedAt: "2026-01-01T00:00:00Z"
+  usPolstOrderId: "126aefb7-b8da-5322-8ed5-e343803fad80"
+  provisional: false
+  missingItems: []

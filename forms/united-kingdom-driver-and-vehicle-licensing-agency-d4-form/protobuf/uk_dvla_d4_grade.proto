@@ -1,0 +1,27 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_dvla_d4_grade
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_driver_and_vehicle_licensing_agency_d4_form;
+
+enum UkDvlaD4GradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_MEETS_GROUP2_D4_STANDARDS = 1;  // meets-group2-d4-standards
+  RISKBAND_DVLA_ASSESSMENT_REQUIRED = 2;  // dvla-assessment-required
+  RISKBAND_REFER_DVLA_DO_NOT_DRIVE_GROUP2 = 3;  // refer-dvla-do-not-drive-group2
+}
+
+message UkDvlaD4Grade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string uk_dvla_d4_id = 5;  // UUID — uuid
+  int32 score = 6;  // INTEGER
+  UkDvlaD4GradeRiskBandEnum risk_band = 7;  // VARCHAR(35)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

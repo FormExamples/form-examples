@@ -1,0 +1,19 @@
+<!ELEMENT sepsis_six_bundle (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,oxygen_given,blood_cultures_taken,iv_antibiotics_given,iv_fluids_started,lactate_measured,urine_output_monitored,clinical_notes)>
+<!ATTLIST sepsis_six_bundle xmlns CDATA #FIXED "https://formexamples.github.io/sepsis-six-care-bundle/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT oxygen_given (#PCDATA)>
+<!ELEMENT blood_cultures_taken (#PCDATA)>
+<!ELEMENT iv_antibiotics_given (#PCDATA)>
+<!ELEMENT iv_fluids_started (#PCDATA)>
+<!ELEMENT lactate_measured (#PCDATA)>
+<!ELEMENT urine_output_monitored (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

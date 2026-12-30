@@ -1,0 +1,19 @@
+<!ELEMENT us_ada_accommodation (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,functional_limitation,requested_accommodation,affects_essential_functions,interactive_dialogue_held,undue_hardship_claimed,confidential_file_separated,clinical_notes)>
+<!ATTLIST us_ada_accommodation xmlns CDATA #FIXED "https://formexamples.github.io/united-states-ada-workplace-accommodation-request/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT functional_limitation (#PCDATA)>
+<!ELEMENT requested_accommodation (#PCDATA)>
+<!ELEMENT affects_essential_functions (#PCDATA)>
+<!ELEMENT interactive_dialogue_held (#PCDATA)>
+<!ELEMENT undue_hardship_claimed (#PCDATA)>
+<!ELEMENT confidential_file_separated (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

@@ -1,0 +1,13 @@
+<!ELEMENT mchat_rf_screening_grade_rule (id,created_at,updated_at,deleted_at?,mchat_rf_screening_grade_id,rule_id,instrument,points,band,category,description)>
+<!ATTLIST mchat_rf_screening_grade_rule xmlns CDATA #FIXED "https://formexamples.github.io/m-chat-rf-autism-screening/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT mchat_rf_screening_grade_id (#PCDATA)>
+<!ELEMENT rule_id (#PCDATA)>
+<!ELEMENT instrument (#PCDATA)>
+<!ELEMENT points (#PCDATA)>
+<!ELEMENT band (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT description (#PCDATA)>

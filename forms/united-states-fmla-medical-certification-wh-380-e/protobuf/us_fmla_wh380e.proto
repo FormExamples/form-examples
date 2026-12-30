@@ -1,0 +1,101 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: us_fmla_wh380e
+
+syntax = "proto3";
+
+package form_examples.united_states_fmla_medical_certification_wh_380_e;
+
+enum UsFmlaWh380eStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UsFmlaWh380eCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_OUTPATIENT_CLINIC = 1;  // outpatient-clinic
+  CARESETTING_SPECIALTY_CLINIC = 2;  // specialty-clinic
+  CARESETTING_HOSPITAL = 3;  // hospital
+  CARESETTING_OCCUPATIONAL_HEALTH = 4;  // occupational-health
+}
+
+enum UsFmlaWh380eInpatientCareEnum {
+  INPATIENTCARE_UNSPECIFIED = 0;
+  INPATIENTCARE_YES = 1;  // yes
+  INPATIENTCARE_NO = 2;  // no
+}
+
+enum UsFmlaWh380eIncapacityPlusTreatmentEnum {
+  INCAPACITYPLUSTREATMENT_UNSPECIFIED = 0;
+  INCAPACITYPLUSTREATMENT_YES = 1;  // yes
+  INCAPACITYPLUSTREATMENT_NO = 2;  // no
+}
+
+enum UsFmlaWh380ePregnancyOrPrenatalEnum {
+  PREGNANCYORPRENATAL_UNSPECIFIED = 0;
+  PREGNANCYORPRENATAL_YES = 1;  // yes
+  PREGNANCYORPRENATAL_NO = 2;  // no
+}
+
+enum UsFmlaWh380eChronicConditionEnum {
+  CHRONICCONDITION_UNSPECIFIED = 0;
+  CHRONICCONDITION_YES = 1;  // yes
+  CHRONICCONDITION_NO = 2;  // no
+}
+
+enum UsFmlaWh380ePermanentOrMultipleTreatmentsEnum {
+  PERMANENTORMULTIPLETREATMENTS_UNSPECIFIED = 0;
+  PERMANENTORMULTIPLETREATMENTS_YES = 1;  // yes
+  PERMANENTORMULTIPLETREATMENTS_NO = 2;  // no
+}
+
+enum UsFmlaWh380eUnableEssentialFunctionsEnum {
+  UNABLEESSENTIALFUNCTIONS_UNSPECIFIED = 0;
+  UNABLEESSENTIALFUNCTIONS_YES = 1;  // yes
+  UNABLEESSENTIALFUNCTIONS_NO = 2;  // no
+}
+
+enum UsFmlaWh380eLeaveScheduleTypeEnum {
+  LEAVESCHEDULETYPE_UNSPECIFIED = 0;
+  LEAVESCHEDULETYPE_CONTINUOUS = 1;  // continuous
+  LEAVESCHEDULETYPE_INTERMITTENT = 2;  // intermittent
+  LEAVESCHEDULETYPE_REDUCED_SCHEDULE = 3;  // reduced-schedule
+  LEAVESCHEDULETYPE_NONE = 4;  // none
+}
+
+enum UsFmlaWh380eGinaGeneticInfoExcludedEnum {
+  GINAGENETICINFOEXCLUDED_UNSPECIFIED = 0;
+  GINAGENETICINFOEXCLUDED_YES = 1;  // yes
+  GINAGENETICINFOEXCLUDED_NO = 2;  // no
+}
+
+enum UsFmlaWh380eProviderSignedEnum {
+  PROVIDERSIGNED_UNSPECIFIED = 0;
+  PROVIDERSIGNED_YES = 1;  // yes
+  PROVIDERSIGNED_NO = 2;  // no
+}
+
+message UsFmlaWh380e {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UsFmlaWh380eStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UsFmlaWh380eCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UsFmlaWh380eInpatientCareEnum inpatient_care = 11;  // VARCHAR(5)
+  UsFmlaWh380eIncapacityPlusTreatmentEnum incapacity_plus_treatment = 12;  // VARCHAR(5)
+  UsFmlaWh380ePregnancyOrPrenatalEnum pregnancy_or_prenatal = 13;  // VARCHAR(5)
+  UsFmlaWh380eChronicConditionEnum chronic_condition = 14;  // VARCHAR(5)
+  UsFmlaWh380ePermanentOrMultipleTreatmentsEnum permanent_or_multiple_treatments = 15;  // VARCHAR(5)
+  UsFmlaWh380eUnableEssentialFunctionsEnum unable_essential_functions = 16;  // VARCHAR(5)
+  UsFmlaWh380eLeaveScheduleTypeEnum leave_schedule_type = 17;  // VARCHAR(20)
+  UsFmlaWh380eGinaGeneticInfoExcludedEnum gina_genetic_info_excluded = 18;  // VARCHAR(5)
+  UsFmlaWh380eProviderSignedEnum provider_signed = 19;  // VARCHAR(5)
+  string clinical_notes = 20;  // TEXT
+}

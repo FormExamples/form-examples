@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "910cca9a-9ec1-51bd-b3eb-f4ab0dde5475"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "ada-title-1"
+  points: 1
+  band: "ready-to-implement"
+  category: "criterion"
+  description: "Sample grading rule"
+  usAdaAccommodationGradeId: "af716689-42be-57c4-ab9c-f32f1c559d90"

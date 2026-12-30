@@ -1,0 +1,97 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: findrisc_diabetes_risk
+
+syntax = "proto3";
+
+package form_examples.findrisc_type_2_diabetes_risk_score;
+
+enum FindriscDiabetesRiskStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum FindriscDiabetesRiskCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_NHS_HEALTH_CHECK = 2;  // nhs-health-check
+  CARESETTING_COMMUNITY_PHARMACY = 3;  // community-pharmacy
+  CARESETTING_OCCUPATIONAL_HEALTH = 4;  // occupational-health
+}
+
+enum FindriscDiabetesRiskAgeBandEnum {
+  AGEBAND_UNSPECIFIED = 0;
+  AGEBAND_UNDER_45 = 1;  // under-45
+  AGEBAND_V_45_54 = 2;  // 45-54
+  AGEBAND_V_55_64 = 3;  // 55-64
+  AGEBAND_OVER_64 = 4;  // over-64
+}
+
+enum FindriscDiabetesRiskBmiBandEnum {
+  BMIBAND_UNSPECIFIED = 0;
+  BMIBAND_UNDER_25 = 1;  // under-25
+  BMIBAND_V_25_30 = 2;  // 25-30
+  BMIBAND_OVER_30 = 3;  // over-30
+}
+
+enum FindriscDiabetesRiskWaistBandEnum {
+  WAISTBAND_UNSPECIFIED = 0;
+  WAISTBAND_LOW = 1;  // low
+  WAISTBAND_MODERATE = 2;  // moderate
+  WAISTBAND_HIGH = 3;  // high
+}
+
+enum FindriscDiabetesRiskDailyActivity30MinEnum {
+  DAILYACTIVITY30MIN_UNSPECIFIED = 0;
+  DAILYACTIVITY30MIN_YES = 1;  // yes
+  DAILYACTIVITY30MIN_NO = 2;  // no
+}
+
+enum FindriscDiabetesRiskDailyFruitVegEnum {
+  DAILYFRUITVEG_UNSPECIFIED = 0;
+  DAILYFRUITVEG_EVERY_DAY = 1;  // every-day
+  DAILYFRUITVEG_NOT_EVERY_DAY = 2;  // not-every-day
+}
+
+enum FindriscDiabetesRiskAntihypertensiveMedsEnum {
+  ANTIHYPERTENSIVEMEDS_UNSPECIFIED = 0;
+  ANTIHYPERTENSIVEMEDS_YES = 1;  // yes
+  ANTIHYPERTENSIVEMEDS_NO = 2;  // no
+}
+
+enum FindriscDiabetesRiskHistoryHighGlucoseEnum {
+  HISTORYHIGHGLUCOSE_UNSPECIFIED = 0;
+  HISTORYHIGHGLUCOSE_YES = 1;  // yes
+  HISTORYHIGHGLUCOSE_NO = 2;  // no
+}
+
+enum FindriscDiabetesRiskFamilyHistoryDiabetesEnum {
+  FAMILYHISTORYDIABETES_UNSPECIFIED = 0;
+  FAMILYHISTORYDIABETES_NO = 1;  // no
+  FAMILYHISTORYDIABETES_SECOND_DEGREE = 2;  // second-degree
+  FAMILYHISTORYDIABETES_FIRST_DEGREE = 3;  // first-degree
+}
+
+message FindriscDiabetesRisk {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  FindriscDiabetesRiskStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  FindriscDiabetesRiskCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  FindriscDiabetesRiskAgeBandEnum age_band = 11;  // VARCHAR(15)
+  FindriscDiabetesRiskBmiBandEnum bmi_band = 12;  // VARCHAR(15)
+  FindriscDiabetesRiskWaistBandEnum waist_band = 13;  // VARCHAR(15)
+  FindriscDiabetesRiskDailyActivity30MinEnum daily_activity_30_min = 14;  // VARCHAR(5)
+  FindriscDiabetesRiskDailyFruitVegEnum daily_fruit_veg = 15;  // VARCHAR(20)
+  FindriscDiabetesRiskAntihypertensiveMedsEnum antihypertensive_meds = 16;  // VARCHAR(5)
+  FindriscDiabetesRiskHistoryHighGlucoseEnum history_high_glucose = 17;  // VARCHAR(5)
+  FindriscDiabetesRiskFamilyHistoryDiabetesEnum family_history_diabetes = 18;  // VARCHAR(20)
+  string clinical_notes = 19;  // TEXT
+}

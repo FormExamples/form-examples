@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE findrisc_diabetes_risk SYSTEM "findrisc_diabetes_risk.dtd">
+<findrisc_diabetes_risk xmlns="https://formexamples.github.io/findrisc-type-2-diabetes-risk-score/xml">
+<id>ca8a9356-561e-5028-b6b3-16246b77476c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>88cbda05-b913-55d0-a4e1-bb8f0a157c9d</patient_id>
+<clinician_id>988d6edf-1bc8-5b95-9f49-a8f373b413b8</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<age_band>under-45</age_band>
+<bmi_band>under-25</bmi_band>
+<waist_band>low</waist_band>
+<daily_activity_30_min>yes</daily_activity_30_min>
+<daily_fruit_veg>every-day</daily_fruit_veg>
+<antihypertensive_meds>yes</antihypertensive_meds>
+<history_high_glucose>yes</history_high_glucose>
+<family_history_diabetes>no</family_history_diabetes>
+<clinical_notes>Example text.</clinical_notes>
+</findrisc_diabetes_risk>

@@ -1,0 +1,245 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for United States FMLA Medical Certification (Form WH-380-E). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "certified-inpatient",
+      "description": "Signed certification for inpatient surgery + continuous leave — certified.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Alvarez MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "outpatient-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "EMP-5101"
+        },
+        "medical": {
+          "inpatientCare": "yes",
+          "incapacityPlusTreatment": "yes",
+          "pregnancyOrPrenatal": "no",
+          "chronicCondition": "no",
+          "permanentOrMultipleTreatments": "no"
+        },
+        "work": {
+          "unableEssentialFunctions": "yes",
+          "leaveScheduleType": "continuous",
+          "providerSigned": "yes",
+          "ginaGeneticInfoExcluded": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Post-surgical recovery requiring 4 weeks continuous leave."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "certified-serious-condition",
+        "recommendedAction": "Certification supports a qualifying FMLA serious health condition preventing essential job functions; return to employee/HR within 15 calendar days.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FMLA-INPAT",
+            "instrument": "fmla-wh380e",
+            "points": 2,
+            "band": "certified-serious-condition",
+            "category": "qualifying-category",
+            "description": "Qualifying serious health condition: Inpatient care (29 CFR 825.114)."
+          },
+          {
+            "id": "R-FMLA-INCAP",
+            "instrument": "fmla-wh380e",
+            "points": 2,
+            "band": "certified-serious-condition",
+            "category": "qualifying-category",
+            "description": "Qualifying serious health condition: Incapacity >3 consecutive days + continuing treatment."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "not-qualifying",
+      "description": "Minor cold not meeting any serious-health-condition category — does not meet threshold.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Alvarez MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "outpatient-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "EMP-5101"
+        },
+        "medical": {
+          "inpatientCare": "no",
+          "incapacityPlusTreatment": "no",
+          "pregnancyOrPrenatal": "no",
+          "chronicCondition": "no",
+          "permanentOrMultipleTreatments": "no"
+        },
+        "work": {
+          "unableEssentialFunctions": "no",
+          "leaveScheduleType": "none",
+          "providerSigned": "yes",
+          "ginaGeneticInfoExcluded": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Post-surgical recovery requiring 4 weeks continuous leave."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "not-qualifying-condition",
+        "recommendedAction": "Medical facts recorded do not establish a qualifying FMLA serious health condition or inability to perform essential functions.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "unsigned-gina-warning",
+      "description": "Chronic condition certified but unsigned and GINA warning triggered.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Alvarez MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "outpatient-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "EMP-5101"
+        },
+        "medical": {
+          "inpatientCare": "no",
+          "incapacityPlusTreatment": "no",
+          "pregnancyOrPrenatal": "yes",
+          "chronicCondition": "yes",
+          "permanentOrMultipleTreatments": "yes"
+        },
+        "work": {
+          "unableEssentialFunctions": "yes",
+          "leaveScheduleType": "intermittent",
+          "providerSigned": "no",
+          "ginaGeneticInfoExcluded": "no"
+        },
+        "note": {
+          "clinicalNotes": "Post-surgical recovery requiring 4 weeks continuous leave."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "incomplete-unsigned",
+        "recommendedAction": "Certification is incomplete without healthcare provider signature; employer may issue a 7-day cure notice under 29 CFR 825.305(c).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FMLA-PREG",
+            "instrument": "fmla-wh380e",
+            "points": 2,
+            "band": "certified-serious-condition",
+            "category": "qualifying-category",
+            "description": "Qualifying serious health condition: Pregnancy or prenatal care."
+          },
+          {
+            "id": "R-FMLA-CHRON",
+            "instrument": "fmla-wh380e",
+            "points": 2,
+            "band": "certified-serious-condition",
+            "category": "qualifying-category",
+            "description": "Qualifying serious health condition: Chronic serious health condition."
+          },
+          {
+            "id": "R-FMLA-PERM",
+            "instrument": "fmla-wh380e",
+            "points": 2,
+            "band": "certified-serious-condition",
+            "category": "qualifying-category",
+            "description": "Qualifying serious health condition: Permanent/long-term or multiple treatments."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FMLA-UNSIGNED-001",
+            "category": "unsigned-certification",
+            "priority": "high",
+            "description": "Healthcare provider has not signed the WH-380-E certification.",
+            "suggestedAction": "Obtain healthcare provider signature, credentials, and date before submitting to employer."
+          },
+          {
+            "id": "F-FMLA-GINA-001",
+            "category": "gina-compliance-warning",
+            "priority": "high",
+            "description": "GINA safe-harbor warning: genetic information (including family medical history) must NOT be disclosed to employers.",
+            "suggestedAction": "Remove any genetic test or family medical history details per 29 CFR 1635.8(b)(1)(i)(B)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All WH-380-E items blank — withheld certification status.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Alvarez MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "outpatient-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "EMP-5101"
+        },
+        "medical": {
+          "inpatientCare": "",
+          "incapacityPlusTreatment": "",
+          "pregnancyOrPrenatal": "",
+          "chronicCondition": "",
+          "permanentOrMultipleTreatments": ""
+        },
+        "work": {
+          "unableEssentialFunctions": "",
+          "leaveScheduleType": "",
+          "providerSigned": "",
+          "ginaGeneticInfoExcluded": ""
+        },
+        "note": {
+          "clinicalNotes": "Post-surgical recovery requiring 4 weeks continuous leave."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Inpatient care (29 CFR 825.114)",
+          "Incapacity >3 consecutive days + continuing treatment",
+          "Pregnancy or prenatal care",
+          "Chronic serious health condition",
+          "Permanent/long-term or multiple treatments",
+          "ability to perform essential job functions",
+          "leave schedule type",
+          "healthcare provider signature"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing WH-380-E field(s): Inpatient care (29 CFR 825.114), Incapacity >3 consecutive days + continuing treatment, Pregnancy or prenatal care, Chronic serious health condition, Permanent/long-term or multiple treatments, ability to perform essential job functions, leave schedule type, healthcare provider signature.",
+            "suggestedAction": "Complete all medical-fact, leave-schedule, and provider-signature items so the certification is sufficient."
+          }
+        ]
+      }
+    }
+  ]
+}

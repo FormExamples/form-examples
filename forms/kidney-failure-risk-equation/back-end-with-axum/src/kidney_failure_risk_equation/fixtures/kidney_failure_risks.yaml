@@ -1,0 +1,15 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "b082ce32-4d67-578e-b11a-a0ed14ab3a5e"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  ageYears: 72
+  sex: "female"
+  egfrMlMin: 52.0
+  uacrMgMmol: 2.0
+  clinicalNotes: "CKD G3aA1."
+  patientId: "7b1d3550-9882-55f9-b91a-5eac7268340c"
+  clinicianId: null

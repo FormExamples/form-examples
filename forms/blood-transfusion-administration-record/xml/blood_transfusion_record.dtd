@@ -1,0 +1,24 @@
+<!ELEMENT blood_transfusion_record (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,component_type,unit_donation_number,two_person_id_verified,blood_group_compatibility_checked,expiry_and_visual_integrity_ok,special_requirements_checked,informed_consent_documented,baseline_obs_recorded,fifteen_min_obs_recorded,within_four_hour_window,reaction_severity,clinical_notes)>
+<!ATTLIST blood_transfusion_record xmlns CDATA #FIXED "https://formexamples.github.io/blood-transfusion-administration-record/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT component_type (#PCDATA)>
+<!ELEMENT unit_donation_number (#PCDATA)>
+<!ELEMENT two_person_id_verified (#PCDATA)>
+<!ELEMENT blood_group_compatibility_checked (#PCDATA)>
+<!ELEMENT expiry_and_visual_integrity_ok (#PCDATA)>
+<!ELEMENT special_requirements_checked (#PCDATA)>
+<!ELEMENT informed_consent_documented (#PCDATA)>
+<!ELEMENT baseline_obs_recorded (#PCDATA)>
+<!ELEMENT fifteen_min_obs_recorded (#PCDATA)>
+<!ELEMENT within_four_hour_window (#PCDATA)>
+<!ELEMENT reaction_severity (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

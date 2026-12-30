@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "f1570538-146a-5ac0-afdd-61768d3108dd",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:united-states-polst-portable-medical-orders",
+          "code": "grading-additional-flag",
+          "display": "cpr-treatment-conflict"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:united-states-polst-portable-medical-orders:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/0c2f02c0-3eaa-5319-bf38-314c25bd455d"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

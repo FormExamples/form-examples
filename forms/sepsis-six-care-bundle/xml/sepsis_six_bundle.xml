@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sepsis_six_bundle SYSTEM "sepsis_six_bundle.dtd">
+<sepsis_six_bundle xmlns="https://formexamples.github.io/sepsis-six-care-bundle/xml">
+<id>4e836be9-63e5-5c60-a99b-ef709360463f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>2bed8de4-79a1-577e-8a87-310faf912951</patient_id>
+<clinician_id>26e94ae3-fa77-56eb-bb03-03b565692e45</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>emergency-department</care_setting>
+<oxygen_given>completed</oxygen_given>
+<blood_cultures_taken>completed</blood_cultures_taken>
+<iv_antibiotics_given>completed</iv_antibiotics_given>
+<iv_fluids_started>completed</iv_fluids_started>
+<lactate_measured>completed</lactate_measured>
+<urine_output_monitored>completed</urine_output_monitored>
+<clinical_notes>Example text.</clinical_notes>
+</sepsis_six_bundle>

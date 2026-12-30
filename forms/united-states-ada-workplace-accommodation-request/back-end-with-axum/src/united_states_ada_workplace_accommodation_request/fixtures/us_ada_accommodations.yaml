@@ -1,0 +1,17 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "bbca6434-4236-5a8d-9ebd-55521abdd533"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "human-resources"
+  functionalLimitation: "Sensory overload."
+  requestedAccommodation: "Quiet workstation."
+  affectsEssentialFunctions: "yes"
+  interactiveDialogueHeld: "yes"
+  undueHardshipClaimed: "no"
+  confidentialFileSeparated: "yes"
+  clinicalNotes: "Approved."
+  patientId: "f089bee2-771d-59eb-bab4-d361a68810b3"
+  clinicianId: null

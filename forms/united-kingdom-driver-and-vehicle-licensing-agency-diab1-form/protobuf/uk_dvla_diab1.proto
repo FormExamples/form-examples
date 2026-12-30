@@ -1,0 +1,80 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_dvla_diab1
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_driver_and_vehicle_licensing_agency_diab1_form;
+
+enum UkDvlaDiab1StatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UkDvlaDiab1CareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_DIABETES_CLINIC = 2;  // diabetes-clinic
+  CARESETTING_SELF_DECLARATION = 3;  // self-declaration
+  CARESETTING_OCCUPATIONAL_HEALTH = 4;  // occupational-health
+}
+
+enum UkDvlaDiab1LicenceGroupEnum {
+  LICENCEGROUP_UNSPECIFIED = 0;
+  LICENCEGROUP_GROUP_1 = 1;  // group-1
+  LICENCEGROUP_GROUP_2 = 2;  // group-2
+}
+
+enum UkDvlaDiab1InsulinOrSulphonylureaEnum {
+  INSULINORSULPHONYLUREA_UNSPECIFIED = 0;
+  INSULINORSULPHONYLUREA_DIET_OR_NON_HYPO = 1;  // diet-or-non-hypo
+  INSULINORSULPHONYLUREA_SULPHONYLUREA = 2;  // sulphonylurea
+  INSULINORSULPHONYLUREA_INSULIN = 3;  // insulin
+}
+
+enum UkDvlaDiab1SevereHypoPast12MonthsEnum {
+  SEVEREHYPOPAST12MONTHS_UNSPECIFIED = 0;
+  SEVEREHYPOPAST12MONTHS_NONE = 1;  // none
+  SEVEREHYPOPAST12MONTHS_ONE_EPISODE = 2;  // one-episode
+  SEVEREHYPOPAST12MONTHS_TWO_OR_MORE_AWAKE = 3;  // two-or-more-awake
+}
+
+enum UkDvlaDiab1ImpairedHypoAwarenessEnum {
+  IMPAIREDHYPOAWARENESS_UNSPECIFIED = 0;
+  IMPAIREDHYPOAWARENESS_YES = 1;  // yes
+  IMPAIREDHYPOAWARENESS_NO = 2;  // no
+}
+
+enum UkDvlaDiab1GlucoseMonitoringCompliantEnum {
+  GLUCOSEMONITORINGCOMPLIANT_UNSPECIFIED = 0;
+  GLUCOSEMONITORINGCOMPLIANT_YES = 1;  // yes
+  GLUCOSEMONITORINGCOMPLIANT_NO = 2;  // no
+}
+
+enum UkDvlaDiab1VisualOrNeuropathyComplicationEnum {
+  VISUALORNEUROPATHYCOMPLICATION_UNSPECIFIED = 0;
+  VISUALORNEUROPATHYCOMPLICATION_YES = 1;  // yes
+  VISUALORNEUROPATHYCOMPLICATION_NO = 2;  // no
+}
+
+message UkDvlaDiab1 {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UkDvlaDiab1StatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UkDvlaDiab1CareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UkDvlaDiab1LicenceGroupEnum licence_group = 11;  // VARCHAR(10)
+  UkDvlaDiab1InsulinOrSulphonylureaEnum insulin_or_sulphonylurea = 12;  // VARCHAR(20)
+  UkDvlaDiab1SevereHypoPast12MonthsEnum severe_hypo_past_12_months = 13;  // VARCHAR(25)
+  UkDvlaDiab1ImpairedHypoAwarenessEnum impaired_hypo_awareness = 14;  // VARCHAR(5)
+  UkDvlaDiab1GlucoseMonitoringCompliantEnum glucose_monitoring_compliant = 15;  // VARCHAR(5)
+  UkDvlaDiab1VisualOrNeuropathyComplicationEnum visual_or_neuropathy_complication = 16;  // VARCHAR(5)
+  string clinical_notes = 17;  // TEXT
+}

@@ -1,0 +1,14 @@
+ALTER TABLE "us_ada_accommodation_grade_flags" DROP CONSTRAINT IF EXISTS "us_ada_accommodation_grade_flags_priority_check";
+ALTER TABLE "us_ada_accommodation_grade_flags" DROP CONSTRAINT IF EXISTS "us_ada_accommodation_grade_flags_category_check";
+ALTER TABLE "us_ada_accommodation_grade_rules" DROP CONSTRAINT IF EXISTS "us_ada_accommodation_grade_rules_band_check";
+ALTER TABLE "us_ada_accommodation_grade_rules" DROP CONSTRAINT IF EXISTS "us_ada_accommodation_grade_rules_instrument_check";
+ALTER TABLE "us_ada_accommodation_grades" DROP CONSTRAINT IF EXISTS "us_ada_accommodation_grades_risk_band_check";
+ALTER TABLE "us_ada_accommodations" DROP CONSTRAINT IF EXISTS "us_ada_accommodations_confidential_file_separated_check";
+ALTER TABLE "us_ada_accommodations" DROP CONSTRAINT IF EXISTS "us_ada_accommodations_undue_hardship_claimed_check";
+ALTER TABLE "us_ada_accommodations" DROP CONSTRAINT IF EXISTS "us_ada_accommodations_interactive_dialogue_held_check";
+ALTER TABLE "us_ada_accommodations" DROP CONSTRAINT IF EXISTS "us_ada_accommodations_affects_essential_functions_check";
+ALTER TABLE "us_ada_accommodations" DROP CONSTRAINT IF EXISTS "us_ada_accommodations_care_setting_check";
+ALTER TABLE "us_ada_accommodations" DROP CONSTRAINT IF EXISTS "us_ada_accommodations_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

@@ -1,0 +1,14 @@
+<!ELEMENT kidney_failure_risk_grade (id,created_at,updated_at,deleted_at?,kidney_failure_risk_id,score,two_year_risk_pct,risk_band,recommended_action,graded_at,provisional,missing_items)>
+<!ATTLIST kidney_failure_risk_grade xmlns CDATA #FIXED "https://formexamples.github.io/kidney-failure-risk-equation/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT kidney_failure_risk_id (#PCDATA)>
+<!ELEMENT score (#PCDATA)>
+<!ELEMENT two_year_risk_pct (#PCDATA)>
+<!ELEMENT risk_band (#PCDATA)>
+<!ELEMENT recommended_action (#PCDATA)>
+<!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

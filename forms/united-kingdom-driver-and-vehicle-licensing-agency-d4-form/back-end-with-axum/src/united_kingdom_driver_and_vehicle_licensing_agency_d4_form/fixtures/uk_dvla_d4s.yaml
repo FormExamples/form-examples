@@ -1,0 +1,17 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c6ff7324-4d5c-521a-8996-c6df136ada54"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "occupational-health"
+  visionStandardMet: "yes"
+  neurologicalClear: "yes"
+  cardiacBpClear: "yes"
+  sleepApnoeaControlled: "yes"
+  psychiatricSubstanceClear: "yes"
+  musculoskeletalClear: "yes"
+  clinicalNotes: "Fit for Group 2."
+  patientId: "0bf295f8-5526-57c3-a589-86186c8fbdc0"
+  clinicianId: null

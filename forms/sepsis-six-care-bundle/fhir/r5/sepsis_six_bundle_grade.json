@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "1503e4f7-3656-57d9-a05d-ff495eb0e760",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/2bed8de4-79a1-577e-8a87-310faf912951"
+  },
+  "encounter": {
+    "reference": "Encounter/4e836be9-63e5-5c60-a99b-ef709360463f"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Sepsis Six Care Bundle grading result",
+  "summary": "Score: 5; Risk Band: bundle-complete; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

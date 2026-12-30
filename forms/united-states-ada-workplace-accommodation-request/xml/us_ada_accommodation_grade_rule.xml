@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_ada_accommodation_grade_rule SYSTEM "us_ada_accommodation_grade_rule.dtd">
+<us_ada_accommodation_grade_rule xmlns="https://formexamples.github.io/united-states-ada-workplace-accommodation-request/xml">
+<id>b68a33aa-a555-5fbc-b23e-595ed6bd1a48</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_ada_accommodation_grade_id>13f92aad-24e4-5388-9714-af79e2769501</us_ada_accommodation_grade_id>
+<rule_id>24f19d31-032f-5ed2-953c-1dfbf62bf9e4</rule_id>
+<instrument>ada-title-1</instrument>
+<points>1</points>
+<band>ready-to-implement</band>
+<category>General</category>
+<description>Example text.</description>
+</us_ada_accommodation_grade_rule>

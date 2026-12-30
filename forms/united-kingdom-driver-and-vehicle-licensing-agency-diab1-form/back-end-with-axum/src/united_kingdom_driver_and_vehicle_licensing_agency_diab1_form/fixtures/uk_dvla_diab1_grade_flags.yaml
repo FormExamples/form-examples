@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8dcf4a25-8299-5290-8679-1e38774ac360"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "statutory-driving-bar"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ukDvlaDiab1GradeId: "ca8f451e-36c9-5017-9531-db12de82e0c4"

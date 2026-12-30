@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "91aaf864-2a54-5db5-8f1e-aecf0f3601db"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "immediate-bedside-escalation"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  sbarClinicalHandoverGradeId: "18734482-954f-54a3-b6e0-1e0bb5292c3f"

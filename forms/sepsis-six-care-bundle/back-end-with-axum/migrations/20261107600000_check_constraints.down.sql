@@ -1,0 +1,16 @@
+ALTER TABLE "sepsis_six_bundle_grade_flags" DROP CONSTRAINT IF EXISTS "sepsis_six_bundle_grade_flags_priority_check";
+ALTER TABLE "sepsis_six_bundle_grade_flags" DROP CONSTRAINT IF EXISTS "sepsis_six_bundle_grade_flags_category_check";
+ALTER TABLE "sepsis_six_bundle_grade_rules" DROP CONSTRAINT IF EXISTS "sepsis_six_bundle_grade_rules_band_check";
+ALTER TABLE "sepsis_six_bundle_grade_rules" DROP CONSTRAINT IF EXISTS "sepsis_six_bundle_grade_rules_instrument_check";
+ALTER TABLE "sepsis_six_bundle_grades" DROP CONSTRAINT IF EXISTS "sepsis_six_bundle_grades_risk_band_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_urine_output_monitored_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_lactate_measured_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_iv_fluids_started_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_iv_antibiotics_given_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_blood_cultures_taken_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_oxygen_given_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_care_setting_check";
+ALTER TABLE "sepsis_six_bundles" DROP CONSTRAINT IF EXISTS "sepsis_six_bundles_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

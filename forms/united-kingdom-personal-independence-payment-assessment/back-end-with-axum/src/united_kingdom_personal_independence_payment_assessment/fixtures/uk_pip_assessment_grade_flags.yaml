@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2798cd83-96f6-5a2b-9eef-6ad67baa1c80"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "enhanced-mobility-passport"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ukPipAssessmentGradeId: "96106c43-0b7f-533f-999c-dabd8ecb35ae"

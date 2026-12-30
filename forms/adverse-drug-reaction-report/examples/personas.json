@@ -1,0 +1,424 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Adverse Drug Reaction (ADR) Report & Naranjo Scale. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "doubtful-minus-4",
+      "description": "Alternative cause present, placebo positive, did not follow drug — Naranjo -4 (doubtful).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": "non-serious"
+        },
+        "naranjo": {
+          "priorConclusiveReports": "no",
+          "appearedAfterDrug": "no",
+          "improvedOnDiscontinuation": "no",
+          "reappearedOnRechallenge": "no",
+          "alternativeCausesPresent": "yes",
+          "reappearedWithPlacebo": "yes",
+          "toxicDrugConcentration": "no",
+          "doseResponseRelationship": "no",
+          "similarPriorReaction": "no",
+          "confirmedByObjectiveEvidence": "no"
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": -4,
+        "riskBand": "doubtful-adr",
+        "recommendedAction": "Doubtful ADR (Naranjo <= 0) — reaction likely related to factors other than the suspected drug; review differential diagnoses.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAR-Q02",
+            "instrument": "naranjo-adr",
+            "points": -1,
+            "band": "",
+            "category": "causality",
+            "description": "Event did not follow drug (-1)."
+          },
+          {
+            "id": "R-NAR-Q04",
+            "instrument": "naranjo-adr",
+            "points": -1,
+            "band": "",
+            "category": "causality",
+            "description": "Did not reappear on rechallenge (-1)."
+          },
+          {
+            "id": "R-NAR-Q05",
+            "instrument": "naranjo-adr",
+            "points": -1,
+            "band": "",
+            "category": "causality",
+            "description": "Alternative causes present (-1)."
+          },
+          {
+            "id": "R-NAR-Q06",
+            "instrument": "naranjo-adr",
+            "points": -1,
+            "band": "",
+            "category": "causality",
+            "description": "Reappeared with placebo (-1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "possible-3",
+      "description": "Followed drug with prior reports — Naranjo 3 (possible).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": "non-serious"
+        },
+        "naranjo": {
+          "priorConclusiveReports": "yes",
+          "appearedAfterDrug": "yes",
+          "improvedOnDiscontinuation": "unknown",
+          "reappearedOnRechallenge": "unknown",
+          "alternativeCausesPresent": "unknown",
+          "reappearedWithPlacebo": "unknown",
+          "toxicDrugConcentration": "unknown",
+          "doseResponseRelationship": "unknown",
+          "similarPriorReaction": "unknown",
+          "confirmedByObjectiveEvidence": "unknown"
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "possible-adr",
+        "recommendedAction": "Possible ADR (Naranjo 1–4) — consider alternative causes alongside drug causality, monitor closely, and report if serious or unexpected.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAR-Q01",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Prior conclusive reports (+1)."
+          },
+          {
+            "id": "R-NAR-Q02",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "Event followed suspected drug (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "probable-7",
+      "description": "Followed drug, improved on stopping, no alternative cause, objective evidence — Naranjo 7 (probable).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": "non-serious"
+        },
+        "naranjo": {
+          "priorConclusiveReports": "yes",
+          "appearedAfterDrug": "yes",
+          "improvedOnDiscontinuation": "yes",
+          "reappearedOnRechallenge": "unknown",
+          "alternativeCausesPresent": "no",
+          "reappearedWithPlacebo": "unknown",
+          "toxicDrugConcentration": "unknown",
+          "doseResponseRelationship": "unknown",
+          "similarPriorReaction": "unknown",
+          "confirmedByObjectiveEvidence": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "probable-adr",
+        "recommendedAction": "Probable ADR (Naranjo 5–8) — review continuation vs alternative therapy, document drug intolerance in patient record, and submit Yellow Card / MedWatch report.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAR-Q01",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Prior conclusive reports (+1)."
+          },
+          {
+            "id": "R-NAR-Q02",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "Event followed suspected drug (+2)."
+          },
+          {
+            "id": "R-NAR-Q03",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Improved on dechallenge (+1)."
+          },
+          {
+            "id": "R-NAR-Q05",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "No alternative causes (+2)."
+          },
+          {
+            "id": "R-NAR-Q10",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Confirmed by objective evidence (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ADR-SERIOUS-001",
+            "category": "expedited-regulatory-report",
+            "priority": "high",
+            "description": "Probable or definite adverse drug reaction — update patient allergy/adverse-reaction record and submit Yellow Card / MedWatch report.",
+            "suggestedAction": "Record reaction details in EHR allergy banner and report to MHRA Yellow Card / FDA MedWatch / local pharmacovigilance."
+          }
+        ]
+      }
+    },
+    {
+      "name": "definite-13",
+      "description": "All positive causality criteria including positive rechallenge — Naranjo 13 (definite).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": "non-serious"
+        },
+        "naranjo": {
+          "priorConclusiveReports": "yes",
+          "appearedAfterDrug": "yes",
+          "improvedOnDiscontinuation": "yes",
+          "reappearedOnRechallenge": "yes",
+          "alternativeCausesPresent": "no",
+          "reappearedWithPlacebo": "no",
+          "toxicDrugConcentration": "yes",
+          "doseResponseRelationship": "yes",
+          "similarPriorReaction": "yes",
+          "confirmedByObjectiveEvidence": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "definite-adr",
+        "recommendedAction": "Definite ADR (Naranjo >= 9) — record drug allergy/intolerance prominently in EHR, discontinue/avoid offending agent, and submit regulatory pharmacovigilance report (MHRA Yellow Card / FDA MedWatch).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAR-Q01",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Prior conclusive reports (+1)."
+          },
+          {
+            "id": "R-NAR-Q02",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "Event followed suspected drug (+2)."
+          },
+          {
+            "id": "R-NAR-Q03",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Improved on dechallenge (+1)."
+          },
+          {
+            "id": "R-NAR-Q04",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "Reappeared on rechallenge (+2)."
+          },
+          {
+            "id": "R-NAR-Q05",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "No alternative causes (+2)."
+          },
+          {
+            "id": "R-NAR-Q06",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Did not reappear with placebo (+1)."
+          },
+          {
+            "id": "R-NAR-Q07",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Toxic concentration confirmed (+1)."
+          },
+          {
+            "id": "R-NAR-Q08",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Dose-response relationship observed (+1)."
+          },
+          {
+            "id": "R-NAR-Q09",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Similar previous reaction (+1)."
+          },
+          {
+            "id": "R-NAR-Q10",
+            "instrument": "naranjo-adr",
+            "points": 1,
+            "band": "",
+            "category": "causality",
+            "description": "Confirmed by objective evidence (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ADR-SERIOUS-001",
+            "category": "expedited-regulatory-report",
+            "priority": "high",
+            "description": "Probable or definite adverse drug reaction — update patient allergy/adverse-reaction record and submit Yellow Card / MedWatch report.",
+            "suggestedAction": "Record reaction details in EHR allergy banner and report to MHRA Yellow Card / FDA MedWatch / local pharmacovigilance."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 10 Naranjo questions blank — withheld causality band.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": "non-serious"
+        },
+        "naranjo": {
+          "priorConclusiveReports": "",
+          "appearedAfterDrug": "",
+          "improvedOnDiscontinuation": "",
+          "reappearedOnRechallenge": "",
+          "alternativeCausesPresent": "",
+          "reappearedWithPlacebo": "",
+          "toxicDrugConcentration": "",
+          "doseResponseRelationship": "",
+          "similarPriorReaction": "",
+          "confirmedByObjectiveEvidence": ""
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Are there previous conclusive reports on this reaction?",
+          "2. Did the adverse event appear after the suspected drug was given?",
+          "3. Did the reaction improve when the drug was discontinued or antagonist given?",
+          "4. Did the reaction reappear when the drug was readministered?",
+          "5. Are there alternative causes that could have caused the reaction?",
+          "6. Did the reaction reappear when a placebo was given?",
+          "7. Was the drug detected in blood/fluids in toxic concentrations?",
+          "8. Was the reaction more severe when dose increased or less severe when decreased?",
+          "9. Did the patient have a similar reaction to the same or similar drugs previously?",
+          "10. Was the adverse event confirmed by objective evidence?"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (10): 1. Are there previous conclusive reports on this reaction?, 2. Did the adverse event appear after the suspected drug was given?, 3. Did the reaction improve when the drug was discontinued or antagonist given?, 4. Did the reaction reappear when the drug was readministered?, 5. Are there alternative causes that could have caused the reaction?, 6. Did the reaction reappear when a placebo was given?, 7. Was the drug dete.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

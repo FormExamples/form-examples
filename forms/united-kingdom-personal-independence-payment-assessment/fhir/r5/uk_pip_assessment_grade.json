@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "56ac33e1-8955-5644-95d9-6d68565c56d9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/bf0295dc-3eef-5f31-a42f-0308c4cedfb8"
+  },
+  "encounter": {
+    "reference": "Encounter/4c2ec4b9-c2b8-5308-a9a5-2f134526660f"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United Kingdom Personal Independence Payment Assessment grading result",
+  "summary": "Score: 5; Daily Living Points: 1; Mobility Points: 1; Risk Band: below-award-threshold; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,316 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for SBAR Clinical Handover & Escalation. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "routine-complete",
+      "description": "All 4 SBAR sections complete with closed-loop read-back and no pending results.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:30",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "SBR-4301"
+        },
+        "sbar": {
+          "situation": "Handover of stable 68M on Ward 4B post-pneumonia treatment.",
+          "background": "Admitted 3 days ago with CAP (CURB-65 2); afebrile 24h on oral amoxicillin.",
+          "assessment": "NEWS2 0, clinically improving, SpO2 97% on room air.",
+          "recommendation": "Continue oral antibiotics; review discharge home tomorrow morning."
+        },
+        "escalation": {
+          "urgencyLevel": "routine-shift-handover",
+          "readBackConfirmed": "yes",
+          "criticalResultsPending": "no"
+        },
+        "note": {
+          "clinicalNotes": "Handed over to night SHO Dr K. Patel."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "routine-complete",
+        "recommendedAction": "Structured SBAR handover complete with closed-loop ownership confirmed.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SBAR-S",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Situation section completed."
+          },
+          {
+            "id": "R-SBAR-B",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Background section completed."
+          },
+          {
+            "id": "R-SBAR-A",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Assessment section completed."
+          },
+          {
+            "id": "R-SBAR-R",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Recommendation section completed."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "urgent-missing-readback-pending",
+      "description": "Urgent 30-min escalation with pending critical results and unconfirmed read-back.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:30",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "SBR-4301"
+        },
+        "sbar": {
+          "situation": "Handover of stable 68M on Ward 4B post-pneumonia treatment.",
+          "background": "Admitted 3 days ago with CAP (CURB-65 2); afebrile 24h on oral amoxicillin.",
+          "assessment": "NEWS2 0, clinically improving, SpO2 97% on room air.",
+          "recommendation": "Continue oral antibiotics; review discharge home tomorrow morning."
+        },
+        "escalation": {
+          "urgencyLevel": "urgent-within-30m",
+          "readBackConfirmed": "no",
+          "criticalResultsPending": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Handed over to night SHO Dr K. Patel."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "urgent-handover",
+        "recommendedAction": "Urgent clinical review within 30 minutes — verify closed-loop read-back and safety-netting plan.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SBAR-S",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Situation section completed."
+          },
+          {
+            "id": "R-SBAR-B",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Background section completed."
+          },
+          {
+            "id": "R-SBAR-A",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Assessment section completed."
+          },
+          {
+            "id": "R-SBAR-R",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Recommendation section completed."
+          },
+          {
+            "id": "R-SBAR-URG-30M",
+            "instrument": "escalation",
+            "points": 2,
+            "band": "urgent-handover",
+            "category": "urgency",
+            "description": "Urgent clinical review within 30 minutes requested."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SBAR-READBACK-001",
+            "category": "missing-read-back",
+            "priority": "medium",
+            "description": "Closed-loop read-back has not been confirmed with the receiving clinician.",
+            "suggestedAction": "Ask the receiving clinician to read back the key actions, timeframe, and responsibility."
+          },
+          {
+            "id": "F-SBAR-PENDING-001",
+            "category": "pending-critical-results",
+            "priority": "medium",
+            "description": "Outstanding critical lab or imaging results require explicit ownership on handover.",
+            "suggestedAction": "Name the receiving clinician responsible for chasing and acting on each pending critical result."
+          }
+        ]
+      }
+    },
+    {
+      "name": "immediate-escalation",
+      "description": "Acute deterioration requiring immediate bedside review.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:30",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "SBR-4301"
+        },
+        "sbar": {
+          "situation": "Handover of stable 68M on Ward 4B post-pneumonia treatment.",
+          "background": "Admitted 3 days ago with CAP (CURB-65 2); afebrile 24h on oral amoxicillin.",
+          "assessment": "NEWS2 0, clinically improving, SpO2 97% on room air.",
+          "recommendation": "Continue oral antibiotics; review discharge home tomorrow morning."
+        },
+        "escalation": {
+          "urgencyLevel": "immediate-emergency",
+          "readBackConfirmed": "yes",
+          "criticalResultsPending": "no"
+        },
+        "note": {
+          "clinicalNotes": "Handed over to night SHO Dr K. Patel."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "immediate-escalation",
+        "recommendedAction": "Immediate bedside senior escalation required — confirm physical attendance and closed-loop responsibility now.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SBAR-S",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Situation section completed."
+          },
+          {
+            "id": "R-SBAR-B",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Background section completed."
+          },
+          {
+            "id": "R-SBAR-A",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Assessment section completed."
+          },
+          {
+            "id": "R-SBAR-R",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Recommendation section completed."
+          },
+          {
+            "id": "R-SBAR-URG-IMM",
+            "instrument": "escalation",
+            "points": 3,
+            "band": "immediate-escalation",
+            "category": "urgency",
+            "description": "Immediate emergency bedside review requested."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SBAR-IMM-001",
+            "category": "immediate-bedside-escalation",
+            "priority": "high",
+            "description": "Immediate emergency clinical escalation requested via SBAR.",
+            "suggestedAction": "Confirm senior clinician is attending at the bedside now; call 2222 / emergency response if no immediate answer."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Blank SBAR sections and urgency — withheld routine-complete status.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:30",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "SBR-4301"
+        },
+        "sbar": {
+          "situation": "",
+          "background": "",
+          "assessment": "",
+          "recommendation": ""
+        },
+        "escalation": {
+          "urgencyLevel": "",
+          "readBackConfirmed": "",
+          "criticalResultsPending": ""
+        },
+        "note": {
+          "clinicalNotes": "Handed over to night SHO Dr K. Patel."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Situation",
+          "Background",
+          "Assessment",
+          "Recommendation",
+          "escalation urgency level",
+          "closed-loop read-back confirmation"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing SBAR handover element(s): Situation, Background, Assessment, Recommendation, escalation urgency level, closed-loop read-back confirmation.",
+            "suggestedAction": "Complete all four SBAR sections, urgency level, and closed-loop read-back."
+          }
+        ]
+      }
+    }
+  ]
+}

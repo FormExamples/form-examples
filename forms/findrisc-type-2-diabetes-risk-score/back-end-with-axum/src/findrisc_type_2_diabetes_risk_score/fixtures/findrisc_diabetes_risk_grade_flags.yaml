@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "9007d8b4-292f-5254-ba94-ff2145880c4a"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "hba1c-testing-indicated"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  findriscDiabetesRiskGradeId: "1ad11e2f-d047-5bfc-bebf-6613cc3bf95e"

@@ -1,0 +1,15 @@
+ALTER TABLE "who5_wellbeing_index_grade_flags" DROP CONSTRAINT IF EXISTS "who5_wellbeing_index_grade_flags_priority_check";
+ALTER TABLE "who5_wellbeing_index_grade_flags" DROP CONSTRAINT IF EXISTS "who5_wellbeing_index_grade_flags_category_check";
+ALTER TABLE "who5_wellbeing_index_grade_rules" DROP CONSTRAINT IF EXISTS "who5_wellbeing_index_grade_rules_band_check";
+ALTER TABLE "who5_wellbeing_index_grade_rules" DROP CONSTRAINT IF EXISTS "who5_wellbeing_index_grade_rules_instrument_check";
+ALTER TABLE "who5_wellbeing_index_grades" DROP CONSTRAINT IF EXISTS "who5_wellbeing_index_grades_risk_band_check";
+ALTER TABLE "who5_wellbeing_indices" DROP CONSTRAINT IF EXISTS "who5_wellbeing_indices_daily_life_interesting_check";
+ALTER TABLE "who5_wellbeing_indices" DROP CONSTRAINT IF EXISTS "who5_wellbeing_indices_woke_fresh_rested_check";
+ALTER TABLE "who5_wellbeing_indices" DROP CONSTRAINT IF EXISTS "who5_wellbeing_indices_active_vigorous_check";
+ALTER TABLE "who5_wellbeing_indices" DROP CONSTRAINT IF EXISTS "who5_wellbeing_indices_calm_relaxed_check";
+ALTER TABLE "who5_wellbeing_indices" DROP CONSTRAINT IF EXISTS "who5_wellbeing_indices_cheerful_good_spirits_check";
+ALTER TABLE "who5_wellbeing_indices" DROP CONSTRAINT IF EXISTS "who5_wellbeing_indices_care_setting_check";
+ALTER TABLE "who5_wellbeing_indices" DROP CONSTRAINT IF EXISTS "who5_wellbeing_indices_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

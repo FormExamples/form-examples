@@ -1,0 +1,33 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: adverse_drug_reaction_grade_rule
+
+syntax = "proto3";
+
+package form_examples.adverse_drug_reaction_report;
+
+enum AdverseDrugReactionGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_NARANJO_ADR = 1;  // naranjo-adr
+}
+
+enum AdverseDrugReactionGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_DOUBTFUL_ADR = 1;  // doubtful-adr
+  BAND_POSSIBLE_ADR = 2;  // possible-adr
+  BAND_PROBABLE_ADR = 3;  // probable-adr
+  BAND_DEFINITE_ADR = 4;  // definite-adr
+}
+
+message AdverseDrugReactionGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string adverse_drug_reaction_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  AdverseDrugReactionGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  AdverseDrugReactionGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

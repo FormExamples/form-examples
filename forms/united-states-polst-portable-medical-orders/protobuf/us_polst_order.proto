@@ -1,0 +1,73 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: us_polst_order
+
+syntax = "proto3";
+
+package form_examples.united_states_polst_portable_medical_orders;
+
+enum UsPolstOrderStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UsPolstOrderCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_OUTPATIENT_CLINIC = 1;  // outpatient-clinic
+  CARESETTING_HOSPITAL_DISCHARGE = 2;  // hospital-discharge
+  CARESETTING_SKILLED_NURSING = 3;  // skilled-nursing
+  CARESETTING_PALLIATIVE_HOSPICE = 4;  // palliative-hospice
+}
+
+enum UsPolstOrderCprOrderEnum {
+  CPRORDER_UNSPECIFIED = 0;
+  CPRORDER_ATTEMPT_CPR = 1;  // attempt-cpr
+  CPRORDER_DNR = 2;  // dnr
+}
+
+enum UsPolstOrderMedicalInterventionsEnum {
+  MEDICALINTERVENTIONS_UNSPECIFIED = 0;
+  MEDICALINTERVENTIONS_FULL_TREATMENT = 1;  // full-treatment
+  MEDICALINTERVENTIONS_SELECTIVE_TREATMENT = 2;  // selective-treatment
+  MEDICALINTERVENTIONS_COMFORT_FOCUSED = 3;  // comfort-focused
+}
+
+enum UsPolstOrderArtificialNutritionEnum {
+  ARTIFICIALNUTRITION_UNSPECIFIED = 0;
+  ARTIFICIALNUTRITION_LONG_TERM = 1;  // long-term
+  ARTIFICIALNUTRITION_TRIAL_PERIOD = 2;  // trial-period
+  ARTIFICIALNUTRITION_NONE = 3;  // none
+}
+
+enum UsPolstOrderClinicianSignedEnum {
+  CLINICIANSIGNED_UNSPECIFIED = 0;
+  CLINICIANSIGNED_YES = 1;  // yes
+  CLINICIANSIGNED_NO = 2;  // no
+}
+
+enum UsPolstOrderPatientOrSurrogateSignedEnum {
+  PATIENTORSURROGATESIGNED_UNSPECIFIED = 0;
+  PATIENTORSURROGATESIGNED_YES = 1;  // yes
+  PATIENTORSURROGATESIGNED_NO = 2;  // no
+}
+
+message UsPolstOrder {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UsPolstOrderStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UsPolstOrderCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UsPolstOrderCprOrderEnum cpr_order = 11;  // VARCHAR(15)
+  UsPolstOrderMedicalInterventionsEnum medical_interventions = 12;  // VARCHAR(25)
+  UsPolstOrderArtificialNutritionEnum artificial_nutrition = 13;  // VARCHAR(15)
+  UsPolstOrderClinicianSignedEnum clinician_signed = 14;  // VARCHAR(5)
+  UsPolstOrderPatientOrSurrogateSignedEnum patient_or_surrogate_signed = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

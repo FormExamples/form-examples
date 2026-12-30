@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_ada_accommodation SYSTEM "us_ada_accommodation.dtd">
+<us_ada_accommodation xmlns="https://formexamples.github.io/united-states-ada-workplace-accommodation-request/xml">
+<id>4670fd4b-9a34-5672-b8b6-a82988171bdc</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>22dd1773-00a4-5f7d-be17-f6492de67a24</patient_id>
+<clinician_id>ec02a25d-d838-5c55-8a9c-d35ce13d34da</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>human-resources</care_setting>
+<functional_limitation></functional_limitation>
+<requested_accommodation></requested_accommodation>
+<affects_essential_functions>yes</affects_essential_functions>
+<interactive_dialogue_held>yes</interactive_dialogue_held>
+<undue_hardship_claimed>yes</undue_hardship_claimed>
+<confidential_file_separated>yes</confidential_file_separated>
+<clinical_notes>Example text.</clinical_notes>
+</us_ada_accommodation>

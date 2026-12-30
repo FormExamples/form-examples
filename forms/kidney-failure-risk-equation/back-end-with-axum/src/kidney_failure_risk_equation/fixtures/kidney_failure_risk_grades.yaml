@@ -1,0 +1,12 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "080053c0-8579-5521-8abb-1b61787f3e65"
+  deletedAt: null
+  score: 0.5
+  twoYearRiskPct: 0.1
+  riskBand: "low-risk"
+  recommendedAction: "Manage in primary care."
+  gradedAt: "2026-01-01T00:00:00Z"
+  kidneyFailureRiskId: "b082ce32-4d67-578e-b11a-a0ed14ab3a5e"
+  provisional: false
+  missingItems: []

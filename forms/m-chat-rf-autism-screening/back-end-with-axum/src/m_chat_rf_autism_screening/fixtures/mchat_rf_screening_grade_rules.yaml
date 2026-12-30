@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "3e93f947-433c-5a43-85f6-328f9bc8507b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "m-chat-rf"
+  points: 1
+  band: "low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  mchatRfScreeningGradeId: "0be078a4-e3e8-5444-a59f-c316e9928638"

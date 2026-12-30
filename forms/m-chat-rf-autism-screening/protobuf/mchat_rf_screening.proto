@@ -1,0 +1,176 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: mchat_rf_screening
+
+syntax = "proto3";
+
+package form_examples.m_chat_rf_autism_screening;
+
+enum MchatRfScreeningStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum MchatRfScreeningCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_HEALTH_VISITING = 1;  // health-visiting
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_PAEDIATRIC_CLINIC = 3;  // paediatric-clinic
+  CARESETTING_EARLY_YEARS = 4;  // early-years
+}
+
+enum MchatRfScreeningQ01FollowsPointEnum {
+  Q01FOLLOWSPOINT_UNSPECIFIED = 0;
+  Q01FOLLOWSPOINT_YES = 1;  // yes
+  Q01FOLLOWSPOINT_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ02SuspectedDeafEnum {
+  Q02SUSPECTEDDEAF_UNSPECIFIED = 0;
+  Q02SUSPECTEDDEAF_YES = 1;  // yes
+  Q02SUSPECTEDDEAF_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ03PretendPlayEnum {
+  Q03PRETENDPLAY_UNSPECIFIED = 0;
+  Q03PRETENDPLAY_YES = 1;  // yes
+  Q03PRETENDPLAY_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ04ClimbsThingsEnum {
+  Q04CLIMBSTHINGS_UNSPECIFIED = 0;
+  Q04CLIMBSTHINGS_YES = 1;  // yes
+  Q04CLIMBSTHINGS_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ05UnusualFingerMovementsEnum {
+  Q05UNUSUALFINGERMOVEMENTS_UNSPECIFIED = 0;
+  Q05UNUSUALFINGERMOVEMENTS_YES = 1;  // yes
+  Q05UNUSUALFINGERMOVEMENTS_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ06PointsToAskEnum {
+  Q06POINTSTOASK_UNSPECIFIED = 0;
+  Q06POINTSTOASK_YES = 1;  // yes
+  Q06POINTSTOASK_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ07PointsToShowEnum {
+  Q07POINTSTOSHOW_UNSPECIFIED = 0;
+  Q07POINTSTOSHOW_YES = 1;  // yes
+  Q07POINTSTOSHOW_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ08InterestInChildrenEnum {
+  Q08INTERESTINCHILDREN_UNSPECIFIED = 0;
+  Q08INTERESTINCHILDREN_YES = 1;  // yes
+  Q08INTERESTINCHILDREN_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ09ShowsObjectsEnum {
+  Q09SHOWSOBJECTS_UNSPECIFIED = 0;
+  Q09SHOWSOBJECTS_YES = 1;  // yes
+  Q09SHOWSOBJECTS_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ10RespondsToNameEnum {
+  Q10RESPONDSTONAME_UNSPECIFIED = 0;
+  Q10RESPONDSTONAME_YES = 1;  // yes
+  Q10RESPONDSTONAME_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ11SmilesBackEnum {
+  Q11SMILESBACK_UNSPECIFIED = 0;
+  Q11SMILESBACK_YES = 1;  // yes
+  Q11SMILESBACK_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ12UpsetByNoiseEnum {
+  Q12UPSETBYNOISE_UNSPECIFIED = 0;
+  Q12UPSETBYNOISE_YES = 1;  // yes
+  Q12UPSETBYNOISE_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ13WalksEnum {
+  Q13WALKS_UNSPECIFIED = 0;
+  Q13WALKS_YES = 1;  // yes
+  Q13WALKS_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ14EyeContactEnum {
+  Q14EYECONTACT_UNSPECIFIED = 0;
+  Q14EYECONTACT_YES = 1;  // yes
+  Q14EYECONTACT_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ15CopiesActionsEnum {
+  Q15COPIESACTIONS_UNSPECIFIED = 0;
+  Q15COPIESACTIONS_YES = 1;  // yes
+  Q15COPIESACTIONS_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ16LooksWhereYouLookEnum {
+  Q16LOOKSWHEREYOULOOK_UNSPECIFIED = 0;
+  Q16LOOKSWHEREYOULOOK_YES = 1;  // yes
+  Q16LOOKSWHEREYOULOOK_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ17SeeksAttentionEnum {
+  Q17SEEKSATTENTION_UNSPECIFIED = 0;
+  Q17SEEKSATTENTION_YES = 1;  // yes
+  Q17SEEKSATTENTION_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ18UnderstandsInstructionsEnum {
+  Q18UNDERSTANDSINSTRUCTIONS_UNSPECIFIED = 0;
+  Q18UNDERSTANDSINSTRUCTIONS_YES = 1;  // yes
+  Q18UNDERSTANDSINSTRUCTIONS_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ19ChecksFaceWhenNewEnum {
+  Q19CHECKSFACEWHENNEW_UNSPECIFIED = 0;
+  Q19CHECKSFACEWHENNEW_YES = 1;  // yes
+  Q19CHECKSFACEWHENNEW_NO = 2;  // no
+}
+
+enum MchatRfScreeningQ20LikesMovementEnum {
+  Q20LIKESMOVEMENT_UNSPECIFIED = 0;
+  Q20LIKESMOVEMENT_YES = 1;  // yes
+  Q20LIKESMOVEMENT_NO = 2;  // no
+}
+
+message MchatRfScreening {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  MchatRfScreeningStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  MchatRfScreeningCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  MchatRfScreeningQ01FollowsPointEnum q01_follows_point = 11;  // VARCHAR(5)
+  MchatRfScreeningQ02SuspectedDeafEnum q02_suspected_deaf = 12;  // VARCHAR(5)
+  MchatRfScreeningQ03PretendPlayEnum q03_pretend_play = 13;  // VARCHAR(5)
+  MchatRfScreeningQ04ClimbsThingsEnum q04_climbs_things = 14;  // VARCHAR(5)
+  MchatRfScreeningQ05UnusualFingerMovementsEnum q05_unusual_finger_movements = 15;  // VARCHAR(5)
+  MchatRfScreeningQ06PointsToAskEnum q06_points_to_ask = 16;  // VARCHAR(5)
+  MchatRfScreeningQ07PointsToShowEnum q07_points_to_show = 17;  // VARCHAR(5)
+  MchatRfScreeningQ08InterestInChildrenEnum q08_interest_in_children = 18;  // VARCHAR(5)
+  MchatRfScreeningQ09ShowsObjectsEnum q09_shows_objects = 19;  // VARCHAR(5)
+  MchatRfScreeningQ10RespondsToNameEnum q10_responds_to_name = 20;  // VARCHAR(5)
+  MchatRfScreeningQ11SmilesBackEnum q11_smiles_back = 21;  // VARCHAR(5)
+  MchatRfScreeningQ12UpsetByNoiseEnum q12_upset_by_noise = 22;  // VARCHAR(5)
+  MchatRfScreeningQ13WalksEnum q13_walks = 23;  // VARCHAR(5)
+  MchatRfScreeningQ14EyeContactEnum q14_eye_contact = 24;  // VARCHAR(5)
+  MchatRfScreeningQ15CopiesActionsEnum q15_copies_actions = 25;  // VARCHAR(5)
+  MchatRfScreeningQ16LooksWhereYouLookEnum q16_looks_where_you_look = 26;  // VARCHAR(5)
+  MchatRfScreeningQ17SeeksAttentionEnum q17_seeks_attention = 27;  // VARCHAR(5)
+  MchatRfScreeningQ18UnderstandsInstructionsEnum q18_understands_instructions = 28;  // VARCHAR(5)
+  MchatRfScreeningQ19ChecksFaceWhenNewEnum q19_checks_face_when_new = 29;  // VARCHAR(5)
+  MchatRfScreeningQ20LikesMovementEnum q20_likes_movement = 30;  // VARCHAR(5)
+  string clinical_notes = 31;  // TEXT
+}

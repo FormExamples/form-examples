@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sbar_clinical_handover SYSTEM "sbar_clinical_handover.dtd">
+<sbar_clinical_handover xmlns="https://formexamples.github.io/sbar-clinical-handover/xml">
+<id>6273b6ef-1281-5d19-803a-79c45de1063b</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>16df7586-4aba-5bd4-b5f4-7ac31bd6eebb</patient_id>
+<clinician_id>d7ec2546-ae77-5174-b41a-d34a59cdcc07</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>inpatient-ward</care_setting>
+<situation></situation>
+<background></background>
+<assessment></assessment>
+<recommendation>Example text.</recommendation>
+<urgency_level>routine-shift-handover</urgency_level>
+<read_back_confirmed>yes</read_back_confirmed>
+<critical_results_pending>yes</critical_results_pending>
+<clinical_notes>Example text.</clinical_notes>
+</sbar_clinical_handover>

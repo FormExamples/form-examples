@@ -1,0 +1,13 @@
+<!ELEMENT uk_dvla_d4_grade (id,created_at,updated_at,deleted_at?,uk_dvla_d4_id,score,risk_band,recommended_action,graded_at,provisional,missing_items)>
+<!ATTLIST uk_dvla_d4_grade xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-d4-form/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT uk_dvla_d4_id (#PCDATA)>
+<!ELEMENT score (#PCDATA)>
+<!ELEMENT risk_band (#PCDATA)>
+<!ELEMENT recommended_action (#PCDATA)>
+<!ELEMENT graded_at (#PCDATA)>
+<!ELEMENT provisional (#PCDATA)>
+<!ELEMENT missing_items (#PCDATA)>

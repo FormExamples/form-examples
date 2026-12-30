@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who5_wellbeing_index_grade SYSTEM "who5_wellbeing_index_grade.dtd">
+<who5_wellbeing_index_grade xmlns="https://formexamples.github.io/who-5-well-being-index/xml">
+<id>743d88c7-a1a3-5859-931e-4b6ded2ff94e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<who5_wellbeing_index_id>a0891df4-8d71-51fb-a99e-16e350775dac</who5_wellbeing_index_id>
+<score>5</score>
+<risk_band>good-wellbeing</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</who5_wellbeing_index_grade>

@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "663b5ccc-89a3-5521-a9f3-7b0006f82e09",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:m-chat-rf-autism-screening",
+          "code": "grading-additional-flag",
+          "display": "immediate-diagnostic-referral"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:m-chat-rf-autism-screening:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/1cdd4fe6-400b-5404-8e2f-b98e7428b9b7"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

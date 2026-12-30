@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE adverse_drug_reaction SYSTEM "adverse_drug_reaction.dtd">
+<adverse_drug_reaction xmlns="https://formexamples.github.io/adverse-drug-reaction-report/xml">
+<id>c8c10b21-f225-5a99-b86d-27265b5cc65c</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>5e04b2bc-c7c4-50c4-b55a-abdea640457f</patient_id>
+<clinician_id>91bd982d-5347-5bb4-ab28-6105fb3679dc</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>inpatient-ward</care_setting>
+<suspected_drug>Paracetamol</suspected_drug>
+<seriousness>non-serious</seriousness>
+<prior_conclusive_reports>yes</prior_conclusive_reports>
+<appeared_after_drug>yes</appeared_after_drug>
+<improved_on_discontinuation>yes</improved_on_discontinuation>
+<reappeared_on_rechallenge>yes</reappeared_on_rechallenge>
+<alternative_causes_present>yes</alternative_causes_present>
+<reappeared_with_placebo>yes</reappeared_with_placebo>
+<toxic_drug_concentration>yes</toxic_drug_concentration>
+<dose_response_relationship>yes</dose_response_relationship>
+<similar_prior_reaction>yes</similar_prior_reaction>
+<confirmed_by_objective_evidence>yes</confirmed_by_objective_evidence>
+<clinical_notes>Example text.</clinical_notes>
+</adverse_drug_reaction>

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4747e3c4-2844-54d6-9264-54b39ad37904"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "acute-transfusion-reaction"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  bloodTransfusionRecordGradeId: "37241177-6cb7-5c17-9ee0-77a3cc559efc"

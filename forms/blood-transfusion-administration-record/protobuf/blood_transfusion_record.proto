@@ -1,0 +1,111 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: blood_transfusion_record
+
+syntax = "proto3";
+
+package form_examples.blood_transfusion_administration_record;
+
+enum BloodTransfusionRecordStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum BloodTransfusionRecordCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INPATIENT_WARD = 1;  // inpatient-ward
+  CARESETTING_OPERATING_THEATRE = 2;  // operating-theatre
+  CARESETTING_EMERGENCY_DEPARTMENT = 3;  // emergency-department
+  CARESETTING_DAY_UNIT = 4;  // day-unit
+  CARESETTING_ICU = 5;  // icu
+}
+
+enum BloodTransfusionRecordComponentTypeEnum {
+  COMPONENTTYPE_UNSPECIFIED = 0;
+  COMPONENTTYPE_RED_CELLS = 1;  // red-cells
+  COMPONENTTYPE_PLATELETS = 2;  // platelets
+  COMPONENTTYPE_FFP = 3;  // ffp
+  COMPONENTTYPE_CRYOPRECIPITATE = 4;  // cryoprecipitate
+}
+
+enum BloodTransfusionRecordTwoPersonIdVerifiedEnum {
+  TWOPERSONIDVERIFIED_UNSPECIFIED = 0;
+  TWOPERSONIDVERIFIED_YES = 1;  // yes
+  TWOPERSONIDVERIFIED_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordBloodGroupCompatibilityCheckedEnum {
+  BLOODGROUPCOMPATIBILITYCHECKED_UNSPECIFIED = 0;
+  BLOODGROUPCOMPATIBILITYCHECKED_YES = 1;  // yes
+  BLOODGROUPCOMPATIBILITYCHECKED_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordExpiryAndVisualIntegrityOkEnum {
+  EXPIRYANDVISUALINTEGRITYOK_UNSPECIFIED = 0;
+  EXPIRYANDVISUALINTEGRITYOK_YES = 1;  // yes
+  EXPIRYANDVISUALINTEGRITYOK_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordSpecialRequirementsCheckedEnum {
+  SPECIALREQUIREMENTSCHECKED_UNSPECIFIED = 0;
+  SPECIALREQUIREMENTSCHECKED_YES = 1;  // yes
+  SPECIALREQUIREMENTSCHECKED_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordInformedConsentDocumentedEnum {
+  INFORMEDCONSENTDOCUMENTED_UNSPECIFIED = 0;
+  INFORMEDCONSENTDOCUMENTED_YES = 1;  // yes
+  INFORMEDCONSENTDOCUMENTED_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordBaselineObsRecordedEnum {
+  BASELINEOBSRECORDED_UNSPECIFIED = 0;
+  BASELINEOBSRECORDED_YES = 1;  // yes
+  BASELINEOBSRECORDED_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordFifteenMinObsRecordedEnum {
+  FIFTEENMINOBSRECORDED_UNSPECIFIED = 0;
+  FIFTEENMINOBSRECORDED_YES = 1;  // yes
+  FIFTEENMINOBSRECORDED_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordWithinFourHourWindowEnum {
+  WITHINFOURHOURWINDOW_UNSPECIFIED = 0;
+  WITHINFOURHOURWINDOW_YES = 1;  // yes
+  WITHINFOURHOURWINDOW_NO = 2;  // no
+}
+
+enum BloodTransfusionRecordReactionSeverityEnum {
+  REACTIONSEVERITY_UNSPECIFIED = 0;
+  REACTIONSEVERITY_NONE = 1;  // none
+  REACTIONSEVERITY_MILD_FEBRILE_ALLERGIC = 2;  // mild-febrile-allergic
+  REACTIONSEVERITY_SEVERE_OR_ANAPHYLAXIS = 3;  // severe-or-anaphylaxis
+}
+
+message BloodTransfusionRecord {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  BloodTransfusionRecordStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  BloodTransfusionRecordCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  BloodTransfusionRecordComponentTypeEnum component_type = 11;  // VARCHAR(20)
+  string unit_donation_number = 12;  // VARCHAR(64) — max 64 chars
+  BloodTransfusionRecordTwoPersonIdVerifiedEnum two_person_id_verified = 13;  // VARCHAR(5)
+  BloodTransfusionRecordBloodGroupCompatibilityCheckedEnum blood_group_compatibility_checked = 14;  // VARCHAR(5)
+  BloodTransfusionRecordExpiryAndVisualIntegrityOkEnum expiry_and_visual_integrity_ok = 15;  // VARCHAR(5)
+  BloodTransfusionRecordSpecialRequirementsCheckedEnum special_requirements_checked = 16;  // VARCHAR(5)
+  BloodTransfusionRecordInformedConsentDocumentedEnum informed_consent_documented = 17;  // VARCHAR(5)
+  BloodTransfusionRecordBaselineObsRecordedEnum baseline_obs_recorded = 18;  // VARCHAR(5)
+  BloodTransfusionRecordFifteenMinObsRecordedEnum fifteen_min_obs_recorded = 19;  // VARCHAR(5)
+  BloodTransfusionRecordWithinFourHourWindowEnum within_four_hour_window = 20;  // VARCHAR(5)
+  BloodTransfusionRecordReactionSeverityEnum reaction_severity = 21;  // VARCHAR(25)
+  string clinical_notes = 22;  // TEXT
+}

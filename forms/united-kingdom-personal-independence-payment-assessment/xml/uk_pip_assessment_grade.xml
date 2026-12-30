@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_pip_assessment_grade SYSTEM "uk_pip_assessment_grade.dtd">
+<uk_pip_assessment_grade xmlns="https://formexamples.github.io/united-kingdom-personal-independence-payment-assessment/xml">
+<id>56ac33e1-8955-5644-95d9-6d68565c56d9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_pip_assessment_id>4c2ec4b9-c2b8-5308-a9a5-2f134526660f</uk_pip_assessment_id>
+<score>5</score>
+<daily_living_points>1</daily_living_points>
+<mobility_points>1</mobility_points>
+<risk_band>below-award-threshold</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</uk_pip_assessment_grade>

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0bcccaea-bb40-5ee3-b245-616fbf3d1f5b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "who-5"
+  points: 1
+  band: "good-wellbeing"
+  category: "criterion"
+  description: "Sample grading rule"
+  who5WellbeingIndexGradeId: "f8859fdf-43ef-54d3-8b61-80b98da35b5e"

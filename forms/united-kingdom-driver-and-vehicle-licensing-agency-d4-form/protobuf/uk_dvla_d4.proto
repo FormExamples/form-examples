@@ -1,0 +1,77 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_dvla_d4
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_driver_and_vehicle_licensing_agency_d4_form;
+
+enum UkDvlaD4StatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UkDvlaD4CareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_OCCUPATIONAL_HEALTH = 1;  // occupational-health
+  CARESETTING_PRIMARY_CARE = 2;  // primary-care
+  CARESETTING_PRIVATE_MEDICAL = 3;  // private-medical
+}
+
+enum UkDvlaD4VisionStandardMetEnum {
+  VISIONSTANDARDMET_UNSPECIFIED = 0;
+  VISIONSTANDARDMET_YES = 1;  // yes
+  VISIONSTANDARDMET_NO = 2;  // no
+}
+
+enum UkDvlaD4NeurologicalClearEnum {
+  NEUROLOGICALCLEAR_UNSPECIFIED = 0;
+  NEUROLOGICALCLEAR_YES = 1;  // yes
+  NEUROLOGICALCLEAR_NO = 2;  // no
+}
+
+enum UkDvlaD4CardiacBpClearEnum {
+  CARDIACBPCLEAR_UNSPECIFIED = 0;
+  CARDIACBPCLEAR_YES = 1;  // yes
+  CARDIACBPCLEAR_NO = 2;  // no
+}
+
+enum UkDvlaD4SleepApnoeaControlledEnum {
+  SLEEPAPNOEACONTROLLED_UNSPECIFIED = 0;
+  SLEEPAPNOEACONTROLLED_YES = 1;  // yes
+  SLEEPAPNOEACONTROLLED_NO = 2;  // no
+}
+
+enum UkDvlaD4PsychiatricSubstanceClearEnum {
+  PSYCHIATRICSUBSTANCECLEAR_UNSPECIFIED = 0;
+  PSYCHIATRICSUBSTANCECLEAR_YES = 1;  // yes
+  PSYCHIATRICSUBSTANCECLEAR_NO = 2;  // no
+}
+
+enum UkDvlaD4MusculoskeletalClearEnum {
+  MUSCULOSKELETALCLEAR_UNSPECIFIED = 0;
+  MUSCULOSKELETALCLEAR_YES = 1;  // yes
+  MUSCULOSKELETALCLEAR_NO = 2;  // no
+}
+
+message UkDvlaD4 {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UkDvlaD4StatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UkDvlaD4CareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UkDvlaD4VisionStandardMetEnum vision_standard_met = 11;  // VARCHAR(5)
+  UkDvlaD4NeurologicalClearEnum neurological_clear = 12;  // VARCHAR(5)
+  UkDvlaD4CardiacBpClearEnum cardiac_bp_clear = 13;  // VARCHAR(5)
+  UkDvlaD4SleepApnoeaControlledEnum sleep_apnoea_controlled = 14;  // VARCHAR(5)
+  UkDvlaD4PsychiatricSubstanceClearEnum psychiatric_substance_clear = 15;  // VARCHAR(5)
+  UkDvlaD4MusculoskeletalClearEnum musculoskeletal_clear = 16;  // VARCHAR(5)
+  string clinical_notes = 17;  // TEXT
+}

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "af716689-42be-57c4-ab9c-f32f1c559d90"
+  deletedAt: null
+  score: 3
+  riskBand: "ready-to-implement"
+  recommendedAction: "Implement accommodation."
+  gradedAt: "2026-01-01T00:00:00Z"
+  usAdaAccommodationId: "bbca6434-4236-5a8d-9ebd-55521abdd533"
+  provisional: false
+  missingItems: []

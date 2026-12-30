@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE blood_transfusion_record SYSTEM "blood_transfusion_record.dtd">
+<blood_transfusion_record xmlns="https://formexamples.github.io/blood-transfusion-administration-record/xml">
+<id>db172b88-8df7-5b02-b54e-e94083ed7b15</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>a0eed868-3788-5b43-9b9b-75e8f74192f2</patient_id>
+<clinician_id>9e791b50-0d3f-5ca1-ad88-4b582dca89f6</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>inpatient-ward</care_setting>
+<component_type>red-cells</component_type>
+<unit_donation_number>mg/dL</unit_donation_number>
+<two_person_id_verified>yes</two_person_id_verified>
+<blood_group_compatibility_checked>yes</blood_group_compatibility_checked>
+<expiry_and_visual_integrity_ok>yes</expiry_and_visual_integrity_ok>
+<special_requirements_checked>yes</special_requirements_checked>
+<informed_consent_documented>yes</informed_consent_documented>
+<baseline_obs_recorded>yes</baseline_obs_recorded>
+<fifteen_min_obs_recorded>yes</fifteen_min_obs_recorded>
+<within_four_hour_window>yes</within_four_hour_window>
+<reaction_severity>none</reaction_severity>
+<clinical_notes>Example text.</clinical_notes>
+</blood_transfusion_record>

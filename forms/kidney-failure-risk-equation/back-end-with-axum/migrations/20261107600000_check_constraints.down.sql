@@ -1,0 +1,14 @@
+ALTER TABLE "kidney_failure_risk_grade_flags" DROP CONSTRAINT IF EXISTS "kidney_failure_risk_grade_flags_priority_check";
+ALTER TABLE "kidney_failure_risk_grade_flags" DROP CONSTRAINT IF EXISTS "kidney_failure_risk_grade_flags_category_check";
+ALTER TABLE "kidney_failure_risk_grade_rules" DROP CONSTRAINT IF EXISTS "kidney_failure_risk_grade_rules_band_check";
+ALTER TABLE "kidney_failure_risk_grade_rules" DROP CONSTRAINT IF EXISTS "kidney_failure_risk_grade_rules_instrument_check";
+ALTER TABLE "kidney_failure_risk_grades" DROP CONSTRAINT IF EXISTS "kidney_failure_risk_grades_risk_band_check";
+ALTER TABLE "kidney_failure_risks" DROP CONSTRAINT IF EXISTS "kidney_failure_risks_uacr_mg_mmol_check";
+ALTER TABLE "kidney_failure_risks" DROP CONSTRAINT IF EXISTS "kidney_failure_risks_egfr_ml_min_check";
+ALTER TABLE "kidney_failure_risks" DROP CONSTRAINT IF EXISTS "kidney_failure_risks_sex_check";
+ALTER TABLE "kidney_failure_risks" DROP CONSTRAINT IF EXISTS "kidney_failure_risks_age_years_check";
+ALTER TABLE "kidney_failure_risks" DROP CONSTRAINT IF EXISTS "kidney_failure_risks_care_setting_check";
+ALTER TABLE "kidney_failure_risks" DROP CONSTRAINT IF EXISTS "kidney_failure_risks_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

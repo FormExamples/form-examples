@@ -1,0 +1,18 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "862201fa-d6e9-5737-9d0c-659a363b0c3f"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "inpatient-ward"
+  situation: "Handover of stable patient."
+  background: "CAP improving on antibiotics."
+  assessment: "NEWS2 0."
+  recommendation: "Review for discharge."
+  urgencyLevel: "routine-shift-handover"
+  readBackConfirmed: "yes"
+  criticalResultsPending: "no"
+  clinicalNotes: "Complete."
+  patientId: "ff922ea3-79c6-5261-afe9-7a7ccdd1d4d9"
+  clinicianId: null

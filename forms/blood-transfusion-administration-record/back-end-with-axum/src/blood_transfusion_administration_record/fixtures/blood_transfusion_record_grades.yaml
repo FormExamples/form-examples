@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "37241177-6cb7-5c17-9ee0-77a3cc559efc"
+  deletedAt: null
+  score: 0
+  riskBand: "safe-completed"
+  recommendedAction: "Document traceability."
+  gradedAt: "2026-01-01T00:00:00Z"
+  bloodTransfusionRecordId: "a25280ca-ebce-53f7-a543-6c9b03eb7e73"
+  provisional: false
+  missingItems: []

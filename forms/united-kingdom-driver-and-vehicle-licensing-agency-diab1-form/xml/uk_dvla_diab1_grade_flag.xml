@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dvla_diab1_grade_flag SYSTEM "uk_dvla_diab1_grade_flag.dtd">
+<uk_dvla_diab1_grade_flag xmlns="https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-diab1-form/xml">
+<id>25cda789-21f7-5821-95de-aa3e08fe6fba</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dvla_diab1_grade_id>deebaa43-8002-55a1-9cc7-7a383372ed4b</uk_dvla_diab1_grade_id>
+<flag_id>c283d96c-fa7b-5618-82c1-e9bf556f0268</flag_id>
+<category>statutory-driving-bar</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</uk_dvla_diab1_grade_flag>

@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "77346d12-98bf-5c79-96e8-024bbe697222"
+  deletedAt: null
+  score: 6
+  riskBand: "bundle-complete"
+  recommendedAction: "Reassess lactate and NEWS2."
+  gradedAt: "2026-01-01T00:00:00Z"
+  sepsisSixBundleId: "8de9b3f0-a3e1-520b-9ece-c78e4c15fff5"
+  provisional: false
+  missingItems: []

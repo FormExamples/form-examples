@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "4c0ddad8-fa3a-55b2-9c98-20eb086c5ada"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "naranjo-adr"
+  points: 1
+  band: "doubtful-adr"
+  category: "criterion"
+  description: "Sample grading rule"
+  adverseDrugReactionGradeId: "71151dc5-88a6-554f-bd58-64349b7c9aa1"

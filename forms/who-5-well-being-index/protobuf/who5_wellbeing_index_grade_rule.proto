@@ -1,0 +1,32 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: who5_wellbeing_index_grade_rule
+
+syntax = "proto3";
+
+package form_examples.who_5_well_being_index;
+
+enum Who5WellbeingIndexGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_WHO_5 = 1;  // who-5
+}
+
+enum Who5WellbeingIndexGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_GOOD_WELLBEING = 1;  // good-wellbeing
+  BAND_REDUCED_WELLBEING_SCREEN = 2;  // reduced-wellbeing-screen
+  BAND_LIKELY_DEPRESSION_SCREEN = 3;  // likely-depression-screen
+}
+
+message Who5WellbeingIndexGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string who5_wellbeing_index_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  Who5WellbeingIndexGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  Who5WellbeingIndexGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

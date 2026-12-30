@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kidney_failure_risk SYSTEM "kidney_failure_risk.dtd">
+<kidney_failure_risk xmlns="https://formexamples.github.io/kidney-failure-risk-equation/xml">
+<id>7722c874-3e70-5382-866e-91c3e8429e41</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>2994545e-945b-5e87-808a-57ce71384f42</patient_id>
+<clinician_id>beeb7c51-670c-5907-80aa-b8311c29cfe2</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>primary-care</care_setting>
+<age_years>45</age_years>
+<sex>female</sex>
+<egfr_ml_min>0.0</egfr_ml_min>
+<uacr_mg_mmol>0.0</uacr_mg_mmol>
+<clinical_notes>Example text.</clinical_notes>
+</kidney_failure_risk>

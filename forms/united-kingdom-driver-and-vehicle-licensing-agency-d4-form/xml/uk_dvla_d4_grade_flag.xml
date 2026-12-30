@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dvla_d4_grade_flag SYSTEM "uk_dvla_d4_grade_flag.dtd">
+<uk_dvla_d4_grade_flag xmlns="https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-d4-form/xml">
+<id>db9c76cf-c3c9-5d12-9b16-c830033ca0dc</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dvla_d4_grade_id>79b4fb16-2c1f-59be-a43c-8430afc4bf43</uk_dvla_d4_grade_id>
+<flag_id>67cd655f-8fc7-53bb-9a1c-d49be339189c</flag_id>
+<category>group2-standard-not-met</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</uk_dvla_d4_grade_flag>

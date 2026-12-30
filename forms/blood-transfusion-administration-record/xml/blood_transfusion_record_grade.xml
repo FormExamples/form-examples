@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE blood_transfusion_record_grade SYSTEM "blood_transfusion_record_grade.dtd">
+<blood_transfusion_record_grade xmlns="https://formexamples.github.io/blood-transfusion-administration-record/xml">
+<id>487cfa63-7cd3-5c91-96d4-563e757e1cc4</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<blood_transfusion_record_id>db172b88-8df7-5b02-b54e-e94083ed7b15</blood_transfusion_record_id>
+<score>5</score>
+<risk_band>safe-completed</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</blood_transfusion_record_grade>

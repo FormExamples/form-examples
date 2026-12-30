@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_pip_assessment_grade_rule SYSTEM "uk_pip_assessment_grade_rule.dtd">
+<uk_pip_assessment_grade_rule xmlns="https://formexamples.github.io/united-kingdom-personal-independence-payment-assessment/xml">
+<id>a64eecc6-6ec7-50f5-ac79-bd239aa26079</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_pip_assessment_grade_id>56ac33e1-8955-5644-95d9-6d68565c56d9</uk_pip_assessment_grade_id>
+<rule_id>803b6baa-517c-5469-89e9-8e71f8445d55</rule_id>
+<instrument>pip-daily-living</instrument>
+<points>1</points>
+<band>below-award-threshold</band>
+<category>General</category>
+<description>Example text.</description>
+</uk_pip_assessment_grade_rule>

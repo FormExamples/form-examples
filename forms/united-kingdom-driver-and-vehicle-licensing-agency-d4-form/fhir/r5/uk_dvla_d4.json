@@ -1,0 +1,40 @@
+{
+  "resourceType": "Encounter",
+  "id": "37940755-fd9b-551d-aa91-b078966528d1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/Encounter"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "planned",
+  "class": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "AMB",
+          "display": "ambulatory"
+        }
+      ]
+    }
+  ],
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "185349003",
+          "display": "Encounter for check up"
+        }
+      ],
+      "text": "United Kingdom Driver And Vehicle Licensing Agency D4 Form"
+    }
+  ],
+  "subject": {
+    "reference": "Patient/71f0aeae-a81d-56f5-b833-52675b288f17"
+  },
+  "actualPeriod": {
+    "start": "2026-04-09T10:00:00+00:00"
+  }
+}

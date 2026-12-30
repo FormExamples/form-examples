@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sbar_clinical_handover_grade_flag SYSTEM "sbar_clinical_handover_grade_flag.dtd">
+<sbar_clinical_handover_grade_flag xmlns="https://formexamples.github.io/sbar-clinical-handover/xml">
+<id>61db7a78-6364-57bb-8728-7418cdcfb8f1</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<sbar_clinical_handover_grade_id>e63167de-f84f-5e5f-8cea-a085c824b096</sbar_clinical_handover_grade_id>
+<flag_id>a3653ad4-a721-58b5-8a15-f7fc4ea9ec89</flag_id>
+<category>immediate-bedside-escalation</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</sbar_clinical_handover_grade_flag>

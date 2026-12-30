@@ -1,0 +1,13 @@
+<!ELEMENT sbar_clinical_handover_grade_rule (id,created_at,updated_at,deleted_at?,sbar_clinical_handover_grade_id,rule_id,instrument,points,band,category,description)>
+<!ATTLIST sbar_clinical_handover_grade_rule xmlns CDATA #FIXED "https://formexamples.github.io/sbar-clinical-handover/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT sbar_clinical_handover_grade_id (#PCDATA)>
+<!ELEMENT rule_id (#PCDATA)>
+<!ELEMENT instrument (#PCDATA)>
+<!ELEMENT points (#PCDATA)>
+<!ELEMENT band (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT description (#PCDATA)>

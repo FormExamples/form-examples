@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mchat_rf_screening_grade SYSTEM "mchat_rf_screening_grade.dtd">
+<mchat_rf_screening_grade xmlns="https://formexamples.github.io/m-chat-rf-autism-screening/xml">
+<id>a8d62b5f-d643-57cf-9f03-0933c13b26c9</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mchat_rf_screening_id>a2796b53-42b9-5163-ac14-f9dff547fc48</mchat_rf_screening_id>
+<score>5</score>
+<risk_band>low-risk</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</mchat_rf_screening_grade>

@@ -1,0 +1,298 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Blood Transfusion Administration Record. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "safe-completed",
+      "description": "All bedside checks verified, 15-min obs recorded, no reaction.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": "G051226123456"
+        },
+        "checks": {
+          "twoPersonIdVerified": "yes",
+          "bloodGroupCompatibilityChecked": "yes",
+          "expiryAndVisualIntegrityOk": "yes",
+          "specialRequirementsChecked": "yes",
+          "informedConsentDocumented": "yes"
+        },
+        "monitoring": {
+          "baselineObsRecorded": "yes",
+          "fifteenMinObsRecorded": "yes",
+          "withinFourHourWindow": "yes",
+          "reactionSeverity": "none"
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "safe-completed",
+        "recommendedAction": "All bedside verification checks passed and transfusion tolerated without reaction; document post-transfusion observations and traceability.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "mild-febrile-reaction",
+      "description": "Mild febrile reaction with 4-hour window breach — pause and review.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": "G051226123456"
+        },
+        "checks": {
+          "twoPersonIdVerified": "yes",
+          "bloodGroupCompatibilityChecked": "yes",
+          "expiryAndVisualIntegrityOk": "yes",
+          "specialRequirementsChecked": "yes",
+          "informedConsentDocumented": "yes"
+        },
+        "monitoring": {
+          "baselineObsRecorded": "yes",
+          "fifteenMinObsRecorded": "yes",
+          "withinFourHourWindow": "no",
+          "reactionSeverity": "mild-febrile-allergic"
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "pause-clinical-review",
+        "recommendedAction": "Temporarily pause transfusion, re-check patient/unit ID and vitals, obtain medical review for symptomatic therapy, and monitor closely.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BT-REAC-MILD",
+            "instrument": "reaction",
+            "points": 2,
+            "band": "pause-clinical-review",
+            "category": "transfusion-reaction",
+            "description": "Mild febrile or urticarial transfusion reaction recorded."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BT-4HR-001",
+            "category": "four-hour-breach",
+            "priority": "medium",
+            "description": "Red-cell transfusion exceeded the 4-hour maximum administration window from cold-storage removal.",
+            "suggestedAction": "Stop the remaining unit immediately due to bacterial proliferation risk and inform transfusion lab."
+          }
+        ]
+      }
+    },
+    {
+      "name": "do-not-transfuse-check-failed",
+      "description": "ABO compatibility and baseline obs failed — DO NOT TRANSFUSE.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": "G051226123456"
+        },
+        "checks": {
+          "twoPersonIdVerified": "yes",
+          "bloodGroupCompatibilityChecked": "no",
+          "expiryAndVisualIntegrityOk": "yes",
+          "specialRequirementsChecked": "yes",
+          "informedConsentDocumented": "yes"
+        },
+        "monitoring": {
+          "baselineObsRecorded": "no",
+          "fifteenMinObsRecorded": "yes",
+          "withinFourHourWindow": "yes",
+          "reactionSeverity": "none"
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "do-not-transfuse",
+        "recommendedAction": "DO NOT TRANSFUSE — mandatory bedside identity, compatibility, or baseline-observation safety check failed. Escalate to blood bank.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BT-ABO",
+            "instrument": "bedside-check",
+            "points": 3,
+            "band": "do-not-transfuse",
+            "category": "safety-check-failed",
+            "description": "Failed bedside safety check: ABO/RhD compatibility & unit donation number match."
+          },
+          {
+            "id": "R-BT-OBS-BASE",
+            "instrument": "monitoring",
+            "points": 2,
+            "band": "do-not-transfuse",
+            "category": "monitoring",
+            "description": "Baseline pre-transfusion observations not recorded."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BT-CHECK-001",
+            "category": "bedside-check-failure",
+            "priority": "high",
+            "description": "2 mandatory bedside transfusion safety check(s) failed — risk of Wrong Blood in Tube / ABO incompatibility.",
+            "suggestedAction": "DO NOT transfuse. Quarantine the unit, contact the transfusion laboratory immediately, and raise a haemovigilance incident."
+          }
+        ]
+      }
+    },
+    {
+      "name": "stop-severe-reaction",
+      "description": "Severe acute transfusion reaction (hypotension/rigors) — STOP immediately.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": "G051226123456"
+        },
+        "checks": {
+          "twoPersonIdVerified": "yes",
+          "bloodGroupCompatibilityChecked": "yes",
+          "expiryAndVisualIntegrityOk": "yes",
+          "specialRequirementsChecked": "yes",
+          "informedConsentDocumented": "yes"
+        },
+        "monitoring": {
+          "baselineObsRecorded": "yes",
+          "fifteenMinObsRecorded": "yes",
+          "withinFourHourWindow": "yes",
+          "reactionSeverity": "severe-or-anaphylaxis"
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "stop-emergency-reaction",
+        "recommendedAction": "STOP transfusion immediately! Maintain IV access with saline, summon emergency medical team, and follow acute transfusion reaction protocol.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BT-REAC-SEV",
+            "instrument": "reaction",
+            "points": 5,
+            "band": "stop-emergency-reaction",
+            "category": "transfusion-reaction",
+            "description": "Severe / life-threatening transfusion reaction suspected (haemolytic, anaphylaxis, TRALI, TACO, or bacterial contamination)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BT-STOP-001",
+            "category": "acute-transfusion-reaction",
+            "priority": "high",
+            "description": "Suspected severe acute transfusion reaction — STOP transfusion immediately!",
+            "suggestedAction": "Stop transfusion, keep IV line open with 0.9% NaCl via new giving set, call emergency medical review, repeat identity check, return pack to blood bank, and report to SHOT/haemovigilance."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Bedside checks blank — withheld safe-completed clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": "G051226123456"
+        },
+        "checks": {
+          "twoPersonIdVerified": "",
+          "bloodGroupCompatibilityChecked": "",
+          "expiryAndVisualIntegrityOk": "",
+          "specialRequirementsChecked": "",
+          "informedConsentDocumented": ""
+        },
+        "monitoring": {
+          "baselineObsRecorded": "",
+          "fifteenMinObsRecorded": "",
+          "withinFourHourWindow": "",
+          "reactionSeverity": ""
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "two-person bedside patient identity & wristband match",
+          "ABO/RhD compatibility & unit donation number match",
+          "unit expiry date & visual integrity check",
+          "special requirements (irradiated / CMV-negative / HbS-neg) check",
+          "patient consent for transfusion documented",
+          "pre-transfusion baseline observations",
+          "15-minute post-start observations",
+          "transfusion reaction assessment"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing transfusion safety item(s): two-person bedside patient identity & wristband match, ABO/RhD compatibility & unit donation number match, unit expiry date & visual integrity check, special requirements (irradiated / CMV-negative / HbS-neg) check, patient consent for transfusion documented, pre-transfusion baseline observations, 15-minute post-start observations, transfusion reaction assessment.",
+            "suggestedAction": "Complete all bedside checks and observation records before signing off."
+          }
+        ]
+      }
+    }
+  ]
+}

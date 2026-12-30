@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mchat_rf_screening SYSTEM "mchat_rf_screening.dtd">
+<mchat_rf_screening xmlns="https://formexamples.github.io/m-chat-rf-autism-screening/xml">
+<id>a2796b53-42b9-5163-ac14-f9dff547fc48</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>1cdd4fe6-400b-5404-8e2f-b98e7428b9b7</patient_id>
+<clinician_id>8d59ad7a-3ecb-510f-af40-a1035f7d4f13</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>health-visiting</care_setting>
+<q01_follows_point>yes</q01_follows_point>
+<q02_suspected_deaf>yes</q02_suspected_deaf>
+<q03_pretend_play>yes</q03_pretend_play>
+<q04_climbs_things>yes</q04_climbs_things>
+<q05_unusual_finger_movements>yes</q05_unusual_finger_movements>
+<q06_points_to_ask>yes</q06_points_to_ask>
+<q07_points_to_show>yes</q07_points_to_show>
+<q08_interest_in_children>yes</q08_interest_in_children>
+<q09_shows_objects>yes</q09_shows_objects>
+<q10_responds_to_name>yes</q10_responds_to_name>
+<q11_smiles_back>yes</q11_smiles_back>
+<q12_upset_by_noise>yes</q12_upset_by_noise>
+<q13_walks>yes</q13_walks>
+<q14_eye_contact>yes</q14_eye_contact>
+<q15_copies_actions>yes</q15_copies_actions>
+<q16_looks_where_you_look>yes</q16_looks_where_you_look>
+<q17_seeks_attention>yes</q17_seeks_attention>
+<q18_understands_instructions>yes</q18_understands_instructions>
+<q19_checks_face_when_new>yes</q19_checks_face_when_new>
+<q20_likes_movement>yes</q20_likes_movement>
+<clinical_notes>Example text.</clinical_notes>
+</mchat_rf_screening>

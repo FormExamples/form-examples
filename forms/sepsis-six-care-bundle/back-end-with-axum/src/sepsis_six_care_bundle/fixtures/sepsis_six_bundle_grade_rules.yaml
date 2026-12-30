@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a2fd3a35-16e5-57b5-8608-3fd0a34bff7b"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "sepsis-six"
+  points: 1
+  band: "bundle-complete"
+  category: "criterion"
+  description: "Sample grading rule"
+  sepsisSixBundleGradeId: "77346d12-98bf-5c79-96e8-024bbe697222"

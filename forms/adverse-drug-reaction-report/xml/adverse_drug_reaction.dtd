@@ -1,0 +1,25 @@
+<!ELEMENT adverse_drug_reaction (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,suspected_drug,seriousness,prior_conclusive_reports,appeared_after_drug,improved_on_discontinuation,reappeared_on_rechallenge,alternative_causes_present,reappeared_with_placebo,toxic_drug_concentration,dose_response_relationship,similar_prior_reaction,confirmed_by_objective_evidence,clinical_notes)>
+<!ATTLIST adverse_drug_reaction xmlns CDATA #FIXED "https://formexamples.github.io/adverse-drug-reaction-report/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT suspected_drug (#PCDATA)>
+<!ELEMENT seriousness (#PCDATA)>
+<!ELEMENT prior_conclusive_reports (#PCDATA)>
+<!ELEMENT appeared_after_drug (#PCDATA)>
+<!ELEMENT improved_on_discontinuation (#PCDATA)>
+<!ELEMENT reappeared_on_rechallenge (#PCDATA)>
+<!ELEMENT alternative_causes_present (#PCDATA)>
+<!ELEMENT reappeared_with_placebo (#PCDATA)>
+<!ELEMENT toxic_drug_concentration (#PCDATA)>
+<!ELEMENT dose_response_relationship (#PCDATA)>
+<!ELEMENT similar_prior_reaction (#PCDATA)>
+<!ELEMENT confirmed_by_objective_evidence (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

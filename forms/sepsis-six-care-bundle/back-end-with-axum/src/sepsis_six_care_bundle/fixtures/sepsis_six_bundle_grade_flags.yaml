@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "57e82113-3802-50c2-abcd-eceb9c3c62dc"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "antibiotics-overdue"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  sepsisSixBundleGradeId: "77346d12-98bf-5c79-96e8-024bbe697222"

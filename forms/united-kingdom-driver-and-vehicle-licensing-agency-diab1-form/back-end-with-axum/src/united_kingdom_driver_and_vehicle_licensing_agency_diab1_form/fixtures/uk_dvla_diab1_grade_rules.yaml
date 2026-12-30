@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f6d8beff-48f4-592d-b969-c365fd37561c"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "dvla-diab1"
+  points: 1
+  band: "meets-dvla-standards"
+  category: "criterion"
+  description: "Sample grading rule"
+  ukDvlaDiab1GradeId: "ca8f451e-36c9-5017-9531-db12de82e0c4"

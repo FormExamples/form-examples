@@ -1,0 +1,63 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: sbar_clinical_handover
+
+syntax = "proto3";
+
+package form_examples.sbar_clinical_handover;
+
+enum SbarClinicalHandoverStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum SbarClinicalHandoverCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_INPATIENT_WARD = 1;  // inpatient-ward
+  CARESETTING_EMERGENCY_DEPARTMENT = 2;  // emergency-department
+  CARESETTING_ICU = 3;  // icu
+  CARESETTING_ACUTE_MEDICAL_UNIT = 4;  // acute-medical-unit
+  CARESETTING_MATERNITY = 5;  // maternity
+}
+
+enum SbarClinicalHandoverUrgencyLevelEnum {
+  URGENCYLEVEL_UNSPECIFIED = 0;
+  URGENCYLEVEL_ROUTINE_SHIFT_HANDOVER = 1;  // routine-shift-handover
+  URGENCYLEVEL_URGENT_WITHIN_30M = 2;  // urgent-within-30m
+  URGENCYLEVEL_IMMEDIATE_EMERGENCY = 3;  // immediate-emergency
+}
+
+enum SbarClinicalHandoverReadBackConfirmedEnum {
+  READBACKCONFIRMED_UNSPECIFIED = 0;
+  READBACKCONFIRMED_YES = 1;  // yes
+  READBACKCONFIRMED_NO = 2;  // no
+}
+
+enum SbarClinicalHandoverCriticalResultsPendingEnum {
+  CRITICALRESULTSPENDING_UNSPECIFIED = 0;
+  CRITICALRESULTSPENDING_YES = 1;  // yes
+  CRITICALRESULTSPENDING_NO = 2;  // no
+}
+
+message SbarClinicalHandover {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  SbarClinicalHandoverStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  SbarClinicalHandoverCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  string situation = 11;  // TEXT
+  string background = 12;  // TEXT
+  string assessment = 13;  // TEXT
+  string recommendation = 14;  // TEXT
+  SbarClinicalHandoverUrgencyLevelEnum urgency_level = 15;  // VARCHAR(25)
+  SbarClinicalHandoverReadBackConfirmedEnum read_back_confirmed = 16;  // VARCHAR(5)
+  SbarClinicalHandoverCriticalResultsPendingEnum critical_results_pending = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
+}

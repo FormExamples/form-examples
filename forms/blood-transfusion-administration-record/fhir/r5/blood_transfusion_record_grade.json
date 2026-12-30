@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "487cfa63-7cd3-5c91-96d4-563e757e1cc4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/a0eed868-3788-5b43-9b9b-75e8f74192f2"
+  },
+  "encounter": {
+    "reference": "Encounter/db172b88-8df7-5b02-b54e-e94083ed7b15"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Blood Transfusion Administration Record grading result",
+  "summary": "Score: 5; Risk Band: safe-completed; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

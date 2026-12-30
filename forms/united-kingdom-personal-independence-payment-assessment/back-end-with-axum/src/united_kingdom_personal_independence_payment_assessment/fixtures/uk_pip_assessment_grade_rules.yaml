@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "6d4181e1-58a6-5a91-afbf-ea4a877fa7e6"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "pip-daily-living"
+  points: 1
+  band: "below-award-threshold"
+  category: "criterion"
+  description: "Sample grading rule"
+  ukPipAssessmentGradeId: "96106c43-0b7f-533f-999c-dabd8ecb35ae"

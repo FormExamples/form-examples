@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kidney_failure_risk_grade SYSTEM "kidney_failure_risk_grade.dtd">
+<kidney_failure_risk_grade xmlns="https://formexamples.github.io/kidney-failure-risk-equation/xml">
+<id>dfae1403-2a45-5822-81bb-863dcdf99cdb</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<kidney_failure_risk_id>7722c874-3e70-5382-866e-91c3e8429e41</kidney_failure_risk_id>
+<score>5.0</score>
+<two_year_risk_pct>0.0</two_year_risk_pct>
+<risk_band>low-risk</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</kidney_failure_risk_grade>

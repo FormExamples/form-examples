@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "a8d62b5f-d643-57cf-9f03-0933c13b26c9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/1cdd4fe6-400b-5404-8e2f-b98e7428b9b7"
+  },
+  "encounter": {
+    "reference": "Encounter/a2796b53-42b9-5163-ac14-f9dff547fc48"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "M Chat Rf Autism Screening grading result",
+  "summary": "Score: 5; Risk Band: low-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

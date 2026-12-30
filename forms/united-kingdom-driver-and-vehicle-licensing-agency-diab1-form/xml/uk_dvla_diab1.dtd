@@ -1,0 +1,19 @@
+<!ELEMENT uk_dvla_diab1 (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,licence_group,insulin_or_sulphonylurea,severe_hypo_past_12_months,impaired_hypo_awareness,glucose_monitoring_compliant,visual_or_neuropathy_complication,clinical_notes)>
+<!ATTLIST uk_dvla_diab1 xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-diab1-form/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT licence_group (#PCDATA)>
+<!ELEMENT insulin_or_sulphonylurea (#PCDATA)>
+<!ELEMENT severe_hypo_past_12_months (#PCDATA)>
+<!ELEMENT impaired_hypo_awareness (#PCDATA)>
+<!ELEMENT glucose_monitoring_compliant (#PCDATA)>
+<!ELEMENT visual_or_neuropathy_complication (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

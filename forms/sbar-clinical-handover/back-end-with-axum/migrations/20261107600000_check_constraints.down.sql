@@ -1,0 +1,13 @@
+ALTER TABLE "sbar_clinical_handover_grade_flags" DROP CONSTRAINT IF EXISTS "sbar_clinical_handover_grade_flags_priority_check";
+ALTER TABLE "sbar_clinical_handover_grade_flags" DROP CONSTRAINT IF EXISTS "sbar_clinical_handover_grade_flags_category_check";
+ALTER TABLE "sbar_clinical_handover_grade_rules" DROP CONSTRAINT IF EXISTS "sbar_clinical_handover_grade_rules_band_check";
+ALTER TABLE "sbar_clinical_handover_grade_rules" DROP CONSTRAINT IF EXISTS "sbar_clinical_handover_grade_rules_instrument_check";
+ALTER TABLE "sbar_clinical_handover_grades" DROP CONSTRAINT IF EXISTS "sbar_clinical_handover_grades_risk_band_check";
+ALTER TABLE "sbar_clinical_handovers" DROP CONSTRAINT IF EXISTS "sbar_clinical_handovers_critical_results_pending_check";
+ALTER TABLE "sbar_clinical_handovers" DROP CONSTRAINT IF EXISTS "sbar_clinical_handovers_read_back_confirmed_check";
+ALTER TABLE "sbar_clinical_handovers" DROP CONSTRAINT IF EXISTS "sbar_clinical_handovers_urgency_level_check";
+ALTER TABLE "sbar_clinical_handovers" DROP CONSTRAINT IF EXISTS "sbar_clinical_handovers_care_setting_check";
+ALTER TABLE "sbar_clinical_handovers" DROP CONSTRAINT IF EXISTS "sbar_clinical_handovers_status_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_registration_body_check";
+ALTER TABLE "clinicians" DROP CONSTRAINT IF EXISTS "clinicians_role_check";
+ALTER TABLE "patients" DROP CONSTRAINT IF EXISTS "patients_sex_check";

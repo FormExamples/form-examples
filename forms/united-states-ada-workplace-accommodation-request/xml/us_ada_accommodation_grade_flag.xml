@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_ada_accommodation_grade_flag SYSTEM "us_ada_accommodation_grade_flag.dtd">
+<us_ada_accommodation_grade_flag xmlns="https://formexamples.github.io/united-states-ada-workplace-accommodation-request/xml">
+<id>c7646198-d2b5-56f8-baa6-93a440d1ddec</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_ada_accommodation_grade_id>13f92aad-24e4-5388-9714-af79e2769501</us_ada_accommodation_grade_id>
+<flag_id>2cfb7818-b617-59ce-9512-934bf93adf1c</flag_id>
+<category>undue-hardship-review</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</us_ada_accommodation_grade_flag>

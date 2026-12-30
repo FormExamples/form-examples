@@ -1,0 +1,18 @@
+<!ELEMENT who5_wellbeing_index (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,cheerful_good_spirits,calm_relaxed,active_vigorous,woke_fresh_rested,daily_life_interesting,clinical_notes)>
+<!ATTLIST who5_wellbeing_index xmlns CDATA #FIXED "https://formexamples.github.io/who-5-well-being-index/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT cheerful_good_spirits (#PCDATA)>
+<!ELEMENT calm_relaxed (#PCDATA)>
+<!ELEMENT active_vigorous (#PCDATA)>
+<!ELEMENT woke_fresh_rested (#PCDATA)>
+<!ELEMENT daily_life_interesting (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

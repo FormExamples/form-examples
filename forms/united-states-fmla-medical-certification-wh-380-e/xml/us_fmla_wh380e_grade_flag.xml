@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_fmla_wh380e_grade_flag SYSTEM "us_fmla_wh380e_grade_flag.dtd">
+<us_fmla_wh380e_grade_flag xmlns="https://formexamples.github.io/united-states-fmla-medical-certification-wh-380-e/xml">
+<id>0620cfbc-7f5d-538a-9c3c-03c536916652</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_fmla_wh380e_grade_id>211ba85a-6ee2-52bf-8a22-9e0ba4eb1289</us_fmla_wh380e_grade_id>
+<flag_id>df6a47ca-0da5-5386-883d-edbfaa60d402</flag_id>
+<category>unsigned-certification</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</us_fmla_wh380e_grade_flag>

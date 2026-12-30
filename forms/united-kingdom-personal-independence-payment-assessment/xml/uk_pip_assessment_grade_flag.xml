@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_pip_assessment_grade_flag SYSTEM "uk_pip_assessment_grade_flag.dtd">
+<uk_pip_assessment_grade_flag xmlns="https://formexamples.github.io/united-kingdom-personal-independence-payment-assessment/xml">
+<id>d88eef88-55d4-5215-aee6-68a0eca71a4e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_pip_assessment_grade_id>56ac33e1-8955-5644-95d9-6d68565c56d9</uk_pip_assessment_grade_id>
+<flag_id>c6980826-6b61-57ff-9b40-36f24a9a72ba</flag_id>
+<category>enhanced-mobility-passport</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</uk_pip_assessment_grade_flag>

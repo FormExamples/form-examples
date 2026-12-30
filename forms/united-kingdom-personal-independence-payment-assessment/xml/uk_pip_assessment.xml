@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_pip_assessment SYSTEM "uk_pip_assessment.dtd">
+<uk_pip_assessment xmlns="https://formexamples.github.io/united-kingdom-personal-independence-payment-assessment/xml">
+<id>4c2ec4b9-c2b8-5308-a9a5-2f134526660f</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>bf0295dc-3eef-5f31-a42f-0308c4cedfb8</patient_id>
+<clinician_id>a502ea9e-19e1-5453-bb98-efcd26575e7e</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>dwp-assessment</care_setting>
+<preparing_food>0</preparing_food>
+<taking_nutrition>0</taking_nutrition>
+<managing_therapy>0</managing_therapy>
+<washing_bathing>0</washing_bathing>
+<managing_toilet>0</managing_toilet>
+<dressing_undressing>0</dressing_undressing>
+<communicating_verbally>0</communicating_verbally>
+<reading_understanding>0</reading_understanding>
+<engaging_face_to_face>0</engaging_face_to_face>
+<budgeting_decisions>0</budgeting_decisions>
+<planning_following_journeys>0</planning_following_journeys>
+<moving_around>0</moving_around>
+<clinical_notes>Example text.</clinical_notes>
+</uk_pip_assessment>

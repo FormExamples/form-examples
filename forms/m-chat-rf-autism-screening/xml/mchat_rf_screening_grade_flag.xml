@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mchat_rf_screening_grade_flag SYSTEM "mchat_rf_screening_grade_flag.dtd">
+<mchat_rf_screening_grade_flag xmlns="https://formexamples.github.io/m-chat-rf-autism-screening/xml">
+<id>663b5ccc-89a3-5521-a9f3-7b0006f82e09</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<mchat_rf_screening_grade_id>a8d62b5f-d643-57cf-9f03-0933c13b26c9</mchat_rf_screening_grade_id>
+<flag_id>1493a73a-ac85-5031-8712-a4bd5502f03a</flag_id>
+<category>immediate-diagnostic-referral</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</mchat_rf_screening_grade_flag>

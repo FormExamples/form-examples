@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "0620cfbc-7f5d-538a-9c3c-03c536916652",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:united-states-fmla-medical-certification-wh-380-e",
+          "code": "grading-additional-flag",
+          "display": "unsigned-certification"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:united-states-fmla-medical-certification-wh-380-e:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/319f6ce3-1a02-5ec6-acda-a30bd7cb4a68"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "208f831a-c006-5450-b90e-6645b7aee81f"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "immediate-diagnostic-referral"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  mchatRfScreeningGradeId: "0be078a4-e3e8-5444-a59f-c316e9928638"

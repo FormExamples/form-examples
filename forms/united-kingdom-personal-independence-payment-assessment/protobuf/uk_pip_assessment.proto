@@ -1,0 +1,146 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: uk_pip_assessment
+
+syntax = "proto3";
+
+package form_examples.united_kingdom_personal_independence_payment_assessment;
+
+enum UkPipAssessmentStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UkPipAssessmentCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_DWP_ASSESSMENT = 1;  // dwp-assessment
+  CARESETTING_WELFARE_ADVICE = 2;  // welfare-advice
+  CARESETTING_SELF_ASSESSMENT = 3;  // self-assessment
+  CARESETTING_OCCUPATIONAL_THERAPY = 4;  // occupational-therapy
+}
+
+enum UkPipAssessmentPreparingFoodEnum {
+  PREPARINGFOOD_UNSPECIFIED = 0;
+  PREPARINGFOOD_V_0 = 1;  // 0
+  PREPARINGFOOD_V_2 = 2;  // 2
+  PREPARINGFOOD_V_4 = 3;  // 4
+  PREPARINGFOOD_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentTakingNutritionEnum {
+  TAKINGNUTRITION_UNSPECIFIED = 0;
+  TAKINGNUTRITION_V_0 = 1;  // 0
+  TAKINGNUTRITION_V_2 = 2;  // 2
+  TAKINGNUTRITION_V_4 = 3;  // 4
+  TAKINGNUTRITION_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentManagingTherapyEnum {
+  MANAGINGTHERAPY_UNSPECIFIED = 0;
+  MANAGINGTHERAPY_V_0 = 1;  // 0
+  MANAGINGTHERAPY_V_2 = 2;  // 2
+  MANAGINGTHERAPY_V_4 = 3;  // 4
+  MANAGINGTHERAPY_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentWashingBathingEnum {
+  WASHINGBATHING_UNSPECIFIED = 0;
+  WASHINGBATHING_V_0 = 1;  // 0
+  WASHINGBATHING_V_2 = 2;  // 2
+  WASHINGBATHING_V_4 = 3;  // 4
+  WASHINGBATHING_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentManagingToiletEnum {
+  MANAGINGTOILET_UNSPECIFIED = 0;
+  MANAGINGTOILET_V_0 = 1;  // 0
+  MANAGINGTOILET_V_2 = 2;  // 2
+  MANAGINGTOILET_V_4 = 3;  // 4
+  MANAGINGTOILET_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentDressingUndressingEnum {
+  DRESSINGUNDRESSING_UNSPECIFIED = 0;
+  DRESSINGUNDRESSING_V_0 = 1;  // 0
+  DRESSINGUNDRESSING_V_2 = 2;  // 2
+  DRESSINGUNDRESSING_V_4 = 3;  // 4
+  DRESSINGUNDRESSING_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentCommunicatingVerballyEnum {
+  COMMUNICATINGVERBALLY_UNSPECIFIED = 0;
+  COMMUNICATINGVERBALLY_V_0 = 1;  // 0
+  COMMUNICATINGVERBALLY_V_2 = 2;  // 2
+  COMMUNICATINGVERBALLY_V_4 = 3;  // 4
+  COMMUNICATINGVERBALLY_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentReadingUnderstandingEnum {
+  READINGUNDERSTANDING_UNSPECIFIED = 0;
+  READINGUNDERSTANDING_V_0 = 1;  // 0
+  READINGUNDERSTANDING_V_2 = 2;  // 2
+  READINGUNDERSTANDING_V_4 = 3;  // 4
+  READINGUNDERSTANDING_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentEngagingFaceToFaceEnum {
+  ENGAGINGFACETOFACE_UNSPECIFIED = 0;
+  ENGAGINGFACETOFACE_V_0 = 1;  // 0
+  ENGAGINGFACETOFACE_V_2 = 2;  // 2
+  ENGAGINGFACETOFACE_V_4 = 3;  // 4
+  ENGAGINGFACETOFACE_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentBudgetingDecisionsEnum {
+  BUDGETINGDECISIONS_UNSPECIFIED = 0;
+  BUDGETINGDECISIONS_V_0 = 1;  // 0
+  BUDGETINGDECISIONS_V_2 = 2;  // 2
+  BUDGETINGDECISIONS_V_4 = 3;  // 4
+  BUDGETINGDECISIONS_V_8 = 4;  // 8
+}
+
+enum UkPipAssessmentPlanningFollowingJourneysEnum {
+  PLANNINGFOLLOWINGJOURNEYS_UNSPECIFIED = 0;
+  PLANNINGFOLLOWINGJOURNEYS_V_0 = 1;  // 0
+  PLANNINGFOLLOWINGJOURNEYS_V_4 = 2;  // 4
+  PLANNINGFOLLOWINGJOURNEYS_V_8 = 3;  // 8
+  PLANNINGFOLLOWINGJOURNEYS_V_10 = 4;  // 10
+  PLANNINGFOLLOWINGJOURNEYS_V_12 = 5;  // 12
+}
+
+enum UkPipAssessmentMovingAroundEnum {
+  MOVINGAROUND_UNSPECIFIED = 0;
+  MOVINGAROUND_V_0 = 1;  // 0
+  MOVINGAROUND_V_4 = 2;  // 4
+  MOVINGAROUND_V_8 = 3;  // 8
+  MOVINGAROUND_V_10 = 4;  // 10
+  MOVINGAROUND_V_12 = 5;  // 12
+}
+
+message UkPipAssessment {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UkPipAssessmentStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UkPipAssessmentCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  UkPipAssessmentPreparingFoodEnum preparing_food = 11;  // VARCHAR(5)
+  UkPipAssessmentTakingNutritionEnum taking_nutrition = 12;  // VARCHAR(5)
+  UkPipAssessmentManagingTherapyEnum managing_therapy = 13;  // VARCHAR(5)
+  UkPipAssessmentWashingBathingEnum washing_bathing = 14;  // VARCHAR(5)
+  UkPipAssessmentManagingToiletEnum managing_toilet = 15;  // VARCHAR(5)
+  UkPipAssessmentDressingUndressingEnum dressing_undressing = 16;  // VARCHAR(5)
+  UkPipAssessmentCommunicatingVerballyEnum communicating_verbally = 17;  // VARCHAR(5)
+  UkPipAssessmentReadingUnderstandingEnum reading_understanding = 18;  // VARCHAR(5)
+  UkPipAssessmentEngagingFaceToFaceEnum engaging_face_to_face = 19;  // VARCHAR(5)
+  UkPipAssessmentBudgetingDecisionsEnum budgeting_decisions = 20;  // VARCHAR(5)
+  UkPipAssessmentPlanningFollowingJourneysEnum planning_following_journeys = 21;  // VARCHAR(5)
+  UkPipAssessmentMovingAroundEnum moving_around = 22;  // VARCHAR(5)
+  string clinical_notes = 23;  // TEXT
+}

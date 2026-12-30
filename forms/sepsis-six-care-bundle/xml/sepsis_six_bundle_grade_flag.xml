@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sepsis_six_bundle_grade_flag SYSTEM "sepsis_six_bundle_grade_flag.dtd">
+<sepsis_six_bundle_grade_flag xmlns="https://formexamples.github.io/sepsis-six-care-bundle/xml">
+<id>3da78182-64a6-5d3c-9c32-9c3213ca4e15</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<sepsis_six_bundle_grade_id>1503e4f7-3656-57d9-a05d-ff495eb0e760</sepsis_six_bundle_grade_id>
+<flag_id>57ac4cb3-c0f4-5705-8a68-aeace529af1a</flag_id>
+<category>antibiotics-overdue</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</sepsis_six_bundle_grade_flag>

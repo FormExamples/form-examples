@@ -1,0 +1,25 @@
+<!ELEMENT uk_pip_assessment (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,preparing_food,taking_nutrition,managing_therapy,washing_bathing,managing_toilet,dressing_undressing,communicating_verbally,reading_understanding,engaging_face_to_face,budgeting_decisions,planning_following_journeys,moving_around,clinical_notes)>
+<!ATTLIST uk_pip_assessment xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-personal-independence-payment-assessment/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT preparing_food (#PCDATA)>
+<!ELEMENT taking_nutrition (#PCDATA)>
+<!ELEMENT managing_therapy (#PCDATA)>
+<!ELEMENT washing_bathing (#PCDATA)>
+<!ELEMENT managing_toilet (#PCDATA)>
+<!ELEMENT dressing_undressing (#PCDATA)>
+<!ELEMENT communicating_verbally (#PCDATA)>
+<!ELEMENT reading_understanding (#PCDATA)>
+<!ELEMENT engaging_face_to_face (#PCDATA)>
+<!ELEMENT budgeting_decisions (#PCDATA)>
+<!ELEMENT planning_following_journeys (#PCDATA)>
+<!ELEMENT moving_around (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

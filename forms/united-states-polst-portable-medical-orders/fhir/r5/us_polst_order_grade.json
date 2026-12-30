@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "b8bcf680-a606-5055-ae6c-614c7f5b4fb1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/0c2f02c0-3eaa-5319-bf38-314c25bd455d"
+  },
+  "encounter": {
+    "reference": "Encounter/6024a9b2-b8ea-55dd-bbc4-30ea3f5a4f8d"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United States Polst Portable Medical Orders grading result",
+  "summary": "Score: 5; Risk Band: valid-full-code; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

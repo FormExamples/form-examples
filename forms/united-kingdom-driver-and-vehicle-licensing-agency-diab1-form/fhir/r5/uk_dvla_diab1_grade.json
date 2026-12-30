@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "deebaa43-8002-55a1-9cc7-7a383372ed4b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/e9ea71f4-6740-5e6d-9010-0bc8f47e2c6c"
+  },
+  "encounter": {
+    "reference": "Encounter/b197430e-dd77-5b79-8878-d7758b5be5d8"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United Kingdom Driver And Vehicle Licensing Agency Diab1 Form grading result",
+  "summary": "Score: 5; Risk Band: meets-dvla-standards; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

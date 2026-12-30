@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "81eb5d84-b6f7-51ff-bf0a-f87a977ede99"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "bedside-check"
+  points: 1
+  band: "safe-completed"
+  category: "criterion"
+  description: "Sample grading rule"
+  bloodTransfusionRecordGradeId: "37241177-6cb7-5c17-9ee0-77a3cc559efc"

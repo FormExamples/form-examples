@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1ad11e2f-d047-5bfc-bebf-6613cc3bf95e"
+  deletedAt: null
+  score: 0
+  riskBand: "low-risk"
+  recommendedAction: "Reinforce healthy lifestyle."
+  gradedAt: "2026-01-01T00:00:00Z"
+  findriscDiabetesRiskId: "38e118ab-1a6d-5be8-a4ac-66c039e38fd4"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE sepsis_six_bundle_grade SYSTEM "sepsis_six_bundle_grade.dtd">
+<sepsis_six_bundle_grade xmlns="https://formexamples.github.io/sepsis-six-care-bundle/xml">
+<id>1503e4f7-3656-57d9-a05d-ff495eb0e760</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<sepsis_six_bundle_id>4e836be9-63e5-5c60-a99b-ef709360463f</sepsis_six_bundle_id>
+<score>5</score>
+<risk_band>bundle-complete</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</sepsis_six_bundle_grade>

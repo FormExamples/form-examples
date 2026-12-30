@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "79b4fb16-2c1f-59be-a43c-8430afc4bf43",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/71f0aeae-a81d-56f5-b833-52675b288f17"
+  },
+  "encounter": {
+    "reference": "Encounter/37940755-fd9b-551d-aa91-b078966528d1"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United Kingdom Driver And Vehicle Licensing Agency D4 Form grading result",
+  "summary": "Score: 5; Risk Band: meets-group2-d4-standards; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

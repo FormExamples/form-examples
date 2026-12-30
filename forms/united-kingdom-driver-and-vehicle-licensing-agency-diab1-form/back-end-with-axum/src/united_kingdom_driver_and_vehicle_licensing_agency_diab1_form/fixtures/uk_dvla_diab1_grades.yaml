@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ca8f451e-36c9-5017-9531-db12de82e0c4"
+  deletedAt: null
+  score: 0
+  riskBand: "meets-dvla-standards"
+  recommendedAction: "Meets standards."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ukDvlaDiab1Id: "5ab30040-52e1-5c11-980c-e972b70f0631"
+  provisional: false
+  missingItems: []

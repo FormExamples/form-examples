@@ -1,0 +1,17 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8de9b3f0-a3e1-520b-9ece-c78e4c15fff5"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "emergency-department"
+  oxygenGiven: "completed"
+  bloodCulturesTaken: "completed"
+  ivAntibioticsGiven: "completed"
+  ivFluidsStarted: "completed"
+  lactateMeasured: "completed"
+  urineOutputMonitored: "completed"
+  clinicalNotes: "All 6 completed."
+  patientId: "f3200213-1d8b-5220-bdd6-f6311b4f8fb4"
+  clinicianId: null

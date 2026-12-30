@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_fmla_wh380e_grade_rule SYSTEM "us_fmla_wh380e_grade_rule.dtd">
+<us_fmla_wh380e_grade_rule xmlns="https://formexamples.github.io/united-states-fmla-medical-certification-wh-380-e/xml">
+<id>80937f11-2334-5245-be8b-795d697772aa</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_fmla_wh380e_grade_id>211ba85a-6ee2-52bf-8a22-9e0ba4eb1289</us_fmla_wh380e_grade_id>
+<rule_id>d4a3ffe5-c096-5423-99f0-2f329e06ff0b</rule_id>
+<instrument>fmla-wh380e</instrument>
+<points>1</points>
+<band>certified-serious-condition</band>
+<category>General</category>
+<description>Example text.</description>
+</us_fmla_wh380e_grade_rule>

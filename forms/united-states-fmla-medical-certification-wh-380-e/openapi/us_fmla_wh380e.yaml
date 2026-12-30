@@ -1,0 +1,659 @@
+# Generated from sql/. Do not edit by hand.
+# SOURCE: us_fmla_wh380e
+openapi: 3.1.0
+info:
+  title: United States Fmla Medical Certification Wh 380 E — UsFmlaWh380e
+  version: 1.0.0
+  description: US FMLA Form WH-380-E healthcare provider medical certification record.
+x-namespace:
+  form: united-states-fmla-medical-certification-wh-380-e
+  apiPrefix: /api/united-states-fmla-medical-certification-wh-380-e/
+  sqlSchema: united_states_fmla_medical_certification_wh_380_e
+  xmlNamespace: https://formexamples.github.io/united-states-fmla-medical-certification-wh-380-e/xml
+tags:
+  - name: united-states-fmla-medical-certification-wh-380-e
+    description: United States Fmla Medical Certification Wh 380 E form
+paths:
+  /api/united-states-fmla-medical-certification-wh-380-e/us_fmla_wh380es:
+    get:
+      summary: List UsFmlaWh380e records
+      tags: [united-states-fmla-medical-certification-wh-380-e]
+      operationId: listUsFmlaWh380e
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 100
+          required: false
+          description: Rows on a page. A larger limit is refused, not clamped
+        - name: cursor
+          in: query
+          schema:
+            type: string
+          required: false
+          description: The next page, as the previous page's Link header gave it. Opaque and signed for this list and these filters
+      responses:
+        "200":
+          description: A page of UsFmlaWh380e records, with no total
+          headers:
+            link:
+              description: The next page, as <...>; rel="next", while more rows follow. Absent on the last page
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UsFmlaWh380e"
+        "422":
+          description: The limit or the cursor is not valid
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    post:
+      summary: Create a new UsFmlaWh380e
+      tags: [united-states-fmla-medical-certification-wh-380-e]
+      operationId: createUsFmlaWh380e
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UsFmlaWh380eCreate"
+      responses:
+        "200":
+          description: The newly created UsFmlaWh380e
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsFmlaWh380e"
+        "400":
+          description: The request was refused
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+  /api/united-states-fmla-medical-certification-wh-380-e/us_fmla_wh380es/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Fetch one UsFmlaWh380e by id
+      tags: [united-states-fmla-medical-certification-wh-380-e]
+      operationId: getUsFmlaWh380e
+      responses:
+        "200":
+          description: The requested UsFmlaWh380e
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsFmlaWh380e"
+        "404":
+          description: UsFmlaWh380e not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    patch:
+      summary: Update an existing UsFmlaWh380e
+      tags: [united-states-fmla-medical-certification-wh-380-e]
+      operationId: updateUsFmlaWh380e
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UsFmlaWh380ePatch"
+      responses:
+        "200":
+          description: The updated UsFmlaWh380e
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsFmlaWh380e"
+        "404":
+          description: UsFmlaWh380e not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    put:
+      summary: Replace an existing UsFmlaWh380e
+      tags: [united-states-fmla-medical-certification-wh-380-e]
+      operationId: replaceUsFmlaWh380e
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UsFmlaWh380eCreate"
+      responses:
+        "200":
+          description: The updated UsFmlaWh380e
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsFmlaWh380e"
+        "404":
+          description: UsFmlaWh380e not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "409":
+          description: It duplicates a row, or refers to a missing one
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "422":
+          description: The body does not match the schema, or a value is outside what its field allows
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+    delete:
+      summary: Delete a UsFmlaWh380e
+      tags: [united-states-fmla-medical-certification-wh-380-e]
+      operationId: deleteUsFmlaWh380e
+      responses:
+        "200":
+          description: UsFmlaWh380e deleted
+        "404":
+          description: UsFmlaWh380e not found
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+        "429":
+          description: This client sent too many requests
+          headers:
+            retry-after:
+              description: Seconds to wait before sending again
+              schema:
+                type: integer
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/Problem"
+components:
+  schemas:
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type:
+          type: string
+          description: A URI identifying the problem type
+        title:
+          type: string
+          description: A short summary of the problem type
+        status:
+          type: integer
+          description: The HTTP status code
+        detail:
+          type: string
+          description: An explanation of this occurrence
+        instance:
+          type: string
+          description: A URI identifying this occurrence
+        code:
+          type: string
+          description: A short machine-readable reason
+        errors:
+          type: object
+          description: Per-field detail, when validation failed
+      required:
+        - type
+        - title
+        - status
+    UsFmlaWh380e:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Primary key UUID, auto-generated.
+        created_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was created.
+        updated_at:
+          type: string
+          format: date-time
+          description: Timestamp when the record was updated most-recently.
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - outpatient-clinic
+            - specialty-clinic
+            - hospital
+            - occupational-health
+            - ""
+          description: Care setting where assessment occurred.
+        inpatient_care:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Inpatient care criterion.
+        incapacity_plus_treatment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Incapacity >3 days + treatment.
+        pregnancy_or_prenatal:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Pregnancy or prenatal care.
+        chronic_condition:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Chronic serious health condition.
+        permanent_or_multiple_treatments:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Permanent/long-term or multiple treatments.
+        unable_essential_functions:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Unable to perform essential job functions.
+        leave_schedule_type:
+          type: string
+          enum:
+            - continuous
+            - intermittent
+            - reduced-schedule
+            - none
+            - ""
+          description: Leave schedule pattern.
+        gina_genetic_info_excluded:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: GINA genetic info excluded.
+        provider_signed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Provider signed certification.
+        clinical_notes:
+          type: string
+          description: Medical facts summary.
+      required:
+        - created_at
+        - updated_at
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - inpatient_care
+        - incapacity_plus_treatment
+        - pregnancy_or_prenatal
+        - chronic_condition
+        - permanent_or_multiple_treatments
+        - unable_essential_functions
+        - leave_schedule_type
+        - gina_genetic_info_excluded
+        - provider_signed
+        - clinical_notes
+      description: US FMLA Form WH-380-E healthcare provider medical certification record.
+    UsFmlaWh380eCreate:
+      type: object
+      description: Writable fields to create or replace a UsFmlaWh380e (server-managed id, created_at, and updated_at omitted).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - outpatient-clinic
+            - specialty-clinic
+            - hospital
+            - occupational-health
+            - ""
+          description: Care setting where assessment occurred.
+        inpatient_care:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Inpatient care criterion.
+        incapacity_plus_treatment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Incapacity >3 days + treatment.
+        pregnancy_or_prenatal:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Pregnancy or prenatal care.
+        chronic_condition:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Chronic serious health condition.
+        permanent_or_multiple_treatments:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Permanent/long-term or multiple treatments.
+        unable_essential_functions:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Unable to perform essential job functions.
+        leave_schedule_type:
+          type: string
+          enum:
+            - continuous
+            - intermittent
+            - reduced-schedule
+            - none
+            - ""
+          description: Leave schedule pattern.
+        gina_genetic_info_excluded:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: GINA genetic info excluded.
+        provider_signed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Provider signed certification.
+        clinical_notes:
+          type: string
+          description: Medical facts summary.
+      required:
+        - patient_id
+        - status
+        - patient_identifier
+        - care_setting
+        - inpatient_care
+        - incapacity_plus_treatment
+        - pregnancy_or_prenatal
+        - chronic_condition
+        - permanent_or_multiple_treatments
+        - unable_essential_functions
+        - leave_schedule_type
+        - gina_genetic_info_excluded
+        - provider_signed
+        - clinical_notes
+    UsFmlaWh380ePatch:
+      type: object
+      description: Partial merge-patch fields for a UsFmlaWh380e (omitted fields keep their stored values; explicit null clears nullable fields).
+      properties:
+        patient_id:
+          type: string
+          format: uuid
+          description: Foreign key to the patient (restricts delete).
+        clinician_id:
+          type: [string, 'null']
+          format: uuid
+          description: Foreign key to the assessing clinician (restricts delete).
+        status:
+          type: string
+          enum:
+            - draft
+            - submitted
+            - amended
+            - signed
+            - ""
+          description: "Workflow status: draft, submitted, amended, or signed."
+        patient_identifier:
+          type: string
+          maxLength: 64
+          description: Local patient identifier.
+        assessed_at:
+          type: [string, 'null']
+          format: date-time
+          description: Date and time of assessment.
+        care_setting:
+          type: string
+          enum:
+            - outpatient-clinic
+            - specialty-clinic
+            - hospital
+            - occupational-health
+            - ""
+          description: Care setting where assessment occurred.
+        inpatient_care:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Inpatient care criterion.
+        incapacity_plus_treatment:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Incapacity >3 days + treatment.
+        pregnancy_or_prenatal:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Pregnancy or prenatal care.
+        chronic_condition:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Chronic serious health condition.
+        permanent_or_multiple_treatments:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Permanent/long-term or multiple treatments.
+        unable_essential_functions:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Unable to perform essential job functions.
+        leave_schedule_type:
+          type: string
+          enum:
+            - continuous
+            - intermittent
+            - reduced-schedule
+            - none
+            - ""
+          description: Leave schedule pattern.
+        gina_genetic_info_excluded:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: GINA genetic info excluded.
+        provider_signed:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Provider signed certification.
+        clinical_notes:
+          type: string
+          description: Medical facts summary.

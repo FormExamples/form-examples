@@ -1,0 +1,12 @@
+<!ELEMENT findrisc_diabetes_risk_grade_flag (id,created_at,updated_at,deleted_at?,findrisc_diabetes_risk_grade_id,flag_id,category,priority,description,suggested_action)>
+<!ATTLIST findrisc_diabetes_risk_grade_flag xmlns CDATA #FIXED "https://formexamples.github.io/findrisc-type-2-diabetes-risk-score/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT findrisc_diabetes_risk_grade_id (#PCDATA)>
+<!ELEMENT flag_id (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT priority (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT suggested_action (#PCDATA)>

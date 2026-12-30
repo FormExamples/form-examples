@@ -1,0 +1,17 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "5ab30040-52e1-5c11-980c-e972b70f0631"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  licenceGroup: "group-1"
+  insulinOrSulphonylurea: "diet-or-non-hypo"
+  severeHypoPast12Months: "none"
+  impairedHypoAwareness: "no"
+  glucoseMonitoringCompliant: "yes"
+  visualOrNeuropathyComplication: "no"
+  clinicalNotes: "Meets Group 1 standards."
+  patientId: "a441b1d9-b201-5f2f-b2da-5127b75b830e"
+  clinicianId: null

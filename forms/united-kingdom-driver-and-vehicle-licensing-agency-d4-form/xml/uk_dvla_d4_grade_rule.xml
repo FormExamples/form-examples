@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dvla_d4_grade_rule SYSTEM "uk_dvla_d4_grade_rule.dtd">
+<uk_dvla_d4_grade_rule xmlns="https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-d4-form/xml">
+<id>ccf17b9a-f2d3-57e6-9dca-a2ae1991e046</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dvla_d4_grade_id>79b4fb16-2c1f-59be-a43c-8430afc4bf43</uk_dvla_d4_grade_id>
+<rule_id>de092795-37d8-51fd-b34b-fd7b2cf114dc</rule_id>
+<instrument>dvla-d4</instrument>
+<points>1</points>
+<band>meets-group2-d4-standards</band>
+<category>General</category>
+<description>Example text.</description>
+</uk_dvla_d4_grade_rule>

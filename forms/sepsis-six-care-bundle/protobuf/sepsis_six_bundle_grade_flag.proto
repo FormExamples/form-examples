@@ -1,0 +1,35 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: sepsis_six_bundle_grade_flag
+
+syntax = "proto3";
+
+package form_examples.sepsis_six_care_bundle;
+
+enum SepsisSixBundleGradeFlagCategoryEnum {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_ANTIBIOTICS_OVERDUE = 1;  // antibiotics-overdue
+  CATEGORY_LACTATE_MISSING = 2;  // lactate-missing
+  CATEGORY_SEPTIC_SHOCK_ESCALATION = 3;  // septic-shock-escalation
+  CATEGORY_INCOMPLETE_ASSESSMENT = 4;  // incomplete-assessment
+  CATEGORY_OTHER = 5;  // other
+}
+
+enum SepsisSixBundleGradeFlagPriorityEnum {
+  PRIORITY_UNSPECIFIED = 0;
+  PRIORITY_LOW = 1;  // low
+  PRIORITY_MEDIUM = 2;  // medium
+  PRIORITY_HIGH = 3;  // high
+}
+
+message SepsisSixBundleGradeFlag {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string sepsis_six_bundle_grade_id = 5;  // UUID — uuid
+  string flag_id = 6;  // VARCHAR(60) — max 60 chars
+  SepsisSixBundleGradeFlagCategoryEnum category = 7;  // VARCHAR(60)
+  SepsisSixBundleGradeFlagPriorityEnum priority = 8;  // VARCHAR(15)
+  string description = 9;  // VARCHAR(500) — max 500 chars
+  string suggested_action = 10;  // VARCHAR(500) — max 500 chars
+}

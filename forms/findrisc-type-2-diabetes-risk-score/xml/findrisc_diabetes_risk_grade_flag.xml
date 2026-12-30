@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE findrisc_diabetes_risk_grade_flag SYSTEM "findrisc_diabetes_risk_grade_flag.dtd">
+<findrisc_diabetes_risk_grade_flag xmlns="https://formexamples.github.io/findrisc-type-2-diabetes-risk-score/xml">
+<id>956e69f4-8a69-575d-bdff-27b16e194a65</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<findrisc_diabetes_risk_grade_id>d4e79b49-ee98-5484-8988-2b0da717cd80</findrisc_diabetes_risk_grade_id>
+<flag_id>7f5d4513-30fe-56f2-8aa2-fcb2b9f0351e</flag_id>
+<category>hba1c-testing-indicated</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</findrisc_diabetes_risk_grade_flag>

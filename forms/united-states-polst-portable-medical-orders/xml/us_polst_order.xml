@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_polst_order SYSTEM "us_polst_order.dtd">
+<us_polst_order xmlns="https://formexamples.github.io/united-states-polst-portable-medical-orders/xml">
+<id>6024a9b2-b8ea-55dd-bbc4-30ea3f5a4f8d</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<patient_id>0c2f02c0-3eaa-5319-bf38-314c25bd455d</patient_id>
+<clinician_id>9ad25ee1-ea80-576a-af65-228baf0b125c</clinician_id>
+<status>draft</status>
+<patient_identifier></patient_identifier>
+<assessed_at>2026-04-09T10:00:00Z</assessed_at>
+<care_setting>outpatient-clinic</care_setting>
+<cpr_order>attempt-cpr</cpr_order>
+<medical_interventions>full-treatment</medical_interventions>
+<artificial_nutrition>long-term</artificial_nutrition>
+<clinician_signed>yes</clinician_signed>
+<patient_or_surrogate_signed>yes</patient_or_surrogate_signed>
+<clinical_notes>Example text.</clinical_notes>
+</us_polst_order>

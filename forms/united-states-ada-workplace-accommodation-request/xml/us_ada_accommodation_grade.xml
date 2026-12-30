@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_ada_accommodation_grade SYSTEM "us_ada_accommodation_grade.dtd">
+<us_ada_accommodation_grade xmlns="https://formexamples.github.io/united-states-ada-workplace-accommodation-request/xml">
+<id>13f92aad-24e4-5388-9714-af79e2769501</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_ada_accommodation_id>4670fd4b-9a34-5672-b8b6-a82988171bdc</us_ada_accommodation_id>
+<score>5</score>
+<risk_band>ready-to-implement</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</us_ada_accommodation_grade>

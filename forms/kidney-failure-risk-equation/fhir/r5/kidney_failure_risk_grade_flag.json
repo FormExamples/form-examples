@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "5e5df5db-01ed-5239-b86c-3e3d969601e0",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:kidney-failure-risk-equation",
+          "code": "grading-additional-flag",
+          "display": "nephrology-referral-indicated"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:kidney-failure-risk-equation:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/2994545e-945b-5e87-808a-57ce71384f42"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

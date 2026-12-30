@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ea34c837-9d79-51c1-9b0d-dbb373a9c13c"
+  deletedAt: null
+  score: 0
+  riskBand: "meets-group2-d4-standards"
+  recommendedAction: "Sign and submit D4."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ukDvlaD4Id: "c6ff7324-4d5c-521a-8996-c6df136ada54"
+  provisional: false
+  missingItems: []

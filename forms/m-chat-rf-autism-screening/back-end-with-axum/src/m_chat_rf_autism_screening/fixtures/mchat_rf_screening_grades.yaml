@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "0be078a4-e3e8-5444-a59f-c316e9928638"
+  deletedAt: null
+  score: 0
+  riskBand: "low-risk"
+  recommendedAction: "Routine surveillance."
+  gradedAt: "2026-01-01T00:00:00Z"
+  mchatRfScreeningId: "a7621b1b-4481-5701-aad3-04dc1ddc4975"
+  provisional: false
+  missingItems: []

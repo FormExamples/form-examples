@@ -1,0 +1,219 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for United States POLST — Portable Medical Orders. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "valid-dnr-comfort",
+      "description": "Valid signed DNR + Comfort-Focused + no artificial nutrition.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "palliative-hospice"
+        },
+        "identification": {
+          "patientIdentifier": "POL-5201"
+        },
+        "orders": {
+          "cprOrder": "dnr",
+          "medicalInterventions": "comfort-focused",
+          "artificialNutrition": "none"
+        },
+        "signatures": {
+          "clinicianSigned": "yes",
+          "patientOrSurrogateSigned": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Goals-of-care conversation completed with patient and spouse."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "valid-dnr-order",
+        "recommendedAction": "Valid actionable POLST (DNR) — keep original prominently visible at home/bedside, upload to EHR/state POLST registry, and review on transfer.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-POLST-DNR-01",
+            "instrument": "polst-validation",
+            "points": 1,
+            "band": "valid-dnr-order",
+            "category": "code-status",
+            "description": "Actionable Do Not Attempt Resuscitation (DNR) portable medical order."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "valid-full-code",
+      "description": "Valid signed Attempt CPR + Full Treatment + trial nutrition.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "palliative-hospice"
+        },
+        "identification": {
+          "patientIdentifier": "POL-5201"
+        },
+        "orders": {
+          "cprOrder": "attempt-cpr",
+          "medicalInterventions": "full-treatment",
+          "artificialNutrition": "trial-period"
+        },
+        "signatures": {
+          "clinicianSigned": "yes",
+          "patientOrSurrogateSigned": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Goals-of-care conversation completed with patient and spouse."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "valid-full-code",
+        "recommendedAction": "Valid actionable POLST (Attempt CPR / Full Treatment) — distribute copies to patient, care setting, and EHR.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-POLST-FULL-01",
+            "instrument": "polst-validation",
+            "points": 0,
+            "band": "valid-full-code",
+            "category": "code-status",
+            "description": "Actionable Full Treatment / Attempt CPR portable medical order."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "invalid-conflict-unsigned",
+      "description": "Attempt CPR paired with Comfort-Focused AND missing clinician signature — invalid.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "palliative-hospice"
+        },
+        "identification": {
+          "patientIdentifier": "POL-5201"
+        },
+        "orders": {
+          "cprOrder": "attempt-cpr",
+          "medicalInterventions": "comfort-focused",
+          "artificialNutrition": "none"
+        },
+        "signatures": {
+          "clinicianSigned": "no",
+          "patientOrSurrogateSigned": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Goals-of-care conversation completed with patient and spouse."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "invalid-conflict-or-unsigned",
+        "recommendedAction": "POLST is NOT valid for EMS/emergency execution — resolve Section A/B conflict or missing statutory signatures.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-POLST-CONFLICT-01",
+            "instrument": "polst-validation",
+            "points": 2,
+            "band": "invalid-conflict-or-unsigned",
+            "category": "order-conflict",
+            "description": "Section A selects Attempt CPR, which requires Section B to select Full Treatment per National POLST standards."
+          },
+          {
+            "id": "R-POLST-SIG-01",
+            "instrument": "polst-validation",
+            "points": 2,
+            "band": "invalid-conflict-or-unsigned",
+            "category": "missing-signature",
+            "description": "Both clinician and patient/surrogate signatures are required for an actionable POLST order."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-POLST-CONFLICT-001",
+            "category": "cpr-treatment-conflict",
+            "priority": "high",
+            "description": "Inconsistent orders: Attempt CPR (Section A) cannot be paired with Comfort-Focused or Selective Treatment (Section B).",
+            "suggestedAction": "Clarify goals of care with patient/surrogate and align Section A and Section B before signing."
+          },
+          {
+            "id": "F-POLST-UNSIGNED-001",
+            "category": "missing-statutory-signature",
+            "priority": "high",
+            "description": "Required clinician or patient/surrogate signature is absent — EMS cannot honour an unsigned POLST.",
+            "suggestedAction": "Obtain both clinician (MD/DO/NP/PA per state law) and patient/surrogate signatures and dates."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All POLST orders and signatures blank — withheld validity.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "palliative-hospice"
+        },
+        "identification": {
+          "patientIdentifier": "POL-5201"
+        },
+        "orders": {
+          "cprOrder": "",
+          "medicalInterventions": "",
+          "artificialNutrition": ""
+        },
+        "signatures": {
+          "clinicianSigned": "",
+          "patientOrSurrogateSigned": ""
+        },
+        "note": {
+          "clinicalNotes": "Goals-of-care conversation completed with patient and spouse."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Section A: CPR order",
+          "Section B: Medical interventions",
+          "Section C: Artificially administered nutrition",
+          "Licensed healthcare professional signature",
+          "Patient or legally authorized surrogate signature"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing POLST element(s): Section A: CPR order, Section B: Medical interventions, Section C: Artificially administered nutrition, Licensed healthcare professional signature, Patient or legally authorized surrogate signature.",
+            "suggestedAction": "Complete Sections A, B, C, and both signature confirmations."
+          }
+        ]
+      }
+    }
+  ]
+}

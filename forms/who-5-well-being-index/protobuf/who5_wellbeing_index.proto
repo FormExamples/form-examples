@@ -1,0 +1,91 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: who5_wellbeing_index
+
+syntax = "proto3";
+
+package form_examples.who_5_well_being_index;
+
+enum Who5WellbeingIndexStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum Who5WellbeingIndexCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_PRIMARY_CARE = 1;  // primary-care
+  CARESETTING_MENTAL_HEALTH_CLINIC = 2;  // mental-health-clinic
+  CARESETTING_OCCUPATIONAL_HEALTH = 3;  // occupational-health
+  CARESETTING_SELF_ASSESSMENT = 4;  // self-assessment
+}
+
+enum Who5WellbeingIndexCheerfulGoodSpiritsEnum {
+  CHEERFULGOODSPIRITS_UNSPECIFIED = 0;
+  CHEERFULGOODSPIRITS_V_0 = 1;  // 0
+  CHEERFULGOODSPIRITS_V_1 = 2;  // 1
+  CHEERFULGOODSPIRITS_V_2 = 3;  // 2
+  CHEERFULGOODSPIRITS_V_3 = 4;  // 3
+  CHEERFULGOODSPIRITS_V_4 = 5;  // 4
+  CHEERFULGOODSPIRITS_V_5 = 6;  // 5
+}
+
+enum Who5WellbeingIndexCalmRelaxedEnum {
+  CALMRELAXED_UNSPECIFIED = 0;
+  CALMRELAXED_V_0 = 1;  // 0
+  CALMRELAXED_V_1 = 2;  // 1
+  CALMRELAXED_V_2 = 3;  // 2
+  CALMRELAXED_V_3 = 4;  // 3
+  CALMRELAXED_V_4 = 5;  // 4
+  CALMRELAXED_V_5 = 6;  // 5
+}
+
+enum Who5WellbeingIndexActiveVigorousEnum {
+  ACTIVEVIGOROUS_UNSPECIFIED = 0;
+  ACTIVEVIGOROUS_V_0 = 1;  // 0
+  ACTIVEVIGOROUS_V_1 = 2;  // 1
+  ACTIVEVIGOROUS_V_2 = 3;  // 2
+  ACTIVEVIGOROUS_V_3 = 4;  // 3
+  ACTIVEVIGOROUS_V_4 = 5;  // 4
+  ACTIVEVIGOROUS_V_5 = 6;  // 5
+}
+
+enum Who5WellbeingIndexWokeFreshRestedEnum {
+  WOKEFRESHRESTED_UNSPECIFIED = 0;
+  WOKEFRESHRESTED_V_0 = 1;  // 0
+  WOKEFRESHRESTED_V_1 = 2;  // 1
+  WOKEFRESHRESTED_V_2 = 3;  // 2
+  WOKEFRESHRESTED_V_3 = 4;  // 3
+  WOKEFRESHRESTED_V_4 = 5;  // 4
+  WOKEFRESHRESTED_V_5 = 6;  // 5
+}
+
+enum Who5WellbeingIndexDailyLifeInterestingEnum {
+  DAILYLIFEINTERESTING_UNSPECIFIED = 0;
+  DAILYLIFEINTERESTING_V_0 = 1;  // 0
+  DAILYLIFEINTERESTING_V_1 = 2;  // 1
+  DAILYLIFEINTERESTING_V_2 = 3;  // 2
+  DAILYLIFEINTERESTING_V_3 = 4;  // 3
+  DAILYLIFEINTERESTING_V_4 = 5;  // 4
+  DAILYLIFEINTERESTING_V_5 = 6;  // 5
+}
+
+message Who5WellbeingIndex {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  Who5WellbeingIndexStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  Who5WellbeingIndexCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  Who5WellbeingIndexCheerfulGoodSpiritsEnum cheerful_good_spirits = 11;  // VARCHAR(5)
+  Who5WellbeingIndexCalmRelaxedEnum calm_relaxed = 12;  // VARCHAR(5)
+  Who5WellbeingIndexActiveVigorousEnum active_vigorous = 13;  // VARCHAR(5)
+  Who5WellbeingIndexWokeFreshRestedEnum woke_fresh_rested = 14;  // VARCHAR(5)
+  Who5WellbeingIndexDailyLifeInterestingEnum daily_life_interesting = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
+}

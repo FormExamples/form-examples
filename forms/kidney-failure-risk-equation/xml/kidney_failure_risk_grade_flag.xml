@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kidney_failure_risk_grade_flag SYSTEM "kidney_failure_risk_grade_flag.dtd">
+<kidney_failure_risk_grade_flag xmlns="https://formexamples.github.io/kidney-failure-risk-equation/xml">
+<id>5e5df5db-01ed-5239-b86c-3e3d969601e0</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<kidney_failure_risk_grade_id>dfae1403-2a45-5822-81bb-863dcdf99cdb</kidney_failure_risk_grade_id>
+<flag_id>4a31bd78-7765-5faa-acd6-5340fbc5707d</flag_id>
+<category>nephrology-referral-indicated</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</kidney_failure_risk_grade_flag>

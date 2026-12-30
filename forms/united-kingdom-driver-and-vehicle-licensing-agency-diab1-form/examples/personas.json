@@ -1,0 +1,301 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for UK DVLA DIAB1 Form — Diabetes Medical Fitness to Drive. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "meets-standards-group1",
+      "description": "Group 1 diet-controlled T2DM with zero hypos and full awareness.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6201"
+        },
+        "dvla": {
+          "licenceGroup": "group-1",
+          "insulinOrSulphonylurea": "diet-or-non-hypo",
+          "severeHypoPast12Months": "none",
+          "impairedHypoAwareness": "no",
+          "glucoseMonitoringCompliant": "yes",
+          "visualOrNeuropathyComplication": "no"
+        },
+        "note": {
+          "clinicalNotes": "Diet/metformin-controlled T2DM, full hypo awareness."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "meets-dvla-standards",
+        "recommendedAction": "Reported diabetes control and monitoring align with DVLA medical standards; ensure timely DVLA notification for insulin/Group 2 licence renewal.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "notify-group1-one-hypo",
+      "description": "Group 1 driver on sulphonylurea with 1 severe hypo in 12 months — notify DVLA / medical review (score 3).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6201"
+        },
+        "dvla": {
+          "licenceGroup": "group-1",
+          "insulinOrSulphonylurea": "sulphonylurea",
+          "severeHypoPast12Months": "one-episode",
+          "impairedHypoAwareness": "no",
+          "glucoseMonitoringCompliant": "yes",
+          "visualOrNeuropathyComplication": "no"
+        },
+        "note": {
+          "clinicalNotes": "Diet/metformin-controlled T2DM, full hypo awareness."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "notify-dvla-medical-review",
+        "recommendedAction": "Notify DVLA (DIAB1) and arrange medical/visual review — temporary cessation of driving (especially Group 2) applies until DVLA medical fitness is confirmed.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DIAB1-TX",
+            "instrument": "dvla-diab1",
+            "points": 1,
+            "band": "",
+            "category": "treatment",
+            "description": "Sulphonylurea/glinide therapy — hypoglycaemia monitoring required (+1)."
+          },
+          {
+            "id": "R-DIAB1-HYPO",
+            "instrument": "dvla-diab1",
+            "points": 2,
+            "band": "",
+            "category": "hypoglycaemia",
+            "description": "One severe hypoglycaemia episode in past 12 months — disqualifies Group 2; review Group 1."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "notify-group2-one-hypo",
+      "description": "Group 2 driver on sulphonylurea with 1 severe hypo in 12 months — Group 2 bar flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6201"
+        },
+        "dvla": {
+          "licenceGroup": "group-2",
+          "insulinOrSulphonylurea": "sulphonylurea",
+          "severeHypoPast12Months": "one-episode",
+          "impairedHypoAwareness": "no",
+          "glucoseMonitoringCompliant": "yes",
+          "visualOrNeuropathyComplication": "no"
+        },
+        "note": {
+          "clinicalNotes": "Diet/metformin-controlled T2DM, full hypo awareness."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "must-not-drive-notify-dvla",
+        "recommendedAction": "MUST NOT DRIVE — statutory DVLA disqualification criterion triggered (impaired hypo awareness or recurrent severe hypoglycaemia). Notify DVLA immediately via DIAB1 and arrange urgent diabetes review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DIAB1-GRP",
+            "instrument": "dvla-diab1",
+            "points": 1,
+            "band": "",
+            "category": "licence",
+            "description": "Group 2 (bus/lorry) stricter statutory diabetes standards apply (+1)."
+          },
+          {
+            "id": "R-DIAB1-TX",
+            "instrument": "dvla-diab1",
+            "points": 1,
+            "band": "",
+            "category": "treatment",
+            "description": "Sulphonylurea/glinide therapy — hypoglycaemia monitoring required (+1)."
+          },
+          {
+            "id": "R-DIAB1-HYPO",
+            "instrument": "dvla-diab1",
+            "points": 2,
+            "band": "",
+            "category": "hypoglycaemia",
+            "description": "One severe hypoglycaemia episode in past 12 months — disqualifies Group 2; review Group 1."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DIAB1-GRP2-001",
+            "category": "group-2-strict-rule",
+            "priority": "high",
+            "description": "Even ONE severe hypoglycaemia episode in 12 months disqualifies Group 2 (lorry/bus) driving.",
+            "suggestedAction": "Advise immediate cessation of Group 2 driving and notify DVLA."
+          }
+        ]
+      }
+    },
+    {
+      "name": "must-not-drive-impaired-awareness",
+      "description": "Insulin-treated driver with >=2 severe hypos, impaired awareness, non-compliant testing, and retinopathy.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6201"
+        },
+        "dvla": {
+          "licenceGroup": "group-1",
+          "insulinOrSulphonylurea": "insulin",
+          "severeHypoPast12Months": "two-or-more-awake",
+          "impairedHypoAwareness": "yes",
+          "glucoseMonitoringCompliant": "no",
+          "visualOrNeuropathyComplication": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Diet/metformin-controlled T2DM, full hypo awareness."
+        }
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "must-not-drive-notify-dvla",
+        "recommendedAction": "MUST NOT DRIVE — statutory DVLA disqualification criterion triggered (impaired hypo awareness or recurrent severe hypoglycaemia). Notify DVLA immediately via DIAB1 and arrange urgent diabetes review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DIAB1-TX",
+            "instrument": "dvla-diab1",
+            "points": 1,
+            "band": "",
+            "category": "treatment",
+            "description": "Insulin-treated diabetes — DVLA notification required (+1)."
+          },
+          {
+            "id": "R-DIAB1-HYPO",
+            "instrument": "dvla-diab1",
+            "points": 4,
+            "band": "",
+            "category": "hypoglycaemia",
+            "description": "Two or more episodes of severe hypoglycaemia while awake in 12 months — MUST NOT DRIVE."
+          },
+          {
+            "id": "R-DIAB1-AWARE",
+            "instrument": "dvla-diab1",
+            "points": 4,
+            "band": "",
+            "category": "hypoglycaemia",
+            "description": "Impaired hypoglycaemia awareness — MUST NOT DRIVE until restored."
+          },
+          {
+            "id": "R-DIAB1-MON",
+            "instrument": "dvla-diab1",
+            "points": 2,
+            "band": "",
+            "category": "monitoring",
+            "description": "Does not meet statutory blood-glucose testing standard before/during driving (+2)."
+          },
+          {
+            "id": "R-DIAB1-COMP",
+            "instrument": "dvla-diab1",
+            "points": 2,
+            "band": "",
+            "category": "complications",
+            "description": "Visual or neuropathic complication affecting safe vehicle control (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DIAB1-STOP-001",
+            "category": "statutory-driving-bar",
+            "priority": "high",
+            "description": "Impaired hypoglycaemia awareness or >=2 waking severe hypos in 12 months — statutory bar to driving.",
+            "suggestedAction": "Advise patient immediately NOT to drive, document in medical record, and submit DVLA DIAB1 notification."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All DIAB1 items blank — withheld fitness clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6201"
+        },
+        "dvla": {
+          "licenceGroup": "",
+          "insulinOrSulphonylurea": "",
+          "severeHypoPast12Months": "",
+          "impairedHypoAwareness": "",
+          "glucoseMonitoringCompliant": "",
+          "visualOrNeuropathyComplication": ""
+        },
+        "note": {
+          "clinicalNotes": "Diet/metformin-controlled T2DM, full hypo awareness."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Driving licence group",
+          "Treated with insulin or sulphonylurea/glinide",
+          "Severe hypoglycaemia episodes requiring assistance in past 12 months",
+          "Impaired awareness of hypoglycaemia",
+          "Checks glucose <=2h before driving and every 2h while driving (or CGM with confirmatory finger-prick)",
+          "Diabetic retinopathy/visual-field loss or peripheral neuropathy affecting pedal control"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Driving licence group, Treated with insulin or sulphonylurea/glinide, Severe hypoglycaemia episodes requiring assistance in past 12 months, Impaired awareness of hypoglycaemia, Checks glucose <=2h before driving and every 2h while driving (or CGM with confirmatory finger-prick), Diabetic retinopathy/visual-field loss or peripheral neuropathy affecting pedal control.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

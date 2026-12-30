@@ -1,0 +1,222 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for United States ADA Workplace Accommodation Request. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "ready-to-implement",
+      "description": "Interactive dialogue complete, confidential file separated, no undue hardship.",
+      "state": {
+        "context": {
+          "clinicianName": "A. Rivera (ADA Coordinator)",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "human-resources"
+        },
+        "identification": {
+          "patientIdentifier": "ADA-6101"
+        },
+        "request": {
+          "functionalLimitation": "Sensory overload in open-plan office affecting sustained concentration.",
+          "requestedAccommodation": "Quiet workstation or noise-cancelling headset + 2 remote days/week.",
+          "affectsEssentialFunctions": "yes"
+        },
+        "review": {
+          "interactiveDialogueHeld": "yes",
+          "undueHardshipClaimed": "no",
+          "confidentialFileSeparated": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Agreed for 6-month trial with 60-day check-in."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "ready-to-implement",
+        "recommendedAction": "Interactive process complete with no undue hardship — implement agreed reasonable accommodation and schedule effectiveness review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ADA-DIALOGUE-01",
+            "instrument": "ada-title-1",
+            "points": 1,
+            "band": "ready-to-implement",
+            "category": "interactive-process",
+            "description": "Good-faith ADA interactive process dialogue documented (29 CFR 1630.2(o)(3))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "dialogue-pending",
+      "description": "Request received but interactive dialogue not yet held.",
+      "state": {
+        "context": {
+          "clinicianName": "A. Rivera (ADA Coordinator)",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "human-resources"
+        },
+        "identification": {
+          "patientIdentifier": "ADA-6101"
+        },
+        "request": {
+          "functionalLimitation": "Sensory overload in open-plan office affecting sustained concentration.",
+          "requestedAccommodation": "Quiet workstation or noise-cancelling headset + 2 remote days/week.",
+          "affectsEssentialFunctions": "yes"
+        },
+        "review": {
+          "interactiveDialogueHeld": "no",
+          "undueHardshipClaimed": "no",
+          "confidentialFileSeparated": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Agreed for 6-month trial with 60-day check-in."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "interactive-process-pending",
+        "recommendedAction": "Initiate good-faith interactive dialogue with employee promptly under 29 CFR 1630.2(o)(3).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-ADA-DIALOGUE-001",
+            "category": "interactive-process-required",
+            "priority": "medium",
+            "description": "Interactive dialogue with the employee has not yet occurred.",
+            "suggestedAction": "Schedule good-faith interactive meeting promptly to identify effective accommodations."
+          }
+        ]
+      }
+    },
+    {
+      "name": "undue-hardship-confidentiality",
+      "description": "Undue hardship asserted and medical records not separated — legal + confidentiality flags.",
+      "state": {
+        "context": {
+          "clinicianName": "A. Rivera (ADA Coordinator)",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "human-resources"
+        },
+        "identification": {
+          "patientIdentifier": "ADA-6101"
+        },
+        "request": {
+          "functionalLimitation": "Sensory overload in open-plan office affecting sustained concentration.",
+          "requestedAccommodation": "Quiet workstation or noise-cancelling headset + 2 remote days/week.",
+          "affectsEssentialFunctions": "yes"
+        },
+        "review": {
+          "interactiveDialogueHeld": "yes",
+          "undueHardshipClaimed": "yes",
+          "confidentialFileSeparated": "no"
+        },
+        "note": {
+          "clinicalNotes": "Agreed for 6-month trial with 60-day check-in."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "legal-alternative-review",
+        "recommendedAction": "Undue hardship claimed — do not deny unilaterally; engage ADA Coordinator/legal counsel and explore alternative effective accommodations.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ADA-DIALOGUE-01",
+            "instrument": "ada-title-1",
+            "points": 1,
+            "band": "ready-to-implement",
+            "category": "interactive-process",
+            "description": "Good-faith ADA interactive process dialogue documented (29 CFR 1630.2(o)(3))."
+          },
+          {
+            "id": "R-ADA-HARDSHIP-01",
+            "instrument": "ada-title-1",
+            "points": 2,
+            "band": "legal-alternative-review",
+            "category": "undue-hardship",
+            "description": "Employer asserts undue hardship — legal review and alternative effective accommodations required."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ADA-HARDSHIP-001",
+            "category": "undue-hardship-review",
+            "priority": "high",
+            "description": "Undue hardship asserted — high EEOC scrutiny applies; alternative effective accommodations must be explored.",
+            "suggestedAction": "Escalate to ADA Coordinator / Employment Counsel and propose effective alternative accommodations."
+          },
+          {
+            "id": "F-ADA-CONFID-001",
+            "category": "medical-confidentiality-risk",
+            "priority": "high",
+            "description": "ADA 42 U.S.C. 12112(d)(3) requires medical documentation to be stored separately from general personnel files.",
+            "suggestedAction": "Move all medical records to a restricted-access confidential medical file immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All fields blank — withheld ready-to-implement status.",
+      "state": {
+        "context": {
+          "clinicianName": "A. Rivera (ADA Coordinator)",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "human-resources"
+        },
+        "identification": {
+          "patientIdentifier": "ADA-6101"
+        },
+        "request": {
+          "functionalLimitation": "",
+          "requestedAccommodation": "",
+          "affectsEssentialFunctions": ""
+        },
+        "review": {
+          "interactiveDialogueHeld": "",
+          "undueHardshipClaimed": "",
+          "confidentialFileSeparated": ""
+        },
+        "note": {
+          "clinicalNotes": "Agreed for 6-month trial with 60-day check-in."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "work-related functional limitation",
+          "requested reasonable accommodation",
+          "essential-functions nexus",
+          "interactive process dialogue",
+          "undue hardship assessment"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing ADA accommodation field(s): work-related functional limitation, requested reasonable accommodation, essential-functions nexus, interactive process dialogue, undue hardship assessment.",
+            "suggestedAction": "Complete functional limitation, requested accommodation, and interactive-process review fields."
+          }
+        ]
+      }
+    }
+  ]
+}

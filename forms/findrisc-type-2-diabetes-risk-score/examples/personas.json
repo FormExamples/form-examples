@@ -1,0 +1,462 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for FINDRISC Type 2 Diabetes Risk Score. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Young active adult with healthy BMI/waist and no history — FINDRISC 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse A. Brooks",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DM-3201"
+        },
+        "findrisc": {
+          "ageBand": "under-45",
+          "bmiBand": "under-25",
+          "waistBand": "low",
+          "dailyActivity30Min": "yes",
+          "dailyFruitVeg": "every-day",
+          "antihypertensiveMeds": "no",
+          "historyHighGlucose": "no",
+          "familyHistoryDiabetes": "no"
+        },
+        "note": {
+          "clinicalNotes": "Routine prevention screen."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk",
+        "recommendedAction": "Low 10-year T2DM risk (~1%) — reinforce healthy lifestyle and routine periodic health checks.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "slightly-elevated-9",
+      "description": "Age 45–54 (+2), BMI 25–30 (+1), moderate waist (+3), 2nd-degree FHx (+3) — FINDRISC 9.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse A. Brooks",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DM-3201"
+        },
+        "findrisc": {
+          "ageBand": "45-54",
+          "bmiBand": "25-30",
+          "waistBand": "moderate",
+          "dailyActivity30Min": "yes",
+          "dailyFruitVeg": "every-day",
+          "antihypertensiveMeds": "no",
+          "historyHighGlucose": "no",
+          "familyHistoryDiabetes": "second-degree"
+        },
+        "note": {
+          "clinicalNotes": "Routine prevention screen."
+        }
+      },
+      "expected": {
+        "score": 9,
+        "riskBand": "slightly-elevated",
+        "recommendedAction": "Slightly elevated 10-year T2DM risk (~4%) — encourage physical activity, healthy diet, and repeat screening in 3–5 years.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIN-AGE",
+            "instrument": "findrisc",
+            "points": 2,
+            "band": "",
+            "category": "demographics",
+            "description": "Age 45–54 years (+2)."
+          },
+          {
+            "id": "R-FIN-BMI",
+            "instrument": "findrisc",
+            "points": 1,
+            "band": "",
+            "category": "anthropometry",
+            "description": "BMI 25–30 kg/m2 (+1)."
+          },
+          {
+            "id": "R-FIN-WAIST",
+            "instrument": "findrisc",
+            "points": 3,
+            "band": "",
+            "category": "anthropometry",
+            "description": "Elevated waist circumference (M 94–102 cm / F 80–88 cm) (+3)."
+          },
+          {
+            "id": "R-FIN-FHX",
+            "instrument": "findrisc",
+            "points": 3,
+            "band": "",
+            "category": "genetics",
+            "description": "Grandparent, aunt, uncle, or cousin with diabetes (+3)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "moderate-12",
+      "description": "Age 55–64 (+3), BMI 25–30 (+1), moderate waist (+3), inactive (+2), BP meds (+2), low veg (+1) — FINDRISC 12.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse A. Brooks",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DM-3201"
+        },
+        "findrisc": {
+          "ageBand": "55-64",
+          "bmiBand": "25-30",
+          "waistBand": "moderate",
+          "dailyActivity30Min": "no",
+          "dailyFruitVeg": "not-every-day",
+          "antihypertensiveMeds": "yes",
+          "historyHighGlucose": "no",
+          "familyHistoryDiabetes": "no"
+        },
+        "note": {
+          "clinicalNotes": "Routine prevention screen."
+        }
+      },
+      "expected": {
+        "score": 12,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Moderate 10-year T2DM risk (~17%) — offer structured lifestyle counselling and consider HbA1c screening.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIN-AGE",
+            "instrument": "findrisc",
+            "points": 3,
+            "band": "",
+            "category": "demographics",
+            "description": "Age 55–64 years (+3)."
+          },
+          {
+            "id": "R-FIN-BMI",
+            "instrument": "findrisc",
+            "points": 1,
+            "band": "",
+            "category": "anthropometry",
+            "description": "BMI 25–30 kg/m2 (+1)."
+          },
+          {
+            "id": "R-FIN-WAIST",
+            "instrument": "findrisc",
+            "points": 3,
+            "band": "",
+            "category": "anthropometry",
+            "description": "Elevated waist circumference (M 94–102 cm / F 80–88 cm) (+3)."
+          },
+          {
+            "id": "R-FIN-ACT",
+            "instrument": "findrisc",
+            "points": 2,
+            "band": "",
+            "category": "lifestyle",
+            "description": "Less than 30 min daily physical activity (+2)."
+          },
+          {
+            "id": "R-FIN-DIET",
+            "instrument": "findrisc",
+            "points": 1,
+            "band": "",
+            "category": "lifestyle",
+            "description": "Does not eat vegetables/fruit daily (+1)."
+          },
+          {
+            "id": "R-FIN-BP",
+            "instrument": "findrisc",
+            "points": 2,
+            "band": "",
+            "category": "history",
+            "description": "Regular antihypertensive medication (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-16",
+      "description": "Age >64 (+4), BMI >30 (+3), high waist (+4), prior high glucose (+5) — FINDRISC 16.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse A. Brooks",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DM-3201"
+        },
+        "findrisc": {
+          "ageBand": "over-64",
+          "bmiBand": "over-30",
+          "waistBand": "high",
+          "dailyActivity30Min": "yes",
+          "dailyFruitVeg": "every-day",
+          "antihypertensiveMeds": "no",
+          "historyHighGlucose": "yes",
+          "familyHistoryDiabetes": "no"
+        },
+        "note": {
+          "clinicalNotes": "Routine prevention screen."
+        }
+      },
+      "expected": {
+        "score": 16,
+        "riskBand": "high-risk",
+        "recommendedAction": "High 10-year T2DM risk (~33%) — check HbA1c / fasting glucose and enrol in NHS Diabetes Prevention Programme (lifestyle + weight intervention).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIN-AGE",
+            "instrument": "findrisc",
+            "points": 4,
+            "band": "",
+            "category": "demographics",
+            "description": "Age > 64 years (+4)."
+          },
+          {
+            "id": "R-FIN-BMI",
+            "instrument": "findrisc",
+            "points": 3,
+            "band": "",
+            "category": "anthropometry",
+            "description": "BMI > 30 kg/m2 (+3)."
+          },
+          {
+            "id": "R-FIN-WAIST",
+            "instrument": "findrisc",
+            "points": 4,
+            "band": "",
+            "category": "anthropometry",
+            "description": "High waist circumference (M >102 cm / F >88 cm) (+4)."
+          },
+          {
+            "id": "R-FIN-GLU",
+            "instrument": "findrisc",
+            "points": 5,
+            "band": "",
+            "category": "history",
+            "description": "Prior hyperglycaemia / gestational diabetes (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FIN-HBA1C-001",
+            "category": "hba1c-testing-indicated",
+            "priority": "high",
+            "description": "FINDRISC >= 15 indicates high or very high 10-year risk of type 2 diabetes.",
+            "suggestedAction": "Order HbA1c (or fasting glucose) to exclude undiagnosed T2DM/NDH and offer referral to structured diabetes prevention."
+          },
+          {
+            "id": "F-FIN-PRIOR-GLU-001",
+            "category": "prior-hyperglycaemia",
+            "priority": "medium",
+            "description": "History of elevated blood glucose or gestational diabetes — annual HbA1c monitoring advised.",
+            "suggestedAction": "Ensure annual HbA1c recall per NICE PH38 / NG3."
+          }
+        ]
+      }
+    },
+    {
+      "name": "very-high-26",
+      "description": "All highest FINDRISC risk factors — FINDRISC 26.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse A. Brooks",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DM-3201"
+        },
+        "findrisc": {
+          "ageBand": "over-64",
+          "bmiBand": "over-30",
+          "waistBand": "high",
+          "dailyActivity30Min": "no",
+          "dailyFruitVeg": "not-every-day",
+          "antihypertensiveMeds": "yes",
+          "historyHighGlucose": "yes",
+          "familyHistoryDiabetes": "first-degree"
+        },
+        "note": {
+          "clinicalNotes": "Routine prevention screen."
+        }
+      },
+      "expected": {
+        "score": 26,
+        "riskBand": "very-high-risk",
+        "recommendedAction": "Very high 10-year T2DM risk (~50%) — order diagnostic HbA1c / fasting plasma glucose promptly and refer to intensive diabetes prevention programme.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIN-AGE",
+            "instrument": "findrisc",
+            "points": 4,
+            "band": "",
+            "category": "demographics",
+            "description": "Age > 64 years (+4)."
+          },
+          {
+            "id": "R-FIN-BMI",
+            "instrument": "findrisc",
+            "points": 3,
+            "band": "",
+            "category": "anthropometry",
+            "description": "BMI > 30 kg/m2 (+3)."
+          },
+          {
+            "id": "R-FIN-WAIST",
+            "instrument": "findrisc",
+            "points": 4,
+            "band": "",
+            "category": "anthropometry",
+            "description": "High waist circumference (M >102 cm / F >88 cm) (+4)."
+          },
+          {
+            "id": "R-FIN-ACT",
+            "instrument": "findrisc",
+            "points": 2,
+            "band": "",
+            "category": "lifestyle",
+            "description": "Less than 30 min daily physical activity (+2)."
+          },
+          {
+            "id": "R-FIN-DIET",
+            "instrument": "findrisc",
+            "points": 1,
+            "band": "",
+            "category": "lifestyle",
+            "description": "Does not eat vegetables/fruit daily (+1)."
+          },
+          {
+            "id": "R-FIN-BP",
+            "instrument": "findrisc",
+            "points": 2,
+            "band": "",
+            "category": "history",
+            "description": "Regular antihypertensive medication (+2)."
+          },
+          {
+            "id": "R-FIN-GLU",
+            "instrument": "findrisc",
+            "points": 5,
+            "band": "",
+            "category": "history",
+            "description": "Prior hyperglycaemia / gestational diabetes (+5)."
+          },
+          {
+            "id": "R-FIN-FHX",
+            "instrument": "findrisc",
+            "points": 5,
+            "band": "",
+            "category": "genetics",
+            "description": "Parent, sibling, or child with diabetes (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FIN-HBA1C-001",
+            "category": "hba1c-testing-indicated",
+            "priority": "high",
+            "description": "FINDRISC >= 15 indicates high or very high 10-year risk of type 2 diabetes.",
+            "suggestedAction": "Order HbA1c (or fasting glucose) to exclude undiagnosed T2DM/NDH and offer referral to structured diabetes prevention."
+          },
+          {
+            "id": "F-FIN-PRIOR-GLU-001",
+            "category": "prior-hyperglycaemia",
+            "priority": "medium",
+            "description": "History of elevated blood glucose or gestational diabetes — annual HbA1c monitoring advised.",
+            "suggestedAction": "Ensure annual HbA1c recall per NICE PH38 / NG3."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 8 FINDRISC items unanswered — withheld band.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse A. Brooks",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DM-3201"
+        },
+        "findrisc": {
+          "ageBand": "",
+          "bmiBand": "",
+          "waistBand": "",
+          "dailyActivity30Min": "",
+          "dailyFruitVeg": "",
+          "antihypertensiveMeds": "",
+          "historyHighGlucose": "",
+          "familyHistoryDiabetes": ""
+        },
+        "note": {
+          "clinicalNotes": "Routine prevention screen."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Age",
+          "Body Mass Index (BMI)",
+          "Waist circumference (sex-specific)",
+          "At least 30 minutes of daily physical activity",
+          "Daily vegetables, fruit, or berries",
+          "Ever taken blood pressure medication regularly",
+          "Ever found to have high blood glucose (check-up, illness, or pregnancy)",
+          "Family history of diabetes"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Age, Body Mass Index (BMI), Waist circumference (sex-specific), At least 30 minutes of daily physical activity, Daily vegetables, fruit, or berries, Ever taken blood pressure medication regularly, Ever found to have high blood glucose (check-up, illness, or pregnancy), Family history of diabetes.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "211ba85a-6ee2-52bf-8a22-9e0ba4eb1289",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/319f6ce3-1a02-5ec6-acda-a30bd7cb4a68"
+  },
+  "encounter": {
+    "reference": "Encounter/b56a5155-b3e7-5f67-86aa-2a1664567ac5"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "United States Fmla Medical Certification Wh 380 E grading result",
+  "summary": "Score: 5; Risk Band: certified-serious-condition; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

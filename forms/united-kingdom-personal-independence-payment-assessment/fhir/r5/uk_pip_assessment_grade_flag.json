@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "d88eef88-55d4-5215-aee6-68a0eca71a4e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:united-kingdom-personal-independence-payment-assessment",
+          "code": "grading-additional-flag",
+          "display": "enhanced-mobility-passport"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:united-kingdom-personal-independence-payment-assessment:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/bf0295dc-3eef-5f31-a42f-0308c4cedfb8"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}

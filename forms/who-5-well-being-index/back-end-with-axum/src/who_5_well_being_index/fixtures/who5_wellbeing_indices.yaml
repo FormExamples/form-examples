@@ -1,0 +1,16 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "1f702cbd-1da7-54ad-9eaa-5901b07c9e9c"
+  deletedAt: null
+  status: "draft"
+  patientIdentifier: "NHS-1001"
+  assessedAt: "2026-08-22T09:00:00Z"
+  careSetting: "primary-care"
+  cheerfulGoodSpirits: "4"
+  calmRelaxed: "4"
+  activeVigorous: "4"
+  wokeFreshRested: "4"
+  dailyLifeInteresting: "4"
+  clinicalNotes: "Good wellbeing."
+  patientId: "d1c7a4dc-0ca0-5071-81b4-376b3e377269"
+  clinicianId: null

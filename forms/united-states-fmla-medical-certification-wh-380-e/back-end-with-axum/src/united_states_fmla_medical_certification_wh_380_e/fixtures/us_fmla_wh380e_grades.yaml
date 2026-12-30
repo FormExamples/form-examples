@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c494a3f6-fafe-5fa6-9f4e-ad1eb0b4c5cd"
+  deletedAt: null
+  score: 2
+  riskBand: "certified-serious-condition"
+  recommendedAction: "Submit to HR."
+  gradedAt: "2026-01-01T00:00:00Z"
+  usFmlaWh380eId: "9bd4be2c-cf07-5c80-8a9f-80ecf342bf31"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "e4e63eeb-feac-51f4-8bd9-41e2f422a794"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "undue-hardship-review"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  usAdaAccommodationGradeId: "af716689-42be-57c4-ab9c-f32f1c559d90"

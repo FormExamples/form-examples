@@ -1,0 +1,40 @@
+export function detectFlaggedIssues(_data, ev, _riskBand) {
+  const flags = [];
+  if (ev.undueHardshipClaimed === 'yes') {
+    flags.push({
+      id: 'F-ADA-HARDSHIP-001',
+      category: 'undue-hardship-review',
+      priority: 'high',
+      description: 'Undue hardship asserted — high EEOC scrutiny applies; alternative effective accommodations must be explored.',
+      suggestedAction: 'Escalate to ADA Coordinator / Employment Counsel and propose effective alternative accommodations.'
+    });
+  }
+  if (ev.confidentialFileSeparated === 'no') {
+    flags.push({
+      id: 'F-ADA-CONFID-001',
+      category: 'medical-confidentiality-risk',
+      priority: 'high',
+      description: 'ADA 42 U.S.C. 12112(d)(3) requires medical documentation to be stored separately from general personnel files.',
+      suggestedAction: 'Move all medical records to a restricted-access confidential medical file immediately.'
+    });
+  }
+  if (ev.interactiveDialogueHeld === 'no') {
+    flags.push({
+      id: 'F-ADA-DIALOGUE-001',
+      category: 'interactive-process-required',
+      priority: 'medium',
+      description: 'Interactive dialogue with the employee has not yet occurred.',
+      suggestedAction: 'Schedule good-faith interactive meeting promptly to identify effective accommodations.'
+    });
+  }
+  if (ev.missingItems.length > 0) {
+    flags.push({
+      id: 'F-INCOMPLETE-001',
+      category: 'incomplete-assessment',
+      priority: 'low',
+      description: `Missing ADA accommodation field(s): ${ev.missingItems.join(', ')}.`,
+      suggestedAction: 'Complete functional limitation, requested accommodation, and interactive-process review fields.'
+    });
+  }
+  return flags;
+}

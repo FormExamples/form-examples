@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ee1c51a3-42f9-53f0-8358-81f179e8e69f"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "group2-standard-not-met"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  ukDvlaD4GradeId: "ea34c837-9d79-51c1-9b0d-dbb373a9c13c"

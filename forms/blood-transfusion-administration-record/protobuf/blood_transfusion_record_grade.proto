@@ -1,0 +1,28 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: blood_transfusion_record_grade
+
+syntax = "proto3";
+
+package form_examples.blood_transfusion_administration_record;
+
+enum BloodTransfusionRecordGradeRiskBandEnum {
+  RISKBAND_UNSPECIFIED = 0;
+  RISKBAND_SAFE_COMPLETED = 1;  // safe-completed
+  RISKBAND_PAUSE_CLINICAL_REVIEW = 2;  // pause-clinical-review
+  RISKBAND_DO_NOT_TRANSFUSE = 3;  // do-not-transfuse
+  RISKBAND_STOP_EMERGENCY_REACTION = 4;  // stop-emergency-reaction
+}
+
+message BloodTransfusionRecordGrade {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string blood_transfusion_record_id = 5;  // UUID — uuid
+  int32 score = 6;  // INTEGER
+  BloodTransfusionRecordGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
+  string recommended_action = 8;  // TEXT
+  string graded_at = 9;  // TIMESTAMPTZ — iso 8601
+  bool provisional = 10;  // BOOLEAN
+  string missing_items = 11;  // JSONB — json
+}

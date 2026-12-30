@@ -1,0 +1,66 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: us_ada_accommodation
+
+syntax = "proto3";
+
+package form_examples.united_states_ada_workplace_accommodation_request;
+
+enum UsAdaAccommodationStatusEnum {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_DRAFT = 1;  // draft
+  STATUS_SUBMITTED = 2;  // submitted
+  STATUS_AMENDED = 3;  // amended
+  STATUS_SIGNED = 4;  // signed
+}
+
+enum UsAdaAccommodationCareSettingEnum {
+  CARESETTING_UNSPECIFIED = 0;
+  CARESETTING_HUMAN_RESOURCES = 1;  // human-resources
+  CARESETTING_OCCUPATIONAL_HEALTH = 2;  // occupational-health
+  CARESETTING_LINE_MANAGEMENT = 3;  // line-management
+  CARESETTING_EMPLOYEE_PORTAL = 4;  // employee-portal
+}
+
+enum UsAdaAccommodationAffectsEssentialFunctionsEnum {
+  AFFECTSESSENTIALFUNCTIONS_UNSPECIFIED = 0;
+  AFFECTSESSENTIALFUNCTIONS_YES = 1;  // yes
+  AFFECTSESSENTIALFUNCTIONS_NO = 2;  // no
+}
+
+enum UsAdaAccommodationInteractiveDialogueHeldEnum {
+  INTERACTIVEDIALOGUEHELD_UNSPECIFIED = 0;
+  INTERACTIVEDIALOGUEHELD_YES = 1;  // yes
+  INTERACTIVEDIALOGUEHELD_NO = 2;  // no
+}
+
+enum UsAdaAccommodationUndueHardshipClaimedEnum {
+  UNDUEHARDSHIPCLAIMED_UNSPECIFIED = 0;
+  UNDUEHARDSHIPCLAIMED_YES = 1;  // yes
+  UNDUEHARDSHIPCLAIMED_NO = 2;  // no
+}
+
+enum UsAdaAccommodationConfidentialFileSeparatedEnum {
+  CONFIDENTIALFILESEPARATED_UNSPECIFIED = 0;
+  CONFIDENTIALFILESEPARATED_YES = 1;  // yes
+  CONFIDENTIALFILESEPARATED_NO = 2;  // no
+}
+
+message UsAdaAccommodation {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string patient_id = 5;  // UUID — uuid
+  string clinician_id = 6;  // UUID — uuid
+  UsAdaAccommodationStatusEnum status = 7;  // VARCHAR(20)
+  string patient_identifier = 8;  // VARCHAR(64) — max 64 chars
+  string assessed_at = 9;  // TIMESTAMPTZ — iso 8601
+  UsAdaAccommodationCareSettingEnum care_setting = 10;  // VARCHAR(30)
+  string functional_limitation = 11;  // TEXT
+  string requested_accommodation = 12;  // TEXT
+  UsAdaAccommodationAffectsEssentialFunctionsEnum affects_essential_functions = 13;  // VARCHAR(5)
+  UsAdaAccommodationInteractiveDialogueHeldEnum interactive_dialogue_held = 14;  // VARCHAR(5)
+  UsAdaAccommodationUndueHardshipClaimedEnum undue_hardship_claimed = 15;  // VARCHAR(5)
+  UsAdaAccommodationConfidentialFileSeparatedEnum confidential_file_separated = 16;  // VARCHAR(5)
+  string clinical_notes = 17;  // TEXT
+}

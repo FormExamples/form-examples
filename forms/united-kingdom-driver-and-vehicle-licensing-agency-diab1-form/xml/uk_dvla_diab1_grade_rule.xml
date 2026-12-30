@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE uk_dvla_diab1_grade_rule SYSTEM "uk_dvla_diab1_grade_rule.dtd">
+<uk_dvla_diab1_grade_rule xmlns="https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-diab1-form/xml">
+<id>a9d4ebcd-d57f-5e5e-bd51-e2b457080157</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<uk_dvla_diab1_grade_id>deebaa43-8002-55a1-9cc7-7a383372ed4b</uk_dvla_diab1_grade_id>
+<rule_id>bb55cddc-3414-59fb-80f4-f12ed9490769</rule_id>
+<instrument>dvla-diab1</instrument>
+<points>1</points>
+<band>meets-dvla-standards</band>
+<category>General</category>
+<description>Example text.</description>
+</uk_dvla_diab1_grade_rule>

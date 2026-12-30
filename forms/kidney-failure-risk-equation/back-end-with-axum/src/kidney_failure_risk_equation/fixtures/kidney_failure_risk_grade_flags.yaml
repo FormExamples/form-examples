@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a1b1642d-0bd9-52dd-8f00-8ded8cab69bf"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "nephrology-referral-indicated"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  kidneyFailureRiskGradeId: "080053c0-8579-5521-8abb-1b61787f3e65"

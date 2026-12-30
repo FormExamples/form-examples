@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "ca04df7d-6e2e-5215-8da8-f94d7ba8fcf1"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "expedited-regulatory-report"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  adverseDrugReactionGradeId: "71151dc5-88a6-554f-bd58-64349b7c9aa1"

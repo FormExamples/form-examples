@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "96cbc3aa-05e3-5638-bf93-70f90c6ab441"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "cpr-treatment-conflict"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  usPolstOrderGradeId: "c88c3194-2f7c-5332-a6df-3e62935e8b1e"

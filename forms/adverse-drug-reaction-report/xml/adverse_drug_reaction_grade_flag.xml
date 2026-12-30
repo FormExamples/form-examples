@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE adverse_drug_reaction_grade_flag SYSTEM "adverse_drug_reaction_grade_flag.dtd">
+<adverse_drug_reaction_grade_flag xmlns="https://formexamples.github.io/adverse-drug-reaction-report/xml">
+<id>9bb166a7-c640-5ff9-a9fc-0fb0db1e8907</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<adverse_drug_reaction_grade_id>8122fabb-8926-56bc-b104-d4c38925ad8e</adverse_drug_reaction_grade_id>
+<flag_id>676dbe4f-50ec-5c8f-ba76-1dbbe66b00d6</flag_id>
+<category>expedited-regulatory-report</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</adverse_drug_reaction_grade_flag>

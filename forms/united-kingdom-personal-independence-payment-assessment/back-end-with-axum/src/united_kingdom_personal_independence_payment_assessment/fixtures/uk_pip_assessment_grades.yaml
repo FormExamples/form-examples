@@ -1,0 +1,13 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "96106c43-0b7f-533f-999c-dabd8ecb35ae"
+  deletedAt: null
+  score: 0
+  dailyLivingPoints: 0
+  mobilityPoints: 0
+  riskBand: "below-award-threshold"
+  recommendedAction: "Below threshold."
+  gradedAt: "2026-01-01T00:00:00Z"
+  ukPipAssessmentId: "59dc4826-4ee9-5676-8b16-d98c5d63e8d1"
+  provisional: false
+  missingItems: []

@@ -1,0 +1,34 @@
+// Generated from sql/. Do not edit by hand.
+// SOURCE: findrisc_diabetes_risk_grade_rule
+
+syntax = "proto3";
+
+package form_examples.findrisc_type_2_diabetes_risk_score;
+
+enum FindriscDiabetesRiskGradeRuleInstrumentEnum {
+  INSTRUMENT_UNSPECIFIED = 0;
+  INSTRUMENT_FINDRISC = 1;  // findrisc
+}
+
+enum FindriscDiabetesRiskGradeRuleBandEnum {
+  BAND_UNSPECIFIED = 0;
+  BAND_LOW_RISK = 1;  // low-risk
+  BAND_SLIGHTLY_ELEVATED = 2;  // slightly-elevated
+  BAND_MODERATE_RISK = 3;  // moderate-risk
+  BAND_HIGH_RISK = 4;  // high-risk
+  BAND_VERY_HIGH_RISK = 5;  // very-high-risk
+}
+
+message FindriscDiabetesRiskGradeRule {
+  string id = 1;  // UUID — uuid
+  string created_at = 2;  // TIMESTAMPTZ — iso 8601
+  string updated_at = 3;  // TIMESTAMPTZ — iso 8601
+  string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
+  string findrisc_diabetes_risk_grade_id = 5;  // UUID — uuid
+  string rule_id = 6;  // VARCHAR(60) — max 60 chars
+  FindriscDiabetesRiskGradeRuleInstrumentEnum instrument = 7;  // VARCHAR(30)
+  int32 points = 8;  // INT
+  FindriscDiabetesRiskGradeRuleBandEnum band = 9;  // VARCHAR(30)
+  string category = 10;  // VARCHAR(60) — max 60 chars
+  string description = 11;  // VARCHAR(500) — max 500 chars
+}

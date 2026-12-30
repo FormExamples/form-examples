@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE who5_wellbeing_index_grade_flag SYSTEM "who5_wellbeing_index_grade_flag.dtd">
+<who5_wellbeing_index_grade_flag xmlns="https://formexamples.github.io/who-5-well-being-index/xml">
+<id>b1186dd6-e52a-57fa-9267-ef34eaf3a4f7</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<who5_wellbeing_index_grade_id>743d88c7-a1a3-5859-931e-4b6ded2ff94e</who5_wellbeing_index_grade_id>
+<flag_id>33da9c5d-edab-5a8c-86cd-f78c1a169a0a</flag_id>
+<category>depression-screening-positive</category>
+<priority>low</priority>
+<description>Example text.</description>
+<suggested_action></suggested_action>
+</who5_wellbeing_index_grade_flag>

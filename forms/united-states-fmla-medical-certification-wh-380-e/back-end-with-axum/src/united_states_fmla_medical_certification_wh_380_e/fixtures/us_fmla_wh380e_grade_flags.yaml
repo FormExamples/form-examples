@@ -1,0 +1,10 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "fcda80f4-5a5a-545d-8ddf-58aa00212bd2"
+  deletedAt: null
+  flagId: "F-SAMPLE-01"
+  category: "unsigned-certification"
+  priority: "low"
+  description: "Sample safety flag"
+  suggestedAction: "Review clinically"
+  usFmlaWh380eGradeId: "c494a3f6-fafe-5fa6-9f4e-ad1eb0b4c5cd"

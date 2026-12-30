@@ -1,0 +1,454 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for M-CHAT-R/F Toddler Autism Screening. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-0",
+      "description": "Typical developmental responses across all 20 items — M-CHAT-R 0.",
+      "state": {
+        "context": {
+          "clinicianName": "HV E. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "health-visiting"
+        },
+        "identification": {
+          "patientIdentifier": "PED-3301"
+        },
+        "partA": {
+          "q1FollowsPoint": "yes",
+          "q2SuspectedDeaf": "no",
+          "q3PretendPlay": "yes",
+          "q4ClimbsThings": "yes",
+          "q5UnusualFingerMovements": "no",
+          "q6PointsToAsk": "yes",
+          "q7PointsToShow": "yes",
+          "q8InterestInChildren": "yes",
+          "q9ShowsObjects": "yes",
+          "q10RespondsToName": "yes"
+        },
+        "partB": {
+          "q11SmilesBack": "yes",
+          "q12UpsetByNoise": "no",
+          "q13Walks": "yes",
+          "q14EyeContact": "yes",
+          "q15CopiesActions": "yes",
+          "q16LooksWhereYouLook": "yes",
+          "q17SeeksAttention": "yes",
+          "q18UnderstandsInstructions": "yes",
+          "q19ChecksFaceWhenNew": "yes",
+          "q20LikesMovement": "yes"
+        },
+        "note": {
+          "clinicalNotes": "18-month well-child developmental review."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk",
+        "recommendedAction": "Low risk (0–2) — no immediate action unless developmental surveillance raises concern; rescreen at 24 months if child is <24 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "medium-risk-4",
+      "description": "4 at-risk items (including reverse-scored item 2) — M-CHAT-R 4, Follow-Up interview required.",
+      "state": {
+        "context": {
+          "clinicianName": "HV E. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "health-visiting"
+        },
+        "identification": {
+          "patientIdentifier": "PED-3301"
+        },
+        "partA": {
+          "q1FollowsPoint": "no",
+          "q2SuspectedDeaf": "yes",
+          "q3PretendPlay": "no",
+          "q4ClimbsThings": "no",
+          "q5UnusualFingerMovements": "no",
+          "q6PointsToAsk": "yes",
+          "q7PointsToShow": "yes",
+          "q8InterestInChildren": "yes",
+          "q9ShowsObjects": "yes",
+          "q10RespondsToName": "yes"
+        },
+        "partB": {
+          "q11SmilesBack": "yes",
+          "q12UpsetByNoise": "no",
+          "q13Walks": "yes",
+          "q14EyeContact": "yes",
+          "q15CopiesActions": "yes",
+          "q16LooksWhereYouLook": "yes",
+          "q17SeeksAttention": "yes",
+          "q18UnderstandsInstructions": "yes",
+          "q19ChecksFaceWhenNew": "yes",
+          "q20LikesMovement": "yes"
+        },
+        "note": {
+          "clinicalNotes": "18-month well-child developmental review."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "medium-risk",
+        "recommendedAction": "Medium risk (3–7) — administer the structured M-CHAT-R/F Follow-Up interview for failed items; if follow-up score >=2, refer for diagnostic evaluation and early intervention.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MCHAT-Q01",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 1. Follows when you point at something across the room (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q02",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 2. Ever wondered if child might be deaf (reverse-scored) (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q03",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 3. Plays pretend or make-believe (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q04",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 4. Likes climbing on things (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MCHAT-MED-001",
+            "category": "follow-up-interview-needed",
+            "priority": "medium",
+            "description": "M-CHAT-R score 3–7 — structured M-CHAT-R/F Follow-Up interview is required.",
+            "suggestedAction": "Complete the M-CHAT-R/F Follow-Up probes for each failed item to confirm referral threshold (>=2)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-risk-20",
+      "description": "All 20 items at-risk (including reverse-scored 2, 5, 12) — M-CHAT-R 20, immediate referral.",
+      "state": {
+        "context": {
+          "clinicianName": "HV E. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "health-visiting"
+        },
+        "identification": {
+          "patientIdentifier": "PED-3301"
+        },
+        "partA": {
+          "q1FollowsPoint": "no",
+          "q2SuspectedDeaf": "yes",
+          "q3PretendPlay": "no",
+          "q4ClimbsThings": "no",
+          "q5UnusualFingerMovements": "yes",
+          "q6PointsToAsk": "no",
+          "q7PointsToShow": "no",
+          "q8InterestInChildren": "no",
+          "q9ShowsObjects": "no",
+          "q10RespondsToName": "no"
+        },
+        "partB": {
+          "q11SmilesBack": "no",
+          "q12UpsetByNoise": "yes",
+          "q13Walks": "no",
+          "q14EyeContact": "no",
+          "q15CopiesActions": "no",
+          "q16LooksWhereYouLook": "no",
+          "q17SeeksAttention": "no",
+          "q18UnderstandsInstructions": "no",
+          "q19ChecksFaceWhenNew": "no",
+          "q20LikesMovement": "no"
+        },
+        "note": {
+          "clinicalNotes": "18-month well-child developmental review."
+        }
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "high-risk",
+        "recommendedAction": "High risk (8–20) — bypass Follow-Up interview and refer immediately for diagnostic autism evaluation and early intervention services.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MCHAT-Q01",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 1. Follows when you point at something across the room (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q02",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 2. Ever wondered if child might be deaf (reverse-scored) (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q03",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 3. Plays pretend or make-believe (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q04",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 4. Likes climbing on things (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q05",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 5. Makes unusual finger movements near eyes (reverse-scored) (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q06",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 6. Points with one finger to ask for something (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q07",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 7. Points with one finger to show something interesting (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q08",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 8. Interested in other children (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q09",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 9. Shows you things by bringing or holding them up to share (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q10",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 10. Responds when you call their name (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q11",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 11. Smiles back when you smile at them (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q12",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 12. Gets upset by everyday noises (reverse-scored) (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q13",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 13. Walks independently (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q14",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 14. Looks you in the eye when talking/playing/dressing (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q15",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 15. Tries to copy what you do (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q16",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 16. Turns head to look at what you are looking at (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q17",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 17. Tries to get you to watch them (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q18",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 18. Understands when you tell them to do something (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q19",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 19. Looks at your face to check your reaction when something new happens (+1)."
+          },
+          {
+            "id": "R-MCHAT-Q20",
+            "instrument": "m-chat-rf",
+            "points": 1,
+            "band": "",
+            "category": "developmental-screen",
+            "description": "At-risk response on 20. Likes movement activities (bouncing, swinging) (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MCHAT-HIGH-001",
+            "category": "immediate-diagnostic-referral",
+            "priority": "high",
+            "description": "M-CHAT-R score >= 8 indicates high risk of autism spectrum disorder or developmental delay.",
+            "suggestedAction": "Refer directly for specialist multidisciplinary autism assessment and early intervention without waiting for Follow-Up."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All 20 items unanswered — withheld low-risk classification.",
+      "state": {
+        "context": {
+          "clinicianName": "HV E. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "health-visiting"
+        },
+        "identification": {
+          "patientIdentifier": "PED-3301"
+        },
+        "partA": {
+          "q1FollowsPoint": "",
+          "q2SuspectedDeaf": "",
+          "q3PretendPlay": "",
+          "q4ClimbsThings": "",
+          "q5UnusualFingerMovements": "",
+          "q6PointsToAsk": "",
+          "q7PointsToShow": "",
+          "q8InterestInChildren": "",
+          "q9ShowsObjects": "",
+          "q10RespondsToName": ""
+        },
+        "partB": {
+          "q11SmilesBack": "",
+          "q12UpsetByNoise": "",
+          "q13Walks": "",
+          "q14EyeContact": "",
+          "q15CopiesActions": "",
+          "q16LooksWhereYouLook": "",
+          "q17SeeksAttention": "",
+          "q18UnderstandsInstructions": "",
+          "q19ChecksFaceWhenNew": "",
+          "q20LikesMovement": ""
+        },
+        "note": {
+          "clinicalNotes": "18-month well-child developmental review."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Follows when you point at something across the room",
+          "2. Ever wondered if child might be deaf (reverse-scored)",
+          "3. Plays pretend or make-believe",
+          "4. Likes climbing on things",
+          "5. Makes unusual finger movements near eyes (reverse-scored)",
+          "6. Points with one finger to ask for something",
+          "7. Points with one finger to show something interesting",
+          "8. Interested in other children",
+          "9. Shows you things by bringing or holding them up to share",
+          "10. Responds when you call their name",
+          "11. Smiles back when you smile at them",
+          "12. Gets upset by everyday noises (reverse-scored)",
+          "13. Walks independently",
+          "14. Looks you in the eye when talking/playing/dressing",
+          "15. Tries to copy what you do",
+          "16. Turns head to look at what you are looking at",
+          "17. Tries to get you to watch them",
+          "18. Understands when you tell them to do something",
+          "19. Looks at your face to check your reaction when something new happens",
+          "20. Likes movement activities (bouncing, swinging)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (20): 1. Follows when you point at something across the room, 2. Ever wondered if child might be deaf (reverse-scored), 3. Plays pretend or make-believe, 4. Likes climbing on things, 5. Makes unusual finger movements near eyes (reverse-scored), 6. Points with one finger to ask for something, 7. Points with one finger to show something interesting, 8. Interested in other children, 9. Shows you things by bringing or holding .",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

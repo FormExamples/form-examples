@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "2cc55238-a5e7-5ab6-8e12-164348fdc639"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "sbar-completeness"
+  points: 1
+  band: "routine-complete"
+  category: "criterion"
+  description: "Sample grading rule"
+  sbarClinicalHandoverGradeId: "18734482-954f-54a3-b6e0-1e0bb5292c3f"

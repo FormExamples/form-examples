@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE adverse_drug_reaction_grade SYSTEM "adverse_drug_reaction_grade.dtd">
+<adverse_drug_reaction_grade xmlns="https://formexamples.github.io/adverse-drug-reaction-report/xml">
+<id>8122fabb-8926-56bc-b104-d4c38925ad8e</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<adverse_drug_reaction_id>c8c10b21-f225-5a99-b86d-27265b5cc65c</adverse_drug_reaction_id>
+<score>5</score>
+<risk_band>doubtful-adr</risk_band>
+<recommended_action></recommended_action>
+<graded_at>2026-04-09T10:00:00Z</graded_at>
+<provisional>true</provisional>
+<missing_items></missing_items>
+</adverse_drug_reaction_grade>

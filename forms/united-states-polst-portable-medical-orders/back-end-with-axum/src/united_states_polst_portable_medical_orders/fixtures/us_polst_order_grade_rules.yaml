@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "8d7bdc4b-6e34-518f-af65-d060a8133968"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "polst-validation"
+  points: 1
+  band: "valid-full-code"
+  category: "criterion"
+  description: "Sample grading rule"
+  usPolstOrderGradeId: "c88c3194-2f7c-5332-a6df-3e62935e8b1e"

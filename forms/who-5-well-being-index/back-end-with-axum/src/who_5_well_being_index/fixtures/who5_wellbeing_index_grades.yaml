@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "f8859fdf-43ef-54d3-8b61-80b98da35b5e"
+  deletedAt: null
+  score: 80
+  riskBand: "good-wellbeing"
+  recommendedAction: "Good wellbeing."
+  gradedAt: "2026-01-01T00:00:00Z"
+  who5WellbeingIndexId: "1f702cbd-1da7-54ad-9eaa-5901b07c9e9c"
+  provisional: false
+  missingItems: []

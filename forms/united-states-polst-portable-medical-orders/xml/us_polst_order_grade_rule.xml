@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE us_polst_order_grade_rule SYSTEM "us_polst_order_grade_rule.dtd">
+<us_polst_order_grade_rule xmlns="https://formexamples.github.io/united-states-polst-portable-medical-orders/xml">
+<id>cd317656-8ddb-592e-9e19-94363ad553c2</id>
+<created_at>2026-04-09T10:00:00Z</created_at>
+<updated_at>2026-04-09T10:00:00Z</updated_at>
+<us_polst_order_grade_id>b8bcf680-a606-5055-ae6c-614c7f5b4fb1</us_polst_order_grade_id>
+<rule_id>67b42930-5f3a-57e8-a151-5031cf717c57</rule_id>
+<instrument>polst-validation</instrument>
+<points>1</points>
+<band>valid-full-code</band>
+<category>General</category>
+<description>Example text.</description>
+</us_polst_order_grade_rule>

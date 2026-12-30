@@ -1,0 +1,262 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for Kidney Failure Risk Equation (KFRE 4-Variable). `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "low-risk-ckd3a",
+      "description": "72F, eGFR 52, uACR 2.0 — low 5-year risk (<1%).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": 72,
+          "sex": "female",
+          "egfrMlMin": 52,
+          "uacrMgMmol": 2
+        },
+        "note": {
+          "clinicalNotes": "Stable CKD G3aA1."
+        }
+      },
+      "expected": {
+        "score": 0.3,
+        "twoYearRiskPct": 0.1,
+        "riskBand": "low-risk",
+        "recommendedAction": "5-year kidney failure risk 0.3% (2-year 0.1%) — manage in primary care with annual eGFR/uACR and BP/lipid control.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KFRE-LOW-01",
+            "instrument": "kfre-4var",
+            "points": 0,
+            "band": "low-risk",
+            "category": "ckd-monitoring",
+            "description": "5-year KFRE risk 0.3% (<3.0%) — low near-term progression risk."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "low-risk-egfr-over-60-caveat",
+      "description": "55M, eGFR 68, uACR 5.0 — outside validated eGFR <60 caveat flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": 55,
+          "sex": "male",
+          "egfrMlMin": 68,
+          "uacrMgMmol": 5
+        },
+        "note": {
+          "clinicalNotes": "Stable CKD G3aA1."
+        }
+      },
+      "expected": {
+        "score": 0.2,
+        "twoYearRiskPct": 0,
+        "riskBand": "low-risk",
+        "recommendedAction": "5-year kidney failure risk 0.2% (2-year 0%) — manage in primary care with annual eGFR/uACR and BP/lipid control.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KFRE-LOW-01",
+            "instrument": "kfre-4var",
+            "points": 0,
+            "band": "low-risk",
+            "category": "ckd-monitoring",
+            "description": "5-year KFRE risk 0.2% (<3.0%) — low near-term progression risk."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KFRE-EGFR60-001",
+            "category": "outside-validated-range",
+            "priority": "medium",
+            "description": "eGFR >= 60 mL/min/1.73m2 — KFRE is validated primarily for CKD stages 3–5 (eGFR < 60).",
+            "suggestedAction": "Interpret KFRE cautiously when eGFR >= 60 and base management on uACR, haematuria, and KDIGO staging."
+          }
+        ]
+      }
+    },
+    {
+      "name": "moderate-risk-ckd3b",
+      "description": "65M, eGFR 40, uACR 12.0 — moderate 5-year risk (3–4.9%).",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": 65,
+          "sex": "male",
+          "egfrMlMin": 40,
+          "uacrMgMmol": 12
+        },
+        "note": {
+          "clinicalNotes": "Stable CKD G3aA1."
+        }
+      },
+      "expected": {
+        "score": 4.2,
+        "twoYearRiskPct": 1.1,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "5-year kidney failure risk 4.2% (2-year 1.1%) — optimize cardiorenal therapy (ACEi/ARB, SGLT2i) and monitor eGFR/uACR every 3–6 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KFRE-MOD-3PCT",
+            "instrument": "kfre-4var",
+            "points": 1,
+            "band": "moderate-risk",
+            "category": "ckd-monitoring",
+            "description": "5-year KFRE risk 4.2% (3.0–4.9%) — intensified CKD optimization and monitoring."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "high-risk-krt-planning",
+      "description": "58M, eGFR 18, uACR 120.0 — high 5-year and >=20% 2-year risk triggering nephrology and KRT planning.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": 58,
+          "sex": "male",
+          "egfrMlMin": 18,
+          "uacrMgMmol": 120
+        },
+        "note": {
+          "clinicalNotes": "Stable CKD G3aA1."
+        }
+      },
+      "expected": {
+        "score": 80.7,
+        "twoYearRiskPct": 34.6,
+        "riskBand": "high-risk",
+        "recommendedAction": "5-year kidney failure risk 80.7% (2-year 34.6%) — refer to nephrology per NICE NG203 (>=5% 5-year risk).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KFRE-NICE-5PCT",
+            "instrument": "kfre-4var",
+            "points": 3,
+            "band": "high-risk",
+            "category": "nephrology-referral",
+            "description": "5-year KFRE risk 80.7% (>=5%) meets NICE NG203 nephrology referral threshold."
+          },
+          {
+            "id": "R-KFRE-KRT-20PCT",
+            "instrument": "kfre-4var",
+            "points": 2,
+            "band": "high-risk",
+            "category": "krt-planning",
+            "description": "2-year KFRE risk 34.6% (>=20%) — initiate kidney replacement therapy / vascular access education."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KFRE-NEPH-001",
+            "category": "nephrology-referral-indicated",
+            "priority": "high",
+            "description": "5-year KFRE risk 80.7% (>=5%) meets NICE NG203 threshold for nephrology referral.",
+            "suggestedAction": "Refer to nephrology, optimize RAAS blockade and SGLT2 inhibitor, and manage BP/cardiovascular risk."
+          },
+          {
+            "id": "F-KFRE-KRT-001",
+            "category": "krt-planning-indicated",
+            "priority": "high",
+            "description": "2-year kidney failure risk 34.6% (>=20%) — high likelihood of needing KRT within 2 years.",
+            "suggestedAction": "Arrange multidisciplinary low-clearance clinic referral for transplant evaluation, dialysis modality education, and access planning."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "Unanswered KFRE inputs — withheld calculation and band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": null,
+          "sex": "",
+          "egfrMlMin": null,
+          "uacrMgMmol": null
+        },
+        "note": {
+          "clinicalNotes": "Stable CKD G3aA1."
+        }
+      },
+      "expected": {
+        "score": null,
+        "twoYearRiskPct": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "age (years)",
+          "sex (male/female)",
+          "eGFR (mL/min/1.73m2)",
+          "urine ACR (mg/mmol)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing KFRE input(s): age (years), sex (male/female), eGFR (mL/min/1.73m2), urine ACR (mg/mmol).",
+            "suggestedAction": "Provide age, sex, eGFR, and urine ACR to calculate 2-year and 5-year KFRE risk."
+          }
+        ]
+      }
+    }
+  ]
+}

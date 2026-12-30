@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "dfae1403-2a45-5822-81bb-863dcdf99cdb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/2994545e-945b-5e87-808a-57ce71384f42"
+  },
+  "encounter": {
+    "reference": "Encounter/7722c874-3e70-5382-866e-91c3e8429e41"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Kidney Failure Risk Equation grading result",
+  "summary": "Score: 5.0; Two Year Risk Pct: 0.0; Risk Band: low-risk; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

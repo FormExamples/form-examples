@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "a5d50ee8-b490-5368-95cb-26d6f811832d"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "kfre-4var"
+  points: 1
+  band: "low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  kidneyFailureRiskGradeId: "080053c0-8579-5521-8abb-1b61787f3e65"

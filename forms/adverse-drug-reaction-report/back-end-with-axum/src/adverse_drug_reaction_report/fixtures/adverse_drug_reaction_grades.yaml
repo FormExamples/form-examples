@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "71151dc5-88a6-554f-bd58-64349b7c9aa1"
+  deletedAt: null
+  score: 0
+  riskBand: "doubtful-adr"
+  recommendedAction: "Review differential causes."
+  gradedAt: "2026-01-01T00:00:00Z"
+  adverseDrugReactionId: "15b0fd83-6d86-5088-8710-535228262b2a"
+  provisional: false
+  missingItems: []

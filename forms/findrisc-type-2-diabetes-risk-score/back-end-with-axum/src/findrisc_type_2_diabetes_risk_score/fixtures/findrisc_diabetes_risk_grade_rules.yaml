@@ -1,0 +1,11 @@
+- createdAt: "2026-01-01T00:00:00Z"
+  updatedAt: "2026-01-01T00:00:00Z"
+  id: "c1593bdc-4925-5bc7-81e9-7db908c80a1c"
+  deletedAt: null
+  ruleId: "R-SAMPLE-01"
+  instrument: "findrisc"
+  points: 1
+  band: "low-risk"
+  category: "criterion"
+  description: "Sample grading rule"
+  findriscDiabetesRiskGradeId: "1ad11e2f-d047-5bfc-bebf-6613cc3bf95e"

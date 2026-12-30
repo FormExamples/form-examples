@@ -1,0 +1,21 @@
+{
+  "resourceType": "ClinicalImpression",
+  "id": "e63167de-f84f-5e5f-8cea-a085c824b096",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/ClinicalImpression"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/16df7586-4aba-5bd4-b5f4-7ac31bd6eebb"
+  },
+  "encounter": {
+    "reference": "Encounter/6273b6ef-1281-5d19-803a-79c45de1063b"
+  },
+  "effectiveDateTime": "2026-04-09T10:00:00+00:00",
+  "date": "2026-04-09T10:00:00+00:00",
+  "description": "Sbar Clinical Handover grading result",
+  "summary": "Score: 5; Risk Band: routine-complete; Recommended Action: Example Recommended Action; Provisional: True; Missing Items: Example Missing Items"
+}

@@ -1,0 +1,12 @@
+<!ELEMENT us_polst_order_grade_flag (id,created_at,updated_at,deleted_at?,us_polst_order_grade_id,flag_id,category,priority,description,suggested_action)>
+<!ATTLIST us_polst_order_grade_flag xmlns CDATA #FIXED "https://formexamples.github.io/united-states-polst-portable-medical-orders/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT us_polst_order_grade_id (#PCDATA)>
+<!ELEMENT flag_id (#PCDATA)>
+<!ELEMENT category (#PCDATA)>
+<!ELEMENT priority (#PCDATA)>
+<!ELEMENT description (#PCDATA)>
+<!ELEMENT suggested_action (#PCDATA)>

@@ -1,0 +1,231 @@
+{
+  "engine": "front-end-with-html",
+  "graderHint": "calculateGrade",
+  "note": "Hand-authored personas for UK DVLA D4 Form — Group 2 (Lorry/Bus) Medical Examination. `expected` is computed by `bin/test-personas --update` and verified by `bin/test-personas`.",
+  "personas": [
+    {
+      "name": "meets-group2",
+      "description": "All six D4 sections clear — meets Group 2 vocational driving standards.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "occupational-health"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6301"
+        },
+        "d4": {
+          "visionStandardMet": "yes",
+          "neurologicalClear": "yes",
+          "cardiacBpClear": "yes",
+          "sleepApnoeaControlled": "yes",
+          "psychiatricSubstanceClear": "yes",
+          "musculoskeletalClear": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "meets-group2-d4-standards",
+        "recommendedAction": "Meets UK DVLA Group 2 (HGV/PCV) D4 medical examination standards; sign and date D4 report (valid 4 months for submission).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "msk-assessment-needed",
+      "description": "All major medical sections clear, minor MSK limitation requiring DVLA assessment.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "occupational-health"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6301"
+        },
+        "d4": {
+          "visionStandardMet": "yes",
+          "neurologicalClear": "yes",
+          "cardiacBpClear": "yes",
+          "sleepApnoeaControlled": "yes",
+          "psychiatricSubstanceClear": "yes",
+          "musculoskeletalClear": "no"
+        },
+        "note": {
+          "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "dvla-assessment-required",
+        "recommendedAction": "Minor/functional finding requires DVLA review or vehicle-adaptation assessment before Group 2 licensing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-D4-MSK",
+            "instrument": "dvla-d4",
+            "points": 1,
+            "band": "",
+            "category": "musculoskeletal",
+            "description": "Musculoskeletal limitation requiring DVLA/mobility assessment (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "unfit-multiple-flags",
+      "description": "Fails vision, neurology, cardiac, untreated OSA, and psychiatric checks — refer to DVLA / must not drive.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "occupational-health"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6301"
+        },
+        "d4": {
+          "visionStandardMet": "no",
+          "neurologicalClear": "no",
+          "cardiacBpClear": "no",
+          "sleepApnoeaControlled": "no",
+          "psychiatricSubstanceClear": "no",
+          "musculoskeletalClear": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
+        }
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "refer-dvla-do-not-drive-group2",
+        "recommendedAction": "Does NOT meet Group 2 medical standard — advise driver not to drive Group 2 vehicles and submit completed D4 medical report to DVLA for specialist medical determination.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-D4-VIS",
+            "instrument": "dvla-d4",
+            "points": 3,
+            "band": "",
+            "category": "vision",
+            "description": "Does not meet Group 2 visual acuity/field standard — refer/unfit."
+          },
+          {
+            "id": "R-D4-NEURO",
+            "instrument": "dvla-d4",
+            "points": 3,
+            "band": "",
+            "category": "neurology",
+            "description": "Disqualifying or reportable neurological history present."
+          },
+          {
+            "id": "R-D4-CARD",
+            "instrument": "dvla-d4",
+            "points": 3,
+            "band": "",
+            "category": "cardiovascular",
+            "description": "BP >=180/100 mmHg or disqualifying Group 2 cardiac condition."
+          },
+          {
+            "id": "R-D4-SLEEP",
+            "instrument": "dvla-d4",
+            "points": 3,
+            "band": "",
+            "category": "respiratory-sleep",
+            "description": "Untreated OSA or excessive daytime sleepiness — must not drive until controlled."
+          },
+          {
+            "id": "R-D4-PSYCH",
+            "instrument": "dvla-d4",
+            "points": 3,
+            "band": "",
+            "category": "psychiatric-substance",
+            "description": "Reportable psychiatric or substance-misuse concern present."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-D4-UNFIT-001",
+            "category": "group2-standard-not-met",
+            "priority": "high",
+            "description": "One or more mandatory Group 2 (lorry/bus) medical standards not met.",
+            "suggestedAction": "Inform applicant, document medical advice regarding Group 2 driving, and submit full clinical details on D4 to DVLA."
+          },
+          {
+            "id": "F-D4-SLEEP-001",
+            "category": "excessive-sleepiness-bar",
+            "priority": "high",
+            "description": "Suspected or untreated OSA / excessive daytime sleepiness — immediate cessation of driving required until controlled.",
+            "suggestedAction": "Refer urgently to sleep clinic and advise driver not to drive until specialist confirms symptom control and CPAP compliance."
+          }
+        ]
+      }
+    },
+    {
+      "name": "incomplete-blank",
+      "description": "All six D4 sections blank — withheld Group 2 fitness clearance.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "occupational-health"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6301"
+        },
+        "d4": {
+          "visionStandardMet": "",
+          "neurologicalClear": "",
+          "cardiacBpClear": "",
+          "sleepApnoeaControlled": "",
+          "psychiatricSubstanceClear": "",
+          "musculoskeletalClear": ""
+        },
+        "note": {
+          "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Group 2 visual acuity (>=6/7.5 better eye, >=6/60 worse eye) & visual field",
+          "No disqualifying neurological condition (seizure, TIA/stroke, blackouts, dementia)",
+          "BP persistently <180/100 mmHg & no disqualifying cardiac arrhythmia/ACS/ICD",
+          "No untreated obstructive sleep apnoea / excessive daytime sleepiness",
+          "No disqualifying psychiatric disorder or alcohol/drug misuse/dependence",
+          "Adequate limb function/mobility for safe HGV/PCV control"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Group 2 visual acuity (>=6/7.5 better eye, >=6/60 worse eye) & visual field, No disqualifying neurological condition (seizure, TIA/stroke, blackouts, dementia), BP persistently <180/100 mmHg & no disqualifying cardiac arrhythmia/ACS/ICD, No untreated obstructive sleep apnoea / excessive daytime sleepiness, No disqualifying psychiatric disorder or alcohol/drug misuse/dependence, Adequate limb function/mobility for safe HGV/PCV control.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    }
+  ]
+}

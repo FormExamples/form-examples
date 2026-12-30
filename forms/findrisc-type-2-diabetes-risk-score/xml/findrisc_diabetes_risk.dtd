@@ -1,0 +1,21 @@
+<!ELEMENT findrisc_diabetes_risk (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,age_band,bmi_band,waist_band,daily_activity_30_min,daily_fruit_veg,antihypertensive_meds,history_high_glucose,family_history_diabetes,clinical_notes)>
+<!ATTLIST findrisc_diabetes_risk xmlns CDATA #FIXED "https://formexamples.github.io/findrisc-type-2-diabetes-risk-score/xml">
+<!ELEMENT id (#PCDATA)>
+<!ELEMENT created_at (#PCDATA)>
+<!ELEMENT updated_at (#PCDATA)>
+<!ELEMENT deleted_at (#PCDATA)>
+<!ELEMENT patient_id (#PCDATA)>
+<!ELEMENT clinician_id (#PCDATA)>
+<!ELEMENT status (#PCDATA)>
+<!ELEMENT patient_identifier (#PCDATA)>
+<!ELEMENT assessed_at (#PCDATA)>
+<!ELEMENT care_setting (#PCDATA)>
+<!ELEMENT age_band (#PCDATA)>
+<!ELEMENT bmi_band (#PCDATA)>
+<!ELEMENT waist_band (#PCDATA)>
+<!ELEMENT daily_activity_30_min (#PCDATA)>
+<!ELEMENT daily_fruit_veg (#PCDATA)>
+<!ELEMENT antihypertensive_meds (#PCDATA)>
+<!ELEMENT history_high_glucose (#PCDATA)>
+<!ELEMENT family_history_diabetes (#PCDATA)>
+<!ELEMENT clinical_notes (#PCDATA)>

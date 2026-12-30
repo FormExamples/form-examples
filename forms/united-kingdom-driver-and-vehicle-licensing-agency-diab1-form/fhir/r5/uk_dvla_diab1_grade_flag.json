@@ -1,0 +1,37 @@
+{
+  "resourceType": "DetectedIssue",
+  "id": "25cda789-21f7-5821-95de-aa3e08fe6fba",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+    ],
+    "lastUpdated": "2026-04-09T10:00:00+00:00"
+  },
+  "status": "final",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "urn:form-examples:united-kingdom-driver-and-vehicle-licensing-agency-diab1-form",
+          "code": "grading-additional-flag",
+          "display": "statutory-driving-bar"
+        }
+      ]
+    }
+  ],
+  "code": {
+    "coding": [
+      {
+        "system": "urn:form-examples:united-kingdom-driver-and-vehicle-licensing-agency-diab1-form:flags",
+        "code": "FLAG-001",
+        "display": "Safety flag"
+      }
+    ]
+  },
+  "severity": "low",
+  "subject": {
+    "reference": "Patient/e9ea71f4-6740-5e6d-9010-0bc8f47e2c6c"
+  },
+  "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+  "detail": "Clinical flag detected."
+}
