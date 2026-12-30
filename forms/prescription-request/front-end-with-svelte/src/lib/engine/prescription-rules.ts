@@ -69,6 +69,34 @@ export const prescriptionRules: PrescriptionRule[] = [
     priorityLevel: 'urgent',
     evaluate: (d) => d.prescriptionDetails.dosage.trim() === ''
   },
+  {
+    id: 'RX-CMP-005',
+    category: 'Completeness',
+    description: 'Emergency status not specified',
+    priorityLevel: 'urgent',
+    evaluate: (d) => d.requestType.isEmergency === ''
+  },
+  {
+    id: 'RX-CMP-006',
+    category: 'Completeness',
+    description: 'Brand substitution preference not specified',
+    priorityLevel: 'urgent',
+    evaluate: (d) => d.substitutionOptions.allowBrandSubstitution === ''
+  },
+  {
+    id: 'RX-CMP-007',
+    category: 'Completeness',
+    description: 'Generic substitution preference not specified',
+    priorityLevel: 'urgent',
+    evaluate: (d) => d.substitutionOptions.allowGenericSubstitution === ''
+  },
+  {
+    id: 'RX-CMP-008',
+    category: 'Completeness',
+    description: 'Dosage adjustment preference not specified',
+    priorityLevel: 'urgent',
+    evaluate: (d) => d.substitutionOptions.allowDosageAdjustment === ''
+  },
 
   // ─── REQUEST TYPE ─────────────────────────────────────
   {

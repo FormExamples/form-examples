@@ -13,17 +13,13 @@ export function calculatePriorityLevel(data: AssessmentData): {
   const firedRules: FiredRule[] = [];
 
   for (const rule of prescriptionRules) {
-    try {
-      if (rule.evaluate(data)) {
-        firedRules.push({
-          id: rule.id,
-          category: rule.category,
-          description: rule.description,
-          priorityLevel: rule.priorityLevel
-        });
-      }
-    } catch (e) {
-      console.warn(`Prescription rule ${rule.id} evaluation failed:`, e);
+    if (rule.evaluate(data)) {
+      firedRules.push({
+        id: rule.id,
+        category: rule.category,
+        description: rule.description,
+        priorityLevel: rule.priorityLevel
+      });
     }
   }
 

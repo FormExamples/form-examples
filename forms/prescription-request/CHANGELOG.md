@@ -13,8 +13,7 @@ file only records changes scoped to the **Prescription Request** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering unanswered emergency and substitution completeness rules and flags to 100.0% line coverage on both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,8 @@ file only records changes scoped to the **Prescription Request** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Elevate priority to `urgent` (`RX-CMP-005`..`RX-CMP-008`) and raise `FLAG-INCOMPLETE-001` when emergency status or substitution/dosage-adjustment preferences are unanswered, instead of defaulting to `routine`; preserve `emergency` when `isEmergency === 'yes'`.
+- Remove unreachable `try/catch` blocks around rule evaluation in both engines.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

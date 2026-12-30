@@ -20,6 +20,14 @@ In scope: the schema, scoring engine, four front-ends (form + dashboard, each in
 - **Range**: Routine / Urgent / Emergency
 - **Categories**: Routine = standard processing, Urgent = requires prompt attention, Emergency = immediate action required
 
+### Incomplete requests
+
+Per [`/spec/incomplete-assessment/`](../../../spec/incomplete-assessment/index.md), an unanswered priority-affecting question must not default to `routine`:
+
+- Leaving `requestType.isEmergency` or any of the three substitution/dosage-adjustment permissions (`allowBrandSubstitution`, `allowGenericSubstitution`, `allowDosageAdjustment`) unanswered fires completeness rules (`RX-CMP-005` through `RX-CMP-008`, priority `urgent`) and raises `FLAG-INCOMPLETE-001` (medium) naming the unanswered items.
+- Existing completeness rules (`RX-CMP-001` through `RX-CMP-004`, priority `urgent`) continue to guard missing clinician contact details, patient contact details, medication name, and dosage.
+- Raised findings are preserved: an emergency request (`isEmergency === 'yes'`) remains `emergency` even when substitution options or other details are unanswered.
+
 ## 4. Inputs and outputs
 
 **Inputs.** A typed assessment object whose shape mirrors the SQL schema in `sql/` (17 migration files). Unanswered text and enum fields default to `''`; unanswered numeric, date, and time fields default to `null`.
@@ -37,8 +45,8 @@ Required artefacts and their current status:
 | `fhir` | generated |
 | `protobuf` | generated |
 | `openapi` | generated |
-| `front-end-with-html` | HTML + Lily (wizard + dashboard) — not implemented |
-| `front-end-with-svelte` | SvelteKit (wizard + dashboard) — not implemented |
+| `front-end-with-html` | HTML + Lily (wizard + dashboard) |
+| `front-end-with-svelte` | SvelteKit (wizard + dashboard) |
 | `back-end-with-axum` | Rust + Axum JSON API |
 | `back-end-with-axum-setup` | generated scaffold script |
 

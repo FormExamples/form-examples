@@ -104,6 +104,27 @@ function detectAdditionalFlags(data) {
     });
   }
 
+  // ─── Unanswered priority questions ────────────────────
+  const missingPriority = [];
+  if (data.requestType.isEmergency === '') missingPriority.push('emergency status');
+  if (data.substitutionOptions.allowBrandSubstitution === '') {
+    missingPriority.push('brand substitution preference');
+  }
+  if (data.substitutionOptions.allowGenericSubstitution === '') {
+    missingPriority.push('generic substitution preference');
+  }
+  if (data.substitutionOptions.allowDosageAdjustment === '') {
+    missingPriority.push('dosage adjustment preference');
+  }
+  if (missingPriority.length > 0) {
+    flags.push({
+      id: 'FLAG-INCOMPLETE-001',
+      category: 'Completeness',
+      message: `Unanswered priority items: ${missingPriority.join(', ')} - confirm before treating as routine`,
+      priority: 'medium'
+    });
+  }
+
   // Sort: high > medium > low
   const priorityOrder = { high: 0, medium: 1, low: 2 };
   flags.sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]);

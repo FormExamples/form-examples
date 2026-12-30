@@ -79,6 +79,38 @@ describe('Prescription Priority Classification Engine', () => {
     expect(result.priorityLevel).toBe('urgent');
   });
 
+  it('elevates to Urgent and flags when emergency or substitution preferences are blank', () => {
+    for (const mutate of [
+      (d: AssessmentData) => {
+        d.requestType.isEmergency = '';
+      },
+      (d: AssessmentData) => {
+        d.substitutionOptions.allowBrandSubstitution = '';
+      },
+      (d: AssessmentData) => {
+        d.substitutionOptions.allowGenericSubstitution = '';
+      },
+      (d: AssessmentData) => {
+        d.substitutionOptions.allowDosageAdjustment = '';
+      }
+    ]) {
+      const data = createRoutineRequest();
+      mutate(data);
+      const result = calculatePriorityLevel(data);
+      expect(result.priorityLevel).toBe('urgent');
+      const flags = detectAdditionalFlags(data);
+      expect(flags.some((f) => f.id === 'FLAG-INCOMPLETE-001')).toBe(true);
+    }
+  });
+
+  it('preserves Emergency priority when substitution preferences are blank', () => {
+    const data = createRoutineRequest();
+    data.requestType.isEmergency = 'yes';
+    data.substitutionOptions.allowBrandSubstitution = '';
+    const result = calculatePriorityLevel(data);
+    expect(result.priorityLevel).toBe('emergency');
+  });
+
   it('detects all rule IDs are unique', () => {
     const ids = prescriptionRules.map((r) => r.id);
     const uniqueIds = new Set(ids);
