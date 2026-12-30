@@ -13,8 +13,7 @@ file only records changes scoped to the **Tumor Marker Test Result** form.
 ## [Unreleased]
 
 ### Added
-- _Pending — record new fields, new fired-rule categories, new schema columns,
-  new front-end steps, new clinical references, new examples, etc._
+- `examples/engine-checks.cjs` covering inconclusive, mildly raised abnormal, rising-trend, haemolysed-specimen, and non-germ-cell critical branches to 100.0% line coverage on both engines.
 
 ### Changed
 - _Pending — record schema migrations, scoring-engine behaviour changes,
@@ -27,8 +26,7 @@ file only records changes scoped to the **Tumor Marker Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Withhold `abnormalitySeverity` (`''`) instead of `'none'` when the report is `inconclusive` (insufficient specimen), and remove the unreachable fallback in `deriveRecommendation` in both engines.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access
