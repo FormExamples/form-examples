@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,flacc.face,flacc.legs,flacc.activity,flacc.cry,flacc.consolability,note.clinicalNotes
+Nurse T. Adams,nurse-practitioner,2026-08-22T10:30,paediatric-ward,PED-1301,0,0,0,0,0,Child resting peacefully.

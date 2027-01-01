@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateApplication } from '#lib/engine/marriage-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleCertificates } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Notice from '#lib/components/steps/Step1Notice.svelte';
   import Step2Ceremony from '#lib/components/steps/Step2Ceremony.svelte';
@@ -79,12 +78,15 @@
     issues are computed on submit. This is a completeness check — there is no numeric score, and it
     gives no legal advice: the register office decides each notice.
   </p>
-  <Progress label="Application sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Application sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Application sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -99,12 +101,24 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="United Kingdom Marriage Certificate Application" onsubmit={submit}>
-    <Step1Notice />
-    <Step2Ceremony />
-    <Step3PartyOne />
-    <Step4PartyTwo />
-    <Step5Relationship />
-    <Step6Certificate />
+    <div class="contents" data-step="1">
+      <Step1Notice />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Ceremony />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3PartyOne />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4PartyTwo />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Relationship />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Certificate />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view report</Button>

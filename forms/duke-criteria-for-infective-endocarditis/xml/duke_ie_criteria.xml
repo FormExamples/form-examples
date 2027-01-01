@@ -18,5 +18,7 @@
 <minor_vascular>yes</minor_vascular>
 <minor_immunologic>yes</minor_immunologic>
 <minor_microbiology>yes</minor_microbiology>
+<minor_imaging>yes</minor_imaging>
+<minor_physical_exam>yes</minor_physical_exam>
 <clinical_notes>Example text.</clinical_notes>
 </duke_ie_criteria>

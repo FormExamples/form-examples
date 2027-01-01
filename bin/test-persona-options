@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""bin/test-persona-options — personas answer only what the form offers.
+
+bin/test-persona-options [--verbose] [<slug>...]
+
+A persona is set on the engine and the browser as state, so it can hold a value
+that no control offers: a role of "nurse" where the list has
+"nurse-practitioner". Such a persona tests a form nobody can fill in, and the
+form's SQL CHECK refuses its value. This reads the choices each Svelte step
+offers and checks every persona answer against them. A field is checked where a
+control bound to exactly that part of the state lists its choices.
+
+Answers already wrong when the check was written are listed in
+etc/persona-options-baseline.tsv, which may only shrink.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASELINE = ROOT / "etc" / "persona-options-baseline.tsv"
+HEADER = """# Persona answers the form does not offer, found when bin/test-persona-options
+# was written. The list may only shrink: fix the persona or offer the choice, then
+# remove the line (bin/test-persona-options --update-baseline).
+# form<TAB>field<TAB>value
+"""
+
+ATTRS = r"""(?:[^<>"{}]|"[^"]*"|\{(?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*\}|=>)*?"""
+TAG = re.compile(r"<(?P<tag>[A-Za-z][\w.]*)\b(?P<attrs>" + ATTRS + r")(?P<end>/?)>")
+BOUND = re.compile(r"bind:(?:value|group|values)=\{(?P<path>[^{}]+)\}")
+# `const s = assessment.data.symptoms;`, by which steps name their part of the state.
+ALIAS = re.compile(r"\b(?:const|let)\s+(\w+)\s*=\s*(?:\$derived\()?[\w.]*?\bdata((?:\.\w+)*)\)?\s*;")
+OPTION = re.compile(
+    r"""<option\b(?P<attrs>(?:"[^"]*"|'[^']*'|\{[^{}]*\}|[^>"'{])*)>(?P<text>.*?)</option>""", re.S
+)
+VALUE = re.compile(r"""\bvalue\s*:\s*(?:'(?P<a>[^']*)'|"(?P<b>[^"]*)")""")
+ATTR_VALUE = re.compile(r"""(?:^|\s)value=(?:"(?P<a>[^"]*)"|\{'(?P<b>[^']*)'\})""")
+
+
+def declared(script: str, name: str) -> set[str] | None:
+    """The values of a list of {value, label} declared in the script, if literal."""
+    match = re.search(rf"\b(?:const|let)\s+{name}\b[^=]*=\s*\[(?P<body>.*?)\]\s*(?:as const)?;", script, re.S)
+    if not match or "..." in match["body"]:
+        return None
+    return {v["a"] if v["a"] is not None else v["b"] for v in VALUE.finditer(match["body"])} or None
+
+
+def option_values(body: str) -> set[str] | None:
+    """The values of literal <option>s: the value attribute, or else the text."""
+    values = set()
+    for option in OPTION.finditer(body):
+        given = ATTR_VALUE.search(option["attrs"])
+        if given:
+            values.add(given["a"] if given["a"] is not None else given["b"])
+        elif "value=" in option["attrs"] or "{" in option["text"]:
+            return None
+        else:
+            values.add(" ".join(option["text"].split()))
+    return values or None
+
+
+def state_path(expression: str, aliases: dict[str, tuple[str, ...]]) -> tuple[str, ...] | None:
+    """Where in the state a binding writes; "*" for a computed key, None if unknown."""
+    parts = re.sub(r"\[[^\]]*\]", ".*", expression.strip()).split(".")
+    if "data" in parts:
+        return tuple(parts[parts.index("data") + 1 :]) or None
+    if parts[0] in aliases:
+        return aliases[parts[0]] + tuple(parts[1:])
+    return None
+
+
+def choices(path: Path, offered: dict, free: set) -> None:
+    text = path.read_text(errors="replace")
+    script = "".join(re.findall(r"<script[^>]*>(.*?)</script>", text, re.S))
+    aliases = {m[1]: tuple(p for p in m[2].split(".") if p) for m in ALIAS.finditer(script)}
+    markup = re.sub(r"<script[^>]*>.*?</script>|<!--.*?-->", "", text, flags=re.S)
+    for match in TAG.finditer(markup):
+        tag, attrs = match["tag"], match["attrs"]
+        bound = BOUND.search(attrs)
+        if not bound:
+            continue
+        field = state_path(bound["path"], aliases)
+        if field is None:
+            continue
+        values: set[str] | None = None
+        listed = re.search(r"\boptions=\{(?P<options>.*)\}", attrs, re.S)
+        if tag == "input" and 'type="radio"' in attrs or tag == "RadioInput":
+            one = ATTR_VALUE.search(attrs)
+            values = {one["a"] if one["a"] is not None else one["b"]} if one else None
+        elif listed:
+            source = listed["options"].strip()
+            name = re.match(r"(\w+)\s*\}?", source)
+            if source.startswith("["):
+                inside = source[: source.rfind("]") + 1]
+                if "..." not in inside and ".map" not in source:
+                    values = {v["a"] if v["a"] is not None else v["b"] for v in VALUE.finditer(inside)} or None
+            elif name:
+                values = declared(script, name[1])
+        elif tag in ("select", "Select", "SelectInput") and not match["end"]:
+            body = markup[match.end() : markup.find(f"</{tag}>", match.end())]
+            if "{#each" not in body and "{@render" not in body:
+                values = option_values(body)
+        if values is None:
+            free.add(field)
+        else:
+            offered.setdefault(field, set()).update(values)
+
+
+def answers(value: object, path: tuple[str, ...] = ()):
+    """Every text answer in a state, with its path."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            yield from answers(item, path + (key,))
+    elif isinstance(value, list):
+        for item in value:
+            if isinstance(item, str) and item:
+                yield path, item
+    elif isinstance(value, str) and value:
+        yield path, value
+
+
+def covers(pattern: tuple[str, ...], path: tuple[str, ...]) -> bool:
+    return len(pattern) == len(path) and all(p in ("*", q) for p, q in zip(pattern, path))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--update-baseline", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+    forms = fields = 0
+    found: dict[tuple[str, str, str], str] = {}
+    checked: set[str] = set()
+    for slug in args.slugs or sorted(p.name for p in (ROOT / "forms").iterdir() if p.is_dir()):
+        personas = ROOT / "forms" / slug / "examples" / "personas.json"
+        src = ROOT / "forms" / slug / "front-end-with-svelte" / "src"
+        if not personas.is_file() or not src.is_dir():
+            continue
+        checked.add(slug)
+        offered: dict = {}
+        free: set = set()
+        for path in sorted(src.rglob("*.svelte")):
+            if "components/ui" not in path.as_posix():
+                choices(path, offered, free)
+        closed = {field: values for field, values in offered.items() if field not in free}
+        forms += 1
+        fields += len(closed)
+        for persona in json.loads(personas.read_text()).get("personas", []):
+            for field, value in answers(persona.get("state", {})):
+                if any(covers(p, field) for p in free):
+                    continue
+                listed = [values for pattern, values in closed.items() if covers(pattern, field)]
+                if listed and not any(value in values for values in listed):
+                    offers = ", ".join(sorted(set().union(*listed)))
+                    key = (slug, ".".join(field), value)
+                    found[key] = f"{slug}: {persona.get('name')}: {key[1]} = {value!r} is not offered ({offers})"
+    allowed = set()
+    if BASELINE.is_file():
+        allowed = {tuple(line.split("\t", 2)) for line in BASELINE.read_text().splitlines() if line and not line.startswith("#")}
+    if args.update_baseline:
+        # Keep the entries of forms not looked at in this run.
+        keep = {entry for entry in allowed if entry[0] not in checked} | set(found)
+        BASELINE.write_text(HEADER + "".join("\t".join(entry) + "\n" for entry in sorted(keep)))
+        print(f"test-persona-options: {BASELINE.name} now has {len(keep)} known answer(s)")
+        return 0
+    new = [message for key, message in found.items() if key not in allowed]
+    stale = sorted(entry for entry in allowed if entry[0] in checked and entry not in found)
+    for message in new if args.verbose else new[:40]:
+        print(f"FAIL {message}", file=sys.stderr)
+    for entry in stale[:40]:
+        print(f"FAIL {BASELINE.name} lists an answer that is now offered or gone: {' '.join(entry)}", file=sys.stderr)
+    if args.verbose:
+        for key in sorted(found):
+            if key in allowed:
+                print("known: " + found[key])
+    print(
+        f"test-persona-options: {forms} form(s), {fields} choice field(s), "
+        f"{len(new)} answer(s) not offered, {len(found) - len(new)} known, {len(stale)} stale"
+    )
+    return 1 if new or stale else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

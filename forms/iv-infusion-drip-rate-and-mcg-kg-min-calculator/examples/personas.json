@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN J. Morales",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:30",
           "careSetting": "icu"
         },
@@ -61,7 +61,7 @@
       "state": {
         "context": {
           "clinicianName": "RN J. Morales",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:30",
           "careSetting": "icu"
         },
@@ -105,7 +105,7 @@
       "state": {
         "context": {
           "clinicianName": "RN J. Morales",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:30",
           "careSetting": "icu"
         },
@@ -146,6 +146,50 @@
             "suggestedAction": "Provide weight (kg), target mcg/kg/min, total drug (mg), diluent volume (mL), and high-alert status."
           }
         ]
+      }
+    },
+    {
+      "name": "dilute-bag-exact-concentration",
+      "description": "1 mg in 750 mL.",
+      "state": {
+        "context": {
+          "clinicianName": "RN J. Morales",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "INF-9301"
+        },
+        "infusion": {
+          "weightKg": 70,
+          "targetMcgKgMin": 0.1,
+          "drugAmountMg": 1,
+          "diluentVolumeMl": 750,
+          "isVasopressorOrHighAlert": "no"
+        },
+        "note": {
+          "clinicalNotes": "Noradrenaline single-strength 4 mg in 50 mL via central line."
+        }
+      },
+      "expected": {
+        "score": 315,
+        "riskBand": "standard-infusion-rate",
+        "recommendedAction": "Standard continuous infusion rate = 315 mL/hr (1.333 mcg/mL) — confirm pump concentration and line patency.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-INF-RATE",
+            "instrument": "iv-mcg-kg-min",
+            "points": 3150,
+            "band": "",
+            "category": "infusion-rate",
+            "description": "Pump rate = 315 mL/hr (0.1 mcg/kg/min × 70 kg at 1.333 mcg/mL)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

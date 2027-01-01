@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "age and weighted conditions add",
+      "source": "Charlson ME et al. J Chronic Dis 1987;40:373-83; J Clin Epidemiol 1994;47:1245-51",
+      "working": "age 70 to 79 (3) + myocardial infarction (1) + diabetes with organ damage (2) + moderate or severe renal disease (2) = 8",
+      "set": {
+        "cci.ageBand": "70-79",
+        "cci.miOrChfOrPvd": "1",
+        "cci.cvaDementiaCopd": "0",
+        "cci.diabetesTier": "end-organ-damage",
+        "cci.liverTier": "none",
+        "cci.renalDisease": "yes",
+        "cci.hemiplegia": "no",
+        "cci.malignancyTier": "none",
+        "cci.aids": "no"
+      },
+      "expected": {
+        "score": 8
+      }
+    },
+    {
+      "name": "nothing scores 0",
+      "source": "Charlson ME et al. J Chronic Dis 1987;40:373-83; J Clin Epidemiol 1994;47:1245-51",
+      "working": "under 50, no condition",
+      "set": {
+        "cci.ageBand": "under-50",
+        "cci.miOrChfOrPvd": "0",
+        "cci.cvaDementiaCopd": "0",
+        "cci.diabetesTier": "none",
+        "cci.liverTier": "none",
+        "cci.renalDisease": "no",
+        "cci.hemiplegia": "no",
+        "cci.malignancyTier": "none",
+        "cci.aids": "no"
+      },
+      "expected": {
+        "score": 0
+      }
+    }
+  ]
+}

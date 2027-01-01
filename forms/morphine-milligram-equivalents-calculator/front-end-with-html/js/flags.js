@@ -1,3 +1,5 @@
+import { displayMme } from './rules.js';
+
 export function detectFlaggedIssues(_data, ev, _riskBand) {
   const flags = [];
   if (ev.totalMme !== null && ev.totalMme >= 50) {
@@ -5,11 +7,11 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       id: 'F-MME-NALOX-001',
       category: 'naloxone-and-overdose-review',
       priority: 'high',
-      description: `Daily opioid exposure (${ev.totalMme} MME/day >= 50) — markedly increased respiratory depression and overdose risk (CDC 2022).`,
+      description: `Daily opioid exposure (${displayMme(ev.totalMme)} MME/day >= 50) — markedly increased respiratory depression and overdose risk (CDC 2022).`,
       suggestedAction: 'Co-prescribe take-home naloxone, educate patient/carers, and evaluate multimodal non-opioid tapering plan (never use MME directly for opioid rotation without cross-tolerance reduction).'
     });
   }
-  if (ev.benzo === 'yes' && ev.totalMme !== null && ev.totalMme > 0) {
+  if (ev.benzo === 'yes' && ev.totalMme !== 0) {
     flags.push({
       id: 'F-MME-BENZO-001',
       category: 'sedative-co-prescription-alert',

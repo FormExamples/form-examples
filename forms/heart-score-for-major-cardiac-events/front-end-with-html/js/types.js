@@ -2,7 +2,7 @@
 
 export const BAND_LABELS = {
   "low-risk": "Low Risk (0\u20133)",
-  "moderate-risk": "Moderate Risk (4\u20136)",
+  "moderate-risk": "Moderate Risk (4–6, or raised troponin / ST deviation)",
   "high-risk": "High Risk (7\u201310)"
 };
 

@@ -264,6 +264,60 @@
           }
         ]
       }
+    },
+    {
+      "name": "red-joint-low-score",
+      "description": "Red joint with a low gout score still needs septic arthritis excluded.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Reid",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "GOU-5701"
+        },
+        "gout": {
+          "maleSex": "no",
+          "previousAttack": "no",
+          "onsetWithin1Day": "no",
+          "jointRedness": "yes",
+          "firstMtpJoint": "no",
+          "hypertensionOrCvd": "no",
+          "uricAcidHigh": "no"
+        },
+        "note": {
+          "clinicalNotes": "Subacute knee swelling, low gout probability."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-probability-gout",
+        "recommendedAction": "Low probability of gout (score <= 4.0; ~2.2% probability) — evaluate alternative causes of monoarthritis (septic arthritis, pseudogout/CPPD, reactive, psoriatic, or OA).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GOUT-RED",
+            "instrument": "janssens-gout",
+            "points": 1,
+            "band": "",
+            "category": "exam",
+            "description": "Joint redness (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GOUT-SEP-001",
+            "category": "septic-arthritis-caveat",
+            "priority": "medium",
+            "description": "Clinical gout rule cannot exclude concomitant septic arthritis in an acutely hot, swollen joint.",
+            "suggestedAction": "Perform urgent joint aspiration for Gram stain and culture whenever fever, immunosuppression, prosthetic joint, or systemic sepsis is suspected."
+          }
+        ]
+      }
     }
   ]
 }

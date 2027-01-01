@@ -12,6 +12,12 @@ Stored in PostgreSQL schema `united_kingdom_driver_and_vehicle_licensing_agency_
 
 Evaluates licence group (Group 1 vs Group 2), hypoglycaemic therapy, severe hypoglycaemia episodes in past 12 months, hypoglycaemia awareness, pre-drive blood-glucose testing compliance, and visual/neuropathic complications. Bands: `meets-dvla-standards` (0–1, complete only), `notify-dvla-medical-review` (2–3), `must-not-drive-notify-dvla` (>=4).
 
+Per DVLA, *Diabetes mellitus: assessing fitness to drive* (updated 7 November 2025):
+
+- `must-not-drive-notify-dvla` applies whatever the total for impaired awareness, two or more awake severe episodes, or, in Group 2, any severe episode.
+- Non-compliant glucose testing scores only where testing is required: insulin (either group), or a sulphonylurea/glinide in Group 2. It is advisory for Group 1 on a sulphonylurea/glinide (a `low` `other` flag) and not required for diet or metformin.
+- The form's single "diet / non-hypoglycaemic agents" option cannot tell diet from metformin, so the recommended action states that Group 2 drivers on any diabetes medication must notify.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

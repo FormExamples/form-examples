@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "at risk without bleeding risk",
+      "source": "Department of Health VTE risk assessment tool; NICE NG89",
+      "working": "reduced mobility with a patient risk factor",
+      "set": {
+        "vte.reducedMobility": "yes",
+        "vte.majorSurgeryOrTrauma": "no",
+        "vte.patientVteRiskFactors": "yes",
+        "vte.activeBleedingOrCoagulopathy": "no",
+        "vte.neurosurgeryLumbarOrStroke": "no"
+      },
+      "expected": {
+        "riskBand": "pharmacological-prophylaxis-indicated"
+      }
+    },
+    {
+      "name": "bleeding risk changes the advice",
+      "source": "Department of Health VTE risk assessment tool; NICE NG89",
+      "working": "the same with active bleeding",
+      "set": {
+        "vte.reducedMobility": "yes",
+        "vte.majorSurgeryOrTrauma": "no",
+        "vte.patientVteRiskFactors": "yes",
+        "vte.activeBleedingOrCoagulopathy": "yes",
+        "vte.neurosurgeryLumbarOrStroke": "no"
+      },
+      "expected": {
+        "riskBand": "mechanical-prophylaxis-bleeding-risk"
+      }
+    },
+    {
+      "name": "no risk",
+      "source": "Department of Health VTE risk assessment tool; NICE NG89",
+      "working": "nothing present",
+      "set": {
+        "vte.reducedMobility": "no",
+        "vte.majorSurgeryOrTrauma": "no",
+        "vte.patientVteRiskFactors": "no",
+        "vte.activeBleedingOrCoagulopathy": "no",
+        "vte.neurosurgeryLumbarOrStroke": "no"
+      },
+      "expected": {
+        "riskBand": "low-vte-risk-no-prophylaxis"
+      }
+    }
+  ]
+}

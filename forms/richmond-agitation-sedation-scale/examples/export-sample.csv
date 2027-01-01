@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,sedation.rassLevel,sedation.targetStatus,note.clinicalNotes
+RN J. Morales,nurse-practitioner,2026-08-22T09:00,icu,ICU-3101,0,at-target,"Alert, calm, ready for spontaneous breathing trial."

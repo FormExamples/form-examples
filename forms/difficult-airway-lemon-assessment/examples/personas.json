@@ -123,7 +123,7 @@
         }
       },
       "expected": {
-        "score": 4,
+        "score": 3,
         "riskBand": "moderate-difficult-airway-risk",
         "recommendedAction": "Moderate difficult-airway risk (LEMON 2–4) — optimize ramping/pre-oxygenation, have video laryngoscope and bougie immediately available.",
         "complete": true,
@@ -141,10 +141,10 @@
           {
             "id": "R-LEM-OBST",
             "instrument": "lemon-airway",
-            "points": 1,
+            "points": 0,
             "band": "",
             "category": "obstruction",
-            "description": "Severe obesity (BMI >40) limiting airway alignment (+1)."
+            "description": "Severe obesity (BMI >40): not a scored LEMON item (0)."
           },
           {
             "id": "R-LEM-NECK",
@@ -155,7 +155,15 @@
             "description": "Restricted cervical spine / neck mobility (+1)."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-LEM-OBESITY-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Severe obesity (BMI over 40): anticipate difficult ventilation and laryngoscopy; it is not a scored LEMON item.",
+            "suggestedAction": "Ramp the patient, pre-oxygenate well and have rescue equipment ready."
+          }
+        ]
       }
     },
     {
@@ -183,9 +191,9 @@
         }
       },
       "expected": {
-        "score": 10,
+        "score": 8,
         "riskBand": "high-difficult-airway-risk",
-        "recommendedAction": "High predicted difficult laryngoscopy (LEMON >= 5) — summon senior anaesthetist, prepare video laryngoscopy, supraglottic rescue, and front-of-neck airway (FONA) kit before induction.",
+        "recommendedAction": "High predicted difficult airway (LEMON 5 or more, or airway obstruction) — summon senior anaesthetist, prepare video laryngoscopy, supraglottic rescue, and front-of-neck airway (FONA) kit before induction.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -196,7 +204,7 @@
             "points": 2,
             "band": "",
             "category": "look",
-            "description": "Multiple adverse external features or facial trauma (+2)."
+            "description": "Two adverse external airway features (+2)."
           },
           {
             "id": "R-LEM-332",
@@ -209,18 +217,18 @@
           {
             "id": "R-LEM-MALL",
             "instrument": "lemon-airway",
-            "points": 2,
+            "points": 1,
             "band": "",
             "category": "mallampati",
-            "description": "Mallampati Class IV — hard palate only (+2)."
+            "description": "Mallampati Class IV — hard palate only (+1)."
           },
           {
             "id": "R-LEM-OBST",
             "instrument": "lemon-airway",
-            "points": 2,
+            "points": 1,
             "band": "",
             "category": "obstruction",
-            "description": "Upper airway obstruction/stridor/haematoma (+2)."
+            "description": "Upper airway obstruction/stridor/haematoma (+1)."
           },
           {
             "id": "R-LEM-NECK",
@@ -289,6 +297,286 @@
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "four-external-features",
+      "description": "Four external features.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. O'Neill",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "AIR-3501"
+        },
+        "airway": {
+          "lookExternally": "four-features",
+          "evaluate332": "all-normal",
+          "mallampatiClass": "class-1",
+          "obstructionObesity": "none",
+          "neckMobility": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated pre-intubation airway exam."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "moderate-difficult-airway-risk",
+        "recommendedAction": "Moderate difficult-airway risk (LEMON 2–4) — optimize ramping/pre-oxygenation, have video laryngoscope and bougie immediately available.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LEM-LOOK",
+            "instrument": "lemon-airway",
+            "points": 4,
+            "band": "",
+            "category": "look",
+            "description": "4 adverse external airway features (+4)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "three-external-features",
+      "description": "Three external features.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. O'Neill",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "AIR-3501"
+        },
+        "airway": {
+          "lookExternally": "three-features",
+          "evaluate332": "all-normal",
+          "mallampatiClass": "class-1",
+          "obstructionObesity": "none",
+          "neckMobility": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated pre-intubation airway exam."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "moderate-difficult-airway-risk",
+        "recommendedAction": "Moderate difficult-airway risk (LEMON 2–4) — optimize ramping/pre-oxygenation, have video laryngoscope and bougie immediately available.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LEM-LOOK",
+            "instrument": "lemon-airway",
+            "points": 3,
+            "band": "",
+            "category": "look",
+            "description": "3 adverse external airway features (+3)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "two-external-features",
+      "description": "Two external features.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. O'Neill",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "AIR-3501"
+        },
+        "airway": {
+          "lookExternally": "multiple-or-trauma",
+          "evaluate332": "all-normal",
+          "mallampatiClass": "class-1",
+          "obstructionObesity": "none",
+          "neckMobility": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated pre-intubation airway exam."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "moderate-difficult-airway-risk",
+        "recommendedAction": "Moderate difficult-airway risk (LEMON 2–4) — optimize ramping/pre-oxygenation, have video laryngoscope and bougie immediately available.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LEM-LOOK",
+            "instrument": "lemon-airway",
+            "points": 2,
+            "band": "",
+            "category": "look",
+            "description": "Two adverse external airway features (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "obstruction-only",
+      "description": "Obstruction alone.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. O'Neill",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "AIR-3501"
+        },
+        "airway": {
+          "lookExternally": "none",
+          "evaluate332": "all-normal",
+          "mallampatiClass": "class-1",
+          "obstructionObesity": "airway-obstruction",
+          "neckMobility": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated pre-intubation airway exam."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "high-difficult-airway-risk",
+        "recommendedAction": "High predicted difficult airway (LEMON 5 or more, or airway obstruction) — summon senior anaesthetist, prepare video laryngoscopy, supraglottic rescue, and front-of-neck airway (FONA) kit before induction.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LEM-OBST",
+            "instrument": "lemon-airway",
+            "points": 1,
+            "band": "",
+            "category": "obstruction",
+            "description": "Upper airway obstruction/stridor/haematoma (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-LEM-OBST-001",
+            "category": "airway-obstruction-alert",
+            "priority": "high",
+            "description": "Active upper airway obstruction / stridor / haematoma — high risk of can't-intubate-can't-oxygenate (CICO).",
+            "suggestedAction": "Call senior anaesthesia and ENT immediately; consider awake intubation and double-setup FONA."
+          }
+        ]
+      }
+    },
+    {
+      "name": "obesity-only",
+      "description": "Severe obesity alone.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. O'Neill",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "AIR-3501"
+        },
+        "airway": {
+          "lookExternally": "none",
+          "evaluate332": "all-normal",
+          "mallampatiClass": "class-1",
+          "obstructionObesity": "obesity-only",
+          "neckMobility": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated pre-intubation airway exam."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LEM-OBST",
+            "instrument": "lemon-airway",
+            "points": 0,
+            "band": "",
+            "category": "obstruction",
+            "description": "Severe obesity (BMI >40): not a scored LEMON item (0)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-LEM-OBESITY-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Severe obesity (BMI over 40): anticipate difficult ventilation and laryngoscopy; it is not a scored LEMON item.",
+            "suggestedAction": "Ramp the patient, pre-oxygenate well and have rescue equipment ready."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mallampati-4-only",
+      "description": "Mallampati IV alone scores 1.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr C. O'Neill",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "AIR-3501"
+        },
+        "airway": {
+          "lookExternally": "none",
+          "evaluate332": "all-normal",
+          "mallampatiClass": "class-4",
+          "obstructionObesity": "none",
+          "neckMobility": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated pre-intubation airway exam."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-difficult-airway-risk",
+        "recommendedAction": "Low predicted difficult airway (LEMON 0–1) — proceed with standard airway plan and routine Plan B/C/D backup.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LEM-MALL",
+            "instrument": "lemon-airway",
+            "points": 1,
+            "band": "",
+            "category": "mallampati",
+            "description": "Mallampati Class IV — hard palate only (+1)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

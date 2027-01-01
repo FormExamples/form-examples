@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	orbit.olderAge75	orbit.reducedHbAnaemia	orbit.bleedingHistory	orbit.insufficientKidney	orbit.antiplateletTherapy	note.clinicalNotes
+Dr F. Ahmed	doctor	2026-08-22T11:30	cardiology	AF-3701	no	no	no	no	no	New non-valvular AF, initiating DOAC.

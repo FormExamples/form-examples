@@ -13,7 +13,7 @@ Structured UK Driver and Vehicle Licensing Agency (DVLA) DIAB1 diabetes medical 
 
 ## Scoring and grading
 
-Evaluates licence group (Group 1 vs Group 2), hypoglycaemic therapy, severe hypoglycaemia episodes in past 12 months, hypoglycaemia awareness, pre-drive blood-glucose testing compliance, and visual/neuropathic complications. Bands: `meets-dvla-standards` (0–1, complete only), `notify-dvla-medical-review` (2–3), `must-not-drive-notify-dvla` (>=4).
+Evaluates licence group (Group 1 vs Group 2), hypoglycaemic therapy, severe hypoglycaemia episodes in past 12 months, hypoglycaemia awareness, pre-drive blood-glucose testing compliance, and visual/neuropathic complications. Bands: `meets-dvla-standards` (0–1, complete only), `notify-dvla-medical-review` (2–3), `must-not-drive-notify-dvla` (>=4). Impaired awareness, two or more awake severe episodes, or any severe episode in Group 2 means must not drive whatever the total. Glucose testing is scored only where DVLA requires it (insulin, or a sulphonylurea/glinide in Group 2).
 
 ## Wizard steps
 

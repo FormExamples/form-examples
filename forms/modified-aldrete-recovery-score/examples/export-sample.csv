@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,rec.activity,rec.respiration,rec.circulation,rec.consciousness,rec.oxygenSaturation,note.clinicalNotes
+RN H. Patel,nurse-practitioner,2026-08-22T14:00,pacu,PAC-3401,2,2,2,2,2,"Pain 2/10, no PONV, SpO2 98% on room air."

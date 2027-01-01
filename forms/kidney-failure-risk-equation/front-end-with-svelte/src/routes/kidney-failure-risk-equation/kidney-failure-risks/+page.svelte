@@ -63,7 +63,7 @@
         <option value="">All</option>
         <option value="low-risk">Low 5-Year Risk (&lt;3%)</option>
         <option value="moderate-risk">Moderate 5-Year Risk (3–4.9%)</option>
-        <option value="high-risk">High 5-Year Risk (&gt;=5% — Refer)</option>
+        <option value="high-risk">High Risk (5-year &gt;=5% or ACR &gt;=70 — Refer)</option>
       </select>
     </label>
   </div>

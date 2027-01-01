@@ -4,6 +4,7 @@ export function detectFlaggedIssues(
   _data: Partial<AssessmentData>,
   ev: {
     predEquivMg: number | null;
+    predEquivExact: number | null;
     durationWeeks: number | null;
     firedRules: FiredRule[];
     missingItems: string[];
@@ -11,17 +12,23 @@ export function detectFlaggedIssues(
   _riskBand: string
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
-  if (
+  const prolonged =
     ev.predEquivMg !== null &&
     ev.durationWeeks !== null &&
     ev.predEquivMg >= 5 &&
-    ev.durationWeeks >= 4
-  ) {
+    ev.durationWeeks >= 4;
+  const highDose =
+    ev.predEquivExact !== null &&
+    ev.durationWeeks !== null &&
+    ev.predEquivExact >= 40 &&
+    ev.durationWeeks > 1;
+  if (prolonged || highDose) {
+    const criterion = prolonged ? '>= 4 weeks at >= 5 mg/day' : 'More than 1 week at >= 40 mg/day';
     flags.push({
       id: 'F-STR-HPA-001',
       category: 'adrenal-suppression-steroid-card',
       priority: 'high',
-      description: `>= 4 weeks at >= 5 mg/day prednisolone equivalent (${ev.predEquivMg} mg/day for ${ev.durationWeeks} weeks) — high risk of HPA-axis adrenal suppression (NHS Steroid Emergency Card criterion).`,
+      description: `${criterion} prednisolone equivalent (${ev.predEquivMg} mg/day for ${ev.durationWeeks} weeks) — high risk of HPA-axis adrenal suppression (NHS Steroid Emergency Card criterion).`,
       suggestedAction:
         'Do NOT stop abruptly; taper gradually, issue NHS Steroid Emergency Card, counsel on Sick Day Rules, and assess bone protection (DEXA/bisphosphonate).'
     });

@@ -28,7 +28,7 @@
     <NumberInput
       id="fluid-serumSodiumMmolL"
       label="Current serum sodium (mmol/L)"
-      min={120}
+      min={90}
       max={200}
       step={1}
       bind:value={s.serumSodiumMmolL}

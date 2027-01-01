@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "name": "two major criteria are definite",
+      "source": "Fowler VG et al. Clin Infect Dis 2023;77:518-26 (2023 Duke-ISCVID)",
+      "working": "2 major",
+      "set": {
+        "criteria.pathologicCriteria": "no",
+        "criteria.majorMicrobiology": "yes",
+        "criteria.majorImagingOrSurgical": "yes",
+        "criteria.minorPredisposition": "no",
+        "criteria.minorFever": "no",
+        "criteria.minorVascular": "no",
+        "criteria.minorImmunologic": "no",
+        "criteria.minorMicrobiology": "no",
+        "criteria.minorImaging": "no",
+        "criteria.minorPhysicalExam": "no"
+      },
+      "expected": {
+        "riskBand": "definite-endocarditis"
+      }
+    },
+    {
+      "name": "one major and one minor are possible",
+      "source": "Fowler VG et al. Clin Infect Dis 2023;77:518-26 (2023 Duke-ISCVID)",
+      "working": "1 major + 1 minor",
+      "set": {
+        "criteria.pathologicCriteria": "no",
+        "criteria.majorMicrobiology": "yes",
+        "criteria.majorImagingOrSurgical": "no",
+        "criteria.minorPredisposition": "no",
+        "criteria.minorFever": "yes",
+        "criteria.minorVascular": "no",
+        "criteria.minorImmunologic": "no",
+        "criteria.minorMicrobiology": "no",
+        "criteria.minorImaging": "no",
+        "criteria.minorPhysicalExam": "no"
+      },
+      "expected": {
+        "riskBand": "possible-endocarditis"
+      }
+    },
+    {
+      "name": "two minor criteria do not meet it",
+      "source": "Fowler VG et al. Clin Infect Dis 2023;77:518-26 (2023 Duke-ISCVID)",
+      "working": "possible needs 3 minor",
+      "set": {
+        "criteria.pathologicCriteria": "no",
+        "criteria.majorMicrobiology": "no",
+        "criteria.majorImagingOrSurgical": "no",
+        "criteria.minorPredisposition": "yes",
+        "criteria.minorFever": "yes",
+        "criteria.minorVascular": "no",
+        "criteria.minorImmunologic": "no",
+        "criteria.minorMicrobiology": "no",
+        "criteria.minorImaging": "no",
+        "criteria.minorPhysicalExam": "no"
+      },
+      "expected": {
+        "riskBand": "not-meeting-criteria"
+      }
+    }
+  ]
+}

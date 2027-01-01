@@ -2,7 +2,7 @@
 
 Auto-generated from each tool's source header by `bin/generate-tools-doc.py` — do not hand-edit. Run the generator after adding or re-documenting a tool.
 
-156 tools.
+162 tools.
 
 - [`bin/axum-api-namespace`](#axum-api-namespace)
 - [`bin/axum-axa-0-10`](#axum-axa-0-10)
@@ -31,6 +31,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/axum-mutants-profile`](#axum-mutants-profile)
 - [`bin/axum-patch-merge`](#axum-patch-merge)
 - [`bin/axum-request-validation`](#axum-request-validation)
+- [`bin/axum-safe-writes`](#axum-safe-writes)
 - [`bin/axum-soft-delete`](#axum-soft-delete)
 - [`bin/axum-sql-columns`](#axum-sql-columns)
 - [`bin/axum-sql-constraints`](#axum-sql-constraints)
@@ -47,6 +48,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/es-modules-refactor`](#es-modules-refactor)
 - [`bin/fill-full-stack-stubs.py`](#fill-full-stack-stubspy)
 - [`bin/form-export-import-refactor`](#form-export-import-refactor)
+- [`bin/form-number-range-guard`](#form-number-range-guard)
 - [`bin/form-restore-banner-refactor`](#form-restore-banner-refactor)
 - [`bin/forms-as-kebab-case`](#forms-as-kebab-case)
 - [`bin/forms-as-pascal-case`](#forms-as-pascal-case)
@@ -93,6 +95,7 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/svelte-autosave-restore-fix`](#svelte-autosave-restore-fix)
 - [`bin/svelte-date-time-picker-vendor`](#svelte-date-time-picker-vendor)
 - [`bin/svelte-demo-in-memory`](#svelte-demo-in-memory)
+- [`bin/svelte-form-progress`](#svelte-form-progress)
 - [`bin/svelte-helpers-chooser-rename`](#svelte-helpers-chooser-rename)
 - [`bin/svelte-helpers-picker-rename`](#svelte-helpers-picker-rename)
 - [`bin/svelte-kit-3-theme-url-fix.py`](#svelte-kit-3-theme-url-fixpy)
@@ -141,12 +144,15 @@ Auto-generated from each tool's source header by `bin/generate-tools-doc.py` —
 - [`bin/test-flag-priority`](#test-flag-priority)
 - [`bin/test-form`](#test-form)
 - [`bin/test-form-namespacing`](#test-form-namespacing)
+- [`bin/test-persona-options`](#test-persona-options)
 - [`bin/test-personas`](#test-personas)
 - [`bin/test-pq-tls`](#test-pq-tls)
+- [`bin/test-reference-cases`](#test-reference-cases)
 - [`bin/test-security-policy`](#test-security-policy)
 - [`bin/test-sql-apply`](#test-sql-apply)
 - [`bin/test-tools`](#test-tools)
 - [`bin/test-tutorials`](#test-tutorials)
+- [`bin/test-unread-answers`](#test-unread-answers)
 - [`bin/test-vendored-uniformity`](#test-vendored-uniformity)
 - [`bin/update`](#update)
 - [`bin/update-group-b-plans.py`](#update-group-b-planspy)
@@ -763,9 +769,10 @@ the seeded row for that table, exercises:
   1. GET list (`200`)
   2. GET by id (`200`)
   3. PATCH merge-patch with `{}` (`200`, preserving all stored fields)
-  4. PUT full replace (`200`)
+  4. PATCH real values, read back; a NUL character (`422`); two concurrent
+     PATCHes to different fields, neither lost; PUT changed values, read back
   5. DELETE soft-delete (`200`) + GET by id (`404`)
-  6. POST create from the writable fields (`200`) + GET read-back (`200`)
+  6. POST create from the writable fields (`200`) + GET read-back, field by field
   7. DELETE cleanup (`200`) + GET by id (`404`)
 
 Idempotent. `--check` is the CI drift detector.
@@ -1035,6 +1042,29 @@ Usage:
   bin/axum-request-validation --all              # every form's Axum crate
   bin/axum-request-validation --check --all      # CI drift check (non-zero on drift)
   bin/axum-request-validation --root DIR --all   # a copy of the repo at DIR
+```
+
+<h2 id="axum-safe-writes"><code>bin/axum-safe-writes</code></h2>
+
+```text
+bin/axum-safe-writes — keep concurrent PATCHes, refuse NUL, and keep records off deleted parents.
+
+bin/axum-safe-writes [--check] --all|<slug>...
+
+Three faults of the generated Axum crates, fixed the same way in each:
+
+- Lost updates. A PATCH read the row, merged in memory and wrote every column, so
+  of two concurrent PATCHes to different fields one was undone, and both answered
+  200. The write now applies only to the row as it was read (`updated_at`
+  unchanged); otherwise the row is read again and the patch reapplied.
+- NUL. PostgreSQL cannot store U+0000 in text, so a string holding one answered
+  500. A middleware (`support/nul.rs`) answers 422 instead.
+- Deleted parents. A record could be attached to a soft-deleted row, because the
+  foreign key still held. A migration adds a trigger to every foreign key, which
+  answers as for a parent that does not exist (409), and
+  `tests/requests/live_parent.rs` checks it.
+
+--check lists every file that is out of date and exits 1.
 ```
 
 <h2 id="axum-soft-delete"><code>bin/axum-soft-delete</code></h2>
@@ -1420,6 +1450,26 @@ Usage:
 non-zero if any change is pending (CI drift detector). --dry-run shows
 per-form status without writing. Default (no flags): apply. Idempotent:
 a form already carrying `window.__FORM_STATE__` is left alone.
+```
+
+<h2 id="form-number-range-guard"><code>bin/form-number-range-guard</code></h2>
+
+```text
+bin/form-number-range-guard — refuse to grade a number outside its own min/max.
+
+bin/form-number-range-guard [--check] --all|<slug>...
+
+A number input's min and max are only hints: every form sets novalidate and
+grades from a click or its own submit handler, so a value typed in the wrong
+unit was scored as if it were real. This installs one guard on both front ends.
+It listens in the capture phase, so it runs before the page's own handler, and
+when a number is out of range it stops the submit and says which.
+
+  HTML     js/range-check.js, loaded by index.html before the page's own modules
+  Svelte   src/lib/components/ui/RangeGuard.svelte, in the form's +layout.svelte
+
+A form's range is therefore its input's min and max: widen them to accept more.
+--check lists every form without the guard, or with a stale copy, and exits 1.
 ```
 
 <h2 id="form-restore-banner-refactor"><code>bin/form-restore-banner-refactor</code></h2>
@@ -2486,8 +2536,9 @@ Usage:
   bin/mutation-test-engines --list-operators
 
 The baseline is a ratchet: scores may rise (re-record them) but not fall, so a change
-that weakens the personas, or adds engine logic they do not cover, is caught. A form
-absent from the baseline is not checked. A 1-point tolerance absorbs a mutant-count shift.
+that weakens the personas, or adds engine logic they do not cover, is caught. With
+--all, a form that has personas and is absent from the baseline also fails.
+A 1-point tolerance absorbs a mutant-count shift.
 
 Exit status: 1 if a form with personas scores under --min (default 0: report only).
 ```
@@ -2836,6 +2887,28 @@ that uses `localStorage`:
 Usage:
   bin/svelte-demo-in-memory [--check] [--all|<slug>...]
   bin/svelte-demo-in-memory --help
+```
+
+<h2 id="svelte-form-progress"><code>bin/svelte-form-progress</code></h2>
+
+```text
+bin/svelte-form-progress — show how much of each Svelte form is answered.
+
+bin/svelte-form-progress [--check] --all|<slug>...
+
+The single-page Svelte forms hard-coded a full progress bar
+(`value={TOTAL_STEPS} max={TOTAL_STEPS}`) and marked every section "finished",
+so a blank form looked complete. This replaces that block with
+`FormProgress` (from etc/svelte-form-progress/), which counts the questions on
+the page, and marks each step component with `data-step` so that each section
+has its own state. Forms that walk through one step at a time already show
+where they are, and are left alone.
+
+It also names every radio button that has none, after what it is bound to.
+Without a name the browser sees no group: the arrow keys do not move between the
+answers, and the questions cannot be counted.
+
+--check lists every page or component that is out of date and exits 1.
 ```
 
 <h2 id="svelte-helpers-chooser-rename"><code>bin/svelte-helpers-chooser-rename</code></h2>
@@ -3912,6 +3985,9 @@ against `spec/clinical-promotion/index.md` (Phase 15 P1-08):
     (`TBD`, `TODO`, `FIXME`, or angle-bracket template placeholders).
   - `Release commit` must include an immutable 40-character hexadecimal SHA.
 
+No form need have a record; a form without one is not promoted. Every run also
+checks that a complete record is accepted and that each fault is rejected.
+
 Usage:
   bin/test-clinical-promotion [--check] [--file <path>] [<slug>...]
   bin/test-clinical-promotion --help
@@ -3965,7 +4041,9 @@ bin/test-e2e — run the Playwright smoke + accessibility sweep over form
  stay, come back after a reload, and reach the report); the Svelte harness
  builds and previews each app, several at a time, checks its welcome route,
  then runs the same answer-retention sweep. The HTML checks include
- both dashboard downloads, wizard import round trips and draft banners.
+ both dashboard downloads, wizard import round trips and draft banners. Both
+ sweeps also type past the limits of every number question and expect a
+ refusal.
 
  Usage:
    bin/test-e2e [--html] [--svelte] [--all | <slug> ...]
@@ -4051,7 +4129,7 @@ with the forms whose mutation score is lowest in etc/mutation-baseline.tsv"):
 For each selected form (or the lowest-mutation forms via `--lowest-mutation N`,
 or all 380 scored forms by default), generates seeded property-based inputs by
 recombining persona values, clearing fields, perturbing numeric boundaries,
-and permuting arrays, then verifies six universal engine invariants on both
+and permuting arrays, then verifies seven universal engine invariants on both
 HTML and Svelte stacks:
 
   1. Purity / input immutability — grading never mutates the input state.
@@ -4060,8 +4138,11 @@ HTML and Svelte stacks:
      strings in any output value.
   4. Percentage bounds — completenessPercent (and similar 0..100 ratios) stays
      within [0, 100].
-  5. Flag contract — every emitted flag is an object with a valid priority.
+  5. Flag contract — every emitted flag is an object with a valid priority,
+     and no list that a Svelte page keys by id holds the same id twice.
   6. Cross-stack parity — HTML and Svelte produce identical graded substance.
+  7. No low-risk band beside a high-priority flag (LOW_BAND_EXEMPT lists the
+     forms whose band measures something else, with the reason).
 
 Usage:
   bin/test-engine-properties [--trials N] [--seed N] [--lowest-mutation K] [--verbose] [<slug>...]
@@ -4237,6 +4318,24 @@ Usage:
   bin/test-form-namespacing [--verbose] [<slug>...]   # default: every form
 ```
 
+<h2 id="test-persona-options"><code>bin/test-persona-options</code></h2>
+
+```text
+bin/test-persona-options — personas answer only what the form offers.
+
+bin/test-persona-options [--verbose] [<slug>...]
+
+A persona is set on the engine and the browser as state, so it can hold a value
+that no control offers: a role of "nurse" where the list has
+"nurse-practitioner". Such a persona tests a form nobody can fill in, and the
+form's SQL CHECK refuses its value. This reads the choices each Svelte step
+offers and checks every persona answer against them. A field is checked where a
+control bound to exactly that part of the state lists its choices.
+
+Answers already wrong when the check was written are listed in
+etc/persona-options-baseline.tsv, which may only shrink.
+```
+
 <h2 id="test-personas"><code>bin/test-personas</code></h2>
 
 ```text
@@ -4343,6 +4442,36 @@ Usage:
   bin/test-pq-tls --help
 ```
 
+<h2 id="test-reference-cases"><code>bin/test-reference-cases</code></h2>
+
+```text
+bin/test-reference-cases — check both scoring engines against worked examples
+that were not computed by an engine.
+
+bin/test-personas --update takes its expected results from the engine, so a
+wrong formula becomes the expected answer. A reference case is worked by hand
+from the instrument's publication, and no tool here writes one:
+forms/<slug>/examples/reference-cases.json
+
+  { "cases": [ {
+      "name":       what the case shows,
+      "source":     the publication the rule comes from,
+      "working":    the sum, worked by hand,
+      "set":        { "section.field": value },   answers, over the blank form
+      "expected":   { "score": 4 },               results, by path, in the layout
+                                                  bin/test-engine-parity compares
+      "flags":      [ "FLAG-ID" ],                flags that must be raised
+      "notFlags":   [ "FLAG-ID" ]                 flags that must not be
+  } ] }
+
+Every form that docs/instruments.md calls a "Published method" must have at
+least one case, unless etc/reference-cases-missing.tsv says why not (that list
+may only shrink). These cases have not been checked by a clinician.
+
+Usage:
+  bin/test-reference-cases [--verbose] [<slug>...]
+```
+
 <h2 id="test-security-policy"><code>bin/test-security-policy</code></h2>
 
 ```text
@@ -4431,6 +4560,30 @@ bin/test-tutorials — honest, fast doc-rot check for docs/tutorials/.
 
  Usage: bin/test-tutorials
  Exit status: 0 if every referenced path resolves, 1 otherwise.
+```
+
+<h2 id="test-unread-answers"><code>bin/test-unread-answers</code></h2>
+
+```text
+bin/test-unread-answers — every answer a form collects is read by an engine,
+or listed as not scored.
+
+An answer nobody reads can look as if it counts: the 2026-12-31 audit found a
+reaction's seriousness and an examination's extent collected and never graded.
+
+The answers of a form are the leaf names of its filled and blank states. One
+is read when its name appears in an engine source file of either front end.
+Names, contact details, identifiers and free-text notes are never scored and
+are not listed. Every other unread answer is a line "<slug> <tab> <field>" in
+etc/unread-answers-baseline.tsv, which may only shrink.
+
+This is a search for the name, not proof of use: an engine that reads a whole
+section without naming its fields lists them here, and a name mentioned only
+in a message counts as read.
+
+Usage:
+  bin/test-unread-answers [--update-baseline] [<slug>…]
+  bin/test-unread-answers --help
 ```
 
 <h2 id="test-vendored-uniformity"><code>bin/test-vendored-uniformity</code></h2>

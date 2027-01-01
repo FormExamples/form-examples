@@ -141,8 +141,8 @@
       },
       "expected": {
         "score": 10,
-        "riskBand": "severe-croup",
-        "recommendedAction": "Severe croup (Westley 6–11) — administer nebulized adrenaline (epinephrine) + oral/IM dexamethasone 0.15–0.6 mg/kg, supplemental O2 if hypoxic, and admit/observe closely.",
+        "riskBand": "impending-respiratory-failure",
+        "recommendedAction": "Impending respiratory failure (altered consciousness or cyanosis, whatever the total score) — EMERGENCY paediatric airway call (anaesthetics/ENT/PICU), immediate nebulized adrenaline, oxygen, and IV/IM dexamethasone.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -178,6 +178,14 @@
             "band": "",
             "category": "oxygenation",
             "description": "Cyanosis with agitation (+4)."
+          },
+          {
+            "id": "R-WC-DANGER",
+            "instrument": "westley-croup",
+            "points": 0,
+            "band": "impending-respiratory-failure",
+            "category": "danger-sign",
+            "description": "Altered consciousness or cyanosis: impending respiratory failure whatever the total score."
           }
         ],
         "flaggedIssues": [
@@ -320,6 +328,150 @@
             "priority": "low",
             "description": "Missing scored item(s) (5): Inspiratory stridor, Chest wall retractions, Air entry on auscultation, Cyanosis, Level of consciousness.",
             "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "disorientation-only",
+      "description": "Disorientation with otherwise mild signs.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T22:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5101"
+        },
+        "croup": {
+          "stridor": "1",
+          "retractions": "1",
+          "airEntry": "0",
+          "cyanosis": "0",
+          "consciousness": "5"
+        },
+        "note": {
+          "clinicalNotes": "Barking cough, stridor only when crying."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "impending-respiratory-failure",
+        "recommendedAction": "Impending respiratory failure (altered consciousness or cyanosis, whatever the total score) — EMERGENCY paediatric airway call (anaesthetics/ENT/PICU), immediate nebulized adrenaline, oxygen, and IV/IM dexamethasone.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WC-STR",
+            "instrument": "westley-croup",
+            "points": 1,
+            "band": "",
+            "category": "airway",
+            "description": "Stridor when agitated (+1)."
+          },
+          {
+            "id": "R-WC-RET",
+            "instrument": "westley-croup",
+            "points": 1,
+            "band": "",
+            "category": "breathing",
+            "description": "Mild retractions (+1)."
+          },
+          {
+            "id": "R-WC-LOC",
+            "instrument": "westley-croup",
+            "points": 5,
+            "band": "",
+            "category": "neurologic",
+            "description": "Disoriented / altered consciousness (+5)."
+          },
+          {
+            "id": "R-WC-DANGER",
+            "instrument": "westley-croup",
+            "points": 0,
+            "band": "impending-respiratory-failure",
+            "category": "danger-sign",
+            "description": "Altered consciousness or cyanosis: impending respiratory failure whatever the total score."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WC-AIRWAY-001",
+            "category": "critical-upper-airway",
+            "priority": "high",
+            "description": "Severe croup, cyanosis, or altered consciousness — high risk of acute paediatric upper airway obstruction.",
+            "suggestedAction": "Minimize child distress (avoid throat examination), give nebulized adrenaline + dexamethasone, and summon senior paediatric/anaesthetic team immediately."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-without-danger-sign",
+      "description": "Total 6 with no cyanosis or altered consciousness.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T22:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-5101"
+        },
+        "croup": {
+          "stridor": "2",
+          "retractions": "3",
+          "airEntry": "1",
+          "cyanosis": "0",
+          "consciousness": "0"
+        },
+        "note": {
+          "clinicalNotes": "Barking cough, stridor only when crying."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "severe-croup",
+        "recommendedAction": "Severe croup (Westley 6–11) — administer nebulized adrenaline (epinephrine) + oral/IM dexamethasone 0.15–0.6 mg/kg, supplemental O2 if hypoxic, and admit/observe closely.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WC-STR",
+            "instrument": "westley-croup",
+            "points": 2,
+            "band": "",
+            "category": "airway",
+            "description": "Stridor at rest (+2)."
+          },
+          {
+            "id": "R-WC-RET",
+            "instrument": "westley-croup",
+            "points": 3,
+            "band": "",
+            "category": "breathing",
+            "description": "Severe retractions (+3)."
+          },
+          {
+            "id": "R-WC-AIR",
+            "instrument": "westley-croup",
+            "points": 1,
+            "band": "",
+            "category": "breathing",
+            "description": "Decreased air entry (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WC-AIRWAY-001",
+            "category": "critical-upper-airway",
+            "priority": "high",
+            "description": "Severe croup, cyanosis, or altered consciousness — high risk of acute paediatric upper airway obstruction.",
+            "suggestedAction": "Minimize child distress (avoid throat examination), give nebulized adrenaline + dexamethasone, and summon senior paediatric/anaesthetic team immediately."
           }
         ]
       }

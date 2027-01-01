@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "a score of 9",
+      "source": "Subbe CP et al. QJM 2001;94:521-6",
+      "working": "systolic 75 (2) + pulse 115 (2) + rate 22 (2) + temperature 39 (2) + voice (1) = 9; 5 or more is high",
+      "set": {
+        "bloodPressure.systolicBloodPressure": 75,
+        "heartRate.heartRate": 115,
+        "respiratory.respiratoryRate": 22,
+        "temperature.temperature": 39,
+        "consciousness.avpu": "voice"
+      },
+      "expected": {
+        "mewsScore": 9,
+        "riskBand": "high"
+      }
+    },
+    {
+      "name": "normal observations score 0",
+      "source": "Subbe CP et al. QJM 2001;94:521-6",
+      "working": "all in the zero range",
+      "set": {
+        "bloodPressure.systolicBloodPressure": 120,
+        "heartRate.heartRate": 75,
+        "respiratory.respiratoryRate": 12,
+        "temperature.temperature": 37,
+        "consciousness.avpu": "alert"
+      },
+      "expected": {
+        "mewsScore": 0,
+        "riskBand": "low"
+      }
+    }
+  ]
+}

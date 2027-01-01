@@ -177,7 +177,7 @@
             "id": "F-MASCC-HIGH-001",
             "category": "inpatient-iv-sepsis-mandatory",
             "priority": "high",
-            "description": "MASCC < 21 or hypotension — high risk of serious medical complications or mortality.",
+            "description": "MASCC below 21, hypotension, or severe or moribund illness — high risk of serious medical complications or death.",
             "suggestedAction": "Admit immediately for empirical IV antipseudomonal therapy; do NOT discharge on oral antibiotics."
           }
         ]
@@ -222,7 +222,7 @@
             "id": "F-MASCC-HIGH-001",
             "category": "inpatient-iv-sepsis-mandatory",
             "priority": "high",
-            "description": "MASCC < 21 or hypotension — high risk of serious medical complications or mortality.",
+            "description": "MASCC below 21, hypotension, or severe or moribund illness — high risk of serious medical complications or death.",
             "suggestedAction": "Admit immediately for empirical IV antipseudomonal therapy; do NOT discharge on oral antibiotics."
           }
         ]
@@ -272,18 +272,199 @@
         "firedRules": [],
         "flaggedIssues": [
           {
-            "id": "F-MASCC-HIGH-001",
-            "category": "inpatient-iv-sepsis-mandatory",
-            "priority": "high",
-            "description": "MASCC < 21 or hypotension — high risk of serious medical complications or mortality.",
-            "suggestedAction": "Admit immediately for empirical IV antipseudomonal therapy; do NOT discharge on oral antibiotics."
-          },
-          {
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
             "description": "Missing scored item(s) (7): Burden of febrile neutropenia illness, No hypotension (SBP > 90 mmHg), No chronic obstructive pulmonary disease (COPD), Solid tumour OR haematologic malignancy with NO prior fungal infection, No dehydration requiring parenteral IV fluids, Outpatient status at onset of fever, Age < 60 years.",
             "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "moribund-otherwise-favourable",
+      "description": "Severe or moribund with every other item favourable.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "acute-oncology"
+        },
+        "identification": {
+          "patientIdentifier": "MSC-1501"
+        },
+        "mascc": {
+          "burdenOfIllness": "severe-or-moribund",
+          "noHypotension": "yes",
+          "noCopd": "yes",
+          "solidTumourOrNoFungal": "yes",
+          "noDehydrationIv": "yes",
+          "outpatientStatus": "yes",
+          "ageUnder60": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Well-appearing outpatient solid-tumour febrile neutropenia."
+        }
+      },
+      "expected": {
+        "score": 21,
+        "riskBand": "high-risk-inpatient-iv-therapy",
+        "recommendedAction": "MASCC 21, but severe or moribund illness excludes outpatient care — admit for immediate IV antipseudomonal antibiotics, resuscitate and get senior review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MASCC-BP",
+            "instrument": "mascc-index",
+            "points": 5,
+            "band": "",
+            "category": "haemodynamics",
+            "description": "No hypotension — SBP > 90 mmHg (+5)."
+          },
+          {
+            "id": "R-MASCC-COPD",
+            "instrument": "mascc-index",
+            "points": 4,
+            "band": "",
+            "category": "comorbidity",
+            "description": "No COPD (+4)."
+          },
+          {
+            "id": "R-MASCC-TUM",
+            "instrument": "mascc-index",
+            "points": 4,
+            "band": "",
+            "category": "oncology",
+            "description": "Solid tumour or no prior fungal infection (+4)."
+          },
+          {
+            "id": "R-MASCC-DEH",
+            "instrument": "mascc-index",
+            "points": 3,
+            "band": "",
+            "category": "clinical",
+            "description": "No dehydration requiring IV fluids (+3)."
+          },
+          {
+            "id": "R-MASCC-OUT",
+            "instrument": "mascc-index",
+            "points": 3,
+            "band": "",
+            "category": "setting",
+            "description": "Outpatient at onset of fever (+3)."
+          },
+          {
+            "id": "R-MASCC-AGE",
+            "instrument": "mascc-index",
+            "points": 2,
+            "band": "",
+            "category": "demographics",
+            "description": "Age < 60 years (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MASCC-HIGH-001",
+            "category": "inpatient-iv-sepsis-mandatory",
+            "priority": "high",
+            "description": "MASCC below 21, hypotension, or severe or moribund illness — high risk of serious medical complications or death.",
+            "suggestedAction": "Admit immediately for empirical IV antipseudomonal therapy; do NOT discharge on oral antibiotics."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hypotensive-otherwise-favourable",
+      "description": "Hypotension with every other item favourable.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Adams",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "acute-oncology"
+        },
+        "identification": {
+          "patientIdentifier": "MSC-1501"
+        },
+        "mascc": {
+          "burdenOfIllness": "no-or-mild",
+          "noHypotension": "no",
+          "noCopd": "yes",
+          "solidTumourOrNoFungal": "yes",
+          "noDehydrationIv": "yes",
+          "outpatientStatus": "yes",
+          "ageUnder60": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Well-appearing outpatient solid-tumour febrile neutropenia."
+        }
+      },
+      "expected": {
+        "score": 21,
+        "riskBand": "high-risk-inpatient-iv-therapy",
+        "recommendedAction": "MASCC 21, but hypotension excludes outpatient care — admit for immediate IV antipseudomonal antibiotics, resuscitate and get senior review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MASCC-BUR",
+            "instrument": "mascc-index",
+            "points": 5,
+            "band": "",
+            "category": "clinical",
+            "description": "No or mild symptoms (+5)."
+          },
+          {
+            "id": "R-MASCC-COPD",
+            "instrument": "mascc-index",
+            "points": 4,
+            "band": "",
+            "category": "comorbidity",
+            "description": "No COPD (+4)."
+          },
+          {
+            "id": "R-MASCC-TUM",
+            "instrument": "mascc-index",
+            "points": 4,
+            "band": "",
+            "category": "oncology",
+            "description": "Solid tumour or no prior fungal infection (+4)."
+          },
+          {
+            "id": "R-MASCC-DEH",
+            "instrument": "mascc-index",
+            "points": 3,
+            "band": "",
+            "category": "clinical",
+            "description": "No dehydration requiring IV fluids (+3)."
+          },
+          {
+            "id": "R-MASCC-OUT",
+            "instrument": "mascc-index",
+            "points": 3,
+            "band": "",
+            "category": "setting",
+            "description": "Outpatient at onset of fever (+3)."
+          },
+          {
+            "id": "R-MASCC-AGE",
+            "instrument": "mascc-index",
+            "points": 2,
+            "band": "",
+            "category": "demographics",
+            "description": "Age < 60 years (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MASCC-HIGH-001",
+            "category": "inpatient-iv-sepsis-mandatory",
+            "priority": "high",
+            "description": "MASCC below 21, hypotension, or severe or moribund illness — high risk of serious medical complications or death.",
+            "suggestedAction": "Admit immediately for empirical IV antipseudomonal therapy; do NOT discharge on oral antibiotics."
           }
         ]
       }

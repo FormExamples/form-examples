@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { claimStore } from '#lib/stores/result.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateGrade } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleClaims } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Worker from '#lib/components/steps/Step1Worker.svelte';
   import Step2Approver from '#lib/components/steps/Step2Approver.svelte';
@@ -84,12 +83,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the six sections; the three-axis grade is computed on submit.
   </p>
-  <Progress label="Claim sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Claim sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Claim sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={claimStore.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -104,12 +106,24 @@
   <RestoreBanner show={claimStore.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Expense reimbursement claim" onsubmit={submit}>
-    <Step1Worker />
-    <Step2Approver />
-    <Step3Claim />
-    <Step4Expenses />
-    <Step5Repayment />
-    <Step6DeclarationAndSubmit />
+    <div class="contents" data-step="1">
+      <Step1Worker />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Approver />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Claim />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Expenses />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Repayment />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6DeclarationAndSubmit />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view report</Button>

@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Morris",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "tissue-viability"
         },
@@ -60,7 +60,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Morris",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "tissue-viability"
         },
@@ -119,7 +119,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Morris",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "tissue-viability"
         },
@@ -186,7 +186,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Morris",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "tissue-viability"
         },
@@ -253,7 +253,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Morris",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "tissue-viability"
         },
@@ -320,7 +320,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Morris",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "tissue-viability"
         },
@@ -359,6 +359,301 @@
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "area-sub-score-2",
+      "description": "PUSH area 2, granulation, light exudate.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-1",
+          "lengthXWidth": "2",
+          "exudateAmount": "1",
+          "tissueType": "2"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-wound-active-care",
+        "recommendedAction": "Moderate pressure injury (PUSH 5–10) — structured moisture-balance dressing plan, 2-hourly offloading/repositioning, and weekly PUSH trend re-scoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 0.3–0.6 cm² (+2)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "exudate",
+            "description": "Light exudate (+1)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "tissue",
+            "description": "Granulation tissue (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "area-sub-score-4",
+      "description": "PUSH area 4, granulation, light exudate.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-1",
+          "lengthXWidth": "4",
+          "exudateAmount": "1",
+          "tissueType": "2"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "moderate-wound-active-care",
+        "recommendedAction": "Moderate pressure injury (PUSH 5–10) — structured moisture-balance dressing plan, 2-hourly offloading/repositioning, and weekly PUSH trend re-scoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 4,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 1.1–2.0 cm² (+4)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "exudate",
+            "description": "Light exudate (+1)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "tissue",
+            "description": "Granulation tissue (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "area-sub-score-5",
+      "description": "PUSH area 5, granulation, light exudate.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-1",
+          "lengthXWidth": "5",
+          "exudateAmount": "1",
+          "tissueType": "2"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "moderate-wound-active-care",
+        "recommendedAction": "Moderate pressure injury (PUSH 5–10) — structured moisture-balance dressing plan, 2-hourly offloading/repositioning, and weekly PUSH trend re-scoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 5,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 2.1–3.0 cm² (+5)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "exudate",
+            "description": "Light exudate (+1)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "tissue",
+            "description": "Granulation tissue (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "area-sub-score-7",
+      "description": "PUSH area 7, granulation, light exudate.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-1",
+          "lengthXWidth": "7",
+          "exudateAmount": "1",
+          "tissueType": "2"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "moderate-wound-active-care",
+        "recommendedAction": "Moderate pressure injury (PUSH 5–10) — structured moisture-balance dressing plan, 2-hourly offloading/repositioning, and weekly PUSH trend re-scoring.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 7,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 4.1–8.0 cm² (+7)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "exudate",
+            "description": "Light exudate (+1)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "tissue",
+            "description": "Granulation tissue (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "area-sub-score-9",
+      "description": "PUSH area 9, granulation, light exudate.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Morris",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "tissue-viability"
+        },
+        "identification": {
+          "patientIdentifier": "WND-6101"
+        },
+        "wound": {
+          "npiapStage": "category-1",
+          "lengthXWidth": "9",
+          "exudateAmount": "1",
+          "tissueType": "2"
+        },
+        "note": {
+          "clinicalNotes": "Healing superficial sacral erythema."
+        }
+      },
+      "expected": {
+        "score": 12,
+        "riskBand": "severe-complex-wound",
+        "recommendedAction": "Severe / complex pressure ulcer (PUSH 11–17) — urgent Tissue Viability referral, pressure-relieving mattress, nutritional optimization, debridement review, and Category 3/4 incident/safeguarding review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PUSH-AREA",
+            "instrument": "push-3-0",
+            "points": 9,
+            "band": "",
+            "category": "dimensions",
+            "description": "Area 12.1–24.0 cm² (+9)."
+          },
+          {
+            "id": "R-PUSH-EXU",
+            "instrument": "push-3-0",
+            "points": 1,
+            "band": "",
+            "category": "exudate",
+            "description": "Light exudate (+1)."
+          },
+          {
+            "id": "R-PUSH-TIS",
+            "instrument": "push-3-0",
+            "points": 2,
+            "band": "",
+            "category": "tissue",
+            "description": "Granulation tissue (+2)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

@@ -19,6 +19,20 @@ export function detectFlaggedIssues(
         'Ensure supporting clinical/specialist evidence focuses on journey-specific overwhelming distress or risk of serious harm rather than diagnosis label alone.'
     });
   }
+  const qualifyingDifficulty =
+    bb.walkingDifficulty === 'considerable-difficulty-or-unable' ||
+    bb.nonVisibleDisability === 'yes';
+  if (bb.automaticEligibility !== 'yes' && bb.enduringThreeYears === 'no' && qualifyingDifficulty) {
+    flags.push({
+      id: 'F-BB-END-001',
+      category: 'other',
+      priority: 'medium',
+      description:
+        'Condition reported as not enduring: routes other than automatic eligibility require an enduring and substantial disability, so this is not graded eligible.',
+      suggestedAction:
+        'Confirm the prognosis. If the applicant has a life-limiting illness with an SR1 form, refer to the local authority; this form does not capture that route.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

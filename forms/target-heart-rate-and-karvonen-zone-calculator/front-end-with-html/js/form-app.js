@@ -144,13 +144,13 @@ const STEPS = [
       },
       {
         "key": "targetIntensityPct",
-        "label": "Target exercise intensity (% Heart Rate Reserve, 40\u201395%)",
+        "label": "Target exercise intensity (% Heart Rate Reserve, 30\u201395%)",
         "type": "number",
         "required": false,
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 40,
+        "min": 30,
         "max": 95,
         "step": 5
       },
@@ -398,7 +398,11 @@ function renderReport(result) {
   const el = document.getElementById('report');
   if (!el) return;
   const scoreText =
-    result.score === null || result.score === undefined ? 'Incomplete' : String(result.score);
+    result.score === null || result.score === undefined
+      ? result.complete
+        ? 'Not applicable'
+        : 'Incomplete'
+      : String(result.score);
   const rulesHtml = (result.firedRules || [])
     .map(
       (r) =>

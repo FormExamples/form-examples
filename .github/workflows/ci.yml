@@ -22,10 +22,15 @@ on:
 # in-progress push-triggered CI outright, discarding hours of a Rust
 # matrix's work with nothing to show for it. Scoping the group by
 # github.event_name keeps each trigger type superseding only its own kind:
-# a new push still cancels an older, now-stale push's run; a new nightly
-# sweep still cancels an overlapping older one; neither cancels the other.
+# a new nightly sweep still cancels an overlapping older one, and a new push to
+# a pull request its older run; neither cancels the other.
+#
+# A push to main is never cancelled: it tests only the forms changed since the
+# push before it, so cancelling it would leave its forms untested until the
+# nightly sweep. Each has a group of its own (a shared group also cancels the
+# runs still waiting).
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || '' }}
   cancel-in-progress: true
 
 permissions:
@@ -185,6 +190,9 @@ jobs:
       - name: Authored personas match engine output
         run: bin/test-personas
 
+      - name: Personas answer only what the form offers
+        run: bin/test-persona-options
+
       # The engine gates below load the Svelte engines with plain Node. A few
       # engines import zod, so install the packages of those front-ends only.
       - name: Install packages for the Svelte engines that import zod
@@ -194,6 +202,12 @@ jobs:
             echo "$dir"
             (cd "$dir" && pnpm install --frozen-lockfile --ignore-scripts)
           done
+
+      - name: Every answer is read by an engine or listed as not scored
+        run: bin/test-unread-answers
+
+      - name: Published methods match hand-worked reference cases
+        run: bin/test-reference-cases
 
       - name: HTML and Svelte engines give the same results
         run: bin/test-engine-parity
@@ -215,6 +229,9 @@ jobs:
 
       - name: Every page says it is not for clinical use
         run: bin/clinical-use-notice --check --all
+
+      - name: Both front ends refuse a number outside its range
+        run: bin/form-number-range-guard --check --all
 
       - name: Shell scripts pass ShellCheck
         run: |
@@ -287,6 +304,9 @@ jobs:
       - name: Every Axum delete is a soft delete
         run: bin/axum-soft-delete --check --all
 
+      - name: No Axum write loses another, stores NUL, or joins a deleted row
+        run: bin/axum-safe-writes --check --all
+
       - name: Axum deny.toml files are current
         run: python3 bin/generate-axum-deny-config.py --check
 
@@ -355,6 +375,7 @@ jobs:
           bin/svelte-lily-components --check --all
           bin/svelte-lily-record-editor --check --all
           bin/svelte-semantic-text-contrast --check --all
+          bin/svelte-form-progress --check --all
           bin/svelte-typescript-7 --check --all
           bin/browser-color-scheme-refactor --check --all
           bin/oxford-spelling-sweep --check

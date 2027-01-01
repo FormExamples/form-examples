@@ -13,7 +13,20 @@ Public-domain implementation of CDC NHSN / UKHSA Surgical Site Infection surveil
 
 ## Scoring and grading
 
-Classifies surgical wounds across purulent drainage, aseptic microbiology, anatomical depth, and 90-day prosthetic implant risk: **No SSI (0–1)**, **Superficial Incisional SSI (2–4)**, **Deep / Organ-Space SSI (>=5)**.
+Classifies surgical wounds as **No SSI**, **Superficial Incisional SSI** or **Deep / Organ-Space SSI**; a prosthetic implant adds an urgent-review flag.
+
+The class follows the CDC NHSN rule: tissue depth decides it, and findings are not added up.
+
+| Depth recorded | Purulent drainage or positive culture | Class |
+| --- | --- | --- |
+| Organ/space or deep incisional | any | `deep-or-organ-space-ssi`, high-priority flag |
+| Superficial only | at least one | `superficial-incisional-ssi` |
+| Superficial only | neither | `no-ssi-identified` (complete records only), medium-priority review flag |
+| None (clean wound) | at least one | withheld (contradiction), high-priority flag |
+| Not recorded | at least one | withheld, high-priority flag |
+| None | neither | `no-ssi-identified` (complete records only) |
+
+The score is an informational tally of the findings; it does not decide the class.
 
 ## Wizard steps
 

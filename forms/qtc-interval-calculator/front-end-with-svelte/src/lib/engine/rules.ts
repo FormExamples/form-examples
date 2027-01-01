@@ -1,5 +1,14 @@
 import type { AssessmentData, FiredRule } from './types.js';
 
+// Thresholds are compared on the unrounded QTc. For display, round to whole
+// milliseconds, but never across a threshold (499.6 is shown as 499, not 500).
+function shownMs(x: number): number {
+  let r = Math.round(x);
+  if ([450, 460, 500].some((limit) => x < limit && r >= limit)) r = Math.floor(x);
+  if ([320, 360].some((limit) => x > limit && r <= limit)) r = Math.ceil(x);
+  return r;
+}
+
 export function evaluateQtc(data: Partial<AssessmentData>) {
   const d = data || {};
   const ecg = d.ecg || ({} as Partial<AssessmentData['ecg']>);
@@ -14,7 +23,7 @@ export function evaluateQtc(data: Partial<AssessmentData>) {
     ecg.heartRateBpm > 0
       ? ecg.heartRateBpm
       : null;
-  const sex = ecg.sex || '';
+  const sex = ecg.sex === 'male' || ecg.sex === 'female' ? ecg.sex : '';
   const qtMeds = ecg.qtProlongingMeds || '';
 
   if (qt === null) missingItems.push('Measured QT interval (ms)');
@@ -22,13 +31,16 @@ export function evaluateQtc(data: Partial<AssessmentData>) {
   if (!sex) missingItems.push('Patient sex (for QTc threshold)');
   if (!qtMeds) missingItems.push('QT-prolonging medication exposure');
 
-  const upperLimit = sex === 'female' ? 460 : 450;
+  // With no sex recorded, only 460 ms or more is prolonged for either sex.
+  const upperLimit = sex === 'male' ? 450 : 460;
   let qtcFridericia: number | null = null;
   let qtcBazett: number | null = null;
+  let qtcRaw: number | null = null;
 
   if (qt !== null && hr !== null) {
     const rr = 60 / hr;
-    qtcFridericia = Math.round(qt / Math.cbrt(rr));
+    qtcRaw = qt / Math.cbrt(rr);
+    qtcFridericia = shownMs(qtcRaw);
     qtcBazett = Math.round(qt / Math.sqrt(rr));
     firedRules.push({
       id: 'R-QTC-FRID',
@@ -42,6 +54,7 @@ export function evaluateQtc(data: Partial<AssessmentData>) {
   return {
     qtcFridericia,
     qtcBazett,
+    qtcRaw,
     heartRate: hr,
     sex,
     qtMeds,

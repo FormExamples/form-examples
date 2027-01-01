@@ -318,6 +318,30 @@
             "band": "immediate-emergency",
             "category": "immediate-danger",
             "description": "Adult is in immediate physical danger or requires urgent police/emergency protection."
+          },
+          {
+            "id": "R-SG-CRIME-01",
+            "instrument": "risk-escalation",
+            "points": 0,
+            "band": "early-help-and-support",
+            "category": "risk-factor",
+            "description": "A criminal offence is suspected."
+          },
+          {
+            "id": "R-SG-OTHERS-01",
+            "instrument": "risk-escalation",
+            "points": 0,
+            "band": "early-help-and-support",
+            "category": "risk-factor",
+            "description": "Other adults or children are at risk of harm."
+          },
+          {
+            "id": "R-SG-COERCION-01",
+            "instrument": "risk-escalation",
+            "points": 0,
+            "band": "early-help-and-support",
+            "category": "risk-factor",
+            "description": "Coercion, undue influence or duress is suspected."
           }
         ],
         "flaggedIssues": [
@@ -334,6 +358,20 @@
             "priority": "high",
             "description": "Potential criminal offence (assault, financial exploitation, modern slavery, or wilful neglect) suspected.",
             "suggestedAction": "Report to police and preserve evidence without alerting an alleged perpetrator."
+          },
+          {
+            "id": "F-SG-OTHERS-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Other adults or children are at risk of harm.",
+            "suggestedAction": "Share information with the Local Authority safeguarding team today; make a children's safeguarding referral if a child may be at risk."
+          },
+          {
+            "id": "F-SG-COERCION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Coercion, undue influence or duress is suspected.",
+            "suggestedAction": "Speak with the adult alone and safely, and consider domestic abuse (MARAC) and legal safeguarding routes."
           },
           {
             "id": "F-SG-OVERRIDE-001",
@@ -389,6 +427,9 @@
           "experiencing or at risk of abuse or neglect",
           "unable to protect self because of care needs",
           "immediate danger check",
+          "suspected criminal offence check",
+          "others at risk check",
+          "coercion or duress check",
           "adult consent / Making Safeguarding Personal"
         ],
         "firedRules": [],
@@ -397,7 +438,154 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing safeguarding item(s): care and support needs, experiencing or at risk of abuse or neglect, unable to protect self because of care needs, immediate danger check, adult consent / Making Safeguarding Personal.",
+            "description": "Missing safeguarding item(s): care and support needs, experiencing or at risk of abuse or neglect, unable to protect self because of care needs, immediate danger check, suspected criminal offence check, others at risk check, coercion or duress check, adult consent / Making Safeguarding Personal.",
+            "suggestedAction": "Complete all Care Act s.42 threshold, immediate-risk, and consent checks."
+          }
+        ]
+      }
+    },
+    {
+      "name": "risk-factors-without-s42",
+      "description": "Crime, coercion and others at risk with all s.42 criteria no: not a no-action case.",
+      "state": {
+        "context": {
+          "clinicianName": "S. Davies (Social Worker)",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "community"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-6601"
+        },
+        "s42": {
+          "hasCareNeeds": "no",
+          "experiencingAbuseOrNeglect": "no",
+          "unableToProtectSelf": "no",
+          "abuseType": ""
+        },
+        "risk": {
+          "immediateDanger": "no",
+          "suspectedCrime": "yes",
+          "othersAtRisk": "yes",
+          "coercionOrDuress": "yes"
+        },
+        "msp": {
+          "adultConsentGiven": "yes",
+          "desiredOutcome": "Stop unauthorized bank withdrawals and appoint advocate."
+        },
+        "note": {
+          "clinicalNotes": "Concerns raised during routine home visit."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "early-help-and-support",
+        "recommendedAction": "The s.42 threshold is not fully met, but a suspected crime, coercion or risk to others is recorded. Do not close: discuss with the safeguarding lead today, report a suspected crime to the police, and refer others at risk (including children) to the appropriate service.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SG-CRIME-01",
+            "instrument": "risk-escalation",
+            "points": 0,
+            "band": "early-help-and-support",
+            "category": "risk-factor",
+            "description": "A criminal offence is suspected."
+          },
+          {
+            "id": "R-SG-OTHERS-01",
+            "instrument": "risk-escalation",
+            "points": 0,
+            "band": "early-help-and-support",
+            "category": "risk-factor",
+            "description": "Other adults or children are at risk of harm."
+          },
+          {
+            "id": "R-SG-COERCION-01",
+            "instrument": "risk-escalation",
+            "points": 0,
+            "band": "early-help-and-support",
+            "category": "risk-factor",
+            "description": "Coercion, undue influence or duress is suspected."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SG-CRIME-001",
+            "category": "suspected-criminal-offence",
+            "priority": "high",
+            "description": "Potential criminal offence (assault, financial exploitation, modern slavery, or wilful neglect) suspected.",
+            "suggestedAction": "Report to police and preserve evidence without alerting an alleged perpetrator."
+          },
+          {
+            "id": "F-SG-OTHERS-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Other adults or children are at risk of harm.",
+            "suggestedAction": "Share information with the Local Authority safeguarding team today; make a children's safeguarding referral if a child may be at risk."
+          },
+          {
+            "id": "F-SG-COERCION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Coercion, undue influence or duress is suspected.",
+            "suggestedAction": "Speak with the adult alone and safely, and consider domestic abuse (MARAC) and legal safeguarding routes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "risk-factors-unanswered",
+      "description": "Crime, others and coercion blank: incomplete, no band.",
+      "state": {
+        "context": {
+          "clinicianName": "S. Davies (Social Worker)",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "community"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-6601"
+        },
+        "s42": {
+          "hasCareNeeds": "no",
+          "experiencingAbuseOrNeglect": "no",
+          "unableToProtectSelf": "no",
+          "abuseType": ""
+        },
+        "risk": {
+          "immediateDanger": "no",
+          "suspectedCrime": "",
+          "othersAtRisk": "",
+          "coercionOrDuress": ""
+        },
+        "msp": {
+          "adultConsentGiven": "yes",
+          "desiredOutcome": "Stop unauthorized bank withdrawals and appoint advocate."
+        },
+        "note": {
+          "clinicalNotes": "Concerns raised during routine home visit."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "suspected criminal offence check",
+          "others at risk check",
+          "coercion or duress check"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing safeguarding item(s): suspected criminal offence check, others at risk check, coercion or duress check.",
             "suggestedAction": "Complete all Care Act s.42 threshold, immediate-risk, and consent checks."
           }
         ]

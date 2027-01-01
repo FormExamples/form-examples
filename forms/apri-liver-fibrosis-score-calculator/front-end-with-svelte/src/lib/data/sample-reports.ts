@@ -16,7 +16,7 @@ export const sampleAssessmentRows: AssessmentRow[] = [
     patientName: 'Karen Bell',
     assessedDate: '2026-08-22',
     score: 1.67,
-    riskBand: 'significant-fibrosis-likely',
+    riskBand: 'high-probability-cirrhosis',
     flagCount: 1
   },
   {

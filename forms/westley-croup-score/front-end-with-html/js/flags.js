@@ -1,8 +1,6 @@
-export function detectFlaggedIssues(data, ev, _riskBand) {
-  const d = data || {};
-  const croup = d.croup || {};
+export function detectFlaggedIssues(_data, ev, _riskBand) {
   const flags = [];
-  if (ev.totalScore >= 6 || croup.cyanosis !== '0' && croup.cyanosis !== '' || croup.consciousness === '5') {
+  if (ev.totalScore >= 6 || ev.dangerSign) {
     flags.push({
       id: "F-WC-AIRWAY-001",
       category: "critical-upper-airway",

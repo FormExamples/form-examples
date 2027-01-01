@@ -240,6 +240,15 @@ def build_persona_clinical_impression(table_name, columns, form_slug, expected, 
 SEVERITY_MAP = {"high": "high", "medium": "moderate", "low": "low"}
 
 
+def issue_code(form_slug: str, entry: dict, key: str) -> str:
+    """A rule's or flag's identifier. Forms spell it ruleId or flagId, or just
+    id; an empty code is invalid FHIR, so refuse to write one."""
+    code = entry.get(key) or entry.get("id")
+    if not code:
+        sys.exit(f"error: {form_slug}: a fired rule or flag has no {key} and no id: {entry}")
+    return code
+
+
 def build_persona_fired_rule(form_slug, rule: dict, res_id):
     return {
         "resourceType": "DetectedIssue",
@@ -264,8 +273,8 @@ def build_persona_fired_rule(form_slug, rule: dict, res_id):
             "coding": [
                 {
                     "system": f"urn:form-examples:{form_slug}:rules",
-                    "code": rule.get("ruleId", ""),
-                    "display": rule.get("axis", "") or "Grading rule",
+                    "code": issue_code(form_slug, rule, "ruleId"),
+                    "display": rule.get("axis") or rule.get("instrument") or "Grading rule",
                 }
             ]
         },
@@ -300,7 +309,7 @@ def build_persona_flag(form_slug, flag: dict, res_id):
             "coding": [
                 {
                     "system": f"urn:form-examples:{form_slug}:flags",
-                    "code": flag.get("flagId", ""),
+                    "code": issue_code(form_slug, flag, "flagId"),
                     "display": flag.get("category", "Safety flag"),
                 }
             ]

@@ -186,6 +186,27 @@ const STEPS = [
         "step": null
       },
       {
+        "key": "reportableTableEvent",
+        "label": "In the VAERS Table of Reportable Events (within its time interval), or a package-insert contraindication to further doses?",
+        "type": "radio",
+        "required": false,
+        "placeholder": "",
+        "hint": "",
+        "options": [
+          [
+            "no",
+            "No"
+          ],
+          [
+            "yes",
+            "Yes"
+          ]
+        ],
+        "min": null,
+        "max": null,
+        "step": null
+      },
+      {
         "key": "vaccineLotRecorded",
         "label": "Vaccine manufacturer, brand, lot number, and injection site recorded?",
         "type": "radio",

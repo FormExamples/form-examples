@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "Friedewald",
+      "source": "Friedewald WT et al. Clin Chem 1972;18:499-502 (SI: triglycerides / 2.2); Sampson M et al. JAMA Cardiol 2020;5:540-8",
+      "working": "6.0 - 1.0 - 2.2 / 2.2 = 4.0",
+      "set": {
+        "lipids.totalCholesterolMmolL": 6,
+        "lipids.hdlCholesterolMmolL": 1,
+        "lipids.triglyceridesMmolL": 2.2
+      },
+      "expected": {
+        "score": 4
+      }
+    },
+    {
+      "name": "Sampson when triglycerides pass 4.5",
+      "source": "Friedewald WT et al. Clin Chem 1972;18:499-502 (SI: triglycerides / 2.2); Sampson M et al. JAMA Cardiol 2020;5:540-8",
+      "working": "mg/dL: 262.9/0.948 - 38.7/0.971 - (531.4/8.56 + 531.4 x 224.3/2140 - 531.4^2/16100) - 9.44 = 127.8 mg/dL = 3.30",
+      "set": {
+        "lipids.totalCholesterolMmolL": 6.8,
+        "lipids.hdlCholesterolMmolL": 1,
+        "lipids.triglyceridesMmolL": 6
+      },
+      "expected": {
+        "score": 3.31
+      }
+    }
+  ]
+}

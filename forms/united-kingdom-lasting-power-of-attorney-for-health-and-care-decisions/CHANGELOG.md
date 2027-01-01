@@ -27,7 +27,8 @@ file only records changes scoped to the **United Kingdom Lasting Power of Attorn
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- HTML now refuses a number outside its limits here too: the range check did not cover this form's button or hand-built fields.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

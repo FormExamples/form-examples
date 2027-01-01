@@ -13,7 +13,7 @@ Public-domain implementation of the Westley Croup Score (Westley et al., Am J Di
 
 ## Scoring and grading
 
-Sums 5 clinical parameters (0–17): **Mild (0–2)**, **Moderate (3–5)**, **Severe (6–11)**, **Impending respiratory failure (12–17)**.
+Sums 5 clinical parameters (0–17): **Mild (0–2)**, **Moderate (3–5)**, **Severe (6–11)**, **Impending respiratory failure (12–17)**. Altered consciousness or cyanosis gives impending respiratory failure whatever the total.
 
 ## Wizard steps
 

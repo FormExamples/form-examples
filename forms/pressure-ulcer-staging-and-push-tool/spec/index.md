@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `pressure_ulcer_staging_and_push_tool` with relation
 
 Sums PUSH 3.0 Length×Width (0–10), Exudate (0–3), and Tissue Type (0–4) for total 0–17: **Mild/healing (0–4)**, **Moderate (5–10)**, **Severe/complex (11–17)**, plus mandatory incident/safeguarding escalation for Category 3, Category 4, Unstageable, or DTPI.
 
+All PUSH 3.0 length × width sub-scores (0 to 10) can be recorded.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

@@ -235,4 +235,62 @@
       </label>
     </RadioGroup>
   </Field>
+
+  <Field
+    label="Minor 6 — Imaging: abnormal PET/CT within 3 months of prosthetic valve, graft or device lead implantation"
+  >
+    <RadioGroup
+      label="Minor 6 — Imaging: abnormal PET/CT within 3 months of prosthetic valve, graft or device lead implantation"
+    >
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="criteria-minorImaging"
+          value="no"
+          bind:group={s.minorImaging}
+        />
+        No
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="criteria-minorImaging"
+          value="yes"
+          bind:group={s.minorImaging}
+        />
+        Yes (Minor)
+      </label>
+    </RadioGroup>
+  </Field>
+
+  <Field
+    label="Minor 7 — Physical examination: new valvular regurgitation on auscultation, echocardiography not available"
+  >
+    <RadioGroup
+      label="Minor 7 — Physical examination: new valvular regurgitation on auscultation, echocardiography not available"
+    >
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="criteria-minorPhysicalExam"
+          value="no"
+          bind:group={s.minorPhysicalExam}
+        />
+        No
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="criteria-minorPhysicalExam"
+          value="yes"
+          bind:group={s.minorPhysicalExam}
+        />
+        Yes (Minor)
+      </label>
+    </RadioGroup>
+  </Field>
 </Fieldset>

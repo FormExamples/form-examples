@@ -1,0 +1,10 @@
+ALTER TABLE "lawton_iadl_scales" DROP CONSTRAINT IF EXISTS "lawton_iadl_scales_finances_check";
+ALTER TABLE "lawton_iadl_scales" DROP CONSTRAINT IF EXISTS "lawton_iadl_scales_transportation_check";
+ALTER TABLE "lawton_iadl_scales" DROP CONSTRAINT IF EXISTS "lawton_iadl_scales_laundry_check";
+ALTER TABLE "lawton_iadl_scales" DROP CONSTRAINT IF EXISTS "lawton_iadl_scales_housekeeping_check";
+ALTER TABLE "lawton_iadl_scales" DROP CONSTRAINT IF EXISTS "lawton_iadl_scales_telephone_check";
+ALTER TABLE "lawton_iadl_scales" ADD CONSTRAINT "lawton_iadl_scales_telephone_check" CHECK (telephone IN ('independent', 'dependent', '')) NOT VALID;
+ALTER TABLE "lawton_iadl_scales" ADD CONSTRAINT "lawton_iadl_scales_housekeeping_check" CHECK (housekeeping IN ('independent', 'dependent', '')) NOT VALID;
+ALTER TABLE "lawton_iadl_scales" ADD CONSTRAINT "lawton_iadl_scales_laundry_check" CHECK (laundry IN ('independent', 'dependent', '')) NOT VALID;
+ALTER TABLE "lawton_iadl_scales" ADD CONSTRAINT "lawton_iadl_scales_transportation_check" CHECK (transportation IN ('independent', 'dependent', '')) NOT VALID;
+ALTER TABLE "lawton_iadl_scales" ADD CONSTRAINT "lawton_iadl_scales_finances_check" CHECK (finances IN ('independent', 'dependent', '')) NOT VALID;

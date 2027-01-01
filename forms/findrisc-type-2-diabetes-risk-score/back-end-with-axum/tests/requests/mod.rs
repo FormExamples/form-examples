@@ -10,3 +10,4 @@ mod findrisc_diabetes_risk;
 mod findrisc_diabetes_risk_grade;
 mod findrisc_diabetes_risk_grade_rule;
 mod findrisc_diabetes_risk_grade_flag;
+mod live_parent;

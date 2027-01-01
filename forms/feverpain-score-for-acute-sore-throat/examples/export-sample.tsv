@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	fp.feverPast24h	fp.purulence	fp.attendRapidly	fp.inflamedTonsils	fp.noCoughOrCoryza	note.clinicalNotes
+Pharm K. Ali	other	2026-08-22T09:30	community-pharmacy	ENT-4101	no	no	no	no	no	Mild viral sore throat with coryza.

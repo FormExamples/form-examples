@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "5 is equivocal",
+      "source": "Alvarado A. Ann Emerg Med 1986;15:557-64",
+      "working": "tenderness (2) + leucocytosis (2) + migration (1) = 5",
+      "set": {
+        "symptoms.migrationOfPain": "yes",
+        "symptoms.anorexia": "no",
+        "symptoms.nauseaOrVomiting": "no",
+        "signs.rlqTenderness": "yes",
+        "signs.reboundTenderness": "no",
+        "signs.elevatedTemperature": "no",
+        "labs.leukocytosis": "yes",
+        "labs.leftShift": "no"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "equivocal"
+      }
+    },
+    {
+      "name": "all features score 10",
+      "source": "Alvarado A. Ann Emerg Med 1986;15:557-64",
+      "working": "1 + 1 + 1 + 2 + 1 + 1 + 2 + 1 = 10",
+      "set": {
+        "symptoms.migrationOfPain": "yes",
+        "symptoms.anorexia": "yes",
+        "symptoms.nauseaOrVomiting": "yes",
+        "signs.rlqTenderness": "yes",
+        "signs.reboundTenderness": "yes",
+        "signs.elevatedTemperature": "yes",
+        "labs.leukocytosis": "yes",
+        "labs.leftShift": "yes"
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "high-probability"
+      }
+    }
+  ]
+}

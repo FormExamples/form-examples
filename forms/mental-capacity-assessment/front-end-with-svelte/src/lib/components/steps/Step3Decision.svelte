@@ -15,6 +15,7 @@
 
   <Field label="Specific decision to be made" inputId="decision-specificDecision">
     <TextAreaInput
+      autoResize
       id="decision-specificDecision"
       label="Specific decision to be made"
       placeholder="State the exact clinical, care, or discharge decision..."

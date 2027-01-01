@@ -27,8 +27,7 @@ file only records changes scoped to the **Systemic Corticosteroid Dose Equivalen
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- The steroid card flag is now also raised for 40 mg/day or more of prednisolone equivalent for longer than 1 week.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

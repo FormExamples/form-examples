@@ -1,0 +1,51 @@
+{
+  "cases": [
+    {
+      "name": "above the phototherapy line at 48 hours",
+      "source": "Bhutani VK et al. Pediatrics 1999;103:6-14; NICE CG98 threshold table for 38 weeks or more",
+      "working": "260 at 48 hours: over the 95th centile (13.2 mg/dL = 226) and the NICE line of 250, under the exchange line of 450",
+      "set": {
+        "identification.sex": "female",
+        "identification.gestationalAgeWeeks": 39,
+        "measurement.ageHours": 48,
+        "measurement.totalSerumBilirubinUmolL": 260,
+        "measurement.measurementMethod": "serum",
+        "riskFactors.pretermUnder38": "no",
+        "riskFactors.previousSiblingJaundice": "no",
+        "riskFactors.exclusiveBreastfeeding": "no",
+        "riskFactors.bruising": "no",
+        "riskFactors.bloodGroupIncompatibility": "no",
+        "riskFactors.earlyOnsetUnder24h": "no"
+      },
+      "expected": {
+        "riskZone": "high",
+        "phototherapyThreshold": 250,
+        "exchangeThreshold": 450,
+        "abovePhototherapy": true,
+        "aboveExchange": false
+      }
+    },
+    {
+      "name": "low zone at 48 hours",
+      "source": "Bhutani VK et al. Pediatrics 1999;103:6-14; NICE CG98 threshold table for 38 weeks or more",
+      "working": "100 is under the 40th centile at 48 hours (8.6 mg/dL = 147)",
+      "set": {
+        "identification.sex": "female",
+        "identification.gestationalAgeWeeks": 39,
+        "measurement.ageHours": 48,
+        "measurement.totalSerumBilirubinUmolL": 100,
+        "measurement.measurementMethod": "serum",
+        "riskFactors.pretermUnder38": "no",
+        "riskFactors.previousSiblingJaundice": "no",
+        "riskFactors.exclusiveBreastfeeding": "no",
+        "riskFactors.bruising": "no",
+        "riskFactors.bloodGroupIncompatibility": "no",
+        "riskFactors.earlyOnsetUnder24h": "no"
+      },
+      "expected": {
+        "riskZone": "low",
+        "abovePhototherapy": false
+      }
+    }
+  ]
+}

@@ -66,8 +66,8 @@
       <NumberInput
         id="echoLVEF"
         label="Left ventricular ejection fraction (LVEF)"
-        min={5}
-        max={80}
+        min={1}
+        max={90}
         bind:value={d.echoLVEF}
       />
     </Field>

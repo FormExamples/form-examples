@@ -2,7 +2,7 @@ export const BAND_LABELS: Record<string, string> = {
   'mild-croup': 'Mild Croup (0\u20132)',
   'moderate-croup': 'Moderate Croup (3\u20135)',
   'severe-croup': 'Severe Croup (6\u201311)',
-  'impending-respiratory-failure': 'Impending Respiratory Failure (12\u201317)'
+  'impending-respiratory-failure': 'Impending Respiratory Failure (12\u201317 or danger sign)'
 };
 
 export const BAND_COLORS: Record<string, string> = {

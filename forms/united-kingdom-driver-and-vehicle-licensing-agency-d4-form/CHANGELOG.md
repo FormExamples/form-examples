@@ -27,8 +27,8 @@ file only records changes scoped to the **UK DVLA D4 Form — Group 2 (Lorry/Bus
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Diabetes is now asked, with the GOV.UK Group 2 standard.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

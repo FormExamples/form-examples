@@ -8,7 +8,9 @@ export function calculateGrade(data) {
   let recommendedAction = '';
 
   if (ev.singleDoseMg !== null && ev.volumeMl !== null && complete) {
-    if (ev.capped) {
+    if (ev.unmeasurable) {
+      recommendedAction = `Dose ${ev.singleDoseMg} mg is ${ev.volumeMl} mL, below 0.1 mL, which cannot be measured accurately — do not prescribe from this result; choose a weaker preparation and check the inputs.`;
+    } else if (ev.capped) {
       riskBand = 'capped-at-adult-maximum';
       recommendedAction = `Adult ceiling cap applied: prescribe ${ev.singleDoseMg} mg (${ev.volumeMl} mL per dose) — verify against BNFc and double-check units (mg vs mL) with a second practitioner.`;
     } else {

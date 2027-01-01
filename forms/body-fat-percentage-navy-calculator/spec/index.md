@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `body_fat_percentage_navy_calculator` with relationa
 
 Computes body fat % from sex-specific log10 circumference equations: **Below essential-fat floor (<5% men / <13% women)**, **Healthy / fitness range (5–24.9% men / 13–31.9% women)**, **Elevated / obesity range (>=25% men / >=32% women)**.
 
+The male equation uses neck, waist and height; the female equation also uses the hip. The hip circumference is required only for women.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

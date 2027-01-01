@@ -38,7 +38,7 @@
       "expected": {
         "score": 0,
         "riskBand": "no-imaging-indicated",
-        "recommendedAction": "Canadian C-Spine Rule negative — cervical spine may be clinically cleared without imaging (alert, stable GCS 15 patient).",
+        "recommendedAction": "Canadian C-Spine Rule negative — cervical spine may be clinically cleared without imaging (alert, stable GCS 15 patient), provided no exclusion criterion applies.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -76,7 +76,15 @@
             "description": "Low-risk factor allowing ROM assessment: Absence of midline C-spine tenderness."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-CCR-EXCL-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Exclusion criteria are not asked. This negative result is valid only if none applies: age under 16, GCS below 15, abnormal vital signs, injury over 48 hours ago, penetrating trauma, acute paralysis, known vertebral disease, previous neck surgery or injury, return visit for this injury, pregnancy.",
+            "suggestedAction": "Confirm that no exclusion criterion applies before clearing the cervical spine; if one does, do not use the rule."
+          }
+        ]
       }
     },
     {

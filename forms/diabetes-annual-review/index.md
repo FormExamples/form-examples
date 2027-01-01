@@ -13,7 +13,7 @@ A UK NHS primary-care Diabetes Annual Review aligned with NICE NG28, NG17, NG19,
 
 ## Scoring and grading
 
-Scores glycaemic control (HbA1c), severe hypoglycaemia, BP target, albuminuria/renal risk, foot risk status, retinal screening currency, and lipid/cardiorenal therapy review. Bands: `on-target` (0–1, complete only), `needs-intensification` (2–4), `high-risk-urgent-review` (>=5).
+Scores glycaemic control (HbA1c), severe hypoglycaemia, BP target, albuminuria/renal risk, foot risk status, retinal screening currency, and lipid/cardiorenal therapy review. Bands: `on-target` (0, complete only), `needs-intensification` (1–4), `high-risk-urgent-review` (>=5, or any active foot ulcer or severe hypoglycaemia).
 
 ## Wizard steps
 

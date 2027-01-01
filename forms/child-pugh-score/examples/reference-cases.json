@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "values on the boundaries score 2",
+      "source": "Pugh RN et al. Br J Surg 1973;60:646-9 (SI units; INR form)",
+      "working": "bilirubin 34 (2) + albumin 35 (2) + INR 1.7 (2) + no ascites (1) + no encephalopathy (1) = 8",
+      "set": {
+        "bilirubin.totalBilirubin": 34,
+        "albumin.serumAlbumin": 35,
+        "coagulation.inr": 1.7,
+        "ascitesStep.ascites": "none",
+        "encephalopathyStep.encephalopathy": "none"
+      },
+      "expected": {
+        "childPughScore": 8,
+        "childPughClass": "B"
+      }
+    },
+    {
+      "name": "the highest score is 15",
+      "source": "Pugh RN et al. Br J Surg 1973;60:646-9 (SI units; INR form)",
+      "working": "3 for each of the five",
+      "set": {
+        "bilirubin.totalBilirubin": 60,
+        "albumin.serumAlbumin": 25,
+        "coagulation.inr": 2.5,
+        "ascitesStep.ascites": "moderate-severe",
+        "encephalopathyStep.encephalopathy": "grade-3-4"
+      },
+      "expected": {
+        "childPughScore": 15,
+        "childPughClass": "C"
+      }
+    },
+    {
+      "name": "the lowest score is 5",
+      "source": "Pugh RN et al. Br J Surg 1973;60:646-9 (SI units; INR form)",
+      "working": "1 for each of the five",
+      "set": {
+        "bilirubin.totalBilirubin": 20,
+        "albumin.serumAlbumin": 40,
+        "coagulation.inr": 1.1,
+        "ascitesStep.ascites": "none",
+        "encephalopathyStep.encephalopathy": "none"
+      },
+      "expected": {
+        "childPughScore": 5,
+        "childPughClass": "A"
+      }
+    }
+  ]
+}

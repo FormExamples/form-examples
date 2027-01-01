@@ -16,6 +16,10 @@ export function calculateGrade(data) {
     riskBand = 'interactive-process-pending';
     score = ev.readiness;
     recommendedAction = 'Initiate good-faith interactive dialogue with employee promptly under 29 CFR 1630.2(o)(3).';
+  } else if (complete && ev.affectsEssentialFunctions === "no") {
+    riskBand = "interactive-process-pending";
+    score = ev.readiness;
+    recommendedAction = "No effect on essential job functions or equal benefits of employment is reported — do not implement or refuse on this result. Confirm through the interactive process whether the limitation affects the application process, essential functions or equal benefits (29 CFR 1630.2(o)(1)).";
   } else if (complete) {
     riskBand = 'ready-to-implement';
     score = ev.readiness;

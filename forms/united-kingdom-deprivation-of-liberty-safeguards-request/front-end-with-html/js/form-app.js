@@ -113,9 +113,9 @@ const STEPS = [
   },
   {
     "number": 3,
-    "title": "Cheshire West acid test & DoLS urgency",
+    "title": "Restrictions & DoLS urgency",
     "shortTitle": "DoLS Form 1",
-    "hint": "Confirm MCA 2005 capacity assessment and both limbs of the Cheshire West acid test.",
+    "hint": "Confirm the MCA 2005 capacity assessment and record the restrictions; no single factor decides (UK Supreme Court, 2 June 2026).",
     "sectionKey": "dols",
     "fields": [
       {
@@ -141,7 +141,7 @@ const STEPS = [
       },
       {
         "key": "continuousSupervision",
-        "label": "Cheshire West Acid Test Part 1 \u2014 Subject to continuous supervision and control",
+        "label": "Subject to continuous supervision and control",
         "type": "radio",
         "required": false,
         "placeholder": "",
@@ -162,7 +162,7 @@ const STEPS = [
       },
       {
         "key": "notFreeToLeave",
-        "label": "Cheshire West Acid Test Part 2 \u2014 Not free to leave (would be prevented if attempting to leave)",
+        "label": "Not free to leave (would be prevented if attempting to leave)",
         "type": "radio",
         "required": false,
         "placeholder": "",

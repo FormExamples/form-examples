@@ -5,6 +5,7 @@ export function detectFlaggedIssues(
   ev: {
     lossPct: number | null;
     lossGrams: number | null;
+    notRegained: boolean;
     firedRules: FiredRule[];
     missingItems: string[];
   },
@@ -19,6 +20,15 @@ export function detectFlaggedIssues(
       description: `Newborn weight loss ${ev.lossPct}% (>= 10% NICE NG75 threshold) — high risk of hypernatraemic dehydration, hypoglycaemia, and severe jaundice.`,
       suggestedAction:
         'Arrange urgent paediatric clinical assessment, observed feeding support, and check serum Na+, glucose, and bilirubin (especially if >= 12% or lethargic).'
+    });
+  }
+  if (ev.notRegained && ev.lossPct !== null && ev.lossPct < 10.0) {
+    flags.push({
+      id: 'F-NEO-REGAIN-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Weight is still ${ev.lossPct}% below birth weight after 3 weeks of age.`,
+      suggestedAction: 'Arrange a feeding assessment and clinical review, and re-weigh.'
     });
   }
   if (ev.missingItems.length > 0) {

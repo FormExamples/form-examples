@@ -16,8 +16,8 @@
     <NumberInput
       id="abg-bicarbonateMmolL"
       label="Serum bicarbonate HCO3- (mmol/L)"
-      min={2}
-      max={30}
+      min={1}
+      max={60}
       step={0.5}
       bind:value={s.bicarbonateMmolL}
     />

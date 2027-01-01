@@ -16,6 +16,10 @@ export function calculateGrade(data) {
     riskBand = 'section-42-referral';
     score = 3;
     recommendedAction = 'All three Care Act 2014 s.42 criteria are met — submit formal Local Authority Adult Safeguarding referral within 24 hours.';
+  } else if (complete && ev.riskFactorCount > 0) {
+    riskBand = 'early-help-and-support';
+    score = ev.criteriaMet;
+    recommendedAction = 'The s.42 threshold is not fully met, but a suspected crime, coercion or risk to others is recorded. Do not close: discuss with the safeguarding lead today, report a suspected crime to the police, and refer others at risk (including children) to the appropriate service.';
   } else if (complete && ev.criteriaMet >= 1) {
     riskBand = 'early-help-and-support';
     score = ev.criteriaMet;

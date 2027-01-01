@@ -30,7 +30,7 @@ export function evaluatePip(data: Partial<AssessmentData>) {
       dailyLivingPoints += pts;
       if (pts > 0) {
         firedRules.push({
-          id: `R-PIP-DL-${k.toUpperCase().slice(0, 6)}`,
+          id: `R-PIP-DL-${k}`,
           instrument: 'pip-daily-living',
           points: pts,
           band: '',
@@ -54,7 +54,7 @@ export function evaluatePip(data: Partial<AssessmentData>) {
       mobilityPoints += pts;
       if (pts > 0) {
         firedRules.push({
-          id: `R-PIP-MOB-${k.toUpperCase().slice(0, 6)}`,
+          id: `R-PIP-MOB-${k}`,
           instrument: 'pip-mobility',
           points: pts,
           band: '',

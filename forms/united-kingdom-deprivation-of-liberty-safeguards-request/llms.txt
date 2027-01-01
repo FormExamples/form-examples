@@ -1,6 +1,6 @@
 # UK Deprivation of Liberty Safeguards (DoLS Form 1) Request
 
-> Public-domain UK statutory form modeled on ADASS DoLS Form 1 (Mental Capacity Act 2005 Schedule A1 & Cheshire West [2014] UKSC 19) — direct companion to Mental Capacity Assessment.
+> Public-domain UK statutory form modeled on ADASS DoLS Form 1 (Mental Capacity Act 2005 Schedule A1 & the UK Supreme Court judgment of 2 June 2026 (UKSC 2025/0042)) — direct companion to Mental Capacity Assessment.
 
 ## Docs
 

@@ -27,7 +27,9 @@ file only records changes scoped to the **CURB-65 Pneumonia Severity Score** for
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- New confusion is reported as at least intermediate risk, not low.
+- A systolic pressure below 90 is reported as at least intermediate risk, not low; a low diastolic pressure alone is flagged at medium priority.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

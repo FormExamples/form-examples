@@ -10,3 +10,4 @@ mod gout_diagnostic;
 mod gout_diagnostic_grade;
 mod gout_diagnostic_grade_rule;
 mod gout_diagnostic_grade_flag;
+mod live_parent;

@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,vte.reducedMobility,vte.majorSurgeryOrTrauma,vte.patientVteRiskFactors,vte.activeBleedingOrCoagulopathy,vte.neurosurgeryLumbarOrStroke,note.clinicalNotes
+Dr R. Patel,doctor,2026-08-22T09:00,acute-admission,VTE-5901,no,no,no,no,no,"Day-case ambulatory admission, mobile."

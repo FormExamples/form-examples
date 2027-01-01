@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `westley_croup_score` with relational tables `patien
 
 Sums 5 clinical parameters (0–17): **Mild (0–2)**, **Moderate (3–5)**, **Severe (6–11)**, **Impending respiratory failure (12–17)**.
 
+**Danger-sign override.** Altered consciousness, or cyanosis (with agitation or at rest), gives `impending-respiratory-failure` whatever the total, also when other items are unanswered (rule `R-WC-DANGER`, 0 points; the score stays the arithmetic total). Each of these alone scores only 4 or 5, which would otherwise read as moderate croup.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

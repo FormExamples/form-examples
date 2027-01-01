@@ -120,6 +120,10 @@ For the `loop-improvements` and `remove-svar` branches only, on 2026-12-30, the
 maintainer directed Claude Code to merge them into local main. These one-time
 instructions grant no standing authority.
 
+For v3.2.0 on 2027-01-01, the maintainer directed Claude Code to commit, merge
+and push the 2026-12-31 audit fixes, deploy the site, and publish the release
+and crates. This instruction applies only to this release.
+
 Two bounded, explicit exceptions exist, both granted 2026-09-02:
 
 - **Release readiness**, recorded in [`GOVERNANCE.md`](GOVERNANCE.md)

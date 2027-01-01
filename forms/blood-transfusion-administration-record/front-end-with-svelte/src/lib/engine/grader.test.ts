@@ -198,6 +198,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'safe-completed': ['safe-completed', 0],
+  'mild-febrile-reaction': ['pause-clinical-review', 2],
+  'do-not-transfuse-check-failed': ['do-not-transfuse', 6],
+  'stop-severe-reaction': ['stop-emergency-reaction', 5],
+  'incomplete-blank': ['', null]
+};
+
 describe('Blood Transfusion Administration Record scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -212,9 +221,52 @@ describe('Blood Transfusion Administration Record scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('monitoring gaps and traceability are never safe-completed', () => {
+  const safe = personas[0]!.state;
+  const grade = (identification: object, monitoring: object) =>
+    calculateGrade({
+      ...safe,
+      identification: { ...safe.identification, ...identification },
+      monitoring: { ...safe.monitoring, ...monitoring }
+    } as never);
+
+  it('pauses for review when the 15-minute observations were not recorded', () => {
+    const result = grade({}, { fifteenMinObsRecorded: 'no', withinFourHourWindow: '' });
+    expect(result.riskBand).toBe('pause-clinical-review');
+    expect(result.score).toBe(2);
+    expect(result.missingItems).toEqual(['4-hour administration window']);
+    expect((result.flaggedIssues ?? []).map((f) => [f.id, f.priority])).toEqual([
+      ['F-BT-OBS15-001', 'medium'],
+      ['F-INCOMPLETE-001', 'low']
+    ]);
+  });
+
+  it('pauses for review when the 4-hour window was exceeded', () => {
+    const result = grade({}, { withinFourHourWindow: 'no' });
+    expect(result.riskBand).toBe('pause-clinical-review');
+    expect(result.complete).toBe(true);
+  });
+
+  it('withholds safe-completed without a unit number or component type', () => {
+    for (const [identification, item] of [
+      [{ unitDonationNumber: '' }, 'unit donation number'],
+      [{ componentType: '' }, 'blood component type']
+    ] as const) {
+      const result = grade(identification, {});
+      expect(result.riskBand).toBe('');
+      expect(result.score).toBe(null);
+      expect(result.missingItems).toEqual([item]);
+    }
+  });
+
+  it('still calls a traceable, fully monitored transfusion safe-completed', () => {
+    expect(grade({}, {}).riskBand).toBe('safe-completed');
+  });
 });

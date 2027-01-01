@@ -93,5 +93,7 @@ export function evaluateScore(data: Partial<AssessmentData>) {
     }
   }
   const totalScore = rawScore;
-  return { rawScore, totalScore, firedRules, missingItems };
+  const depth = String(ssi.deepOrOrganInvolvement ?? '');
+  const hasCriterion = ssi.purulentDrainage === 'yes' || ssi.positiveMicrobiology === 'yes';
+  return { rawScore, totalScore, depth, hasCriterion, firedRules, missingItems };
 }

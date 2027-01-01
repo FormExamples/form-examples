@@ -11,7 +11,7 @@
     >
       <h2 class="text-lg font-semibold">Start a new assessment</h2>
       <p class="mt-2 text-sm text-primary-content/80">
-        Public-domain World Health Organization 5-item subjective wellbeing scale (raw 0–25,
+        World Health Organization (CC BY-NC-SA 3.0 IGO) 5-item subjective wellbeing scale (raw 0–25,
         transformed 0–100%) screening for poor wellbeing and depression.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold">Open the form &rarr;</span>

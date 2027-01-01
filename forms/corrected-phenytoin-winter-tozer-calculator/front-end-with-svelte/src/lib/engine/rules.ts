@@ -1,5 +1,14 @@
 import type { AssessmentData, FiredRule } from './types.js';
 
+// Thresholds are compared on the unrounded value: the shown value gains decimals
+// until it falls on the same side of each one.
+function showPhenytoin(exact: number): number {
+  const sides = (x: number) => [x > 20, x < 10].join();
+  let scale = 10;
+  while (scale < 1e6 && sides(Math.round(exact * scale) / scale) !== sides(exact)) scale *= 10;
+  return Math.round(exact * scale) / scale;
+}
+
 export function evaluatePhenytoin(data: Partial<AssessmentData>) {
   const d = data || {};
   const p = d.tdm || ({} as Partial<AssessmentData['tdm']>);
@@ -29,7 +38,7 @@ export function evaluatePhenytoin(data: Partial<AssessmentData>) {
     const albGDl = albGL / 10;
     const coeff = esrd === 'yes' ? 0.1 : 0.2;
     const denom = coeff * albGDl + 0.1;
-    correctedMgL = Math.round((total / denom) * 10) / 10;
+    correctedMgL = showPhenytoin(Number((total / denom).toFixed(9)));
     firedRules.push({
       id: 'R-PHEN-WT',
       instrument: 'winter-tozer',

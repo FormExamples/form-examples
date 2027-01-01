@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `united_kingdom_personal_independence_payment_assess
 
 Independently totals **10 Daily Living activities** and **2 Mobility activities** against the statutory UK PIP thresholds (assessed reliably, safely, repeatedly, and in a reasonable time for >50% of days): **Standard rate (8–11 points)**, **Enhanced rate (>=12 points)** per component.
 
+Each activity offers the descriptor points of SI 2013/377 Schedule 1 (for example 0, 2, 4, 6 and 10 for taking nutrition). A Blue Badge is automatic only from the moving-around or planning-journeys descriptors, not from the enhanced mobility rate as such. The database still accepts 8 for taking nutrition and budgeting decisions, which earlier versions offered and saved rows may hold; the form no longer offers it.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

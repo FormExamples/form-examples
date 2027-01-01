@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "age, sex and limited activities screen positive",
+      "source": "Raiche M, Hebert R, Dubois MF. Arch Gerontol Geriatr 2008;47:9-18 (3 or more yes answers)",
+      "working": "3 of items 1 to 5 and 7: the screen is positive at 3 or more, however item 6 is counted",
+      "set": {
+        "p7.ageOver85": "yes",
+        "p7.maleSex": "yes",
+        "p7.healthLimitsActivities": "yes",
+        "p7.needRegularHelp": "no",
+        "p7.healthRequiresStayingHome": "no",
+        "p7.canCountOnSomeone": "no",
+        "p7.usesMobilityAid": "no"
+      },
+      "expected": {
+        "riskBand": "positive-frailty-screen"
+      }
+    },
+    {
+      "name": "no concern screens negative",
+      "source": "Raiche M, Hebert R, Dubois MF. Arch Gerontol Geriatr 2008;47:9-18 (3 or more yes answers)",
+      "working": "no yes on items 1 to 5 and 7: at most 1, however item 6 is counted",
+      "set": {
+        "p7.ageOver85": "no",
+        "p7.maleSex": "no",
+        "p7.healthLimitsActivities": "no",
+        "p7.needRegularHelp": "no",
+        "p7.healthRequiresStayingHome": "no",
+        "p7.canCountOnSomeone": "yes",
+        "p7.usesMobilityAid": "no"
+      },
+      "expected": {
+        "riskBand": "negative-frailty-screen"
+      }
+    }
+  ]
+}

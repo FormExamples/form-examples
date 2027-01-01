@@ -27,8 +27,8 @@ file only records changes scoped to the **US CDC/FDA VAERS Vaccine Adverse Event
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- New question (column `reportable_table_event`): is the event in the VAERS Table of Reportable Events, or a package-insert contraindication? A "yes" grades at least "Standard VAERS Report" with a high-priority flag, and a result is no longer "Non-Serious Reaction" until it is answered.
+- Removed the citation of 21 CFR 600.80, which binds manufacturers, not health care providers; provider duties cite 42 U.S.C. 300aa-25(b).
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

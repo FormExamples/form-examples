@@ -15,9 +15,19 @@ export function detectFlaggedIssues(
       category: 'statutory-serious-aefi',
       priority: 'high',
       description:
-        'Meets US federal definition of a Serious Adverse Event Following Immunization (AEFI) \u2014 mandatory expedited VAERS filing.',
+        'Meets the US federal definition of a Serious Adverse Event Following Immunization (AEFI) — report to VAERS without delay.',
       suggestedAction:
         'Submit online at vaers.hhs.gov immediately and document medical treatment/outcome.'
+    });
+  }
+  if (vaers.reportableTableEvent === 'yes') {
+    flags.push({
+      id: 'F-VAERS-RPT-001',
+      category: 'other',
+      priority: 'high',
+      description:
+        'Legally reportable event: listed in the VAERS Table of Reportable Events, or a package-insert contraindication to further doses.',
+      suggestedAction: 'Submit a VAERS report at vaers.hhs.gov and record it in the patient record.'
     });
   }
   if (vaers.vaccineLotRecorded === 'no') {

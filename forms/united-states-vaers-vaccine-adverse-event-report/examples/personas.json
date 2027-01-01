@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm D. Chen",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "vaccination-clinic"
         },
@@ -20,7 +20,8 @@
           "lifeThreateningOrDeath": "no",
           "hospitalizationOrDisability": "no",
           "erOrDoctorVisit": "no",
-          "vaccineLotRecorded": "yes"
+          "vaccineLotRecorded": "yes",
+          "reportableTableEvent": "no"
         },
         "note": {
           "clinicalNotes": "Mild deltoid soreness resolving within 24 hours; lot #EL3248."
@@ -29,7 +30,7 @@
       "expected": {
         "score": 0,
         "riskBand": "non-serious-local-reaction",
-        "recommendedAction": "Non-serious expected reactogenicity (e.g. mild injection-site soreness/low-grade fever) — optional VAERS submission; provide symptomatic care advice.",
+        "recommendedAction": "Not reported as serious, medically attended, or a legally reportable event — a VAERS report is optional; provide symptomatic care advice.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -43,7 +44,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm D. Chen",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "vaccination-clinic"
         },
@@ -54,7 +55,8 @@
           "lifeThreateningOrDeath": "no",
           "hospitalizationOrDisability": "no",
           "erOrDoctorVisit": "yes",
-          "vaccineLotRecorded": "yes"
+          "vaccineLotRecorded": "yes",
+          "reportableTableEvent": "no"
         },
         "note": {
           "clinicalNotes": "Mild deltoid soreness resolving within 24 hours; lot #EL3248."
@@ -63,7 +65,7 @@
       "expected": {
         "score": 2,
         "riskBand": "standard-vaers-report",
-        "recommendedAction": "Medically attended adverse event following immunization — submit standard VAERS report and counsel patient on future vaccination precautions.",
+        "recommendedAction": "Medically attended adverse event following immunization — submit a VAERS report (encouraged) and counsel the patient on future vaccination precautions.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -86,7 +88,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm D. Chen",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "vaccination-clinic"
         },
@@ -97,7 +99,8 @@
           "lifeThreateningOrDeath": "yes",
           "hospitalizationOrDisability": "yes",
           "erOrDoctorVisit": "yes",
-          "vaccineLotRecorded": "no"
+          "vaccineLotRecorded": "no",
+          "reportableTableEvent": "no"
         },
         "note": {
           "clinicalNotes": "Mild deltoid soreness resolving within 24 hours; lot #EL3248."
@@ -106,7 +109,7 @@
       "expected": {
         "score": 12,
         "riskBand": "mandatory-urgent-vaers-report",
-        "recommendedAction": "SERIOUS ADVERSE EVENT (21 CFR 600.80 / VAERS Table of Reportable Events) — submit urgent VAERS report immediately, preserve vaccine lot records, and notify local health department / pharmacovigilance.",
+        "recommendedAction": "SERIOUS ADVERSE EVENT — submit a VAERS report immediately, preserve vaccine lot records, and notify the local health department. Providers must by law report events in the VAERS Table of Reportable Events and package-insert contraindications (42 U.S.C. 300aa-25(b)); report other serious events too.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -149,7 +152,7 @@
             "id": "F-VAERS-SER-001",
             "category": "statutory-serious-aefi",
             "priority": "high",
-            "description": "Meets US federal definition of a Serious Adverse Event Following Immunization (AEFI) — mandatory expedited VAERS filing.",
+            "description": "Meets the US federal definition of a Serious Adverse Event Following Immunization (AEFI) — report to VAERS without delay.",
             "suggestedAction": "Submit online at vaers.hhs.gov immediately and document medical treatment/outcome."
           },
           {
@@ -168,7 +171,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm D. Chen",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "vaccination-clinic"
         },
@@ -195,6 +198,7 @@
           "Life-threatening illness, anaphylaxis, or death",
           "Inpatient hospitalization, prolonged hospitalization, permanent disability, or congenital anomaly",
           "Required emergency department or urgent clinic visit",
+          "Event in the VAERS Table of Reportable Events within its time interval, or a package-insert contraindication to further doses",
           "Vaccine manufacturer, brand, lot number, and anatomical site recorded"
         ],
         "firedRules": [],
@@ -203,7 +207,104 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing scored item(s) (4): Life-threatening illness, anaphylaxis, or death, Inpatient hospitalization, prolonged hospitalization, permanent disability, or congenital anomaly, Required emergency department or urgent clinic visit, Vaccine manufacturer, brand, lot number, and anatomical site recorded.",
+            "description": "Missing scored item(s) (5): Life-threatening illness, anaphylaxis, or death, Inpatient hospitalization, prolonged hospitalization, permanent disability, or congenital anomaly, Required emergency department or urgent clinic visit, Event in the VAERS Table of Reportable Events within its time interval, or a package-insert contraindication to further doses, Vaccine manufacturer, brand, lot number, and anatomical site recorded.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "table-event-only",
+      "description": "A reportable-table event without a serious outcome or visit.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm D. Chen",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "vaccination-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAX-6401"
+        },
+        "vaers": {
+          "lifeThreateningOrDeath": "no",
+          "hospitalizationOrDisability": "no",
+          "erOrDoctorVisit": "no",
+          "vaccineLotRecorded": "yes",
+          "reportableTableEvent": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Mild deltoid soreness resolving within 24 hours; lot #EL3248."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "standard-vaers-report",
+        "recommendedAction": "REPORTABLE EVENT — providers must by law report this to VAERS (42 U.S.C. 300aa-25(b)). Submit a VAERS report, record the vaccine lot, and counsel the patient before further doses.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-VAERS-RPT",
+            "instrument": "us-cdc-vaers",
+            "points": 0,
+            "band": "",
+            "category": "mandatory-report",
+            "description": "Legally reportable event (42 U.S.C. 300aa-25(b))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-VAERS-RPT-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Legally reportable event: listed in the VAERS Table of Reportable Events, or a package-insert contraindication to further doses.",
+            "suggestedAction": "Submit a VAERS report at vaers.hhs.gov and record it in the patient record."
+          }
+        ]
+      }
+    },
+    {
+      "name": "table-question-unanswered",
+      "description": "Not answered: no reassuring result.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm D. Chen",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "vaccination-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAX-6401"
+        },
+        "vaers": {
+          "lifeThreateningOrDeath": "no",
+          "hospitalizationOrDisability": "no",
+          "erOrDoctorVisit": "no",
+          "vaccineLotRecorded": "yes",
+          "reportableTableEvent": ""
+        },
+        "note": {
+          "clinicalNotes": "Mild deltoid soreness resolving within 24 hours; lot #EL3248."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Event in the VAERS Table of Reportable Events within its time interval, or a package-insert contraindication to further doses"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (1): Event in the VAERS Table of Reportable Events within its time interval, or a package-insert contraindication to further doses.",
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]

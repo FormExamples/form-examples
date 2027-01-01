@@ -419,6 +419,192 @@
           }
         ]
       }
+    },
+    {
+      "name": "fatal-possible-2",
+      "description": "Fatal reaction, Naranjo 2 (possible): high serious-reaction flag whatever the causality.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": "fatal"
+        },
+        "naranjo": {
+          "priorConclusiveReports": "unknown",
+          "appearedAfterDrug": "yes",
+          "improvedOnDiscontinuation": "unknown",
+          "reappearedOnRechallenge": "unknown",
+          "alternativeCausesPresent": "unknown",
+          "reappearedWithPlacebo": "unknown",
+          "toxicDrugConcentration": "unknown",
+          "doseResponseRelationship": "unknown",
+          "similarPriorReaction": "unknown",
+          "confirmedByObjectiveEvidence": "unknown"
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "possible-adr",
+        "recommendedAction": "SERIOUS reaction (fatal) — submit an MHRA Yellow Card (or FDA MedWatch) report whatever the causality score. Possible ADR (Naranjo 1–4) — consider alternative causes alongside drug causality, monitor closely, and report if serious or unexpected.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAR-Q02",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "Event followed suspected drug (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ADR-SERIOUS-OUTCOME-001",
+            "category": "expedited-regulatory-report",
+            "priority": "high",
+            "description": "Serious suspected adverse drug reaction (fatal) — reportable whatever the causality score.",
+            "suggestedAction": "Submit an MHRA Yellow Card (or FDA MedWatch) report now and inform the responsible clinician; do not wait for causality to be established."
+          }
+        ]
+      }
+    },
+    {
+      "name": "life-threatening-incomplete",
+      "description": "Life-threatening reaction with no Naranjo answers: band withheld, serious flag still raised.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": "life-threatening"
+        },
+        "naranjo": {
+          "priorConclusiveReports": "",
+          "appearedAfterDrug": "",
+          "improvedOnDiscontinuation": "",
+          "reappearedOnRechallenge": "",
+          "alternativeCausesPresent": "",
+          "reappearedWithPlacebo": "",
+          "toxicDrugConcentration": "",
+          "doseResponseRelationship": "",
+          "similarPriorReaction": "",
+          "confirmedByObjectiveEvidence": ""
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "SERIOUS reaction (life-threatening) — submit an MHRA Yellow Card (or FDA MedWatch) report whatever the causality score. Complete the Naranjo items to classify causality.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "1. Are there previous conclusive reports on this reaction?",
+          "2. Did the adverse event appear after the suspected drug was given?",
+          "3. Did the reaction improve when the drug was discontinued or antagonist given?",
+          "4. Did the reaction reappear when the drug was readministered?",
+          "5. Are there alternative causes that could have caused the reaction?",
+          "6. Did the reaction reappear when a placebo was given?",
+          "7. Was the drug detected in blood/fluids in toxic concentrations?",
+          "8. Was the reaction more severe when dose increased or less severe when decreased?",
+          "9. Did the patient have a similar reaction to the same or similar drugs previously?",
+          "10. Was the adverse event confirmed by objective evidence?"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-ADR-SERIOUS-OUTCOME-001",
+            "category": "expedited-regulatory-report",
+            "priority": "high",
+            "description": "Serious suspected adverse drug reaction (life-threatening) — reportable whatever the causality score.",
+            "suggestedAction": "Submit an MHRA Yellow Card (or FDA MedWatch) report now and inform the responsible clinician; do not wait for causality to be established."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (10): 1. Are there previous conclusive reports on this reaction?, 2. Did the adverse event appear after the suspected drug was given?, 3. Did the reaction improve when the drug was discontinued or antagonist given?, 4. Did the reaction reappear when the drug was readministered?, 5. Are there alternative causes that could have caused the reaction?, 6. Did the reaction reappear when a placebo was given?, 7. Was the drug dete.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "seriousness-not-recorded",
+      "description": "Seriousness left blank: medium flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharmacist D. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "ADR-4201",
+          "suspectedDrug": "Amoxicillin",
+          "seriousness": ""
+        },
+        "naranjo": {
+          "priorConclusiveReports": "unknown",
+          "appearedAfterDrug": "yes",
+          "improvedOnDiscontinuation": "unknown",
+          "reappearedOnRechallenge": "unknown",
+          "alternativeCausesPresent": "unknown",
+          "reappearedWithPlacebo": "unknown",
+          "toxicDrugConcentration": "unknown",
+          "doseResponseRelationship": "unknown",
+          "similarPriorReaction": "unknown",
+          "confirmedByObjectiveEvidence": "unknown"
+        },
+        "note": {
+          "clinicalNotes": "Maculopapular rash on day 4."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "possible-adr",
+        "recommendedAction": "Possible ADR (Naranjo 1–4) — consider alternative causes alongside drug causality, monitor closely, and report if serious or unexpected.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAR-Q02",
+            "instrument": "naranjo-adr",
+            "points": 2,
+            "band": "",
+            "category": "causality",
+            "description": "Event followed suspected drug (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ADR-SERIOUSNESS-001",
+            "category": "incomplete-assessment",
+            "priority": "medium",
+            "description": "Seriousness of the reaction is not recorded, so serious-reaction reporting cannot be ruled out.",
+            "suggestedAction": "Record the ICH E2A seriousness criterion."
+          }
+        ]
+      }
     }
   ]
 }

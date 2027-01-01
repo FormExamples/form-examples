@@ -136,11 +136,11 @@ const STEPS = [
           ],
           [
             "hydromorphone-oral",
-            "Oral hydromorphone (mg/day; \u00d74.0)"
+            "Oral hydromorphone (mg/day; \u00d75.0)"
           ],
           [
             "tramadol-oral",
-            "Oral tramadol (mg/day; \u00d70.1)"
+            "Oral tramadol (mg/day; \u00d70.2)"
           ],
           [
             "codeine-oral",

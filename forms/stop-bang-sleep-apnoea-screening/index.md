@@ -1,6 +1,6 @@
 # STOP-BANG Sleep Apnoea Screening Questionnaire
 
-Public-domain implementation of the STOP-BANG questionnaire (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
+Implementation of the STOP-Bang questionnaire, © University Health Network, all rights reserved (permission is needed to use it); (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
 
 > **Example only. Not for clinical or official use.** Results have not been validated. Do not use them to make decisions, and do not enter real patient or personal data.
 
@@ -13,7 +13,7 @@ Public-domain implementation of the STOP-BANG questionnaire (Chung et al., Anest
 
 ## Scoring and grading
 
-Sums 8 binary STOP-BANG items (0–8): **Low risk (0–2)**, **Intermediate risk (3–4)**, **High risk (5–8)**, with Chung two-step high-risk flag when >=2 STOP items combine with BMI >35, neck >40 cm, or male sex.
+Sums 8 binary STOP-BANG items (0–8): **Low risk (0–2)**, **Intermediate risk (3–4)**, **High risk (5–8, or 2 or more of the 4 STOP items with male sex, BMI >35 or neck >40 cm)**, the published two-step rule, which also raises the perioperative flag.
 
 ## Wizard steps
 

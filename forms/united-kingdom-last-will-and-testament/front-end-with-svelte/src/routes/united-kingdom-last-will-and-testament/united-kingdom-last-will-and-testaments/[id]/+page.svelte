@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateWill } from '#lib/engine/will-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleWills } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Testator from '#lib/components/steps/Step1Testator.svelte';
   import Step2Estate from '#lib/components/steps/Step2Estate.svelte';
@@ -79,12 +78,15 @@
     computed on submit. This is documentation support — there is no numeric score, and it is not
     legal advice.
   </p>
-  <Progress label="Will sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Will sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Will sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -99,12 +101,24 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="United Kingdom Last Will and Testament" onsubmit={submit}>
-    <Step1Testator />
-    <Step2Estate />
-    <Step3Executors />
-    <Step4Beneficiaries />
-    <Step5Family />
-    <Step6Execution />
+    <div class="contents" data-step="1">
+      <Step1Testator />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Estate />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Executors />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Beneficiaries />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Family />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Execution />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view report</Button>

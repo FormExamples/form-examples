@@ -27,8 +27,8 @@ file only records changes scoped to the **United States POLST — Portable Medic
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Nutrition is named as Section D of the National POLST form.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

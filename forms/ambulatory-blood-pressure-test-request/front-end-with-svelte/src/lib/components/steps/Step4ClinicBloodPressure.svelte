@@ -18,7 +18,7 @@
       <NumberInput
         id="clinicBpSystolic"
         label="Clinic systolic BP"
-        min={50}
+        min={40}
         max={300}
         bind:value={d.clinicBpSystolic}
       />

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "the highest score is 13",
+      "source": "Wong CH et al. Crit Care Med 2004;32:1535-41",
+      "working": "4 + 2 + 2 + 2 + 2 + 1 = 13",
+      "set": {
+        "lab.crpLevel": "150-or-more",
+        "lab.wbcLevel": "over-25",
+        "lab.hbLevel": "under-11",
+        "lab.sodiumLevel": "under-135",
+        "lab.creatinineLevel": "over-141",
+        "lab.glucoseLevel": "over-10",
+        "lab.painOutOfProportion": "no"
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "high-risk-urgent-debridement"
+      }
+    },
+    {
+      "name": "6 is intermediate",
+      "source": "Wong CH et al. Crit Care Med 2004;32:1535-41",
+      "working": "CRP 150 or more (4) + sodium under 135 (2)",
+      "set": {
+        "lab.crpLevel": "150-or-more",
+        "lab.wbcLevel": "under-15",
+        "lab.hbLevel": "over-13-5",
+        "lab.sodiumLevel": "under-135",
+        "lab.creatinineLevel": "141-or-less",
+        "lab.glucoseLevel": "10-or-less",
+        "lab.painOutOfProportion": "no"
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "intermediate-risk-surgical-review"
+      }
+    }
+  ]
+}

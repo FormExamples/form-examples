@@ -29,7 +29,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'Pharm K. Ali',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T09:30',
         careSetting: 'community-pharmacy'
       },
@@ -54,7 +54,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'Pharm K. Ali',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T09:30',
         careSetting: 'community-pharmacy'
       },
@@ -79,7 +79,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'Pharm K. Ali',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T09:30',
         careSetting: 'community-pharmacy'
       },
@@ -104,7 +104,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'Pharm K. Ali',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T09:30',
         careSetting: 'community-pharmacy'
       },
@@ -125,6 +125,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'low-score-0': ['low-likelihood-no-antibiotic', 0],
+  'intermediate-score-3': ['intermediate-backup-antibiotic', 3],
+  'high-score-5': ['high-likelihood-immediate-or-backup-abx', 5],
+  'incomplete-blank': ['', null]
+};
+
 describe('FeverPAIN Score for Acute Sore Throat scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -139,7 +147,7 @@ describe('FeverPAIN Score for Acute Sore Throat scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

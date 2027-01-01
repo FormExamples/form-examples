@@ -3,6 +3,15 @@ import type { AssessmentData, FiredRule } from './types.js';
 // FIB-4 Index for Liver Fibrosis (Sterling et al., Hepatology 2006)
 // Formula: FIB-4 = (Age [years] * AST [U/L]) / (Platelets [10^9/L] * sqrt(ALT [U/L]))
 // Age-adjusted low-risk cutoff: < 1.30 (age < 65) or < 2.00 (age >= 65); high-risk > 2.67 (MASLD) / > 3.25 (viral).
+// Thresholds are compared on the unrounded value: the shown value gains decimals
+// until it falls on the same side of each one.
+function showFib4(exact: number, lowCutoff: number): number {
+  const sides = (x: number) => [x > 2.67, x >= lowCutoff].join();
+  let scale = 100;
+  while (scale < 1e6 && sides(Math.round(exact * scale) / scale) !== sides(exact)) scale *= 10;
+  return Math.round(exact * scale) / scale;
+}
+
 export function evaluateFib4(data: Partial<AssessmentData>) {
   const d = data || {};
   const labs = d.labs || ({} as Partial<AssessmentData['labs']>);
@@ -24,8 +33,8 @@ export function evaluateFib4(data: Partial<AssessmentData>) {
   }
 
   const raw = (Number(age) * Number(ast)) / (Number(plt) * Math.sqrt(Number(alt)));
-  const fib4 = Math.round(raw * 100) / 100;
   const lowCutoff = Number(age) >= 65 ? 2.0 : 1.3;
+  const fib4 = showFib4(Number(raw.toFixed(9)), lowCutoff);
 
   if (fib4 > 2.67) {
     firedRules.push({

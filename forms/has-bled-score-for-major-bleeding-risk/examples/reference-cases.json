@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "5 is high risk",
+      "source": "Pisters R et al. Chest 2010;138:1093-100",
+      "working": "hypertension, stroke, age over 65, antiplatelet and 8 or more drinks: 5; 3 or more is high",
+      "set": {
+        "identification.ageYears": 70,
+        "identification.sex": "male",
+        "hypertension.hypertensionUncontrolled": "yes",
+        "organFunction.abnormalRenalFunction": "no",
+        "organFunction.abnormalLiverFunction": "no",
+        "stroke.strokeHistory": "yes",
+        "bleeding.bleedingHistory": "no",
+        "labileInr.labileInr": "no",
+        "drugsAlcohol.antiplateletOrNsaid": "yes",
+        "drugsAlcohol.alcoholUnitsPerWeek": 8
+      },
+      "expected": {
+        "hasBledScore": 5,
+        "riskBand": "high"
+      }
+    },
+    {
+      "name": "65 is not yet elderly",
+      "source": "Pisters R et al. Chest 2010;138:1093-100",
+      "working": "E counts over 65: no points",
+      "set": {
+        "identification.ageYears": 65,
+        "identification.sex": "male",
+        "hypertension.hypertensionUncontrolled": "no",
+        "organFunction.abnormalRenalFunction": "no",
+        "organFunction.abnormalLiverFunction": "no",
+        "stroke.strokeHistory": "no",
+        "bleeding.bleedingHistory": "no",
+        "labileInr.labileInr": "no",
+        "drugsAlcohol.antiplateletOrNsaid": "no",
+        "drugsAlcohol.alcoholUnitsPerWeek": 2
+      },
+      "expected": {
+        "hasBledScore": 0,
+        "riskBand": "low"
+      }
+    }
+  ]
+}

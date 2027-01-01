@@ -5,7 +5,7 @@ description: "Explains what the UK Deprivation of Liberty Safeguards (DoLS Form 
 
 # UK Deprivation of Liberty Safeguards (DoLS Form 1) Request
 
-Public-domain UK statutory form modeled on ADASS DoLS Form 1 (Mental Capacity Act 2005 Schedule A1 & Cheshire West [2014] UKSC 19) — direct companion to Mental Capacity Assessment.
+Public-domain UK statutory form modeled on ADASS DoLS Form 1 (Mental Capacity Act 2005 Schedule A1 & the UK Supreme Court judgment of 2 June 2026 (UKSC 2025/0042)) — direct companion to Mental Capacity Assessment.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `united-kingdom-deprivation-of-liberty-safeguards-request-maintainer-skill` instead.
 

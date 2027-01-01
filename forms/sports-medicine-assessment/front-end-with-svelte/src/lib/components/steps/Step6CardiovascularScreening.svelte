@@ -139,8 +139,8 @@
       <NumberInput
         id="restingSystolic"
         label="Resting systolic"
-        min={60}
-        max={260}
+        min={40}
+        max={300}
         bind:value={c.restingSystolic}
       />
     </Field>
@@ -148,8 +148,8 @@
       <NumberInput
         id="restingDiastolic"
         label="Resting diastolic"
-        min={30}
-        max={160}
+        min={20}
+        max={200}
         bind:value={c.restingDiastolic}
       />
     </Field>

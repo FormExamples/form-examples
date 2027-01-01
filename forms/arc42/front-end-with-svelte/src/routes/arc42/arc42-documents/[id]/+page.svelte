@@ -3,14 +3,13 @@
   import { page } from '$app/state';
   import { store } from '#lib/stores/documentation.svelte.js';
   import { calculateMaturity } from '#lib/grading/maturity-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleDocuments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import Step01Introduction from '#lib/components/steps/Step01Introduction.svelte';
   import Step02Constraints from '#lib/components/steps/Step02Constraints.svelte';
   import Step03ContextAndScope from '#lib/components/steps/Step03ContextAndScope.svelte';
@@ -74,12 +73,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the twelve arc42 sections; the maturity band and completeness are computed on submit.
   </p>
-  <Progress label="arc42 sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="arc42 sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="arc42 sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -92,18 +94,42 @@
   {/if}
 
   <Form novalidate label="arc42 architecture documentation" onsubmit={submit}>
-    <Step01Introduction />
-    <Step02Constraints />
-    <Step03ContextAndScope />
-    <Step04SolutionStrategy />
-    <Step05BuildingBlocks />
-    <Step06RuntimeView />
-    <Step07DeploymentView />
-    <Step08CrosscuttingConcepts />
-    <Step09ArchitecturalDecisions />
-    <Step10QualityRequirements />
-    <Step11RisksAndDebt />
-    <Step12Summary />
+    <div class="contents" data-step="01">
+      <Step01Introduction />
+    </div>
+    <div class="contents" data-step="02">
+      <Step02Constraints />
+    </div>
+    <div class="contents" data-step="03">
+      <Step03ContextAndScope />
+    </div>
+    <div class="contents" data-step="04">
+      <Step04SolutionStrategy />
+    </div>
+    <div class="contents" data-step="05">
+      <Step05BuildingBlocks />
+    </div>
+    <div class="contents" data-step="06">
+      <Step06RuntimeView />
+    </div>
+    <div class="contents" data-step="07">
+      <Step07DeploymentView />
+    </div>
+    <div class="contents" data-step="08">
+      <Step08CrosscuttingConcepts />
+    </div>
+    <div class="contents" data-step="09">
+      <Step09ArchitecturalDecisions />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10QualityRequirements />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11RisksAndDebt />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute maturity &amp; view report</Button>

@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateInstrument } from '#lib/engine/dpoa-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleInstruments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Principal from '#lib/components/steps/Step1Principal.svelte';
   import Step2Durability from '#lib/components/steps/Step2Durability.svelte';
@@ -82,12 +81,15 @@
     computed on submit. This checks your execution plan against the state's rule — it is
     documentation support, not legal advice.
   </p>
-  <Progress label="Plan sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Plan sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Plan sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -102,12 +104,24 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Durable financial power of attorney" onsubmit={submit}>
-    <Step1Principal />
-    <Step2Durability />
-    <Step3Agents />
-    <Step4Authority />
-    <Step5Signing />
-    <Step6Acceptance />
+    <div class="contents" data-step="1">
+      <Step1Principal />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Durability />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Agents />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Authority />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Signing />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Acceptance />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view report</Button>

@@ -47,7 +47,8 @@ file only records changes scoped to the **Knee Replacement Surgery Evaluation** 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- The Svelte front end now refuses a number outside its limits: its grading button did not submit the form, so the range check never ran.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

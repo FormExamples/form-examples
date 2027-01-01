@@ -1,3 +1,12 @@
+// Thresholds are compared on the unrounded QTc. For display, round to whole
+// milliseconds, but never across a threshold (499.6 is shown as 499, not 500).
+function shownMs(x) {
+  let r = Math.round(x);
+  if ([450, 460, 500].some((limit) => x < limit && r >= limit)) r = Math.floor(x);
+  if ([320, 360].some((limit) => x > limit && r <= limit)) r = Math.ceil(x);
+  return r;
+}
+
 export function evaluateQtc(data) {
   const d = data || {};
   const ecg = d.ecg || ({});
@@ -6,7 +15,7 @@ export function evaluateQtc(data) {
 
   const qt = typeof ecg.qtMs === 'number' && Number.isFinite(ecg.qtMs) && ecg.qtMs > 0 ? ecg.qtMs : null;
   const hr = typeof ecg.heartRateBpm === 'number' && Number.isFinite(ecg.heartRateBpm) && ecg.heartRateBpm > 0 ? ecg.heartRateBpm : null;
-  const sex = ecg.sex || '';
+  const sex = ecg.sex === 'male' || ecg.sex === 'female' ? ecg.sex : '';
   const qtMeds = ecg.qtProlongingMeds || '';
 
   if (qt === null) missingItems.push('Measured QT interval (ms)');
@@ -14,13 +23,16 @@ export function evaluateQtc(data) {
   if (!sex) missingItems.push('Patient sex (for QTc threshold)');
   if (!qtMeds) missingItems.push('QT-prolonging medication exposure');
 
-  const upperLimit = sex === 'female' ? 460 : 450;
+  // With no sex recorded, only 460 ms or more is prolonged for either sex.
+  const upperLimit = sex === 'male' ? 450 : 460;
   let qtcFridericia = null;
   let qtcBazett = null;
+  let qtcRaw = null;
 
   if (qt !== null && hr !== null) {
     const rr = 60 / hr;
-    qtcFridericia = Math.round(qt / Math.cbrt(rr));
+    qtcRaw = qt / Math.cbrt(rr);
+    qtcFridericia = shownMs(qtcRaw);
     qtcBazett = Math.round(qt / Math.sqrt(rr));
     firedRules.push({
       id: 'R-QTC-FRID',
@@ -31,5 +43,5 @@ export function evaluateQtc(data) {
       description: `Fridericia QTc = ${qtcFridericia} ms (Bazett QTc = ${qtcBazett} ms; RR = ${rr.toFixed(2)} s).`
     });
   }
-  return { qtcFridericia, qtcBazett, heartRate: hr, sex, qtMeds, upperLimit, firedRules, missingItems };
+  return { qtcFridericia, qtcBazett, qtcRaw, heartRate: hr, sex, qtMeds, upperLimit, firedRules, missingItems };
 }

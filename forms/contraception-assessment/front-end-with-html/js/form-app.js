@@ -515,12 +515,12 @@ function renderStep6() {
   grid.appendChild(textInput({
     label: 'Blood pressure (systolic)',
     section: 'cardiovascularRisk', field: 'bloodPressureSystolic',
-    type: 'number', min: 60, max: 250, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   grid.appendChild(textInput({
     label: 'Blood pressure (diastolic)',
     section: 'cardiovascularRisk', field: 'bloodPressureDiastolic',
-    type: 'number', min: 30, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   card.appendChild(grid);
   card.appendChild(radioGroup({

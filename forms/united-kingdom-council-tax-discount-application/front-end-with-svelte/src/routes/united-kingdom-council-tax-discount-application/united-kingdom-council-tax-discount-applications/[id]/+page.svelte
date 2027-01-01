@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateApplication } from '#lib/engine/ctda-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleApplications } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Claim from '#lib/components/steps/Step1Claim.svelte';
   import Step2Applicant from '#lib/components/steps/Step2Applicant.svelte';
@@ -78,12 +77,15 @@
     flagged issues are computed on submit. This is a pre-check — there is no numeric score, and
     eligibility is decided by the billing authority.
   </p>
-  <Progress label="Application sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Application sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Application sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -98,11 +100,21 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="United Kingdom Council Tax Discount Application" onsubmit={submit}>
-    <Step1Claim />
-    <Step2Applicant />
-    <Step3Household />
-    <Step4Evidence />
-    <Step5Declaration />
+    <div class="contents" data-step="1">
+      <Step1Claim />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Applicant />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Household />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Evidence />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Declaration />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check eligibility &amp; view report</Button>

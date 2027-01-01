@@ -217,6 +217,61 @@
           }
         ]
       }
+    },
+    {
+      "name": "no-effect-on-essential-functions",
+      "description": "No effect on essential functions is reported.",
+      "state": {
+        "context": {
+          "clinicianName": "A. Rivera (ADA Coordinator)",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "human-resources"
+        },
+        "identification": {
+          "patientIdentifier": "ADA-6101"
+        },
+        "request": {
+          "functionalLimitation": "Sensory overload in open-plan office affecting sustained concentration.",
+          "requestedAccommodation": "Quiet workstation or noise-cancelling headset + 2 remote days/week.",
+          "affectsEssentialFunctions": "no"
+        },
+        "review": {
+          "interactiveDialogueHeld": "yes",
+          "undueHardshipClaimed": "no",
+          "confidentialFileSeparated": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Agreed for 6-month trial with 60-day check-in."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "interactive-process-pending",
+        "recommendedAction": "No effect on essential job functions or equal benefits of employment is reported — do not implement or refuse on this result. Confirm through the interactive process whether the limitation affects the application process, essential functions or equal benefits (29 CFR 1630.2(o)(1)).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ADA-DIALOGUE-01",
+            "instrument": "ada-title-1",
+            "points": 1,
+            "band": "ready-to-implement",
+            "category": "interactive-process",
+            "description": "Good-faith ADA interactive process dialogue documented (29 CFR 1630.2(o)(3))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ADA-NEXUS-001",
+            "category": "interactive-process-required",
+            "priority": "medium",
+            "description": "No work-related nexus reported: the limitation is said not to affect essential job functions or equal benefits of employment.",
+            "suggestedAction": "Clarify with the employee through the interactive process and involve the ADA Coordinator before any decision."
+          }
+        ]
+      }
     }
   ]
 }

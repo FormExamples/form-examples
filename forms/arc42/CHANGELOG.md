@@ -27,7 +27,8 @@ file only records changes scoped to the **arc42** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- HTML: typing in a second quality strategy no longer overwrites the first when both held the same text.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

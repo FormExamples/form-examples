@@ -8,7 +8,7 @@
  * For each selected form (or the lowest-mutation forms via `--lowest-mutation N`,
  * or all 380 scored forms by default), generates seeded property-based inputs by
  * recombining persona values, clearing fields, perturbing numeric boundaries,
- * and permuting arrays, then verifies six universal engine invariants on both
+ * and permuting arrays, then verifies seven universal engine invariants on both
  * HTML and Svelte stacks:
  *
  *   1. Purity / input immutability — grading never mutates the input state.
@@ -17,8 +17,11 @@
  *      strings in any output value.
  *   4. Percentage bounds — completenessPercent (and similar 0..100 ratios) stays
  *      within [0, 100].
- *   5. Flag contract — every emitted flag is an object with a valid priority.
+ *   5. Flag contract — every emitted flag is an object with a valid priority,
+ *      and no list that a Svelte page keys by id holds the same id twice.
  *   6. Cross-stack parity — HTML and Svelte produce identical graded substance.
+ *   7. No low-risk band beside a high-priority flag (LOW_BAND_EXEMPT lists the
+ *      forms whose band measures something else, with the reason).
  *
  * Usage:
  *   bin/test-engine-properties [--trials N] [--seed N] [--lowest-mutation K] [--verbose] [<slug>...]
@@ -34,6 +37,7 @@ const {
   clone,
   isObject,
   grade,
+  withFrozenClock,
   prepareComparison,
   substance,
   differences,
@@ -151,6 +155,40 @@ function checkHygiene(val, loc = 'result') {
   return null;
 }
 
+const BAND_KEYS = ['riskBand', 'riskCategory', 'riskLevel', 'escalationBand', 'band', 'mortalityBand', 'twoLevelBand'];
+// A band that says the risk is low. "low-energy-requirement" or
+// "low-function-dependent" say something else, and do not match.
+const LOW_RISK_BAND = /(^|-)(very-)?low-risk(-|$)|^(very-)?low$|^lower$/i;
+
+/** A report must not call the risk low beside a high-priority flag. */
+// Forms whose band measures something else than the danger the flag reports.
+const LOW_BAND_EXEMPT = {
+  'bronchoscopy-test-request': 'the band is the risk of the procedure, not the chance of cancer',
+  'colonoscopy-test-request': 'the band is the risk of the procedure, not the chance of cancer',
+  'cystoscopy-test-request': 'the band is the risk of the procedure, not the chance of cancer',
+  'endoscopy-test-request': 'the band is the risk of the procedure, not the urgency of the bleed',
+  'national-early-warning-score-2': 'the bands are the Royal College of Physicians chart',
+  'kinesiology-assessment': 'the band is the movement screen total; an asymmetry is reported beside it',
+  'padua-venous-thromboembolism-risk-assessment': 'the band is the risk of clotting; the flag is the risk of bleeding',
+  'predicting-risk-of-cardiovascular-disease-events': 'the band is the published ten-year risk estimate',
+  'quick-sequential-organ-failure-assessment': '"lower" is the Sepsis-3 name for a qSOFA below 2, not a verdict that the risk is low',
+  'renal-assessment': 'the band is kidney disease risk; anaemia is reported beside it',
+  'sequential-organ-failure-assessment': 'the band is the published mortality estimate for the total score',
+  'systematic-coronary-risk-evaluation-2-diabetes': 'the band is the published ten-year risk estimate',
+};
+
+function lowBandBesideHighFlag({ result, flags }) {
+  if (!isObject(result)) return null;
+  const key = BAND_KEYS.find((k) => typeof result[k] === 'string' && result[k]);
+  if (!key || !LOW_RISK_BAND.test(result[key])) return null;
+  const high = [flags, result.flags, result.flaggedIssues, result.additionalFlags, result.safetyFlags]
+    .filter(Array.isArray)
+    .flat()
+    .find((f) => isObject(f) && String(f.priority).toLowerCase() === 'high');
+  if (!high) return null;
+  return `${key} is ${JSON.stringify(result[key])} beside the high-priority flag ${high.id || high.flagId || high.category}`;
+}
+
 function lowestMutationSlugs(limit) {
   const lines = fs.readFileSync(MUTATION_BASELINE, 'utf8').trim().split('\n');
   const rows = [];
@@ -165,6 +203,40 @@ function lowestMutationSlugs(limit) {
   return rows.slice(0, limit).map((r) => r.slug);
 }
 
+function mutates(engine, doc, { state, options, clock }) {
+  const given = clone(state);
+  const before = JSON.stringify(given);
+  withFrozenClock(clock || '2026-09-03T12:00:00Z', () => engine.ns[engine.entry](given, clone(options)));
+  return JSON.stringify(given) !== before;
+}
+
+// The lists a form's Svelte pages key by id, such as 'firedRules': a repeated
+// id in one of them stops the page with each_key_duplicate.
+function keyedLists(slug) {
+  const src = path.join(ROOT, 'forms', slug, 'front-end-with-svelte', 'src');
+  const names = new Set();
+  if (!fs.existsSync(src)) return names;
+  for (const file of fs.readdirSync(src, { recursive: true })) {
+    if (!String(file).endsWith('.svelte')) continue;
+    const text = fs.readFileSync(path.join(src, String(file)), 'utf8');
+    for (const m of text.matchAll(/\{#each\s+[\w.?]*?\b(\w+)\s+as\s+(\w+)[^}]*\(\s*\2\.(?:id|flagId|ruleId)\s*\)\}/g)) {
+      names.add(m[1]);
+    }
+  }
+  return names;
+}
+
+function repeatedId(result, keyed) {
+  for (const name of keyed) {
+    const list = isObject(result) ? result[name] : undefined;
+    if (!Array.isArray(list)) continue;
+    const ids = list.map((e) => isObject(e) && (e.id || e.flagId || e.ruleId)).filter(Boolean);
+    const twice = ids.find((id, i) => ids.indexOf(id) !== i);
+    if (twice) return `${name} has the id ${JSON.stringify(twice)} twice, which the report is keyed by`;
+  }
+  return null;
+}
+
 async function testForm(slug, trials, seed) {
   const prep = await prepareComparison(slug, 0);
   if (prep.status === 'not-comparable') return { slug, skip: prep.why, checked: 0 };
@@ -172,6 +244,7 @@ async function testForm(slug, trials, seed) {
   const { doc, bases, html, svelte, toSvelte, toResult = (r) => r, svelteResult = (r) => r } = prep;
   const states = bases.map((b) => (isObject(b) && isObject(b.state) ? b.state : b));
   const pools = collectPools(states);
+  const keyed = keyedLists(slug);
   const rand = mulberry32(seed ^ [...slug].reduce((h, c) => ((h * 31) + c.charCodeAt(0)) | 0, 0));
 
   for (let i = 0; i < trials; i++) {
@@ -179,30 +252,31 @@ async function testForm(slug, trials, seed) {
     const baseEntry = bases[i % bases.length];
     const state = i < states.length ? clone(base) : mutateState(base, pools, rand);
     const tc = { state, options: baseEntry.options, clock: baseEntry.clock };
-    const beforeHtml = JSON.stringify(state);
-    const h1 = grade(html, doc, tc);
-    if (JSON.stringify(state) !== beforeHtml) {
+    // grade() hands the engine a copy, so look at that copy, not at state.
+    if (mutates(html, doc, tc)) {
       return { slug, error: `trial ${i}: HTML engine mutated input state` };
     }
+    const h1 = grade(html, doc, tc);
     const h2 = grade(html, doc, { state: clone(state), options: tc.options, clock: tc.clock });
     if (JSON.stringify(h1) !== JSON.stringify(h2)) {
       return { slug, error: `trial ${i}: HTML engine is non-deterministic` };
     }
-    const hErr = checkHygiene(h1.result);
+    const hErr = checkHygiene(h1.result) || repeatedId(h1.result, keyed) || (!LOW_BAND_EXEMPT[slug] && lowBandBesideHighFlag(h1));
     if (hErr) return { slug, error: `trial ${i} (HTML): ${hErr}` };
 
     if (svelte) {
       const svState = toSvelte(clone(state));
-      const beforeSv = JSON.stringify(svState);
-      const s1 = grade(svelte, doc, { state: svState, options: tc.options, clock: tc.clock });
-      if (JSON.stringify(svState) !== beforeSv) {
+      const sc = { state: svState, options: tc.options, clock: tc.clock };
+      const mutated = mutates(svelte, doc, sc);
+      const s1 = grade(svelte, doc, sc);
+      if (mutated) {
         return { slug, error: `trial ${i}: Svelte engine mutated input state` };
       }
       const s2 = grade(svelte, doc, { state: toSvelte(clone(state)), options: tc.options, clock: tc.clock });
       if (JSON.stringify(s1) !== JSON.stringify(s2)) {
         return { slug, error: `trial ${i}: Svelte engine is non-deterministic` };
       }
-      const sErr = checkHygiene(s1.result);
+      const sErr = checkHygiene(s1.result) || repeatedId(s1.result, keyed) || (!LOW_BAND_EXEMPT[slug] && lowBandBesideHighFlag(s1));
       if (sErr) return { slug, error: `trial ${i} (Svelte): ${sErr}` };
 
       const hNorm = { result: toResult(clone(h1.result)), flags: h1.flags };
@@ -269,7 +343,7 @@ async function main() {
       console.error(`error: unknown form slug: ${slug}`);
       return 2;
     }
-    const r = await testForm(slug, trials, seed);
+    const r = await testForm(slug, trials, seed).catch((e) => ({ slug, error: `engine threw: ${e.message}` }));
     if (r.skip) {
       skipped++;
       if (verbose) console.log(`SKIP ${slug}: ${r.skip}`);
@@ -295,4 +369,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { checkHygiene, testForm };
+module.exports = { checkHygiene, lowBandBesideHighFlag, mutates, testForm };

@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "name": "Fridericia at 75 beats a minute",
+      "source": "Fridericia LS. Acta Med Scand 1920; Rautaharju PM et al. J Am Coll Cardiol 2009;53:982-91",
+      "working": "400 / (60 / 75)^(1/3) = 431 ms",
+      "set": {
+        "ecg.qtMs": 400,
+        "ecg.heartRateBpm": 75,
+        "ecg.sex": "male",
+        "ecg.qtProlongingMeds": "no"
+      },
+      "expected": {
+        "score": 431,
+        "riskBand": "normal-qtc"
+      }
+    },
+    {
+      "name": "500 ms or more is critical",
+      "source": "Fridericia LS. Acta Med Scand 1920; Rautaharju PM et al. J Am Coll Cardiol 2009;53:982-91",
+      "working": "at 60 beats a minute QTc equals QT",
+      "set": {
+        "ecg.qtMs": 500,
+        "ecg.heartRateBpm": 60,
+        "ecg.sex": "male",
+        "ecg.qtProlongingMeds": "no"
+      },
+      "expected": {
+        "score": 500,
+        "riskBand": "critical-tdp-risk"
+      }
+    },
+    {
+      "name": "450 ms is prolonged for a man",
+      "source": "Fridericia LS. Acta Med Scand 1920; Rautaharju PM et al. J Am Coll Cardiol 2009;53:982-91",
+      "working": "the male threshold",
+      "set": {
+        "ecg.qtMs": 450,
+        "ecg.heartRateBpm": 60,
+        "ecg.sex": "male",
+        "ecg.qtProlongingMeds": "no"
+      },
+      "expected": {
+        "score": 450,
+        "riskBand": "prolonged-qtc"
+      }
+    },
+    {
+      "name": "450 ms is not for a woman",
+      "source": "Fridericia LS. Acta Med Scand 1920; Rautaharju PM et al. J Am Coll Cardiol 2009;53:982-91",
+      "working": "the female threshold is 460",
+      "set": {
+        "ecg.qtMs": 450,
+        "ecg.heartRateBpm": 60,
+        "ecg.sex": "female",
+        "ecg.qtProlongingMeds": "no"
+      },
+      "expected": {
+        "score": 450,
+        "riskBand": "normal-qtc"
+      }
+    }
+  ]
+}

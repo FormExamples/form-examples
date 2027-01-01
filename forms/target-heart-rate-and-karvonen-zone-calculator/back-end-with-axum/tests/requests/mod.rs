@@ -10,3 +10,4 @@ mod karvonen_hr_zone;
 mod karvonen_hr_zone_grade;
 mod karvonen_hr_zone_grade_rule;
 mod karvonen_hr_zone_grade_flag;
+mod live_parent;

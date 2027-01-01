@@ -176,7 +176,14 @@
   </StepList>
 
   <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:items-start">
-    <Form novalidate label="Dietetic assessment" onsubmit={(e: Event) => e.preventDefault()}>
+    <Form
+      novalidate
+      label="Dietetic assessment"
+      onsubmit={(e: Event) => {
+        e.preventDefault();
+        submit();
+      }}
+    >
       {#if showErrors && errors.length > 0}
         <ErrorSummary title="Please correct the following">
           <ul>
@@ -205,9 +212,7 @@
       <div id="step-16"><Step16CarePlanAndSignOff /></div>
 
       <div class="button-group mt-6 flex gap-2">
-        <Button data-variant="primary" type="button" onclick={submit}>
-          Submit and view report
-        </Button>
+        <Button data-variant="primary" type="submit">Submit and view report</Button>
         <Button data-variant="secondary" type="button" onclick={startOver}>Start over</Button>
       </div>
     </Form>

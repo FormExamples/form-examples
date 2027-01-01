@@ -12,6 +12,10 @@ export function calculateGrade(data) {
     riskBand = 'incomplete-unsigned';
     score = ev.qualifyingCategories;
     recommendedAction = 'Certification is incomplete without healthcare provider signature; employer may issue a 7-day cure notice under 29 CFR 825.305(c).';
+  } else if (complete && ev.leaveScheduleType === 'none' && ev.qualifyingCategories > 0) {
+    riskBand = 'not-qualifying-condition';
+    score = ev.qualifyingCategories;
+    recommendedAction = 'No leave is certified as needed, so this certification does not support FMLA leave. If leave is needed, ask the provider to clarify the schedule, frequency and duration (29 CFR 825.307).';
   } else if (complete && ev.qualifyingCategories > 0 && ev.unableEssentialFunctions === 'yes') {
     riskBand = 'certified-serious-condition';
     score = ev.qualifyingCategories;

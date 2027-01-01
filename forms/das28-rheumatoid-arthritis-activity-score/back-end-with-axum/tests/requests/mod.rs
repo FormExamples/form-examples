@@ -10,3 +10,4 @@ mod das28_ra_score;
 mod das28_ra_score_grade;
 mod das28_ra_score_grade_rule;
 mod das28_ra_score_grade_flag;
+mod live_parent;

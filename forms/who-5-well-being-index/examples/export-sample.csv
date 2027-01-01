@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,who5.cheerfulGoodSpirits,who5.calmRelaxed,who5.activeVigorous,who5.wokeFreshRested,who5.dailyLifeInteresting,note.clinicalNotes
+Dr L. Young,doctor,2026-08-22T12:00,primary-care,MH-3401,5,5,5,5,5,Positive mood and energy.

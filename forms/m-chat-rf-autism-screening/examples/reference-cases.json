@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "three at-risk answers are medium risk",
+      "source": "Robins DL et al. Pediatrics 2014;133:37-45 (items 2, 5 and 12 are at risk when yes)",
+      "working": "items 2, 5 and 12 answered yes",
+      "set": {
+        "partA.q1FollowsPoint": "yes",
+        "partA.q2SuspectedDeaf": "yes",
+        "partA.q3PretendPlay": "yes",
+        "partA.q4ClimbsThings": "yes",
+        "partA.q5UnusualFingerMovements": "yes",
+        "partA.q6PointsToAsk": "yes",
+        "partA.q7PointsToShow": "yes",
+        "partA.q8InterestInChildren": "yes",
+        "partA.q9ShowsObjects": "yes",
+        "partA.q10RespondsToName": "yes",
+        "partB.q11SmilesBack": "yes",
+        "partB.q12UpsetByNoise": "yes",
+        "partB.q13Walks": "yes",
+        "partB.q14EyeContact": "yes",
+        "partB.q15CopiesActions": "yes",
+        "partB.q16LooksWhereYouLook": "yes",
+        "partB.q17SeeksAttention": "yes",
+        "partB.q18UnderstandsInstructions": "yes",
+        "partB.q19ChecksFaceWhenNew": "yes",
+        "partB.q20LikesMovement": "yes"
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "medium-risk"
+      }
+    },
+    {
+      "name": "eight are high risk",
+      "source": "Robins DL et al. Pediatrics 2014;133:37-45 (items 2, 5 and 12 are at risk when yes)",
+      "working": "items 1 to 8",
+      "set": {
+        "partA.q1FollowsPoint": "no",
+        "partA.q2SuspectedDeaf": "yes",
+        "partA.q3PretendPlay": "no",
+        "partA.q4ClimbsThings": "no",
+        "partA.q5UnusualFingerMovements": "yes",
+        "partA.q6PointsToAsk": "no",
+        "partA.q7PointsToShow": "no",
+        "partA.q8InterestInChildren": "no",
+        "partA.q9ShowsObjects": "yes",
+        "partA.q10RespondsToName": "yes",
+        "partB.q11SmilesBack": "yes",
+        "partB.q12UpsetByNoise": "no",
+        "partB.q13Walks": "yes",
+        "partB.q14EyeContact": "yes",
+        "partB.q15CopiesActions": "yes",
+        "partB.q16LooksWhereYouLook": "yes",
+        "partB.q17SeeksAttention": "yes",
+        "partB.q18UnderstandsInstructions": "yes",
+        "partB.q19ChecksFaceWhenNew": "yes",
+        "partB.q20LikesMovement": "yes"
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "high-risk"
+      }
+    }
+  ]
+}

@@ -63,8 +63,12 @@ demonstrates the required controls for any connected deployment:
   or invalid `Authorization: Bearer <token>` headers with RFC 9457
   `401 Unauthorized`.
 - In development or test environments, authentication is enforced whenever
-  `API_AUTH_TOKENS` is set or `API_AUTH_REQUIRED=1`.
-- Health probes (`/_health`, `/_ping`, `/health`, `/ready`) and the OpenAPI
+  `API_AUTH_TOKENS` is set or `API_AUTH_REQUIRED` is `1`, `true`, `yes` or `on`.
+  A value that is not understood stops start-up.
+- The HTML dashboard takes a token typed into its error banner. It is kept in
+  the page only, not in browser storage.
+- Health probes (`/_health` and everything under it, `/_ping`, `/health`,
+  `/ready`) and the OpenAPI
   document (`/api/qrisk3-cardiovascular-disease-risk-score/openapi.yaml`) stay
   accessible without clinical credentials.
 
@@ -85,6 +89,16 @@ demonstrates the required controls for any connected deployment:
 
 ### Append-only audit trail and PHI-free logging (`support/audit.rs`)
 
+- Each audited request writes two rows: the attempt (`status_code` 0) before
+  any work, and the outcome after it. If the attempt cannot be written, the
+  request is refused with `503` and nothing is read or changed. If only the
+  outcome cannot be written, the attempt row remains.
+- A caller's `x-request-id` longer than 128 bytes is replaced, so it cannot
+  stop the row being written.
+- A database trigger (migration `20261231120000_audit_logs_append_only`)
+  rejects `UPDATE`, `DELETE` and `TRUNCATE`. A role that owns the table can
+  still disable the trigger, so a deployment must run the service as a role
+  that does not own it.
 - Migration `20261230000000_audit_logs` creates an append-only `audit_logs`
   table storing only operational metadata: `id`, `occurred_at`, `request_id`,
   `actor_subject`, `actor_role`, `http_method`, `route_path`, `resource_type`,

@@ -122,7 +122,7 @@
           id={`observations-${i}-fetalHeartRate`}
           label="Fetal heart rate (bpm)"
           min={0}
-          max={240}
+          max={250}
           step={1}
           bind:value={obs.fetalHeartRate}
         />
@@ -186,7 +186,7 @@
         <NumberInput
           id={`observations-${i}-temperature`}
           label="Temperature (°C)"
-          min={30}
+          min={25}
           max={45}
           step={0.1}
           bind:value={obs.temperature}

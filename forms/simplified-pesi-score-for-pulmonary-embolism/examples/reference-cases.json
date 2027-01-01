@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "one point is high risk",
+      "source": "Jimenez D et al. Arch Intern Med 2010;170:1383-9",
+      "working": "age over 80",
+      "set": {
+        "spesi.ageOver80": "yes",
+        "spesi.historyOfCancer": "no",
+        "spesi.chronicCardiopulmonaryDisease": "no",
+        "spesi.heartRate110OrMore": "no",
+        "spesi.systolicBpUnder100": "no",
+        "spesi.spo2Under90": "no"
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "high-risk"
+      }
+    },
+    {
+      "name": "0 is low risk",
+      "source": "Jimenez D et al. Arch Intern Med 2010;170:1383-9",
+      "working": "none",
+      "set": {
+        "spesi.ageOver80": "no",
+        "spesi.historyOfCancer": "no",
+        "spesi.chronicCardiopulmonaryDisease": "no",
+        "spesi.heartRate110OrMore": "no",
+        "spesi.systolicBpUnder100": "no",
+        "spesi.spo2Under90": "no"
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk"
+      }
+    }
+  ]
+}

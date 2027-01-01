@@ -47,8 +47,8 @@
     <NumberInput
       id="labs-platelets10e9L"
       label="Platelets (×10⁹/L)"
-      min={5}
-      max={1500}
+      min={1}
+      max={3000}
       step={1}
       bind:value={s.platelets10e9L}
     />

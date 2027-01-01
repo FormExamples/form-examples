@@ -15,6 +15,12 @@ Public-domain lipid calculator implementing Friedewald (Clin Chem 1972) and the 
 
 Computes **LDL-C (mmol/L)** (Friedewald when TG < 4.5 mmol/L; NIH Sampson 2020 when TG >= 4.5 mmol/L) and **Non-HDL-C** (`TC − HDL`): **Optimal/near-optimal (<3.0)**, **Elevated (3.0–4.89)**, **Very high / FH screen (>=4.9)**.
 
+LDL-C and the band are withheld, never clamped to zero, when:
+
+- HDL-C is not below total cholesterol (impossible; non-HDL-C is withheld too);
+- triglycerides are above 800 mg/dL (9.03 mmol/L), the limit up to which the Sampson equation is validated; or
+- the equation gives zero or less.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

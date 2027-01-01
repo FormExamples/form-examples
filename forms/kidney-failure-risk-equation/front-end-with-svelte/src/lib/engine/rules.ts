@@ -23,8 +23,21 @@ export function evaluateKfre(data: Partial<AssessmentData>) {
   if (egfr === null || egfr === undefined || egfr <= 0) missingItems.push('eGFR (mL/min/1.73m2)');
   if (uacr === null || uacr === undefined || uacr <= 0) missingItems.push('urine ACR (mg/mmol)');
 
+  // NICE NG203: ACR 70 mg/mmol or more is a referral criterion on its own.
+  const uacrHigh = uacr !== null && uacr !== undefined && uacr >= 70;
+  if (uacrHigh) {
+    firedRules.push({
+      id: 'R-KFRE-NICE-ACR70',
+      instrument: 'kfre-4var',
+      points: 3,
+      band: '',
+      category: 'nephrology-referral',
+      description: `Urine ACR ${uacr} mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion whatever the KFRE result.`
+    });
+  }
+
   if (missingItems.length > 0) {
-    return { risk2yrPct: null, risk5yrPct: null, egfr, firedRules, missingItems };
+    return { risk2yrPct: null, risk5yrPct: null, egfr, uacr, uacrHigh, firedRules, missingItems };
   }
 
   const male = sex === 'male' ? 1 : 0;
@@ -80,5 +93,5 @@ export function evaluateKfre(data: Partial<AssessmentData>) {
     });
   }
 
-  return { risk2yrPct, risk5yrPct, egfr: Number(egfr), firedRules, missingItems };
+  return { risk2yrPct, risk5yrPct, egfr: Number(egfr), uacr, uacrHigh, firedRules, missingItems };
 }

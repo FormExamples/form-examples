@@ -7,13 +7,17 @@ export function calculateGrade(data) {
   let riskBand = '';
   let recommendedAction = '';
 
-  if (ev.targetHr !== null && ev.intensityPct !== null && complete) {
-    if (ev.intensityPct >= 80) {
+  // ACSM (Garber 2011) %HRR: light 30-39, moderate 40-59, vigorous 60-89,
+  // near-maximal 90 and above.
+  if (ev.contradiction) {
+    recommendedAction = `${ev.contradiction}: no target heart rate is given. Check the entries and arrange clinical review before any exercise prescription.`;
+  } else if (ev.targetHr !== null && ev.intensityPct !== null && complete) {
+    if (ev.intensityPct >= 60) {
       riskBand = 'vigorous-anaerobic-zone';
-      recommendedAction = `Vigorous / threshold zone target HR = ${ev.targetHr} bpm (${ev.intensityPct}% HRR; Max HR ${ev.maxHr}) — appropriate for conditioned individuals without unstable cardiac disease.`;
-    } else if (ev.intensityPct >= 60) {
+      recommendedAction = `${ev.intensityPct >= 90 ? 'Near-maximal' : 'Vigorous-intensity'} target HR = ${ev.targetHr} bpm (${ev.intensityPct}% HRR; Max HR ${ev.maxHr}) — appropriate only for conditioned individuals without unstable cardiac disease.`;
+    } else if (ev.intensityPct >= 40) {
       riskBand = 'moderate-aerobic-zone';
-      recommendedAction = `Moderate-to-aerobic endurance target HR = ${ev.targetHr} bpm (${ev.intensityPct}% HRR; Max HR ${ev.maxHr}) — aligns with WHO/AHA cardiovascular fitness guidelines.`;
+      recommendedAction = `Moderate-intensity aerobic target HR = ${ev.targetHr} bpm (${ev.intensityPct}% HRR; Max HR ${ev.maxHr}) — within the ACSM moderate range (40–59% HRR).`;
     } else {
       riskBand = 'light-recovery-rehab-zone';
       recommendedAction = `Light / early cardiac-rehab target HR = ${ev.targetHr} bpm (${ev.intensityPct}% HRR; Max HR ${ev.maxHr}) — ideal for deconditioned or early-recovery training.`;

@@ -2,16 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { evaluateFitness } from '#lib/engine/composite-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button } from '@lilydesignsystem/svelte-headless';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step01Submitter from '#lib/components/steps/Step01Submitter.svelte';
@@ -105,12 +103,15 @@
     Complete the fourteen sections; the fitness-to-fly band, fired rules, and safety flags are
     computed on submit.
   </p>
-  <Progress label="MEDIF sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="MEDIF sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="MEDIF sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -129,6 +130,7 @@
       {#each stepComponents as StepComponent, i (i)}
         <section
           id="step-{i + 1}"
+          data-step={i + 1}
           class="rounded-lg border border-base-300 bg-base-100 p-6 shadow-sm scroll-mt-20"
         >
           <StepComponent />

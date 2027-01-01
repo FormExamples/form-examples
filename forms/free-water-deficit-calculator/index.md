@@ -13,7 +13,7 @@ Public-domain inpatient electrolyte calculator implementing the standard Total B
 
 ## Scoring and grading
 
-Computes `Free Water Deficit (L) = (Weight × TBW_Factor) × ((Na / 140) − 1)`: **No deficit (Na <=145)**, **Mild–moderate hypernatraemia (146–154)**, **Severe hypernatraemia (>=155)**.
+Computes `Free Water Deficit (L) = (Weight × TBW_Factor) × ((Na / 140) − 1)`: **No deficit (Na <=145)**, **Mild–moderate hypernatraemia (146–154)**, **Severe hypernatraemia (>=155)**. Below 135 mmol/L the calculator does not apply: no deficit or band is given and a hyponatraemia flag is raised (high below 125 mmol/L, otherwise medium).
 
 ## Wizard steps
 

@@ -10,3 +10,4 @@ mod lrinec_score;
 mod lrinec_score_grade;
 mod lrinec_score_grade_rule;
 mod lrinec_score_grade_flag;
+mod live_parent;

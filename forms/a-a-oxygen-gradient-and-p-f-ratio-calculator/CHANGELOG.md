@@ -27,6 +27,9 @@ file only records changes scoped to the **A-a Oxygen Gradient & PaO₂/FiO₂ (P
 - _Pending._
 
 ### Fixed
+- Scoring: a P/F ratio above 300 is no longer reported as normal oxygenation
+  when PaO2 is below 80 mmHg or PaCO2 is outside 35–45 mmHg; the band is
+  withheld and hypoxaemia, hypercapnia or hypocapnia is flagged.
 - _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 

@@ -10,3 +10,4 @@ mod endoscopy_test_result;
 mod endoscopy_test_result_grade;
 mod endoscopy_test_result_grade_rule;
 mod endoscopy_test_result_grade_flag;
+mod live_parent;

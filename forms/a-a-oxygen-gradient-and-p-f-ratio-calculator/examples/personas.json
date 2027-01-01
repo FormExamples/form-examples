@@ -234,6 +234,20 @@
             "priority": "medium",
             "description": "A-a gradient (511.7 mmHg) exceeds age-expected upper limit (21 mmHg) — indicates V/Q mismatch, shunt, or diffusion impairment.",
             "suggestedAction": "Investigate intrinsic pulmonary/vascular cause (PE, pneumonia, pulmonary oedema, ARDS) rather than pure hypoventilation."
+          },
+          {
+            "id": "F-GAS-HYPOX-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Hypoxaemia: PaO2 70 mmHg is below 80 mmHg.",
+            "suggestedAction": "Assess airway and breathing, give titrated oxygen to the target saturation, and find the cause."
+          },
+          {
+            "id": "F-GAS-HYPERCAP-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Hypercapnia: PaCO2 48 mmHg is above 45 mmHg.",
+            "suggestedAction": "Check pH, assess for hypoventilation, use controlled oxygen, and get senior review."
           }
         ]
       }
@@ -280,6 +294,307 @@
             "category": "incomplete-assessment",
             "priority": "low",
             "description": "Missing blood-gas input(s) (4): Age (years), FiO2 (%), Arterial PaO2 (mmHg), Arterial PaCO2 (mmHg).",
+            "suggestedAction": "Provide age, FiO2 (%), PaO2 (mmHg), and PaCO2 (mmHg)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hypercapnia-pf-over-300",
+      "description": "P/F 333 but PaO2 70 and PaCO2 60: not normal oxygenation, band withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 40,
+          "fio2Percent": 21,
+          "pao2MmHg": 70,
+          "paco2MmHg": 60
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 333,
+        "riskBand": "",
+        "recommendedAction": "P/F 333 is above 300 mmHg, but the blood gas is not normal (PaO2 70 mmHg is below 80; PaCO2 60 mmHg is above 45). Not classified as normal oxygenation — clinical review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 333,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 333 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 5,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 4.7 mmHg (age-expected upper normal <= 14 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAS-HYPOX-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Hypoxaemia: PaO2 70 mmHg is below 80 mmHg.",
+            "suggestedAction": "Assess airway and breathing, give titrated oxygen to the target saturation, and find the cause."
+          },
+          {
+            "id": "F-GAS-HYPERCAP-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Hypercapnia: PaCO2 60 mmHg is above 45 mmHg.",
+            "suggestedAction": "Check pH, assess for hypoventilation, use controlled oxygen, and get senior review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hypocapnia-pf-over-300",
+      "description": "P/F 476 but PaCO2 28: band withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 40,
+          "fio2Percent": 21,
+          "pao2MmHg": 100,
+          "paco2MmHg": 28
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 476,
+        "riskBand": "",
+        "recommendedAction": "P/F 476 is above 300 mmHg, but the blood gas is not normal (PaCO2 28 mmHg is below 35). Not classified as normal oxygenation — clinical review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 476,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 476 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 15,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 14.7 mmHg (age-expected upper normal <= 14 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAS-SHUNT-001",
+            "category": "elevated-aa-gradient",
+            "priority": "medium",
+            "description": "A-a gradient (14.7 mmHg) exceeds age-expected upper limit (14 mmHg) — indicates V/Q mismatch, shunt, or diffusion impairment.",
+            "suggestedAction": "Investigate intrinsic pulmonary/vascular cause (PE, pneumonia, pulmonary oedema, ARDS) rather than pure hypoventilation."
+          },
+          {
+            "id": "F-GAS-HYPOCAP-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Hypocapnia: PaCO2 28 mmHg is below 35 mmHg.",
+            "suggestedAction": "Check pH and assess for hyperventilation and its cause, including compensation for metabolic acidosis."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hypoxaemia-pf-over-300",
+      "description": "P/F 310 but PaO2 65 on room air: band withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 40,
+          "fio2Percent": 21,
+          "pao2MmHg": 65,
+          "paco2MmHg": 40
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 310,
+        "riskBand": "",
+        "recommendedAction": "P/F 310 is above 300 mmHg, but the blood gas is not normal (PaO2 65 mmHg is below 80). Not classified as normal oxygenation — clinical review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 310,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 310 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 35,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 34.7 mmHg (age-expected upper normal <= 14 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GAS-SHUNT-001",
+            "category": "elevated-aa-gradient",
+            "priority": "medium",
+            "description": "A-a gradient (34.7 mmHg) exceeds age-expected upper limit (14 mmHg) — indicates V/Q mismatch, shunt, or diffusion impairment.",
+            "suggestedAction": "Investigate intrinsic pulmonary/vascular cause (PE, pneumonia, pulmonary oedema, ARDS) rather than pure hypoventilation."
+          },
+          {
+            "id": "F-GAS-HYPOX-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Hypoxaemia: PaO2 65 mmHg is below 80 mmHg.",
+            "suggestedAction": "Assess airway and breathing, give titrated oxygen to the target saturation, and find the cause."
+          }
+        ]
+      }
+    },
+    {
+      "name": "normal-at-limits",
+      "description": "PaO2 80 and PaCO2 45 are within the normal limits.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 40,
+          "fio2Percent": 21,
+          "pao2MmHg": 80,
+          "paco2MmHg": 45
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": 381,
+        "riskBand": "normal-oxygenation",
+        "recommendedAction": "Normal PaO2/FiO2 oxygenation (P/F 381 > 300 mmHg); review A-a gradient against age-expected normal (14 mmHg).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-GAS-PF",
+            "instrument": "aa-pf-calculator",
+            "points": 381,
+            "band": "",
+            "category": "pf-ratio",
+            "description": "PaO2/FiO2 (P/F) ratio = 381 mmHg (Berlin ARDS: <=300 mild, <=200 moderate, <=100 severe)."
+          },
+          {
+            "id": "R-GAS-AA",
+            "instrument": "aa-pf-calculator",
+            "points": 14,
+            "band": "",
+            "category": "aa-gradient",
+            "description": "A-a O2 gradient = 13.5 mmHg (age-expected upper normal <= 14 mmHg)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "hypercapnia-no-fio2",
+      "description": "Incomplete gas with PaCO2 90 is still flagged high.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "GAS-7701"
+        },
+        "gas": {
+          "ageYears": 40,
+          "fio2Percent": null,
+          "pao2MmHg": null,
+          "paco2MmHg": 90
+        },
+        "note": {
+          "clinicalNotes": "Normal room-air ABG."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "FiO2 (%)",
+          "Arterial PaO2 (mmHg)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-GAS-HYPERCAP-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Hypercapnia: PaCO2 90 mmHg is above 45 mmHg.",
+            "suggestedAction": "Check pH, assess for hypoventilation, use controlled oxygen, and get senior review."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing blood-gas input(s) (2): FiO2 (%), Arterial PaO2 (mmHg).",
             "suggestedAction": "Provide age, FiO2 (%), PaO2 (mmHg), and PaCO2 (mmHg)."
           }
         ]

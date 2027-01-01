@@ -413,7 +413,7 @@ function renderStep4() {
     description: 'Most recent clinic BP — drives the appropriateness and triage axes. ≥180/120 escalates triage.'
   });
   card.appendChild(grid('two-col', [
-    textInput({ label: 'Clinic systolic BP', section: 'bloodPressure', field: 'clinicBpSystolic', type: 'number', min: 50, max: 300, unit: 'mmHg' }),
+    textInput({ label: 'Clinic systolic BP', section: 'bloodPressure', field: 'clinicBpSystolic', type: 'number', min: 40, max: 300, unit: 'mmHg' }),
     textInput({ label: 'Clinic diastolic BP', section: 'bloodPressure', field: 'clinicBpDiastolic', type: 'number', min: 20, max: 200, unit: 'mmHg' })
   ]));
   card.appendChild(boolField({ label: 'Currently taking antihypertensive medication', section: 'bloodPressure', field: 'onAntihypertensives' }));

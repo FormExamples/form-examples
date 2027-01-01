@@ -301,7 +301,8 @@ async function loadLiveAssessments() {
   dataMode = 'loading';
   setModeBanners();
   try {
-    const { items } = await fetchDashboardAssessments();
+    const token = document.getElementById('dashboard-api-token')?.value.trim() || '';
+    const { items } = await fetchDashboardAssessments(token);
     assessments = items;
     dataMode = 'live';
     setModeBanners();

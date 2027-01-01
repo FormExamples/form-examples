@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "appropriate compensation",
+      "source": "Albert MS, Dell RB, Winters RW. Ann Intern Med 1967;66:312-22 (expected PaCO2 = 1.5 x HCO3 + 8, plus or minus 2)",
+      "working": "1.5 x 14 + 8 = 29",
+      "set": {
+        "abg.bicarbonateMmolL": 14,
+        "abg.actualPaco2MmHg": 29
+      },
+      "expected": {
+        "score": 29,
+        "riskBand": "appropriate-respiratory-compensation"
+      }
+    },
+    {
+      "name": "no metabolic acidosis, no formula",
+      "source": "Albert MS, Dell RB, Winters RW. Ann Intern Med 1967;66:312-22 (expected PaCO2 = 1.5 x HCO3 + 8, plus or minus 2)",
+      "working": "bicarbonate 24 is not below 22: the formula gives no verdict",
+      "set": {
+        "abg.bicarbonateMmolL": 24,
+        "abg.actualPaco2MmHg": 40
+      },
+      "expected": {
+        "riskBand": ""
+      }
+    }
+  ]
+}

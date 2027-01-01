@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const SPECS = ['svelte-smoke', 'svelte-record-list', 'svelte-answers'];
+const SPECS = ['svelte-smoke', 'svelte-record-list', 'svelte-answers', 'number-range'];
 
 let jobs = Math.max(1, Math.floor(availableParallelism() / 2));
 const slugs = [];

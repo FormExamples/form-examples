@@ -265,6 +265,16 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'has-capacity-full': ['has-capacity', 0],
+  'has-capacity-no-nexus': ['has-capacity', 0],
+  'lacks-capacity-with-lpa-imca': ['lacks-capacity', 2],
+  'defer-support-not-taken': ['defer-support-needed', 2],
+  'incomplete-missing-nexus': ['', null],
+  'incomplete-blank': ['', null]
+};
+
 describe('Mental Capacity Assessment (MCA 2005) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -279,9 +289,68 @@ describe('Mental Capacity Assessment (MCA 2005) scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'all-abilities-no-without-impairment',
+      state: {
+        context: {
+          clinicianName: 'Dr M. Okafor',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T11:00',
+          careSetting: 'acute-ward'
+        },
+        identification: {
+          patientIdentifier: 'NHS-5501'
+        },
+        decision: {
+          specificDecision: 'Consent to elective hip arthroplasty',
+          practicableStepsTaken: 'yes'
+        },
+        functional: {
+          canUnderstand: 'no',
+          canRetain: 'no',
+          canUseOrWeigh: 'no',
+          canCommunicate: 'no'
+        },
+        diagnostic: {
+          impairmentPresent: 'no',
+          causativeNexus: ''
+        },
+        bestInterests: {
+          bestInterestsConsidered: 'no',
+          validLpaOrAdrt: 'no',
+          imcaRequired: 'no'
+        },
+        note: {
+          clinicalNotes: 'Patient clearly explained risks, benefits, and alternatives.'
+        }
+      },
+      expect: {
+        riskBand: '',
+        score: 4
+      },
+      flags: ['F-MCA-NEXUS-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

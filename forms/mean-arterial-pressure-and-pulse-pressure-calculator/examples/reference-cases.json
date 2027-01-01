@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "a normal pressure",
+      "source": "Surviving Sepsis Campaign 2021 (MAP target 65 mmHg); MAP = DBP + (SBP - DBP) / 3",
+      "working": "75 + (120 - 75) / 3 = 90",
+      "set": {
+        "vitals.systolicBpMmHg": 120,
+        "vitals.diastolicBpMmHg": 75,
+        "vitals.heartRateBpm": 72
+      },
+      "expected": {
+        "score": 90,
+        "riskBand": "normal-perfusion"
+      }
+    },
+    {
+      "name": "a MAP of 67 with systolic 80 is still hypotension",
+      "source": "Surviving Sepsis Campaign 2021 (MAP target 65 mmHg); MAP = DBP + (SBP - DBP) / 3",
+      "working": "60 + 20 / 3 = 66.7; systolic under 90",
+      "set": {
+        "vitals.systolicBpMmHg": 80,
+        "vitals.diastolicBpMmHg": 60,
+        "vitals.heartRateBpm": 72
+      },
+      "expected": {
+        "riskBand": "haemodynamic-instability-shock"
+      },
+      "flags": [
+        "F-HD-HYPOTENSION-001"
+      ]
+    }
+  ]
+}

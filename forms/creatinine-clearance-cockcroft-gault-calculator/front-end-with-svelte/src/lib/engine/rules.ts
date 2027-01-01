@@ -1,5 +1,14 @@
 import type { AssessmentData, FiredRule } from './types.js';
 
+// Thresholds are compared on the unrounded value: the shown value gains decimals
+// until it falls on the same side of each one.
+function showCrCl(exact: number): number {
+  const sides = (x: number) => [x < 15, x < 30, x < 60].join();
+  let scale = 10;
+  while (scale < 1e6 && sides(Math.round(exact * scale) / scale) !== sides(exact)) scale *= 10;
+  return Math.round(exact * scale) / scale;
+}
+
 export function evaluateCrCl(data: Partial<AssessmentData>) {
   const d = data || {};
   const p = d.params || ({} as Partial<AssessmentData['params']>);
@@ -34,7 +43,7 @@ export function evaluateCrCl(data: Partial<AssessmentData>) {
     const scrMgDl = scrUmol / 88.4;
     const sexFactor = sex === 'female' ? 0.85 : 1.0;
     const raw = (((140 - age) * wt) / (72 * scrMgDl)) * sexFactor;
-    crcl = Math.max(0, Math.round(raw * 10) / 10);
+    crcl = showCrCl(Math.max(0, Number(raw.toFixed(9))));
     firedRules.push({
       id: 'R-CG-CRCL',
       instrument: 'cockcroft-gault',

@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "moderate activity",
+      "source": "Prevoo ML et al. Arthritis Rheum 1995;38:44-8",
+      "working": "0.56 x 2 + 0.28 x 2 + 0.70 ln(20) + 0.014 x 50 = 1.12 + 0.56 + 2.097 + 0.70 = 4.48",
+      "set": {
+        "ra.tenderJointCount28": 4,
+        "ra.swollenJointCount28": 4,
+        "ra.esrMmHr": 20,
+        "ra.patientGlobalVasMm": 50
+      },
+      "expected": {
+        "score": 4.48,
+        "riskBand": "moderate-disease-activity"
+      }
+    },
+    {
+      "name": "high activity",
+      "source": "Prevoo ML et al. Arthritis Rheum 1995;38:44-8",
+      "working": "0.56 x 4 + 0.28 x 3 + 0.70 ln(60) + 0.014 x 80 = 7.07",
+      "set": {
+        "ra.tenderJointCount28": 16,
+        "ra.swollenJointCount28": 9,
+        "ra.esrMmHr": 60,
+        "ra.patientGlobalVasMm": 80
+      },
+      "expected": {
+        "score": 7.07,
+        "riskBand": "high-disease-activity"
+      }
+    }
+  ]
+}

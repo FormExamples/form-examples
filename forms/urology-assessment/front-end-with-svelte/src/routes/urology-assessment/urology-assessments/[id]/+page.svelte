@@ -4,14 +4,13 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateIPSS } from '#lib/engine/ipss-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2ChiefComplaint from '#lib/components/steps/Step2ChiefComplaint.svelte';
   import Step3IPSSQuestionnaire from '#lib/components/steps/Step3IPSSQuestionnaire.svelte';
@@ -86,12 +85,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the IPSS score, severity, and flagged issues are computed on submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -104,16 +106,36 @@
   {/if}
 
   <Form novalidate label="Urology assessment" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2ChiefComplaint />
-    <Step3IPSSQuestionnaire />
-    <Step4QualityOfLife />
-    <Step5UrinarySymptoms />
-    <Step6RenalFunction />
-    <Step7SexualHealth />
-    <Step8MedicalHistory />
-    <Step9CurrentMedications />
-    <Step10FamilyHistory />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ChiefComplaint />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3IPSSQuestionnaire />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4QualityOfLife />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5UrinarySymptoms />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6RenalFunction />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7SexualHealth />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8MedicalHistory />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9CurrentMedications />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10FamilyHistory />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute IPSS &amp; view report</Button>

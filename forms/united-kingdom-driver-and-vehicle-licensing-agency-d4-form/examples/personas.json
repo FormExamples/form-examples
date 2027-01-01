@@ -22,7 +22,8 @@
           "cardiacBpClear": "yes",
           "sleepApnoeaControlled": "yes",
           "psychiatricSubstanceClear": "yes",
-          "musculoskeletalClear": "yes"
+          "musculoskeletalClear": "yes",
+          "diabetesStatus": "none-or-diet"
         },
         "note": {
           "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
@@ -58,7 +59,8 @@
           "cardiacBpClear": "yes",
           "sleepApnoeaControlled": "yes",
           "psychiatricSubstanceClear": "yes",
-          "musculoskeletalClear": "no"
+          "musculoskeletalClear": "no",
+          "diabetesStatus": "none-or-diet"
         },
         "note": {
           "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
@@ -103,7 +105,8 @@
           "cardiacBpClear": "no",
           "sleepApnoeaControlled": "no",
           "psychiatricSubstanceClear": "no",
-          "musculoskeletalClear": "yes"
+          "musculoskeletalClear": "yes",
+          "diabetesStatus": "none-or-diet"
         },
         "note": {
           "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
@@ -195,7 +198,8 @@
           "cardiacBpClear": "",
           "sleepApnoeaControlled": "",
           "psychiatricSubstanceClear": "",
-          "musculoskeletalClear": ""
+          "musculoskeletalClear": "",
+          "diabetesStatus": ""
         },
         "note": {
           "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
@@ -213,7 +217,8 @@
           "BP persistently <180/100 mmHg & no disqualifying cardiac arrhythmia/ACS/ICD",
           "No untreated obstructive sleep apnoea / excessive daytime sleepiness",
           "No disqualifying psychiatric disorder or alcohol/drug misuse/dependence",
-          "Adequate limb function/mobility for safe HGV/PCV control"
+          "Adequate limb function/mobility for safe HGV/PCV control",
+          "Diabetes mellitus treatment and Group 2 standard"
         ],
         "firedRules": [],
         "flaggedIssues": [
@@ -221,10 +226,171 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing scored item(s): Group 2 visual acuity (>=6/7.5 better eye, >=6/60 worse eye) & visual field, No disqualifying neurological condition (seizure, TIA/stroke, blackouts, dementia), BP persistently <180/100 mmHg & no disqualifying cardiac arrhythmia/ACS/ICD, No untreated obstructive sleep apnoea / excessive daytime sleepiness, No disqualifying psychiatric disorder or alcohol/drug misuse/dependence, Adequate limb function/mobility for safe HGV/PCV control.",
+            "description": "Missing scored item(s): Group 2 visual acuity (>=6/7.5 better eye, >=6/60 worse eye) & visual field, No disqualifying neurological condition (seizure, TIA/stroke, blackouts, dementia), BP persistently <180/100 mmHg & no disqualifying cardiac arrhythmia/ACS/ICD, No untreated obstructive sleep apnoea / excessive daytime sleepiness, No disqualifying psychiatric disorder or alcohol/drug misuse/dependence, Adequate limb function/mobility for saf.",
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "diabetes-standard-not-met",
+      "description": "Severe hypoglycaemia.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "occupational-health"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6301"
+        },
+        "d4": {
+          "visionStandardMet": "yes",
+          "neurologicalClear": "yes",
+          "cardiacBpClear": "yes",
+          "sleepApnoeaControlled": "yes",
+          "psychiatricSubstanceClear": "yes",
+          "musculoskeletalClear": "yes",
+          "diabetesStatus": "standard-not-met"
+        },
+        "note": {
+          "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "refer-dvla-do-not-drive-group2",
+        "recommendedAction": "Does NOT meet Group 2 medical standard — advise driver not to drive Group 2 vehicles and submit completed D4 medical report to DVLA for specialist medical determination.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-D4-DIAB",
+            "instrument": "dvla-d4",
+            "points": 3,
+            "band": "",
+            "category": "diabetes",
+            "description": "Diabetes does not meet the Group 2 standard (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-D4-UNFIT-001",
+            "category": "group2-standard-not-met",
+            "priority": "high",
+            "description": "One or more mandatory Group 2 (lorry/bus) medical standards not met.",
+            "suggestedAction": "Inform applicant, document medical advice regarding Group 2 driving, and submit full clinical details on D4 to DVLA."
+          },
+          {
+            "id": "F-D4-DIAB-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Diabetes does not meet the Group 2 standard: severe hypoglycaemia in the last 12 months, reduced awareness, or a disqualifying complication.",
+            "suggestedAction": "Advise no Group 2 driving and that the driver must notify DVLA."
+          }
+        ]
+      }
+    },
+    {
+      "name": "insulin-meets-standard",
+      "description": "Insulin-treated, meeting the standard.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "occupational-health"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6301"
+        },
+        "d4": {
+          "visionStandardMet": "yes",
+          "neurologicalClear": "yes",
+          "cardiacBpClear": "yes",
+          "sleepApnoeaControlled": "yes",
+          "psychiatricSubstanceClear": "yes",
+          "musculoskeletalClear": "yes",
+          "diabetesStatus": "insulin-or-hypo-risk"
+        },
+        "note": {
+          "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "dvla-assessment-required",
+        "recommendedAction": "Minor/functional finding requires DVLA review or vehicle-adaptation assessment before Group 2 licensing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-D4-DIAB",
+            "instrument": "dvla-d4",
+            "points": 1,
+            "band": "",
+            "category": "diabetes",
+            "description": "Treated diabetes: Group 2 driver must notify DVLA (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-D4-DIAB-002",
+            "category": "other",
+            "priority": "medium",
+            "description": "Insulin, sulfonylurea or glinide treatment: Group 2 licensing needs no severe hypoglycaemia in 12 months, full awareness, glucose monitoring and regular review.",
+            "suggestedAction": "Advise the driver to notify DVLA and check the monitoring records."
+          }
+        ]
+      }
+    },
+    {
+      "name": "metformin-only",
+      "description": "Non-hypoglycaemic medication.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "occupational-health"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6301"
+        },
+        "d4": {
+          "visionStandardMet": "yes",
+          "neurologicalClear": "yes",
+          "cardiacBpClear": "yes",
+          "sleepApnoeaControlled": "yes",
+          "psychiatricSubstanceClear": "yes",
+          "musculoskeletalClear": "yes",
+          "diabetesStatus": "other-medication"
+        },
+        "note": {
+          "clinicalNotes": "Full Group 2 D4 examination normal; BP 126/78 mmHg."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "dvla-assessment-required",
+        "recommendedAction": "Minor/functional finding requires DVLA review or vehicle-adaptation assessment before Group 2 licensing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-D4-DIAB",
+            "instrument": "dvla-d4",
+            "points": 1,
+            "band": "",
+            "category": "diabetes",
+            "description": "Treated diabetes: Group 2 driver must notify DVLA (+1)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

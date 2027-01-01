@@ -94,7 +94,8 @@ The source of truth for engine behaviour is `forms/<slug>/spec/index.md`. Each f
   table/column, so the golden input can never drift from the schema.
 
 A persona's `expected` records what the engine did, so it is not proof that a score is
-right. A form named after a published instrument also needs a reference case worked
-from the published method. See
+right. A form that [`instruments.md`](instruments.md) calls a "Published method" also
+needs reference cases worked from the publication, in
+`examples/reference-cases.json`; `bin/test-reference-cases` runs them against both engines. See
 [Verification](verification.md) for the full CI picture, and
 [`CONTRIBUTING.md`](../CONTRIBUTING.md) for running the tests locally.

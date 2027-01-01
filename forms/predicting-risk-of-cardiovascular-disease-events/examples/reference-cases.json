@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "woman of 50 with treated hypertension and diabetes",
+      "source": "Khan SS et al. Circulation 2024;149:430-49 (PREVENT base model); worked example from the preventr R package documentation",
+      "working": "published: total CVD 14.7%, ASCVD 9.2%, heart failure 8.1% at 10 years; 53%, 35.4%, 39% at 30",
+      "set": {
+        "demographics.age": 50,
+        "demographics.sex": "female",
+        "bloodPressure.systolicBp": 160,
+        "bloodPressure.onAntihypertensive": "yes",
+        "cholesterolLipids.totalCholesterol": 200,
+        "cholesterolLipids.hdlCholesterol": 45,
+        "cholesterolLipids.onStatin": "no",
+        "metabolicHealth.hasDiabetes": "yes",
+        "smokingHistory.smokingStatus": "never",
+        "renalFunction.egfr": 90,
+        "metabolicHealth.bmi": 35,
+        "medicalHistory.hasKnownCvd": "no",
+        "reviewCalculate.modelType": "prevent-base"
+      },
+      "expected": {
+        "tenYearRiskPercent": 14.7,
+        "tenYearAscvdPercent": 9.2,
+        "tenYearHeartFailurePercent": 8.1,
+        "thirtyYearRiskPercent": 53,
+        "thirtyYearAscvdPercent": 35.4,
+        "thirtyYearHeartFailurePercent": 39
+      }
+    }
+  ]
+}

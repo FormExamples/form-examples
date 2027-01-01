@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,wound.npiapStage,wound.lengthXWidth,wound.exudateAmount,wound.tissueType,note.clinicalNotes
+RN K. Morris,nurse-practitioner,2026-08-22T10:00,tissue-viability,WND-6101,category-1,1,0,1,Healing superficial sacral erythema.

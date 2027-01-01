@@ -664,6 +664,85 @@
           }
         ]
       }
+    },
+    {
+      "name": "drowsy-never-low",
+      "description": "MEWS 1 from responding to voice only: medium risk, not routine observations.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "nurse",
+          "observedAt": "",
+          "careSetting": "acute-ward",
+          "wardLocation": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageBand": "40-59",
+          "sex": "female"
+        },
+        "bloodPressure": {
+          "systolicBloodPressure": 122
+        },
+        "heartRate": {
+          "heartRate": 72
+        },
+        "respiratory": {
+          "respiratoryRate": 14
+        },
+        "temperature": {
+          "temperature": 36.8
+        },
+        "consciousness": {
+          "avpu": "voice"
+        },
+        "summary": {
+          "previousMewsScore": null,
+          "clinicalNotes": ""
+        }
+      },
+      "expected": {
+        "subscores": {
+          "systolicBloodPressure": 0,
+          "heartRate": 0,
+          "respiratoryRate": 0,
+          "temperature": 0,
+          "avpu": 1
+        },
+        "mewsScore": 1,
+        "riskBand": "medium",
+        "singleParameterTrigger": false,
+        "monitoringFrequency": "Increased observation frequency",
+        "recommendation": "Increase observation frequency; inform the nurse in charge; consider medical review.",
+        "complete": true,
+        "firedRules": [
+          {
+            "id": "R-AVPU-1-01",
+            "instrument": "avpu",
+            "band": "low",
+            "points": 1,
+            "category": "consciousness",
+            "description": "avpu scored 1"
+          },
+          {
+            "id": "R-AGGREGATE-01",
+            "instrument": "aggregate",
+            "band": "medium",
+            "points": 1,
+            "category": "aggregate",
+            "description": "Aggregate MEWS 1 of 14 — medium risk band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-REDUCED-CONSCIOUSNESS-001",
+            "category": "reduced-consciousness",
+            "priority": "high",
+            "description": "Level of consciousness reduced (Responds to voice) — not alert",
+            "suggestedAction": "Assess airway and neurology, check glucose, and consider causes of reduced consciousness."
+          }
+        ]
+      }
     }
   ]
 }

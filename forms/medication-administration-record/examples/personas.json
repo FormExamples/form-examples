@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Clark",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T08:00",
           "careSetting": "inpatient-ward"
         },
@@ -76,7 +76,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Clark",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T08:00",
           "careSetting": "inpatient-ward"
         },
@@ -143,7 +143,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Clark",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T08:00",
           "careSetting": "inpatient-ward"
         },
@@ -210,7 +210,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Clark",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T08:00",
           "careSetting": "inpatient-ward"
         },
@@ -230,7 +230,7 @@
       "expected": {
         "score": 0,
         "riskBand": "critical-medication-safety-stop",
-        "recommendedAction": "CRITICAL MEDICATION SAFETY STOP — do not administer until discrepancy resolved; escalate omitted critical dose (Parkinson's, insulin, antimicrobials, anticoagulants) immediately.",
+        "recommendedAction": "Critical medicine dose omitted: escalate to the prescriber and ward pharmacist now and agree when it will be given.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -259,7 +259,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Clark",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T08:00",
           "careSetting": "inpatient-ward"
         },
@@ -296,6 +296,124 @@
             "priority": "low",
             "description": "Missing scored item(s) (4): Five Rights verified (Right patient, drug, dose, route, time) via barcode/wristband, Allergy & contraindication status verified before administration, High-alert medication (insulin, anticoagulant, opioid, KCl, chemo) independent double-check, Dose administration outcome.",
             "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "omitted-critical-with-checks-done",
+      "description": "Omitted critical dose, checks done.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Clark",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "MAR-6001"
+        },
+        "mar": {
+          "fiveRightsVerified": "yes",
+          "allergyChecked": "yes",
+          "highAlertDoubleChecked": "double-checked",
+          "administrationStatus": "omitted-critical-dose"
+        },
+        "note": {
+          "clinicalNotes": "Subcutaneous enoxaparin 40 mg administered after two-nurse check."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "critical-medication-safety-stop",
+        "recommendedAction": "Critical medicine dose omitted: escalate to the prescriber and ward pharmacist now and agree when it will be given.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MAR-5R",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Five Rights verified (+1)."
+          },
+          {
+            "id": "R-MAR-ALG",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "safety-check",
+            "description": "Allergy status checked (+1)."
+          },
+          {
+            "id": "R-MAR-HA",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "high-alert",
+            "description": "High-alert drug independently double-checked (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MAR-OMIT-001",
+            "category": "omitted-critical-medicine",
+            "priority": "high",
+            "description": "Omitted critical medication dose (NHS Never Event / Patient Safety Alert risk).",
+            "suggestedAction": "Notify prescriber and ward pharmacist immediately to prevent patient harm."
+          }
+        ]
+      }
+    },
+    {
+      "name": "stop-checks-failed",
+      "description": "No checks verified, dose given late.",
+      "state": {
+        "context": {
+          "clinicianName": "RN H. Clark",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "MAR-6001"
+        },
+        "mar": {
+          "fiveRightsVerified": "no",
+          "allergyChecked": "no",
+          "highAlertDoubleChecked": "missing-double-check",
+          "administrationStatus": "given-on-time"
+        },
+        "note": {
+          "clinicalNotes": "Subcutaneous enoxaparin 40 mg administered after two-nurse check."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "critical-medication-safety-stop",
+        "recommendedAction": "CRITICAL MEDICATION SAFETY STOP — do not administer until discrepancy resolved; escalate omitted critical dose (Parkinson's, insulin, antimicrobials, anticoagulants) immediately.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MAR-OUT",
+            "instrument": "inpatient-mar",
+            "points": 1,
+            "band": "",
+            "category": "outcome",
+            "description": "Dose administered on time (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MAR-HA-001",
+            "category": "high-alert-double-check-missing",
+            "priority": "high",
+            "description": "Missing Five Rights, allergy check, or high-alert independent double-check.",
+            "suggestedAction": "STOP administration and complete mandatory verification with a second registered practitioner."
           }
         ]
       }

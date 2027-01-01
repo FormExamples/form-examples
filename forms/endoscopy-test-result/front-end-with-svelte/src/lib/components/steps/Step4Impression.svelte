@@ -14,6 +14,7 @@
 
   <Field label="Findings narrative" inputId="impression-findingsNarrative">
     <TextAreaInput
+      autoResize
       id="impression-findingsNarrative"
       label="Findings narrative"
       placeholder="Detailed mucosal and anatomical findings..."
@@ -23,6 +24,7 @@
 
   <Field label="Clinical impression" inputId="impression-impression">
     <TextAreaInput
+      autoResize
       id="impression-impression"
       label="Clinical impression"
       placeholder="Primary endoscopic diagnosis..."
@@ -41,6 +43,7 @@
 
   <Field label="Recommended follow-up" inputId="impression-recommendedFollowUp">
     <TextAreaInput
+      autoResize
       id="impression-recommendedFollowUp"
       label="Recommended follow-up"
       placeholder=""

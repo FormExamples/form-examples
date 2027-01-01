@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateMeld } from '#lib/engine/meld-grader.js';
   import { getVisibleSteps, isStepVisible } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Context from '#lib/components/steps/Step1Context.svelte';
   import Step2Identification from '#lib/components/steps/Step2Identification.svelte';
@@ -92,12 +91,15 @@
     Complete the sections; the MELD score and mortality band are computed on submit. Sodium and
     albumin sections appear when the chosen instrument needs them.
   </p>
-  <Progress label="Assessment sections" value={visibleSteps.length} max={visibleSteps.length} />
-  <StepList label="Assessment sections" current={visibleSteps.length}>
-    {#each visibleSteps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={visibleSteps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -112,18 +114,34 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="MELD score calculation" onsubmit={submit}>
-    <Step1Context />
-    <Step2Identification />
-    <Step3Bilirubin />
-    <Step4Inr />
-    <Step5Renal />
+    <div class="contents" data-step="1">
+      <Step1Context />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Identification />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Bilirubin />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Inr />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Renal />
+    </div>
     {#if isStepVisible(6, assessment.data)}
-      <Step6Sodium />
+      <div class="contents" data-step="6">
+        <Step6Sodium />
+      </div>
     {/if}
     {#if isStepVisible(7, assessment.data)}
-      <Step7Albumin />
+      <div class="contents" data-step="7">
+        <Step7Albumin />
+      </div>
     {/if}
-    <Step8Summary />
+    <div class="contents" data-step="8">
+      <Step8Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute result &amp; view report</Button>

@@ -6,18 +6,11 @@ export function evaluateNeonateWeightLoss(data: Partial<AssessmentData>) {
   const firedRules: FiredRule[] = [];
   const missingItems: string[] = [];
 
-  const birthG =
-    typeof n.birthWeightGrams === 'number' &&
-    Number.isFinite(n.birthWeightGrams) &&
-    n.birthWeightGrams > 0
-      ? n.birthWeightGrams
-      : null;
-  const currG =
-    typeof n.currentWeightGrams === 'number' &&
-    Number.isFinite(n.currentWeightGrams) &&
-    n.currentWeightGrams > 0
-      ? n.currentWeightGrams
-      : null;
+  // Weights outside the input limits (most often kilograms typed as grams) are not used.
+  const grams = (v: unknown, max: number) =>
+    typeof v === 'number' && v >= 400 && v <= max ? v : null;
+  const birthG = grams(n.birthWeightGrams, 6500);
+  const currG = grams(n.currentWeightGrams, 8000);
   const ageDays =
     typeof n.postnatalAgeDays === 'number' &&
     Number.isFinite(n.postnatalAgeDays) &&
@@ -43,5 +36,7 @@ export function evaluateNeonateWeightLoss(data: Partial<AssessmentData>) {
       description: `Postnatal weight change = ${lossPct >= 0 ? '-' : '+'}${Math.abs(lossPct)}% (${lossGrams} g from birth weight ${birthG} g).`
     });
   }
-  return { lossPct, lossGrams, firedRules, missingItems };
+  // NICE NG75: birth weight is expected to be regained by 3 weeks.
+  const notRegained = ageDays !== null && ageDays > 21 && lossGrams !== null && lossGrams > 0;
+  return { lossPct, lossGrams, notRegained, firedRules, missingItems };
 }

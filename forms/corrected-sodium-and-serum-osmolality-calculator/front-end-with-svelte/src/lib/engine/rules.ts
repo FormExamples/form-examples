@@ -1,5 +1,8 @@
 import type { AssessmentData, FiredRule } from './types.js';
 
+// Removes floating-point noise only; thresholds are compared on unrounded values.
+const clean = (value: number) => Math.round(value * 1e9) / 1e9;
+
 export function evaluateElectrolytes(data: Partial<AssessmentData>) {
   const d = data || {};
   const lab = d.labs || ({} as Partial<AssessmentData['labs']>);
@@ -37,10 +40,14 @@ export function evaluateElectrolytes(data: Partial<AssessmentData>) {
   let correctedNa: number | null = null;
   let calcOsm: number | null = null;
   let osmGap: number | null = null;
+  let correctedNaExact: number | null = null;
+  let calcOsmExact: number | null = null;
+  let osmGapExact: number | null = null;
 
   if (na !== null && glu !== null) {
     const excessGlu = Math.max(0, glu - 5.55);
-    correctedNa = Math.round((na + 0.288 * excessGlu) * 10) / 10;
+    correctedNaExact = clean(na + 0.288 * excessGlu);
+    correctedNa = Math.round(correctedNaExact * 10) / 10;
     firedRules.push({
       id: 'R-NA-KATZ',
       instrument: 'na-osm-calculator',
@@ -51,9 +58,11 @@ export function evaluateElectrolytes(data: Partial<AssessmentData>) {
     });
   }
   if (na !== null && glu !== null && urea !== null) {
-    calcOsm = Math.round((2 * na + glu + urea) * 10) / 10;
+    calcOsmExact = clean(2 * na + glu + urea);
+    calcOsm = Math.round(calcOsmExact * 10) / 10;
     if (measOsm !== null) {
-      osmGap = Math.round((measOsm - calcOsm) * 10) / 10;
+      osmGapExact = clean(measOsm - calcOsmExact);
+      osmGap = Math.round(osmGapExact * 10) / 10;
       firedRules.push({
         id: 'R-OSM-GAP',
         instrument: 'na-osm-calculator',
@@ -64,5 +73,15 @@ export function evaluateElectrolytes(data: Partial<AssessmentData>) {
       });
     }
   }
-  return { correctedNa, calcOsm, osmGap, firedRules, missingItems };
+  return {
+    correctedNa,
+    calcOsm,
+    osmGap,
+    correctedNaExact,
+    calcOsmExact,
+    osmGapExact,
+    glucose: glu,
+    firedRules,
+    missingItems
+  };
 }

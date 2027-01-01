@@ -29,7 +29,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN J. Morales',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:30',
         careSetting: 'icu'
       },
@@ -54,7 +54,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN J. Morales',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:30',
         careSetting: 'icu'
       },
@@ -79,7 +79,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN J. Morales',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:30',
         careSetting: 'icu'
       },
@@ -100,6 +100,13 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'noradrenaline-high-alert': ['high-alert-double-check-required', 5.63],
+  'standard-infusion': ['standard-infusion-rate', 15],
+  'incomplete-blank': ['', null]
+};
+
 describe('IV Infusion Pump Rate (mL/hr) & mcg/kg/min Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -114,9 +121,55 @@ describe('IV Infusion Pump Rate (mL/hr) & mcg/kg/min Calculator scoring engine',
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'dilute-bag-exact-concentration',
+      state: {
+        context: {
+          clinicianName: 'RN J. Morales',
+          clinicianRole: 'nurse-practitioner',
+          assessedAt: '2026-08-22T11:30',
+          careSetting: 'icu'
+        },
+        identification: {
+          patientIdentifier: 'INF-9301'
+        },
+        infusion: {
+          weightKg: 70,
+          targetMcgKgMin: 0.1,
+          drugAmountMg: 1,
+          diluentVolumeMl: 750,
+          isVasopressorOrHighAlert: 'no'
+        },
+        note: {
+          clinicalNotes: 'Noradrenaline single-strength 4 mg in 50 mL via central line.'
+        }
+      },
+      expect: {
+        score: 315
+      },
+      flags: [],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

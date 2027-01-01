@@ -13,7 +13,7 @@ Public-domain pharmacology calculator implementing BNF / Society for Endocrinolo
 
 ## Scoring and grading
 
-Converts daily dose to **prednisolone-equivalent mg/day** (`20 mg hydrocortisone = 5 mg prednisolone = 4 mg methylprednisolone = 0.75 mg dexamethasone`): **Physiologic/low (<10 mg, <4w)**, **Short-course moderate (10–39 mg, <4w)**, **Supraphysiologic / adrenal suppression risk (>=40 mg or >=5 mg for >=4 weeks)**.
+Converts daily dose to **prednisolone-equivalent mg/day** (`20 mg hydrocortisone = 5 mg prednisolone = 4 mg methylprednisolone = 0.75 mg dexamethasone`): **Physiologic/low (<10 mg, <4w)**, **Short-course moderate (10–39 mg, <4w)**, **Supraphysiologic / adrenal suppression risk (>=40 mg or >=5 mg for >=4 weeks)**. The high-priority steroid card flag is raised for >=5 mg/day for >=4 weeks, or >=40 mg/day for longer than 1 week.
 
 ## Wizard steps
 

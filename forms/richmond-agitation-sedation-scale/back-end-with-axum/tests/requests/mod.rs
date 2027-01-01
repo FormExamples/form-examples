@@ -10,3 +10,4 @@ mod rass_assessment;
 mod rass_assessment_grade;
 mod rass_assessment_grade_rule;
 mod rass_assessment_grade_flag;
+mod live_parent;

@@ -604,8 +604,8 @@
           "coding": [
             {
               "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-CLASS-ABNORMAL-01",
+              "display": "result-classification"
             }
           ]
         },
@@ -644,8 +644,8 @@
           "coding": [
             {
               "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-SEV-MAJOR-01",
+              "display": "abnormality-severity"
             }
           ]
         },
@@ -684,8 +684,8 @@
           "coding": [
             {
               "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-COMP-FULL-01",
+              "display": "report-completeness"
             }
           ]
         },
@@ -724,8 +724,8 @@
           "coding": [
             {
               "system": "urn:form-examples:pregnancy-ultrasound-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-FU-URGENT-01",
+              "display": "follow-up-urgency"
             }
           ]
         },
@@ -779,6 +779,53 @@
           {
             "action": {
               "text": "Arrange urgent obstetric clinic or fetal-medicine assessment with serial Doppler surveillance."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1e3294fa-3f32-5684-ae39-d64c0bce7ab0",
+      "resource": {
+        "resourceType": "DetectedIssue",
+        "id": "1e3294fa-3f32-5684-ae39-d64c0bce7ab0",
+        "meta": {
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/DetectedIssue"
+          ],
+          "lastUpdated": "2026-04-09T10:00:00+00:00"
+        },
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "urn:form-examples:pregnancy-ultrasound-test-result",
+                "code": "grading-additional-flag",
+                "display": "urgent-referral"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "urn:form-examples:pregnancy-ultrasound-test-result:flags",
+              "code": "F-MAJOR-001",
+              "display": "urgent-referral"
+            }
+          ]
+        },
+        "severity": "high",
+        "subject": {
+          "reference": "urn:uuid:8477a71b-0f43-5221-acf5-8743349da8b6"
+        },
+        "identifiedDateTime": "2026-04-09T10:00:00+00:00",
+        "detail": "Placenta praevia or a structural fetal anomaly recorded.",
+        "mitigation": [
+          {
+            "action": {
+              "text": "Arrange obstetric or fetal-medicine review and document the plan."
             }
           }
         ]

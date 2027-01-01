@@ -7,6 +7,9 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
   const complete = ev.missingItems.length === 0;
   let riskBand = '';
   let recommendedAction = '';
+  // Minimal and mild are reassuring bands: never give one beside a positive item 9,
+  // nor from a partial sum, which can only rise as the other items are answered.
+  const item9Positive = ['1', '2', '3'].includes(data?.phq?.q9SelfHarm ?? '');
   if (ev.totalScore >= 20) {
     riskBand = 'severe-depression';
     recommendedAction =
@@ -19,13 +22,16 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
     riskBand = 'moderate-depression';
     recommendedAction =
       'Moderate depression (PHQ-9 10\u201314) \u2014 discuss treatment plan (CBT/psychotherapy and/or pharmacotherapy) and repeat PHQ-9 in 2\u20134 weeks.';
-  } else if (ev.totalScore >= 5) {
+  } else if (item9Positive) {
+    recommendedAction =
+      'PHQ-9 item 9 is positive (thoughts of death or self-harm), so no low severity band is given for this score — assess suicide risk now, before making a routine plan.';
+  } else if (complete && ev.totalScore >= 5) {
     riskBand = 'mild-depression';
     recommendedAction =
-      'Mild depression (PHQ-9 5\u20139) \u2014 watchful waiting, guided self-help/lifestyle support, and repeat PHQ-9 at follow-up.';
+      'Mild depression (PHQ-9 5–9) — watchful waiting, guided self-help/lifestyle support, and repeat PHQ-9 at follow-up.';
   } else if (complete) {
     riskBand = 'minimal-depression';
-    recommendedAction = 'Minimal or no depressive symptoms (PHQ-9 0\u20134) \u2014 routine care.';
+    recommendedAction = 'Minimal or no depressive symptoms (PHQ-9 0–4) — routine care.';
   }
   const score = !complete && riskBand === '' ? null : ev.totalScore;
   const flaggedIssues = detectFlaggedIssues(data, ev, riskBand);

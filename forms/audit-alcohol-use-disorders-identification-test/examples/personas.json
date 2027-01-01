@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -44,12 +44,12 @@
       }
     },
     {
-      "name": "increasing-risk-12",
-      "description": "WHO AUDIT 12 — increasing risk / hazardous.",
+      "name": "step-up-12",
+      "description": "Total 12 with items 4–6 summing to 3: one level above the total-score zone (higher risk).",
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -74,8 +74,8 @@
       },
       "expected": {
         "score": 12,
-        "riskBand": "increasing-risk-hazardous",
-        "recommendedAction": "Increasing-risk / hazardous drinking (WHO AUDIT 8–15) — deliver structured brief advice (FRAMES) and review low-risk drinking guidelines.",
+        "riskBand": "higher-risk-harmful",
+        "recommendedAction": "Higher-risk / harmful drinking (total 12, one level up: 2 or more on items 4–6, or 4 on item 9 or 10) — extended brief intervention, alcohol diary, liver health review (FIB-4), and consider community alcohol support.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -159,18 +159,26 @@
             "band": "",
             "category": "alcohol",
             "description": "10. Has a relative, friend, or clinician been concerned about your drinking?: 2 — Yes, but not in the last year (+2)."
+          },
+          {
+            "id": "R-AUD-STEPUP",
+            "instrument": "who-audit",
+            "points": 0,
+            "band": "higher-risk-harmful",
+            "category": "alcohol",
+            "description": "Next highest level of intervention: 2 or more on items 4–6, or 4 on item 9 or 10 (WHO AUDIT manual)."
           }
         ],
         "flaggedIssues": []
       }
     },
     {
-      "name": "higher-risk-16",
-      "description": "WHO AUDIT 16 — higher-risk / harmful with dependence items >=4.",
+      "name": "step-up-16",
+      "description": "Total 16 with items 4–6 summing to 6: one level above (possible dependence) and dependence flag.",
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -195,8 +203,8 @@
       },
       "expected": {
         "score": 16,
-        "riskBand": "higher-risk-harmful",
-        "recommendedAction": "Higher-risk / harmful drinking (WHO AUDIT 16–19) — extended brief intervention, alcohol diary, liver health review (FIB-4), and consider community alcohol support.",
+        "riskBand": "possible-alcohol-dependence",
+        "recommendedAction": "Possible alcohol dependence (total 16, one level up: 2 or more on items 4–6, or 4 on item 9 or 10) — refer to specialist alcohol services; warn against abrupt unsupervised cessation (withdrawal/seizure risk) and assess CIWA-Ar if withdrawing.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -264,6 +272,14 @@
             "band": "",
             "category": "alcohol",
             "description": "8. Unable to remember what happened the night before?: 2 — Monthly (+2)."
+          },
+          {
+            "id": "R-AUD-STEPUP",
+            "instrument": "who-audit",
+            "points": 0,
+            "band": "possible-alcohol-dependence",
+            "category": "alcohol",
+            "description": "Next highest level of intervention: 2 or more on items 4–6, or 4 on item 9 or 10 (WHO AUDIT manual)."
           }
         ],
         "flaggedIssues": [
@@ -271,7 +287,7 @@
             "id": "F-AUD-DEP-001",
             "category": "withdrawal-safety-warning",
             "priority": "high",
-            "description": "Dependence indicators present (AUDIT >= 20 or Items 4–6 sum >= 4) — high risk of alcohol withdrawal syndrome.",
+            "description": "Dependence indicators present (AUDIT >= 20, items 4–6 sum >= 4, or a weekly or daily answer on items 4–6) — high risk of alcohol withdrawal syndrome.",
             "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
           }
         ]
@@ -283,7 +299,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -400,7 +416,7 @@
             "id": "F-AUD-DEP-001",
             "category": "withdrawal-safety-warning",
             "priority": "high",
-            "description": "Dependence indicators present (AUDIT >= 20 or Items 4–6 sum >= 4) — high risk of alcohol withdrawal syndrome.",
+            "description": "Dependence indicators present (AUDIT >= 20, items 4–6 sum >= 4, or a weekly or daily answer on items 4–6) — high risk of alcohol withdrawal syndrome.",
             "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
           }
         ]
@@ -412,7 +428,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -529,7 +545,7 @@
             "id": "F-AUD-DEP-001",
             "category": "withdrawal-safety-warning",
             "priority": "high",
-            "description": "Dependence indicators present (AUDIT >= 20 or Items 4–6 sum >= 4) — high risk of alcohol withdrawal syndrome.",
+            "description": "Dependence indicators present (AUDIT >= 20, items 4–6 sum >= 4, or a weekly or daily answer on items 4–6) — high risk of alcohol withdrawal syndrome.",
             "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
           }
         ]
@@ -541,7 +557,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -592,6 +608,485 @@
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "weekly-morning-drink",
+      "description": "Weekly morning drink (item 6 = 3), total 4: one level up and dependence flag.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "1",
+          "q2TypicalUnits": "0",
+          "q3BingeFreq": "0",
+          "q4ImpairedControl": "0",
+          "q5FailedExpectations": "0",
+          "q6MorningDrink": "3",
+          "q7GuiltRemorse": "0",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "increasing-risk-hazardous",
+        "recommendedAction": "Increasing-risk / hazardous drinking (total 4, one level up: 2 or more on items 4–6, or 4 on item 9 or 10) — deliver structured brief advice (FRAMES) and review low-risk drinking guidelines. Assess for alcohol dependence and withdrawal risk before advising any change in drinking.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 1 — Monthly or less (+1)."
+          },
+          {
+            "id": "R-AUD-Q6M",
+            "instrument": "who-audit",
+            "points": 3,
+            "band": "",
+            "category": "alcohol",
+            "description": "6. Needed a first drink in the morning to get going?: 3 — Weekly (+3)."
+          },
+          {
+            "id": "R-AUD-STEPUP",
+            "instrument": "who-audit",
+            "points": 0,
+            "band": "increasing-risk-hazardous",
+            "category": "alcohol",
+            "description": "Next highest level of intervention: 2 or more on items 4–6, or 4 on item 9 or 10 (WHO AUDIT manual)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AUD-DEP-001",
+            "category": "withdrawal-safety-warning",
+            "priority": "high",
+            "description": "Dependence indicators present (AUDIT >= 20, items 4–6 sum >= 4, or a weekly or daily answer on items 4–6) — high risk of alcohol withdrawal syndrome.",
+            "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "dependence-items-2",
+      "description": "Items 4 and 5 less than monthly (sum 2), total 4: one level up, no dependence flag.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "2",
+          "q2TypicalUnits": "0",
+          "q3BingeFreq": "0",
+          "q4ImpairedControl": "1",
+          "q5FailedExpectations": "1",
+          "q6MorningDrink": "0",
+          "q7GuiltRemorse": "0",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "increasing-risk-hazardous",
+        "recommendedAction": "Increasing-risk / hazardous drinking (total 4, one level up: 2 or more on items 4–6, or 4 on item 9 or 10) — deliver structured brief advice (FRAMES) and review low-risk drinking guidelines.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 2 — 2–4 times a month (+2)."
+          },
+          {
+            "id": "R-AUD-Q4I",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "4. Unable to stop drinking once started (past year)?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-Q5F",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "5. Failed to do what was normally expected because of drinking?: 1 — Less than monthly (+1)."
+          },
+          {
+            "id": "R-AUD-STEPUP",
+            "instrument": "who-audit",
+            "points": 0,
+            "band": "increasing-risk-hazardous",
+            "category": "alcohol",
+            "description": "Next highest level of intervention: 2 or more on items 4–6, or 4 on item 9 or 10 (WHO AUDIT manual)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "dependence-items-1",
+      "description": "One dependence item less than monthly (sum 1), total 3: stays low risk.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "2",
+          "q2TypicalUnits": "0",
+          "q3BingeFreq": "0",
+          "q4ImpairedControl": "1",
+          "q5FailedExpectations": "0",
+          "q6MorningDrink": "0",
+          "q7GuiltRemorse": "0",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "low-risk-drinking",
+        "recommendedAction": "Low-risk drinking (WHO AUDIT 0–7) — reinforce low-risk habits and alcohol education.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 2 — 2–4 times a month (+2)."
+          },
+          {
+            "id": "R-AUD-Q4I",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "4. Unable to stop drinking once started (past year)?: 1 — Less than monthly (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "injury-last-year",
+      "description": "Item 9 = 4, total 5: one level up.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "1",
+          "q2TypicalUnits": "0",
+          "q3BingeFreq": "0",
+          "q4ImpairedControl": "0",
+          "q5FailedExpectations": "0",
+          "q6MorningDrink": "0",
+          "q7GuiltRemorse": "0",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "4",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "increasing-risk-hazardous",
+        "recommendedAction": "Increasing-risk / hazardous drinking (total 5, one level up: 2 or more on items 4–6, or 4 on item 9 or 10) — deliver structured brief advice (FRAMES) and review low-risk drinking guidelines.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 1,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 1 — Monthly or less (+1)."
+          },
+          {
+            "id": "R-AUD-Q9A",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "9. Have you or someone else been injured because of your drinking?: 4 — Yes, during the last year (+4)."
+          },
+          {
+            "id": "R-AUD-STEPUP",
+            "instrument": "who-audit",
+            "points": 0,
+            "band": "increasing-risk-hazardous",
+            "category": "alcohol",
+            "description": "Next highest level of intervention: 2 or more on items 4–6, or 4 on item 9 or 10 (WHO AUDIT manual)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "daily-morning-drink-10",
+      "description": "Daily morning drink, total 10: zone II raised to zone III.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "4",
+          "q2TypicalUnits": "2",
+          "q3BingeFreq": "0",
+          "q4ImpairedControl": "0",
+          "q5FailedExpectations": "0",
+          "q6MorningDrink": "4",
+          "q7GuiltRemorse": "0",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "higher-risk-harmful",
+        "recommendedAction": "Higher-risk / harmful drinking (total 10, one level up: 2 or more on items 4–6, or 4 on item 9 or 10) — extended brief intervention, alcohol diary, liver health review (FIB-4), and consider community alcohol support. Assess for alcohol dependence and withdrawal risk before advising any change in drinking.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 4 — 4 or more times a week (+4)."
+          },
+          {
+            "id": "R-AUD-Q2T",
+            "instrument": "who-audit",
+            "points": 2,
+            "band": "",
+            "category": "alcohol",
+            "description": "2. How many standard drinks on a typical drinking day?: 2 — 5 or 6 (+2)."
+          },
+          {
+            "id": "R-AUD-Q6M",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "6. Needed a first drink in the morning to get going?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-STEPUP",
+            "instrument": "who-audit",
+            "points": 0,
+            "band": "higher-risk-harmful",
+            "category": "alcohol",
+            "description": "Next highest level of intervention: 2 or more on items 4–6, or 4 on item 9 or 10 (WHO AUDIT manual)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-AUD-DEP-001",
+            "category": "withdrawal-safety-warning",
+            "priority": "high",
+            "description": "Dependence indicators present (AUDIT >= 20, items 4–6 sum >= 4, or a weekly or daily answer on items 4–6) — high risk of alcohol withdrawal syndrome.",
+            "suggestedAction": "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "increasing-risk-8",
+      "description": "Total 8 on consumption items only: zone II.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "4",
+          "q2TypicalUnits": "4",
+          "q3BingeFreq": "0",
+          "q4ImpairedControl": "0",
+          "q5FailedExpectations": "0",
+          "q6MorningDrink": "0",
+          "q7GuiltRemorse": "0",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "increasing-risk-hazardous",
+        "recommendedAction": "Increasing-risk / hazardous drinking (WHO AUDIT 8–15) — deliver structured brief advice (FRAMES) and review low-risk drinking guidelines.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 4 — 4 or more times a week (+4)."
+          },
+          {
+            "id": "R-AUD-Q2T",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "2. How many standard drinks on a typical drinking day?: 4 — 10 or more (+4)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "higher-risk-16-no-dependence",
+      "description": "Total 16 with no dependence or injury items: zone III.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "ALC-4701"
+        },
+        "aud": {
+          "q1Frequency": "4",
+          "q2TypicalUnits": "4",
+          "q3BingeFreq": "4",
+          "q4ImpairedControl": "0",
+          "q5FailedExpectations": "0",
+          "q6MorningDrink": "0",
+          "q7GuiltRemorse": "4",
+          "q8Blackouts": "0",
+          "q9AlcoholInjury": "0",
+          "q10OthersConcerned": "0"
+        },
+        "note": {
+          "clinicalNotes": "Abstinent / low-risk."
+        }
+      },
+      "expected": {
+        "score": 16,
+        "riskBand": "higher-risk-harmful",
+        "recommendedAction": "Higher-risk / harmful drinking (WHO AUDIT 16–19) — extended brief intervention, alcohol diary, liver health review (FIB-4), and consider community alcohol support.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-AUD-Q1F",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "1. How often do you have a drink containing alcohol?: 4 — 4 or more times a week (+4)."
+          },
+          {
+            "id": "R-AUD-Q2T",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "2. How many standard drinks on a typical drinking day?: 4 — 10 or more (+4)."
+          },
+          {
+            "id": "R-AUD-Q3B",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "3. How often have you had 6+ drinks on one occasion?: 4 — Daily or almost daily (+4)."
+          },
+          {
+            "id": "R-AUD-Q7G",
+            "instrument": "who-audit",
+            "points": 4,
+            "band": "",
+            "category": "alcohol",
+            "description": "7. Feeling of guilt or remorse after drinking?: 4 — Daily or almost daily (+4)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

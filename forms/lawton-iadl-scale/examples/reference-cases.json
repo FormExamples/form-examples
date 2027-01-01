@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "all independent scores 8",
+      "source": "Lawton MP, Brody EM. Gerontologist 1969;9:179-86",
+      "working": "8 items",
+      "set": {
+        "iadl.telephone": "independent",
+        "iadl.shopping": "independent",
+        "iadl.foodPreparation": "independent",
+        "iadl.housekeeping": "independent",
+        "iadl.laundry": "independent",
+        "iadl.transportation": "independent",
+        "iadl.medications": "independent",
+        "iadl.finances": "independent"
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "high-function-independent"
+      }
+    },
+    {
+      "name": "help still scores on five items",
+      "source": "Lawton MP, Brody EM. Gerontologist 1969;9:179-86",
+      "working": "telephone, housekeeping, laundry, transport and finances with some help: 5",
+      "set": {
+        "iadl.telephone": "assisted",
+        "iadl.shopping": "dependent",
+        "iadl.foodPreparation": "dependent",
+        "iadl.housekeeping": "assisted",
+        "iadl.laundry": "assisted",
+        "iadl.transportation": "assisted",
+        "iadl.medications": "dependent",
+        "iadl.finances": "assisted"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-impairment"
+      }
+    }
+  ]
+}

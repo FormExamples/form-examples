@@ -1829,6 +1829,8 @@ components:
           - none
           - one-feature
           - multiple-or-trauma
+          - three-features
+          - four-features
           - ''
           description: External airway anatomy.
         evaluate332:
@@ -1930,6 +1932,8 @@ components:
           - none
           - one-feature
           - multiple-or-trauma
+          - three-features
+          - four-features
           - ''
           description: External airway anatomy.
         evaluate332:
@@ -2450,6 +2454,8 @@ components:
           - none
           - one-feature
           - multiple-or-trauma
+          - three-features
+          - four-features
           - ''
           description: External airway anatomy.
         evaluate332:

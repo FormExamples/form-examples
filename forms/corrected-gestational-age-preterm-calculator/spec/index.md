@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `corrected_gestational_age_preterm_calculator` with 
 
 Computes `Corrected Age (weeks) = max(0, Chronological_Weeks − (40 − GA_at_Birth))` for infants born `< 37 weeks` (no adjustment at `>= 37 weeks`).
 
+Corrected age is negative before the due date. Past 24 months corrected (born before 32 weeks) or 12 months (32–36 weeks) the advice is to use chronological age.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

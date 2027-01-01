@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateClavienDindo } from '#lib/engine/clavien-dindo-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1PatientDetails from '#lib/components/steps/Step1PatientDetails.svelte';
   import Step2ProcedureDetails from '#lib/components/steps/Step2ProcedureDetails.svelte';
@@ -89,12 +88,15 @@
     Complete the ten sections; the overall Clavien-Dindo grade and flagged issues are computed on
     submit.
   </p>
-  <Progress label="Report sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Report sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Report sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -109,16 +111,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Post-operative report" onsubmit={submit}>
-    <Step1PatientDetails />
-    <Step2ProcedureDetails />
-    <Step3SurgicalTeam />
-    <Step4IntraoperativeFindings />
-    <Step5AnaesthesiaSummary />
-    <Step6BloodLossFluidBalance />
-    <Step7SpecimensImplants />
-    <Step8ImmediatePostopStatus />
-    <Step9ComplicationsAssessment />
-    <Step10PostopPlanInstructions />
+    <div class="contents" data-step="1">
+      <Step1PatientDetails />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ProcedureDetails />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3SurgicalTeam />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4IntraoperativeFindings />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5AnaesthesiaSummary />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6BloodLossFluidBalance />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7SpecimensImplants />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8ImmediatePostopStatus />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9ComplicationsAssessment />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10PostopPlanInstructions />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view report</Button>

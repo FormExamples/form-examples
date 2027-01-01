@@ -27,7 +27,8 @@ file only records changes scoped to the **Outpatient Outcome Report** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- The Svelte pain score no longer changes an out-of-range entry to 0 or 10 before grading; it is refused like other numbers.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

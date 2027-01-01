@@ -1,0 +1,168 @@
+#!/usr/bin/env -S node --no-warnings
+/*
+ * bin/test-reference-cases — check both scoring engines against worked examples
+ * that were not computed by an engine.
+ *
+ * bin/test-personas --update takes its expected results from the engine, so a
+ * wrong formula becomes the expected answer. A reference case is worked by hand
+ * from the instrument's publication, and no tool here writes one:
+ * forms/<slug>/examples/reference-cases.json
+ *
+ *   { "cases": [ {
+ *       "name":       what the case shows,
+ *       "source":     the publication the rule comes from,
+ *       "working":    the sum, worked by hand,
+ *       "set":        { "section.field": value },   answers, over the blank form
+ *       "expected":   { "score": 4 },               results, by path, in the layout
+ *                                                   bin/test-engine-parity compares
+ *       "flags":      [ "FLAG-ID" ],                flags that must be raised
+ *       "notFlags":   [ "FLAG-ID" ]                 flags that must not be
+ *   } ] }
+ *
+ * Every form that docs/instruments.md calls a "Published method" must have at
+ * least one case, unless etc/reference-cases-missing.tsv says why not (that list
+ * may only shrink). These cases have not been checked by a clinician.
+ *
+ * Usage:
+ *   bin/test-reference-cases [--verbose] [<slug>...]
+ */
+
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { prepareComparison, grade, ROOT, clone } = require('./test-engine-parity');
+
+const MISSING = path.join(ROOT, 'etc', 'reference-cases-missing.tsv');
+const casesFile = (slug) => path.join(ROOT, 'forms', slug, 'examples', 'reference-cases.json');
+
+function published() {
+  const text = fs.readFileSync(path.join(ROOT, 'docs', 'instruments.md'), 'utf8');
+  return text.split('\n')
+    .filter((line) => line.startsWith('| [') && line.split('|')[4]?.trim() === 'Published method')
+    .map((line) => /^\| \[`([a-z0-9-]+)`\]/.exec(line)?.[1])
+    .filter(Boolean);
+}
+
+function missing() {
+  if (!fs.existsSync(MISSING)) return new Map();
+  return new Map(fs.readFileSync(MISSING, 'utf8').split('\n')
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => line.split('\t')));
+}
+
+function put(state, dotted, value) {
+  const keys = dotted.split('.');
+  let at = state;
+  for (const key of keys.slice(0, -1)) {
+    if (at[key] === null || typeof at[key] !== 'object') throw new Error(`no such part of the form: ${dotted}`);
+    at = at[key];
+  }
+  const last = keys[keys.length - 1];
+  // A list takes new entries; anything else must already be a question of the form.
+  if (!Array.isArray(at) && !Object.hasOwn(at, last)) throw new Error(`no such answer on the form: ${dotted}`);
+  at[last] = clone(value);
+}
+
+const read = (value, dotted) => dotted.split('.').reduce((v, k) => (v == null ? undefined : v[k]), value);
+
+const flagIds = ({ result, flags }) => {
+  const found = [];
+  const walk = (v, key) => {
+    if (Array.isArray(v)) {
+      if (/flag|issue/i.test(key)) for (const f of v) found.push(typeof f === 'string' ? f : String(f?.id ?? f?.flagId ?? f?.code ?? ''));
+      else v.forEach((e) => walk(e, key));
+    } else if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], k);
+  };
+  walk(result, Array.isArray(result) ? 'flags' : '');
+  if (flags) walk(flags, 'flags');
+  return found;
+};
+
+function check(label, graded, wanted) {
+  const wrong = [];
+  for (const [at, value] of Object.entries(wanted.expected || {})) {
+    const got = read(graded.result, at);
+    if (JSON.stringify(got) !== JSON.stringify(value)) wrong.push(`${label}: ${at} is ${JSON.stringify(got)}, not ${JSON.stringify(value)}`);
+  }
+  const raised = flagIds(graded);
+  for (const id of wanted.flags || []) if (!raised.includes(id)) wrong.push(`${label}: flag ${id} is not raised (raised: ${raised.join(', ') || 'none'})`);
+  for (const id of wanted.notFlags || []) if (raised.includes(id)) wrong.push(`${label}: flag ${id} is raised`);
+  return wrong;
+}
+
+async function testForm(slug) {
+  const doc = JSON.parse(fs.readFileSync(casesFile(slug), 'utf8'));
+  if (!Array.isArray(doc.cases) || !doc.cases.length) return { count: 0, wrong: ['no cases'] };
+  const prepared = await prepareComparison(slug, 0);
+  if (prepared.status) return { count: 0, wrong: [prepared.why] };
+  const { html, svelte, doc: personas, toSvelte, toResult, svelteResult } = prepared;
+  if (!html.factory) return { count: 0, wrong: ['the engine has no blank form to answer'] };
+  const wrong = [];
+  for (const c of doc.cases) {
+    if (!c.name || !c.source || !c.working || !Object.keys(c.set || {}).length
+      || !(Object.keys(c.expected || {}).length || c.flags?.length)) {
+      wrong.push(`${c.name || 'a case'}: needs name, source, working, set, and expected or flags`);
+      continue;
+    }
+    try {
+      const state = clone(html.ns[html.factory]());
+      for (const [at, value] of Object.entries(c.set)) put(state, at, value);
+      const common = { state, options: c.options, clock: c.clock || personas.clock };
+      const h = grade(html, personas, common);
+      wrong.push(...check(`${c.name} [HTML]`, { ...h, result: toResult(h.result) }, c));
+      const s = grade(svelte, personas, { ...common, state: toSvelte(clone(state)) });
+      wrong.push(...check(`${c.name} [Svelte]`, { ...s, result: svelteResult(s.result) }, c));
+    } catch (e) {
+      wrong.push(`${c.name}: ${String(e.message).split('\n')[0]}`);
+    }
+  }
+  return { count: doc.cases.length, wrong };
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(fs.readFileSync(__filename, 'utf8').split('*/')[0].split('\n').slice(2).map((l) => l.replace(/^ \* ?/, '')).join('\n'));
+    return 0;
+  }
+  const verbose = args.includes('--verbose');
+  const named = args.filter((a) => a !== '--verbose');
+  if (named.some((s) => !/^[a-z0-9-]+$/.test(s) || !fs.existsSync(path.join(ROOT, 'forms', s)))) {
+    console.error('error: unknown form or option');
+    return 2;
+  }
+  const all = fs.readdirSync(path.join(ROOT, 'forms')).sort();
+  const slugs = named.length ? named : all.filter((s) => fs.existsSync(casesFile(s)));
+  const write = console.log;
+  let cases = 0;
+  const failures = [];
+  for (const slug of slugs) {
+    if (!fs.existsSync(casesFile(slug))) { failures.push(`${slug}: no reference-cases.json`); continue; }
+    console.log = console.warn = console.error = () => {};
+    let r;
+    try { r = await testForm(slug); } catch (e) { r = { count: 0, wrong: [String(e.message).split('\n')[0]] }; }
+    console.log = console.warn = console.error = write;
+    cases += r.count;
+    failures.push(...r.wrong.map((w) => `${slug}: ${w}`));
+    if (verbose && !r.wrong.length) write(`ok   ${slug}: ${r.count} case(s)`);
+  }
+  const excused = missing();
+  if (!named.length) {
+    const required = published();
+    if (!required.length) failures.push('docs/instruments.md: no published method found');
+    for (const slug of required) {
+      const has = fs.existsSync(casesFile(slug));
+      if (!has && !excused.has(slug)) failures.push(`${slug}: a published method with no reference case`);
+    }
+    for (const [slug, reason] of excused) {
+      if (!required.includes(slug) || fs.existsSync(casesFile(slug))) failures.push(`${slug}: take it off ${path.relative(ROOT, MISSING)}`);
+      else if (!reason) failures.push(`${slug}: ${path.relative(ROOT, MISSING)} gives no reason`);
+    }
+  }
+  for (const f of failures) write(`FAIL ${f}`);
+  write(`test-reference-cases: ${cases} case(s) in ${slugs.length} form(s), ${failures.length} failure(s), ${excused.size} published method(s) excused`);
+  return failures.length ? 1 : 0;
+}
+
+main().then((code) => process.exit(code));

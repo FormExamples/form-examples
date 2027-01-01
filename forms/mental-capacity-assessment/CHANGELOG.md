@@ -27,8 +27,8 @@ file only records changes scoped to the **Mental Capacity Assessment (MCA 2005)*
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- A failed functional test without a causal link no longer says to respect an informed choice; it gives no band and a high-priority flag.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

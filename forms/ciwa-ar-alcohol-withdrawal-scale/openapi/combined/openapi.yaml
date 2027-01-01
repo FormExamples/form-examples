@@ -1636,8 +1636,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Nausea and vomiting (0–7)
@@ -1645,8 +1649,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Tremor (0–7)
@@ -1654,8 +1662,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Paroxysmal sweats (0–7)
@@ -1663,8 +1675,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Anxiety (0–7)
@@ -1672,8 +1688,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Agitation (0–7)
@@ -1681,8 +1701,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Tactile disturbances (0–7)
@@ -1690,8 +1714,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Auditory disturbances (0–7)
@@ -1699,8 +1727,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Visual disturbances (0–7)
@@ -1708,8 +1740,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Headache / fullness in head (0–7)
@@ -1792,8 +1828,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Nausea and vomiting (0–7)
@@ -1801,8 +1841,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Tremor (0–7)
@@ -1810,8 +1854,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Paroxysmal sweats (0–7)
@@ -1819,8 +1867,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Anxiety (0–7)
@@ -1828,8 +1880,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Agitation (0–7)
@@ -1837,8 +1893,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Tactile disturbances (0–7)
@@ -1846,8 +1906,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Auditory disturbances (0–7)
@@ -1855,8 +1919,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Visual disturbances (0–7)
@@ -1864,8 +1932,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Headache / fullness in head (0–7)
@@ -2370,8 +2442,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Nausea and vomiting (0–7)
@@ -2379,8 +2455,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Tremor (0–7)
@@ -2388,8 +2468,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Paroxysmal sweats (0–7)
@@ -2397,8 +2481,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Anxiety (0–7)
@@ -2406,8 +2494,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Agitation (0–7)
@@ -2415,8 +2507,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Tactile disturbances (0–7)
@@ -2424,8 +2520,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Auditory disturbances (0–7)
@@ -2433,8 +2533,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Visual disturbances (0–7)
@@ -2442,8 +2546,12 @@ components:
           type: string
           enum:
           - '0'
+          - '1'
           - '2'
+          - '3'
           - '4'
+          - '5'
+          - '6'
           - '7'
           - ''
           description: Headache / fullness in head (0–7)

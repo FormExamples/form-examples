@@ -16,6 +16,9 @@ export function calculateGrade(data) {
     riskBand = 'urgent-handover';
     score = ev.filledSections;
     recommendedAction = 'Urgent clinical review within 30 minutes — verify closed-loop read-back and safety-netting plan.';
+  } else if (complete && ev.readBackConfirmed !== 'yes') {
+    score = ev.filledSections;
+    recommendedAction = 'SBAR sections are complete but the read-back was not confirmed: the handover is not closed. Ask the receiver to repeat the actions, timeframe and responsibility.';
   } else if (complete) {
     riskBand = 'routine-complete';
     score = ev.filledSections;

@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { request } from '#lib/stores/request.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateGrade } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleRequests } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Clinician from '#lib/components/steps/Step1Clinician.svelte';
   import Step2Patient from '#lib/components/steps/Step2Patient.svelte';
@@ -95,12 +94,15 @@
     Complete the seven sections; the four-axis vetting grade and safety flags are computed on
     submit.
   </p>
-  <Progress label="Request sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Request sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Request sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={request.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -115,13 +117,27 @@
   <RestoreBanner show={request.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Nuclear medicine test request" onsubmit={submit}>
-    <Step1Clinician />
-    <Step2Patient />
-    <Step3Examination />
-    <Step4RadiationSafety />
-    <Step5Justification />
-    <Step6Triage />
-    <Step7Review />
+    <div class="contents" data-step="1">
+      <Step1Clinician />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Patient />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Examination />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4RadiationSafety />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Justification />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Triage />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Review />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view report</Button>

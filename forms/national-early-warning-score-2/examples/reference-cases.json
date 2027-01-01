@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "6 is medium risk",
+      "source": "Royal College of Physicians. National Early Warning Score (NEWS) 2, 2017",
+      "working": "rate 21 (2) + saturation 94 (1) + air (0) + systolic 105 (1) + pulse 95 (1) + alert (0) + 38.5 (1) = 6",
+      "set": {
+        "context.spo2Scale": "scale-1",
+        "identification.isUnder16": "no",
+        "identification.isPregnant": "no",
+        "identification.hasSpinalCordInjury": "no",
+        "respiration.respiratoryRate": 21,
+        "oxygenSaturation.spo2": 94,
+        "oxygenSupport.onOxygen": "air",
+        "bloodPressure.systolicBloodPressure": 105,
+        "bloodPressure.diastolicBloodPressure": 70,
+        "pulse.pulse": 95,
+        "consciousness.consciousnessAcvpu": "A",
+        "temperature.temperature": 38.5
+      },
+      "expected": {
+        "aggregate": 6,
+        "riskBand": "medium"
+      }
+    },
+    {
+      "name": "every parameter at its extreme",
+      "source": "Royal College of Physicians. National Early Warning Score (NEWS) 2, 2017",
+      "working": "3 + 3 + 2 + 3 + 3 + 3 + 2 = 19",
+      "set": {
+        "context.spo2Scale": "scale-1",
+        "identification.isUnder16": "no",
+        "identification.isPregnant": "no",
+        "identification.hasSpinalCordInjury": "no",
+        "respiration.respiratoryRate": 25,
+        "oxygenSaturation.spo2": 91,
+        "oxygenSupport.onOxygen": "oxygen",
+        "bloodPressure.systolicBloodPressure": 90,
+        "bloodPressure.diastolicBloodPressure": 70,
+        "pulse.pulse": 131,
+        "consciousness.consciousnessAcvpu": "C",
+        "temperature.temperature": 39.1
+      },
+      "expected": {
+        "aggregate": 19,
+        "riskBand": "high"
+      }
+    }
+  ]
+}

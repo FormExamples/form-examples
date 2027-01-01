@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	aud.q1Frequency	aud.q2TypicalUnits	aud.q3BingeFreq	aud.q4ImpairedControl	aud.q5FailedExpectations	aud.q6MorningDrink	aud.q7GuiltRemorse	aud.q8Blackouts	aud.q9AlcoholInjury	aud.q10OthersConcerned	note.clinicalNotes
+RN S. Green	nurse-practitioner	2026-08-22T11:00	primary-care	ALC-4701	0	0	0	0	0	0	0	0	0	0	Abstinent / low-risk.

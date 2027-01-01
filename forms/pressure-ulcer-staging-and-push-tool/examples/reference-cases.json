@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "the highest score is 17",
+      "source": "Stotts NA et al. J Gerontol A Biol Sci Med Sci 2001;56:M795-9 (PUSH tool 3.0, NPIAP)",
+      "working": "size 10 + exudate 3 + tissue 4",
+      "set": {
+        "wound.npiapStage": "category-3",
+        "wound.lengthXWidth": "10",
+        "wound.exudateAmount": "3",
+        "wound.tissueType": "4"
+      },
+      "expected": {
+        "score": 17
+      }
+    },
+    {
+      "name": "sizes between are scored",
+      "source": "Stotts NA et al. J Gerontol A Biol Sci Med Sci 2001;56:M795-9 (PUSH tool 3.0, NPIAP)",
+      "working": "size 9 (12.1 to 24 cm2) + 1 + 2 = 12",
+      "set": {
+        "wound.npiapStage": "category-3",
+        "wound.lengthXWidth": "9",
+        "wound.exudateAmount": "1",
+        "wound.tissueType": "2"
+      },
+      "expected": {
+        "score": 12
+      }
+    }
+  ]
+}

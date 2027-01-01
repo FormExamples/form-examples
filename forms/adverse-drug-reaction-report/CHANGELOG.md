@@ -27,8 +27,11 @@ file only records changes scoped to the **Adverse Drug Reaction (ADR) Report & N
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- A serious reaction (hospitalization, life-threatening, fatal, disability or
+  congenital anomaly) now raises a high-priority flag with Yellow Card advice,
+  whatever the Naranjo score; before, `seriousness` was not read. A blank
+  seriousness raises a medium flag, and the report banner is not shown in a
+  low-risk colour beside a high-priority flag.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

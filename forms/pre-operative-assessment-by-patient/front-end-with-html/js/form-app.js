@@ -1169,7 +1169,7 @@ function renderStep16() {
   gestationDetails.appendChild(textInput({
     label: 'Gestation (weeks)',
     section: 'pregnancy', field: 'gestationWeeks',
-    type: 'number', min: 1, max: 42
+    type: 'number', min: 1, max: 45
   }));
   card.appendChild(gestationDetails);
 

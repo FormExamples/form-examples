@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "name": "3 is moderate disability",
+      "source": "van Swieten JC et al. Stroke 1988;19:604-7",
+      "working": "grade as recorded",
+      "set": {
+        "mrs.mrsGrade": "3",
+        "mrs.assessmentTimepoint": "discharge"
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "moderate-disability"
+      }
+    }
+  ]
+}

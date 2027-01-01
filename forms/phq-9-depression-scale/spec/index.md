@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `phq_9_depression_scale` with relational tables `pat
 
 Sums 9 items (0–3 each, total 0–27): **Minimal (0–4)**, **Mild (5–9)**, **Moderate (10–14)**, **Moderately severe (15–19)**, **Severe (20–27)**; any Item 9 > 0 triggers a high-priority self-harm safety alert.
 
+The minimal and mild bands are reassuring, so neither is given when item 9 is above 0, and mild is not given from a partial sum. Moderate and higher bands are given from a partial sum, which can only rise as more items are answered.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

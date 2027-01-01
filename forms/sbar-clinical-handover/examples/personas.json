@@ -311,6 +311,86 @@
           }
         ]
       }
+    },
+    {
+      "name": "routine-without-read-back",
+      "description": "Read-back not done.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Evans",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T20:30",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "SBR-4301"
+        },
+        "sbar": {
+          "situation": "Handover of stable 68M on Ward 4B post-pneumonia treatment.",
+          "background": "Admitted 3 days ago with CAP (CURB-65 2); afebrile 24h on oral amoxicillin.",
+          "assessment": "NEWS2 0, clinically improving, SpO2 97% on room air.",
+          "recommendation": "Continue oral antibiotics; review discharge home tomorrow morning."
+        },
+        "escalation": {
+          "urgencyLevel": "routine-shift-handover",
+          "readBackConfirmed": "no",
+          "criticalResultsPending": "no"
+        },
+        "note": {
+          "clinicalNotes": "Handed over to night SHO Dr K. Patel."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "",
+        "recommendedAction": "SBAR sections are complete but the read-back was not confirmed: the handover is not closed. Ask the receiver to repeat the actions, timeframe and responsibility.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SBAR-S",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Situation section completed."
+          },
+          {
+            "id": "R-SBAR-B",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Background section completed."
+          },
+          {
+            "id": "R-SBAR-A",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Assessment section completed."
+          },
+          {
+            "id": "R-SBAR-R",
+            "instrument": "sbar-completeness",
+            "points": 1,
+            "band": "",
+            "category": "handover-section",
+            "description": "SBAR Recommendation section completed."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SBAR-READBACK-001",
+            "category": "missing-read-back",
+            "priority": "medium",
+            "description": "Closed-loop read-back has not been confirmed with the receiving clinician.",
+            "suggestedAction": "Ask the receiving clinician to read back the key actions, timeframe, and responsibility."
+          }
+        ]
+      }
     }
   ]
 }

@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN M. Bell",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "infection-control"
         },
@@ -43,7 +43,7 @@
       "state": {
         "context": {
           "clinicianName": "RN M. Bell",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "infection-control"
         },
@@ -94,7 +94,7 @@
       "state": {
         "context": {
           "clinicianName": "RN M. Bell",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "infection-control"
         },
@@ -136,7 +136,15 @@
             "description": "Deep incisional fascial/muscle involvement (+3)."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-SSI-DEEP-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Deep incisional or organ/space surgical site infection recorded.",
+            "suggestedAction": "Arrange urgent surgical review and report to SSI surveillance."
+          }
+        ]
       }
     },
     {
@@ -145,7 +153,7 @@
       "state": {
         "context": {
           "clinicianName": "RN M. Bell",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "infection-control"
         },
@@ -205,6 +213,13 @@
         ],
         "flaggedIssues": [
           {
+            "id": "F-SSI-DEEP-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Deep incisional or organ/space surgical site infection recorded.",
+            "suggestedAction": "Arrange urgent surgical review and report to SSI surveillance."
+          },
+          {
             "id": "F-SSI-IMP-001",
             "category": "prosthetic-infection-alert",
             "priority": "high",
@@ -220,7 +235,7 @@
       "state": {
         "context": {
           "clinicianName": "RN M. Bell",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "infection-control"
         },
@@ -256,6 +271,350 @@
             "category": "incomplete-assessment",
             "priority": "low",
             "description": "Missing scored item(s) (4): Purulent drainage from incision or deep drain, Organism isolated from aseptically obtained fluid/tissue culture, Deep fascial/muscle dehiscence, abscess, or organ/space infection on imaging/re-operation, Prosthetic implant in situ (extends surveillance window to 90 days).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "organ-space-alone",
+      "description": "Organ/space infection with no drainage or culture is deep/organ-space.",
+      "state": {
+        "context": {
+          "clinicianName": "RN M. Bell",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "infection-control"
+        },
+        "identification": {
+          "patientIdentifier": "SSI-6201"
+        },
+        "ssi": {
+          "purulentDrainage": "no",
+          "positiveMicrobiology": "no",
+          "deepOrOrganInvolvement": "organ-space",
+          "prostheticImplantPresent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Clean healed laparoscopic incision at Day 30."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "deep-or-organ-space-ssi",
+        "recommendedAction": "Meets CDC NHSN / UKHSA Deep Incisional or Organ/Space SSI criteria — urgent surgical review for washout/drainage, targeted IV antibiotics, and mandatory national SSI surveillance submission.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SSI-DEEP",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 4,
+            "band": "",
+            "category": "depth",
+            "description": "Organ/space infection or abscess (+4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SSI-DEEP-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Deep incisional or organ/space surgical site infection recorded.",
+            "suggestedAction": "Arrange urgent surgical review and report to SSI surveillance."
+          }
+        ]
+      }
+    },
+    {
+      "name": "superficial-pus-and-culture",
+      "description": "Superficial only with pus and positive culture stays superficial.",
+      "state": {
+        "context": {
+          "clinicianName": "RN M. Bell",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "infection-control"
+        },
+        "identification": {
+          "patientIdentifier": "SSI-6201"
+        },
+        "ssi": {
+          "purulentDrainage": "yes",
+          "positiveMicrobiology": "yes",
+          "deepOrOrganInvolvement": "superficial-only",
+          "prostheticImplantPresent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Clean healed laparoscopic incision at Day 30."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "superficial-incisional-ssi",
+        "recommendedAction": "Meets Superficial Incisional SSI criteria — obtain deep wound swab/pus before starting antibiotics, review sutures/dressing, and log in surgical-site surveillance registry.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SSI-PUR",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 3,
+            "band": "",
+            "category": "ssi-criteria",
+            "description": "Purulent drainage from surgical site (+3)."
+          },
+          {
+            "id": "R-SSI-MIC",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 2,
+            "band": "",
+            "category": "ssi-criteria",
+            "description": "Positive aseptic surgical-site microbiology (+2)."
+          },
+          {
+            "id": "R-SSI-DEEP",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 1,
+            "band": "",
+            "category": "depth",
+            "description": "Superficial skin/subcutaneous erythema, warmth, or swelling (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "superficial-signs-only-implant",
+      "description": "Erythema alone, with implant: no criterion met, review flag only.",
+      "state": {
+        "context": {
+          "clinicianName": "RN M. Bell",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "infection-control"
+        },
+        "identification": {
+          "patientIdentifier": "SSI-6201"
+        },
+        "ssi": {
+          "purulentDrainage": "no",
+          "positiveMicrobiology": "no",
+          "deepOrOrganInvolvement": "superficial-only",
+          "prostheticImplantPresent": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Clean healed laparoscopic incision at Day 30."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "no-ssi-identified",
+        "recommendedAction": "No CDC NHSN / UKHSA Surgical Site Infection criteria met — complete routine post-operative wound healing surveillance.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SSI-DEEP",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 1,
+            "band": "",
+            "category": "depth",
+            "description": "Superficial skin/subcutaneous erythema, warmth, or swelling (+1)."
+          },
+          {
+            "id": "R-SSI-IMP",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 1,
+            "band": "",
+            "category": "surveillance",
+            "description": "Prosthetic implant present — 90-day surveillance & urgent surgical review (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SSI-SIGNS-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Superficial signs without purulent drainage or a positive culture. This form does not record a deliberately opened incision or a clinician diagnosis.",
+            "suggestedAction": "Ask a surgeon or physician to assess whether superficial incisional SSI criteria are met."
+          }
+        ]
+      }
+    },
+    {
+      "name": "pus-on-clean-wound",
+      "description": "Drainage contradicts a clean wound: class withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "RN M. Bell",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "infection-control"
+        },
+        "identification": {
+          "patientIdentifier": "SSI-6201"
+        },
+        "ssi": {
+          "purulentDrainage": "yes",
+          "positiveMicrobiology": "no",
+          "deepOrOrganInvolvement": "none",
+          "prostheticImplantPresent": "no"
+        },
+        "note": {
+          "clinicalNotes": "Clean healed laparoscopic incision at Day 30."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "",
+        "recommendedAction": "Not classified: drainage or a positive culture conflicts with a clean healing wound. Re-examine the wound and record the depth.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SSI-PUR",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 3,
+            "band": "",
+            "category": "ssi-criteria",
+            "description": "Purulent drainage from surgical site (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SSI-DEPTH-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Drainage or positive culture recorded for a wound described as clean.",
+            "suggestedAction": "Re-examine the wound, record the depth, and arrange surgical review."
+          }
+        ]
+      }
+    },
+    {
+      "name": "pus-depth-not-recorded",
+      "description": "Drainage with no depth recorded: class withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "RN M. Bell",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "infection-control"
+        },
+        "identification": {
+          "patientIdentifier": "SSI-6201"
+        },
+        "ssi": {
+          "purulentDrainage": "yes",
+          "positiveMicrobiology": "",
+          "deepOrOrganInvolvement": "",
+          "prostheticImplantPresent": ""
+        },
+        "note": {
+          "clinicalNotes": "Clean healed laparoscopic incision at Day 30."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Not classified: an SSI criterion is met but the depth is not recorded. Arrange surgical review and record the depth.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Organism isolated from aseptically obtained fluid/tissue culture",
+          "Deep fascial/muscle dehiscence, abscess, or organ/space infection on imaging/re-operation",
+          "Prosthetic implant in situ (extends surveillance window to 90 days)"
+        ],
+        "firedRules": [
+          {
+            "id": "R-SSI-PUR",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 3,
+            "band": "",
+            "category": "ssi-criteria",
+            "description": "Purulent drainage from surgical site (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SSI-DEPTH-001",
+            "category": "other",
+            "priority": "high",
+            "description": "SSI criterion met but the depth is not recorded.",
+            "suggestedAction": "Re-examine the wound, record the depth, and arrange surgical review."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (3): Organism isolated from aseptically obtained fluid/tissue culture, Deep fascial/muscle dehiscence, abscess, or organ/space infection on imaging/re-operation, Prosthetic implant in situ (extends surveillance window to 90 days).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "deep-only-incomplete",
+      "description": "Deep incisional finding classified even when other items are blank.",
+      "state": {
+        "context": {
+          "clinicianName": "RN M. Bell",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "infection-control"
+        },
+        "identification": {
+          "patientIdentifier": "SSI-6201"
+        },
+        "ssi": {
+          "purulentDrainage": "",
+          "positiveMicrobiology": "",
+          "deepOrOrganInvolvement": "deep-incisional",
+          "prostheticImplantPresent": ""
+        },
+        "note": {
+          "clinicalNotes": "Clean healed laparoscopic incision at Day 30."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "deep-or-organ-space-ssi",
+        "recommendedAction": "Meets CDC NHSN / UKHSA Deep Incisional or Organ/Space SSI criteria — urgent surgical review for washout/drainage, targeted IV antibiotics, and mandatory national SSI surveillance submission.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Purulent drainage from incision or deep drain",
+          "Organism isolated from aseptically obtained fluid/tissue culture",
+          "Prosthetic implant in situ (extends surveillance window to 90 days)"
+        ],
+        "firedRules": [
+          {
+            "id": "R-SSI-DEEP",
+            "instrument": "cdc-nhsn-ssi",
+            "points": 3,
+            "band": "",
+            "category": "depth",
+            "description": "Deep incisional fascial/muscle involvement (+3)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SSI-DEEP-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Deep incisional or organ/space surgical site infection recorded.",
+            "suggestedAction": "Arrange urgent surgical review and report to SSI surveillance."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (3): Purulent drainage from incision or deep drain, Organism isolated from aseptically obtained fluid/tissue culture, Prosthetic implant in situ (extends surveillance window to 90 days).",
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]

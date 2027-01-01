@@ -2,16 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeOOCG } from '#lib/engine/oocg-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button } from '@lilydesignsystem/svelte-headless';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step1PatientDetails from '#lib/components/steps/Step1PatientDetails.svelte';
@@ -82,12 +80,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the eleven sections; the OOCG domain grades and overall grade are computed on submit.
   </p>
-  <Progress label="Report sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Report sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Report sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -102,17 +103,39 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Outpatient outcome report" onsubmit={submit}>
-    <Step1PatientDetails />
-    <Step2EncounterDetails />
-    <Step3OperationalEfficiency />
-    <Step4ClinicalOutcome />
-    <Step5EQ5D5L />
-    <Step6GRC />
-    <Step7PROMIS />
-    <Step8FFT />
-    <Step9FollowupPlan />
-    <Step10SignOff />
-    <Step11ReviewSubmit />
+    <div class="contents" data-step="1">
+      <Step1PatientDetails />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2EncounterDetails />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3OperationalEfficiency />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ClinicalOutcome />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5EQ5D5L />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6GRC />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7PROMIS />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8FFT />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9FollowupPlan />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10SignOff />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11ReviewSubmit />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view report</Button>

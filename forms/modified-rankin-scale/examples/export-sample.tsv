@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	mrs.mrsGrade	mrs.assessmentTimepoint	note.clinicalNotes
+Dr E. Novak	doctor	2026-08-22T13:00	stroke-unit	STR-4001	0	pre-morbid	Independent in all daily activities post-thrombolysis.

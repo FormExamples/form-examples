@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "stroke is likely",
+      "source": "Nor AM et al. Lancet Neurol 2005;4:727-34 (stroke likely above 0)",
+      "working": "face (1) + arm (1) + speech (1) = 3",
+      "set": {
+        "precondition.bloodGlucose": 6,
+        "precondition.hypoglycaemiaCorrected": "na",
+        "mimics.lossOfConsciousness": "no",
+        "mimics.seizureActivity": "no",
+        "signs.facialWeakness": "yes",
+        "signs.armWeakness": "yes",
+        "signs.legWeakness": "no",
+        "signs.speechDisturbance": "yes",
+        "signs.visualFieldDefect": "no"
+      },
+      "expected": {
+        "rosierScore": 3,
+        "band": "stroke-likely"
+      }
+    },
+    {
+      "name": "mimics subtract",
+      "source": "Nor AM et al. Lancet Neurol 2005;4:727-34 (stroke likely above 0)",
+      "working": "loss of consciousness (-1) + seizure (-1) = -2",
+      "set": {
+        "precondition.bloodGlucose": 6,
+        "precondition.hypoglycaemiaCorrected": "na",
+        "mimics.lossOfConsciousness": "yes",
+        "mimics.seizureActivity": "yes",
+        "signs.facialWeakness": "no",
+        "signs.armWeakness": "no",
+        "signs.legWeakness": "no",
+        "signs.speechDisturbance": "no",
+        "signs.visualFieldDefect": "no"
+      },
+      "expected": {
+        "rosierScore": -2,
+        "band": "stroke-unlikely"
+      }
+    }
+  ]
+}

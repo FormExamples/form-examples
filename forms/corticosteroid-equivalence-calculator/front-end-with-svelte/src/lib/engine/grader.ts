@@ -10,7 +10,8 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
   let recommendedAction = '';
 
   if (ev.predEquivMg !== null && ev.durationWeeks !== null && complete) {
-    if (ev.predEquivMg >= 40 || (ev.predEquivMg >= 5 && ev.durationWeeks >= 4)) {
+    const highDose = ev.predEquivExact !== null && ev.predEquivExact >= 40;
+    if (highDose || (ev.predEquivMg >= 5 && ev.durationWeeks >= 4)) {
       riskBand = 'supraphysiologic-adrenal-risk';
       recommendedAction = `High-dose or prolonged systemic steroid (${ev.predEquivMg} mg/day pred eq for ${ev.durationWeeks} weeks) — issue Steroid Emergency Card, require structured taper, monitor glucose/BP, and review GI/bone prophylaxis.`;
     } else if (ev.predEquivMg >= 10) {

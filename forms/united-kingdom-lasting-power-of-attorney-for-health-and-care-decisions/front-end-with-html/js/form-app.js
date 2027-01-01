@@ -199,9 +199,13 @@ function numberInput(getter, setter, opts) {
     value: getter() == null ? '' : String(getter()),
     min: opts.min, max: opts.max, step: opts.step,
   });
+  // This form has no grading button: it re-checks on every keystroke, so a
+  // number outside its limits is marked here and not passed on.
   input.addEventListener('input', () => {
-    if (input.value === '') setter(null);
-    else setter(Number(input.value));
+    const outside = input.validity.rangeUnderflow || input.validity.rangeOverflow;
+    input.setAttribute('aria-invalid', String(outside));
+    input.setCustomValidity(outside ? 'This number is outside the accepted range.' : '');
+    setter(input.value === '' || outside ? null : Number(input.value));
     recompute();
   });
   return input;

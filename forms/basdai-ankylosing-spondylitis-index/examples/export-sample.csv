@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,basdai.q1Fatigue,basdai.q2SpinalPain,basdai.q3PeripheralPain,basdai.q4Enthesitis,basdai.q5StiffnessSeverity,basdai.q6StiffnessDuration,note.clinicalNotes
+Dr A. Singh,doctor,2026-08-22T10:30,rheumatology,SPA-5401,2,2,1,1,2,2,Well-controlled axial SpA with daily exercise.

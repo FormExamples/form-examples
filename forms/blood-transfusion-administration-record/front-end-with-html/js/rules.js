@@ -13,7 +13,12 @@ export function evaluateTransfusion(data) {
     ['specialRequirementsChecked', 'R-BT-SPEC', 'special requirements (irradiated / CMV-negative / HbS-neg) check'],
     ['informedConsentDocumented', 'R-BT-CONS', 'patient consent for transfusion documented']
   ];
+  const ident = d.identification || {};
+  if (!String(ident.componentType ?? '').trim()) missingItems.push('blood component type');
+  if (!String(ident.unitDonationNumber ?? '').trim()) missingItems.push('unit donation number');
+
   let checksFailed = 0;
+  let monitoringGaps = 0;
   for (const [k, rid, lbl] of requiredChecks) {
     if (!chk[k]) missingItems.push(lbl);
     else if (chk[k] === 'no') {
@@ -27,6 +32,15 @@ export function evaluateTransfusion(data) {
     firedRules.push({ id: 'R-BT-OBS-BASE', instrument: 'monitoring', points: 2, band: 'do-not-transfuse', category: 'monitoring', description: 'Baseline pre-transfusion observations not recorded.' });
   }
   if (!obs.fifteenMinObsRecorded) missingItems.push('15-minute post-start observations');
+  else if (obs.fifteenMinObsRecorded === 'no') {
+    monitoringGaps += 1;
+    firedRules.push({ id: 'R-BT-OBS-15', instrument: 'monitoring', points: 2, band: 'pause-clinical-review', category: 'monitoring', description: '15-minute post-start observations not recorded.' });
+  }
+  if (!obs.withinFourHourWindow) missingItems.push('4-hour administration window');
+  else if (obs.withinFourHourWindow === 'no') {
+    monitoringGaps += 1;
+    firedRules.push({ id: 'R-BT-4HR', instrument: 'monitoring', points: 2, band: 'pause-clinical-review', category: 'monitoring', description: 'Transfusion not completed within 4 hours of removal from controlled storage.' });
+  }
   if (!obs.reactionSeverity) missingItems.push('transfusion reaction assessment');
   else if (obs.reactionSeverity === 'severe-or-anaphylaxis') {
     firedRules.push({ id: 'R-BT-REAC-SEV', instrument: 'reaction', points: 5, band: 'stop-emergency-reaction', category: 'transfusion-reaction', description: 'Severe / life-threatening transfusion reaction suspected (haemolytic, anaphylaxis, TRALI, TACO, or bacterial contamination).' });
@@ -35,6 +49,7 @@ export function evaluateTransfusion(data) {
   }
   return {
     checksFailed,
+    monitoringGaps,
     reactionSeverity: obs.reactionSeverity,
     fifteenMinObsRecorded: obs.fifteenMinObsRecorded,
     withinFourHourWindow: obs.withinFourHourWindow,

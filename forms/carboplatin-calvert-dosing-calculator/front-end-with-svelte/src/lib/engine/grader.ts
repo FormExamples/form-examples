@@ -10,9 +10,9 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
   let recommendedAction = '';
 
   if (ev.doseMg !== null && ev.rawGfr !== null && complete) {
-    if (ev.rawGfr < 20) {
+    if (ev.rawGfr < 30) {
       riskBand = 'severe-renal-hold-review';
-      recommendedAction = `GFR < 20 mL/min (calculated ${ev.doseMg} mg) — HOLD carboplatin pending consultant oncologist & oncology pharmacist review.`;
+      recommendedAction = `GFR < 30 mL/min (calculated ${ev.doseMg} mg) — HOLD carboplatin pending consultant oncologist & oncology pharmacist review.`;
     } else if (ev.gfrCapped) {
       riskBand = 'capped-at-gfr-125-limit';
       recommendedAction = `FDA/GOG 125 mL/min GFR cap applied: prescribe ${ev.doseMg} mg after independent SACT oncology pharmacist verification.`;

@@ -582,7 +582,7 @@ function renderStep4() {
   glyGrid.appendChild(textInput({
     label: 'Fasting Glucose',
     section: 'metabolicProfile', field: 'fastingGlucose',
-    type: 'number', min: 1, max: 30, step: 0.1, unit: 'mmol/L'
+    type: 'number', min: 0.5, max: 100, step: 0.1, unit: 'mmol/L'
   }));
   card.appendChild(glyGrid);
   card.appendChild(textInput({
@@ -639,17 +639,17 @@ function renderStep5() {
   bpGrid.appendChild(textInput({
     label: 'Systolic BP',
     section: 'cardiovascularRisk', field: 'bloodPressureSystolic',
-    type: 'number', min: 60, max: 250, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   bpGrid.appendChild(textInput({
     label: 'Diastolic BP',
     section: 'cardiovascularRisk', field: 'bloodPressureDiastolic',
-    type: 'number', min: 30, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   bpGrid.appendChild(textInput({
     label: 'Heart Rate',
     section: 'cardiovascularRisk', field: 'heartRate',
-    type: 'number', min: 30, max: 200, unit: 'bpm'
+    type: 'number', min: 20, max: 250, unit: 'bpm'
   }));
   card.appendChild(bpGrid);
 

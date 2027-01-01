@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "a man",
+      "source": "Hodgdon JA, Beckett MB. Naval Health Research Center reports 84-11 and 84-29, 1984",
+      "working": "495 / (1.0324 - 0.19077 log10(84 - 38) + 0.15456 log10(178)) - 450 = 15.65",
+      "set": {
+        "body.sex": "male",
+        "body.heightCm": 178,
+        "body.neckCm": 38,
+        "body.waistCm": 84
+      },
+      "expected": {
+        "score": 15.7
+      }
+    },
+    {
+      "name": "a woman",
+      "source": "Hodgdon JA, Beckett MB. Naval Health Research Center reports 84-11 and 84-29, 1984",
+      "working": "495 / (1.29579 - 0.35004 log10(92 + 108 - 34) + 0.22100 log10(164)) - 450 = 41.00",
+      "set": {
+        "body.sex": "female",
+        "body.heightCm": 164,
+        "body.neckCm": 34,
+        "body.waistCm": 92,
+        "body.hipCm": 108
+      },
+      "expected": {
+        "score": 41
+      }
+    }
+  ]
+}

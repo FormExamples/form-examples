@@ -9,6 +9,15 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       suggestedAction: 'Assess DLQI alongside PASI, screen for psoriatic arthritis (PEST), and evaluate systemic/biologic treatment eligibility.'
     });
   }
+  if (ev.missingItems.some((item) => item.endsWith('(they contradict)'))) {
+    flags.push({
+      id: 'F-PASI-CHECK-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'A region has severity signs but no affected area, so no PASI total is given.',
+      suggestedAction: 'Re-examine the region and record both its area and severity.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

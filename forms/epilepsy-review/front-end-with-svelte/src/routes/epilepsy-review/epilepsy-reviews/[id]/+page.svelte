@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { review } from '#lib/engine/epilepsy-review-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Context from '#lib/components/steps/Step1Context.svelte';
   import Step2Profile from '#lib/components/steps/Step2Profile.svelte';
@@ -87,12 +86,15 @@
     Complete the eleven sections; seizure control and review completeness are computed on submit.
     This is a documentation and decision-support instrument — there is no numeric score.
   </p>
-  <Progress label="Review sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Review sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Review sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -107,17 +109,39 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Epilepsy review" onsubmit={submit}>
-    <Step1Context />
-    <Step2Profile />
-    <Step3Seizures />
-    <Step4Medication />
-    <Step5Triggers />
-    <Step6Sudep />
-    <Step7Injuries />
-    <Step8Safety />
-    <Step9Childbearing />
-    <Step10MentalHealth />
-    <Step11Summary />
+    <div class="contents" data-step="1">
+      <Step1Context />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Profile />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Seizures />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Medication />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Triggers />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Sudep />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Injuries />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Safety />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Childbearing />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10MentalHealth />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Grade &amp; view report</Button>

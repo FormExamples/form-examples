@@ -303,3 +303,162 @@ describe('Endoscopy Test Result scoring engine', () => {
     });
   }
 });
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'extent-incomplete',
+      state: {
+        originatingRequestReference: 'END-REQ-2026-001',
+        reportStatus: 'final',
+        performedDate: '2026-08-20',
+        reportedDate: '2026-08-20',
+        procedure: 'ogd',
+        extentReached: 'incomplete',
+        preparationQuality: 'good',
+        sedationUsed: true,
+        clinicalHistory: 'Dysphagia and iron-deficiency anaemia.',
+        massOrMalignancy: false,
+        activeBleeding: false,
+        varicesFound: false,
+        strictureFound: false,
+        ulcerFound: false,
+        barrettsOesophagus: false,
+        polypsFound: false,
+        inflammationFound: false,
+        biopsyTaken: false,
+        complication: 'none',
+        findingsNarrative: 'Oesophagus, stomach, and D2 normal to endoscopic inspection.',
+        impression: 'Normal upper gastrointestinal endoscopy.',
+        reportingCategory: '',
+        recommendedFollowUp: 'Reassure and discharge to GP.',
+        criticalResultCommunicated: false,
+        reportedTo: ''
+      },
+      expect: {
+        resultClassification: 'inconclusive',
+        followUpUrgency: 'recommended'
+      },
+      flags: ['F-ADEQUACY-001'],
+      noflags: []
+    },
+    {
+      name: 'complication-other',
+      state: {
+        originatingRequestReference: 'END-REQ-2026-001',
+        reportStatus: 'final',
+        performedDate: '2026-08-20',
+        reportedDate: '2026-08-20',
+        procedure: 'ogd',
+        extentReached: 'd2-duodenum',
+        preparationQuality: 'good',
+        sedationUsed: true,
+        clinicalHistory: 'Dysphagia and iron-deficiency anaemia.',
+        massOrMalignancy: false,
+        activeBleeding: false,
+        varicesFound: false,
+        strictureFound: false,
+        ulcerFound: false,
+        barrettsOesophagus: false,
+        polypsFound: false,
+        inflammationFound: false,
+        biopsyTaken: false,
+        complication: 'other',
+        findingsNarrative: 'Oesophagus, stomach, and D2 normal to endoscopic inspection.',
+        impression: 'Normal upper gastrointestinal endoscopy.',
+        reportingCategory: '',
+        recommendedFollowUp: 'Reassure and discharge to GP.',
+        criticalResultCommunicated: false,
+        reportedTo: ''
+      },
+      expect: {
+        resultClassification: ''
+      },
+      flags: ['F-COMPLICATION-002'],
+      noflags: []
+    },
+    {
+      name: 'complication-bleeding',
+      state: {
+        originatingRequestReference: 'END-REQ-2026-001',
+        reportStatus: 'final',
+        performedDate: '2026-08-20',
+        reportedDate: '2026-08-20',
+        procedure: 'ogd',
+        extentReached: 'd2-duodenum',
+        preparationQuality: 'good',
+        sedationUsed: true,
+        clinicalHistory: 'Dysphagia and iron-deficiency anaemia.',
+        massOrMalignancy: false,
+        activeBleeding: false,
+        varicesFound: false,
+        strictureFound: false,
+        ulcerFound: false,
+        barrettsOesophagus: false,
+        polypsFound: false,
+        inflammationFound: false,
+        biopsyTaken: false,
+        complication: 'bleeding',
+        findingsNarrative: 'Oesophagus, stomach, and D2 normal to endoscopic inspection.',
+        impression: 'Normal upper gastrointestinal endoscopy.',
+        reportingCategory: '',
+        recommendedFollowUp: 'Reassure and discharge to GP.',
+        criticalResultCommunicated: false,
+        reportedTo: ''
+      },
+      expect: {
+        resultClassification: 'abnormal',
+        abnormalitySeverity: 'major'
+      },
+      flags: ['F-COMPLICATION-001'],
+      noflags: []
+    },
+    {
+      name: 'cancelled-report',
+      state: {
+        originatingRequestReference: 'END-REQ-2026-001',
+        reportStatus: 'cancelled',
+        performedDate: '2026-08-20',
+        reportedDate: '2026-08-20',
+        procedure: 'ogd',
+        extentReached: 'd2-duodenum',
+        preparationQuality: 'good',
+        sedationUsed: true,
+        clinicalHistory: 'Dysphagia and iron-deficiency anaemia.',
+        massOrMalignancy: false,
+        activeBleeding: false,
+        varicesFound: false,
+        strictureFound: false,
+        ulcerFound: false,
+        barrettsOesophagus: false,
+        polypsFound: false,
+        inflammationFound: false,
+        biopsyTaken: false,
+        complication: 'none',
+        findingsNarrative: 'Oesophagus, stomach, and D2 normal to endoscopic inspection.',
+        impression: 'Normal upper gastrointestinal endoscopy.',
+        reportingCategory: '',
+        recommendedFollowUp: 'Reassure and discharge to GP.',
+        criticalResultCommunicated: false,
+        reportedTo: ''
+      },
+      expect: {
+        resultClassification: 'inconclusive'
+      },
+      flags: ['F-ADEQUACY-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
+});

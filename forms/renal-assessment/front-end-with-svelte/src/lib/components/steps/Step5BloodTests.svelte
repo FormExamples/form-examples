@@ -58,14 +58,7 @@
       <NumberInput id="bun" label="BUN / urea" min={0} max={200} step={0.1} bind:value={b.bun} />
     </Field>
     <Field label="Sodium (mmol/L)" inputId="sodium">
-      <NumberInput
-        id="sodium"
-        label="Sodium"
-        min={100}
-        max={180}
-        step={0.1}
-        bind:value={b.sodium}
-      />
+      <NumberInput id="sodium" label="Sodium" min={90} max={200} step={0.1} bind:value={b.sodium} />
     </Field>
     <Field label="Potassium (mmol/L)" inputId="potassium">
       <NumberInput
@@ -94,8 +87,8 @@
       <NumberInput
         id="bicarbonate"
         label="Bicarbonate"
-        min={5}
-        max={50}
+        min={1}
+        max={60}
         step={0.1}
         bind:value={b.bicarbonate}
       />
@@ -117,8 +110,8 @@
       <NumberInput
         id="calcium"
         label="Calcium"
-        min={1}
-        max={4}
+        min={0.5}
+        max={6}
         step={0.01}
         bind:value={b.calcium}
       />

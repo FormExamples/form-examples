@@ -71,7 +71,7 @@
           "examNotes": ""
         },
         "bloodTests": {
-          "serumCreatinine": 68,
+          "serumCreatinine": 0.77,
           "egfr": 95,
           "bun": null,
           "sodium": null,
@@ -234,7 +234,7 @@
           "examNotes": ""
         },
         "bloodTests": {
-          "serumCreatinine": 148,
+          "serumCreatinine": 1.67,
           "egfr": 50,
           "bun": null,
           "sodium": null,
@@ -404,7 +404,7 @@
           "examNotes": ""
         },
         "bloodTests": {
-          "serumCreatinine": 265,
+          "serumCreatinine": 3,
           "egfr": 22,
           "bun": null,
           "sodium": null,

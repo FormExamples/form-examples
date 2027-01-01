@@ -132,11 +132,15 @@ const STEPS = [
         "options": [
           [
             "independent",
-            "Independent (1)"
+            "Operates the telephone on own initiative (1)"
+          ],
+          [
+            "assisted",
+            "Dials a few well-known numbers, or answers only (1)"
           ],
           [
             "dependent",
-            "Needs assistance / dependent (0)"
+            "Does not use the telephone (0)"
           ]
         ],
         "min": null,
@@ -195,11 +199,15 @@ const STEPS = [
         "options": [
           [
             "independent",
-            "Independent (1)"
+            "Keeps house alone or with occasional heavy help (1)"
+          ],
+          [
+            "assisted",
+            "Does light tasks, or needs help with home maintenance (1)"
           ],
           [
             "dependent",
-            "Needs assistance / dependent (0)"
+            "Does not take part in housekeeping (0)"
           ]
         ],
         "min": null,
@@ -216,11 +224,15 @@ const STEPS = [
         "options": [
           [
             "independent",
-            "Independent (1)"
+            "Does all own laundry (1)"
+          ],
+          [
+            "assisted",
+            "Launders small items only (1)"
           ],
           [
             "dependent",
-            "Needs assistance / dependent (0)"
+            "All laundry is done by others (0)"
           ]
         ],
         "min": null,
@@ -237,11 +249,15 @@ const STEPS = [
         "options": [
           [
             "independent",
-            "Independent (1)"
+            "Travels independently, drives or arranges own taxi (1)"
+          ],
+          [
+            "assisted",
+            "Uses public transport when accompanied (1)"
           ],
           [
             "dependent",
-            "Needs assistance / dependent (0)"
+            "Only taxi or car with help, or does not travel (0)"
           ]
         ],
         "min": null,
@@ -279,11 +295,15 @@ const STEPS = [
         "options": [
           [
             "independent",
-            "Independent (1)"
+            "Manages finances independently (1)"
+          ],
+          [
+            "assisted",
+            "Manages day-to-day purchases, needs help with banking (1)"
           ],
           [
             "dependent",
-            "Needs assistance / dependent (0)"
+            "Cannot handle money (0)"
           ]
         ],
         "min": null,

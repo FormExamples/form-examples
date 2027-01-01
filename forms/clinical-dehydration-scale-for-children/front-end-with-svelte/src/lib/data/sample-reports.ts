@@ -36,7 +36,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'RN C. Walsh',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T17:00',
         careSetting: 'paediatric-ed'
       },
@@ -59,7 +59,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'RN C. Walsh',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T17:00',
         careSetting: 'paediatric-ed'
       },
@@ -82,7 +82,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'RN C. Walsh',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T17:00',
         careSetting: 'paediatric-ed'
       },

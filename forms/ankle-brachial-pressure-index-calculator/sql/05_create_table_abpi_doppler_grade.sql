@@ -8,7 +8,7 @@ CREATE TABLE ankle_brachial_pressure_index_calculator.abpi_doppler_grade (
 
     abpi_doppler_id UUID NOT NULL UNIQUE REFERENCES ankle_brachial_pressure_index_calculator.abpi_doppler(id) ON DELETE CASCADE,
 
-    score NUMERIC(5,2),
+    score NUMERIC(9,6),
     risk_band VARCHAR(30) NOT NULL DEFAULT '' CHECK (risk_band IN ('normal-abpi', 'mild-moderate-pad', 'severe-pad-cli', 'non-compressible-calcified', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

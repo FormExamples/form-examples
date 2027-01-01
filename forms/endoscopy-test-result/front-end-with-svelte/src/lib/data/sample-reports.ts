@@ -78,7 +78,7 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'critical-alert',
     reportCompletenessPercent: 100,
-    flagCount: 1
+    flagCount: 2
   },
   {
     id: 'END-2026-0007',
@@ -102,6 +102,54 @@ export const sampleReports: ReportRow[] = [
     abnormalitySeverity: '',
     followUpUrgency: '',
     reportCompletenessPercent: 60,
+    flagCount: 1
+  },
+  {
+    id: 'END-2026-0009',
+    patientName: 'Ingrid Larsen',
+    procedure: 'ogd',
+    reportStatus: 'final',
+    reportedDate: '2026-08-20',
+    resultClassification: 'inconclusive',
+    abnormalitySeverity: 'none',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
+    flagCount: 1
+  },
+  {
+    id: 'END-2026-0010',
+    patientName: 'Jamal Osei',
+    procedure: 'ogd',
+    reportStatus: 'final',
+    reportedDate: '2026-08-20',
+    resultClassification: '',
+    abnormalitySeverity: '',
+    followUpUrgency: '',
+    reportCompletenessPercent: 100,
+    flagCount: 1
+  },
+  {
+    id: 'END-2026-0011',
+    patientName: 'Aisha Khan',
+    procedure: 'ogd',
+    reportStatus: 'final',
+    reportedDate: '2026-08-20',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'major',
+    followUpUrgency: 'urgent',
+    reportCompletenessPercent: 100,
+    flagCount: 1
+  },
+  {
+    id: 'END-2026-0012',
+    patientName: 'Brian O’Connor',
+    procedure: 'ogd',
+    reportStatus: 'cancelled',
+    reportedDate: '2026-08-20',
+    resultClassification: 'inconclusive',
+    abnormalitySeverity: 'none',
+    followUpUrgency: 'recommended',
+    reportCompletenessPercent: 100,
     flagCount: 1
   }
 ];

@@ -14,6 +14,7 @@
 
   <Field label="Findings narrative" inputId="impression-findingsNarrative">
     <TextAreaInput
+      autoResize
       id="impression-findingsNarrative"
       label="Findings narrative"
       placeholder=""
@@ -23,6 +24,7 @@
 
   <Field label="Impression / conclusion" inputId="impression-impression">
     <TextAreaInput
+      autoResize
       id="impression-impression"
       label="Impression / conclusion"
       placeholder=""
@@ -40,6 +42,7 @@
 
   <Field label="Recommended follow-up" inputId="impression-recommendedFollowUp">
     <TextAreaInput
+      autoResize
       id="impression-recommendedFollowUp"
       label="Recommended follow-up"
       placeholder=""

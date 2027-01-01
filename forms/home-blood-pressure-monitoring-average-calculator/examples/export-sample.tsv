@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	bp.day2Sbp	bp.day2Dbp	bp.day3Sbp	bp.day3Dbp	bp.day4Sbp	bp.day4Dbp	bp.day5Sbp	bp.day5Dbp	note.clinicalNotes
+RN S. Green	nurse-practitioner	2026-08-22T11:00	primary-care	HBP-1101	124	76	126	78	122	76	124	74	Validated upper-arm cuff; Day 1 excluded per NICE NG136.

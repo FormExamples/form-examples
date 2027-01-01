@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "born at 30 weeks, now 16 weeks old",
+      "source": "AAP Committee on Fetus and Newborn. Pediatrics 2004;114:1362-4",
+      "working": "16 - (40 - 30) = 6 weeks corrected",
+      "set": {
+        "preterm.chronologicalAgeWeeks": 16,
+        "preterm.gestationAtBirthWeeks": 30
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "very-or-extremely-preterm-adjust-to-2y"
+      }
+    },
+    {
+      "name": "born at term, no correction",
+      "source": "AAP Committee on Fetus and Newborn. Pediatrics 2004;114:1362-4",
+      "working": "39 weeks is term",
+      "set": {
+        "preterm.chronologicalAgeWeeks": 20,
+        "preterm.gestationAtBirthWeeks": 39
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "term-no-adjustment-needed"
+      }
+    }
+  ]
+}

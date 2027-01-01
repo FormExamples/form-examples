@@ -132,19 +132,19 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can prepare and cook a simple meal unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs an aid or appliance, or prompting, or can only cook using a microwave"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs supervision or assistance"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Cannot prepare and cook food"
           ]
         ],
         "min": null,
@@ -161,19 +161,23 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can take nutrition unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs an aid or appliance, supervision, help cutting up food, or a therapeutic source"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs prompting"
           ],
           [
-            "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "6",
+            "6 — Needs help to manage a therapeutic source"
+          ],
+          [
+            "10",
+            "10 — Cannot convey food and drink to their mouth without another person"
           ]
         ],
         "min": null,
@@ -190,19 +194,27 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — No medication, therapy or monitoring, or manages it unaided"
+          ],
+          [
+            "1",
+            "1 — Needs an aid or appliance, or help to manage medication or monitor a condition"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs help with therapy, up to 3.5 hours a week"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs help with therapy, over 3.5 and up to 7 hours a week"
+          ],
+          [
+            "6",
+            "6 — Needs help with therapy, over 7 and up to 14 hours a week"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Needs help with therapy, over 14 hours a week"
           ]
         ],
         "min": null,
@@ -219,19 +231,23 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can wash and bathe unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs an aid or appliance, supervision or prompting, or help below the waist or with hair"
+          ],
+          [
+            "3",
+            "3 — Needs help to get in or out of a bath or shower"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs help to wash between the shoulders and waist"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Cannot wash and bathe at all"
           ]
         ],
         "min": null,
@@ -248,19 +264,23 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Manages toilet needs or incontinence unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs an aid or appliance, supervision or prompting"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs assistance with toilet needs"
+          ],
+          [
+            "6",
+            "6 — Needs assistance with incontinence of bladder or bowel"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Needs assistance with incontinence of both bladder and bowel"
           ]
         ],
         "min": null,
@@ -277,19 +297,19 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can dress and undress unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs an aid or appliance, prompting, help choosing clothes, or help with the lower body"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs help to dress or undress the upper body"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Cannot dress or undress at all"
           ]
         ],
         "min": null,
@@ -306,19 +326,23 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can express and understand verbal information unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs an aid or appliance to speak or hear"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs communication support for complex information"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Needs communication support for basic information"
+          ],
+          [
+            "12",
+            "12 — Cannot express or understand verbal information at all"
           ]
         ],
         "min": null,
@@ -335,19 +359,19 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can read and understand unaided, or with glasses or contact lenses"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs another aid or appliance, or prompting for complex information"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs prompting for basic written information"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Cannot read or understand signs, symbols or words"
           ]
         ],
         "min": null,
@@ -364,19 +388,19 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can engage with other people unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs prompting"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs social support"
           ],
           [
             "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "8 — Cannot engage: overwhelming distress or risk of harm"
           ]
         ],
         "min": null,
@@ -393,19 +417,19 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent without aids"
+            "0 — Can manage complex budgeting decisions unaided"
           ],
           [
             "2",
-            "2 \u2014 Needs aid, appliance, or prompting"
+            "2 — Needs help with complex budgeting decisions"
           ],
           [
             "4",
-            "4 \u2014 Needs supervision or physical assistance"
+            "4 — Needs help with simple budgeting decisions"
           ],
           [
-            "8",
-            "8 \u2014 Cannot perform / needs full assistance"
+            "6",
+            "6 — Cannot make any budgeting decisions"
           ]
         ],
         "min": null,
@@ -431,23 +455,23 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent (>200 m / plans journeys)"
+            "0 — Can plan and follow a journey unaided"
           ],
           [
             "4",
-            "4 \u2014 Needs prompting or walks 50\u2013200 m"
+            "4 — Needs prompting for any journey to avoid overwhelming distress"
           ],
           [
             "8",
-            "8 \u2014 Walks 20\u201350 m / psychological distress"
+            "8 — Cannot plan the route of a journey"
           ],
           [
             "10",
-            "10 \u2014 Cannot follow unfamiliar journey / walks 20\u201350 m aided"
+            "10 — Cannot follow an unfamiliar route alone, or cannot undertake any journey because of distress"
           ],
           [
             "12",
-            "12 \u2014 Cannot follow any journey / cannot stand or move >20 m"
+            "12 — Cannot follow a familiar route alone"
           ]
         ],
         "min": null,
@@ -464,23 +488,23 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 Independent (>200 m / plans journeys)"
+            "0 — Can stand and move more than 200 metres"
           ],
           [
             "4",
-            "4 \u2014 Needs prompting or walks 50\u2013200 m"
+            "4 — Can move more than 50 but no more than 200 metres"
           ],
           [
             "8",
-            "8 \u2014 Walks 20\u201350 m / psychological distress"
+            "8 — Can move more than 20 but no more than 50 metres unaided"
           ],
           [
             "10",
-            "10 \u2014 Cannot follow unfamiliar journey / walks 20\u201350 m aided"
+            "10 — Can move more than 20 but no more than 50 metres with an aid"
           ],
           [
             "12",
-            "12 \u2014 Cannot follow any journey / cannot stand or move >20 m"
+            "12 — Can move no more than 20 metres, or cannot stand or move 1 metre"
           ]
         ],
         "min": null,

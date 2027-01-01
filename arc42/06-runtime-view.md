@@ -40,12 +40,14 @@ Key points:
 - **Draft persistence** merges stored state over a fresh `emptyAssessment()`
   so additive field changes never orphan existing drafts.
 - **The engine is pure and runs client-side** — the report can be produced with
-  no server. The same engine shape exists in Rust for server-side grading.
+  no server. Seven forms also have the engine in Rust; see 6.2.
 
 ## 6.2 JSON-API request flow (back-end)
 
-The Axum crate exposes the canonical `/api/<slug>/assessments` resource. Grading runs
-server-side through the Rust mirror of the engine.
+The Axum crate serves a JSON resource for each SQL table. It stores the grades that
+clients send and does not check them against the answers. Seven forms also have a Rust
+engine; the sequence below, with server-side grading at `/submit`, applies only to a
+crate with that engine and route.
 
 ```mermaid
 sequenceDiagram

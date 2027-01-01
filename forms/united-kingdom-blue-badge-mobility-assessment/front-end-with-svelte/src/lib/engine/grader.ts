@@ -7,7 +7,10 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
   const complete = ev.missingItems.length === 0;
   let riskBand = '';
   let recommendedAction = '';
-  if (complete && ev.totalScore >= 6) {
+  // Outside the automatic routes the disability must be enduring (reg. 4(2)(f)).
+  const bb = data?.bb;
+  const notEnduring = bb?.automaticEligibility !== 'yes' && bb?.enduringThreeYears === 'no';
+  if (complete && ev.totalScore >= 6 && !notEnduring) {
     riskBand = 'eligible-for-blue-badge';
     recommendedAction =
       'Meets UK Department for Transport Blue Badge eligibility criteria (automatic or subject-to-further-assessment physical/hidden disability) \u2014 recommend 3-year Blue Badge issue.';

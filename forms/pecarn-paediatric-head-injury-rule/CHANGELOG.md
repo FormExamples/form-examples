@@ -27,6 +27,9 @@ file only records changes scoped to the **PECARN Paediatric Head Injury Rule** f
 - _Pending._
 
 ### Fixed
+- Scoring: a skull-fracture sign recorded for the other age group (or with no
+  age group) is flagged high and, without another high-risk predictor, the
+  band is withheld instead of advising discharge.
 - _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 

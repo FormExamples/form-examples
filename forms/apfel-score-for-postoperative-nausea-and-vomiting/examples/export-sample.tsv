@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	apfel.femaleSex	apfel.nonSmoker	apfel.historyPonvOrMotionSickness	apfel.postopOpioidsExpected	note.clinicalNotes
+Dr F. Morris	doctor	2026-08-22T08:00	pre-op-clinic	ANA-2401	no	no	no	no	Day-case hernia repair under local/regional anaesthesia.

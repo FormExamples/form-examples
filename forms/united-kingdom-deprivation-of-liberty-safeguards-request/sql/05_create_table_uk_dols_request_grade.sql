@@ -27,7 +27,7 @@ COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_do
 COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.updated_at IS 'Timestamp when the row was most recently updated.';
 COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.deleted_at IS 'Timestamp when the row was soft-deleted.';
 COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.uk_dols_request_id IS 'Foreign key to the parent assessment (unique, 1:1).';
-COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.score IS 'DoLS acid-test criteria score (0-8).';
+COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.score IS 'DoLS screening score (0-8); no score decides deprivation of liberty.';
 COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.risk_band IS 'DoLS authorization outcome band.';
 COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.recommended_action IS 'Recommended Managing Authority action.';
 COMMENT ON COLUMN united_kingdom_deprivation_of_liberty_safeguards_request.uk_dols_request_grade.graded_at IS 'Timestamp when the engine last computed the grade.';

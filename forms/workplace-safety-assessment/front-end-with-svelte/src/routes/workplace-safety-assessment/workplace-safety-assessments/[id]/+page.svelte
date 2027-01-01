@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeSafety } from '#lib/engine/safety-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1SiteDetails from '#lib/components/steps/Step1SiteDetails.svelte';
   import Step2PPEHazardControls from '#lib/components/steps/Step2PPEHazardControls.svelte';
@@ -82,12 +81,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the overall outcome and findings are computed on submit.
   </p>
-  <Progress label="Audit sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Audit sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Audit sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -102,16 +104,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Workplace safety assessment" onsubmit={submit}>
-    <Step1SiteDetails />
-    <Step2PPEHazardControls />
-    <Step3ChemicalBiologicalHazards />
-    <Step4ElectricalSafety />
-    <Step5FireSafety />
-    <Step6ErgonomicsManualHandling />
-    <Step7EmergencyProcedures />
-    <Step8TrainingCompetence />
-    <Step9IncidentReporting />
-    <Step10SignoffActionPlan />
+    <div class="contents" data-step="1">
+      <Step1SiteDetails />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2PPEHazardControls />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3ChemicalBiologicalHazards />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ElectricalSafety />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5FireSafety />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6ErgonomicsManualHandling />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7EmergencyProcedures />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8TrainingCompetence />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9IncidentReporting />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10SignoffActionPlan />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute outcome &amp; view report</Button>

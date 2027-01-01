@@ -22,8 +22,8 @@
       <NumberInput
         id="systolic"
         label="Systolic"
-        min={60}
-        max={250}
+        min={40}
+        max={300}
         bind:value={cv.bloodPressureSystolic}
       />
     </Field>
@@ -31,13 +31,13 @@
       <NumberInput
         id="diastolic"
         label="Diastolic"
-        min={30}
-        max={150}
+        min={20}
+        max={200}
         bind:value={cv.bloodPressureDiastolic}
       />
     </Field>
     <Field label="Heart Rate (bpm)" inputId="heartRate">
-      <NumberInput id="heartRate" label="Heart rate" min={30} max={200} bind:value={cv.heartRate} />
+      <NumberInput id="heartRate" label="Heart rate" min={20} max={250} bind:value={cv.heartRate} />
     </Field>
   </div>
 

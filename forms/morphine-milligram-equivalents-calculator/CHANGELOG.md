@@ -27,8 +27,9 @@ file only records changes scoped to the **Morphine Milligram Equivalents (MME/da
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Conversion factors now match CDC 2022: hydromorphone x5.0 (was x4.0), tramadol x0.2 (was x0.1), in both engines and both wizards.
+- Thresholds compare the unrounded MME/day.
+- A benzodiazepine is flagged even when the dose is missing, and no lower-burden band is shown beside that flag.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

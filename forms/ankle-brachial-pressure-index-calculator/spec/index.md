@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `ankle_brachial_pressure_index_calculator` with rela
 
 Computes `ABPI = Highest Ankle SBP / max(Left Brachial, Right Brachial)`: **Normal (0.90–1.30)**, **Mild–moderate PAD (0.50–0.89)**, **Severe PAD / CLI (<0.50)**, **Non-compressible calcified (>1.30 — order TBI)**.
 
+Thresholds are compared on the unrounded ratio; the displayed ratio never crosses one.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

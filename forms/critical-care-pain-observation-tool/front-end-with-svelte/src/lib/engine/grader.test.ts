@@ -120,6 +120,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'comfortable-0': ['no-significant-pain', 0],
+  'significant-pain-4': ['significant-pain', 4],
+  'severe-pain-8': ['severe-pain', 8],
+  'incomplete-blank': ['', null]
+};
+
 describe('Critical-Care Pain Observation Tool (CPOT) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -134,7 +142,7 @@ describe('Critical-Care Pain Observation Tool (CPOT) scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

@@ -16,6 +16,8 @@ An unanswered scored item is never treated as normal or reassuring. When any req
 
 ## 4. Safety Flags
 
+**Exclusion criteria are not asked by this form.** The rule does not apply to: age under 16; anticoagulant use or bleeding disorder; seizure after injury; GCS below 13; no loss of consciousness, amnesia or disorientation; no clear history of trauma; obvious penetrating or depressed skull injury; acute focal neurological deficit; unstable vital signs; injury more than 24 hours ago; return visit for the same injury; pregnancy. Every `no-ct-indicated` result therefore raises a `medium` priority flag (`F-CCHR-EXCL-001`, category `other`), and the high-risk step lists the criteria.
+
 Allowed flag categories: `neurosurgical-high-risk`, `ct-head-indicated`, `incomplete-assessment`, `other`.
 
 ## 5. References

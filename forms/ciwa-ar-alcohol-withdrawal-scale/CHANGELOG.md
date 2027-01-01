@@ -27,8 +27,8 @@ file only records changes scoped to the **CIWA-Ar Alcohol Withdrawal Scale** for
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Every score from 0 to 7 can be chosen and is counted (an imported 3 counted as 0), and hallucinations are flagged from a rating of 4.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

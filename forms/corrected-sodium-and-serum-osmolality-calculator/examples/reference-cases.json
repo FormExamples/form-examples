@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "name": "high glucose lowers the measured sodium",
+      "source": "Katz MA. N Engl J Med 1973;289:843-4 (1.6 mmol/L per 5.55 mmol/L of glucose above 5.55)",
+      "working": "130 + 1.6 x (33.3 - 5.55) / 5.55 = 138.0",
+      "set": {
+        "labs.measuredSodiumMmolL": 130,
+        "labs.glucoseMmolL": 33.3,
+        "labs.ureaMmolL": 5,
+        "labs.measuredOsmolalityMosmKg": 305
+      },
+      "expected": {
+        "score": 138
+      }
+    }
+  ]
+}

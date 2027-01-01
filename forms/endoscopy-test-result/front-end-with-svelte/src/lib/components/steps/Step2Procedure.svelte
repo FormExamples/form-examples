@@ -65,6 +65,7 @@
 
   <Field label="Clinical history &amp; indication" inputId="procedure-clinicalHistory">
     <TextAreaInput
+      autoResize
       id="procedure-clinicalHistory"
       label="Clinical history &amp; indication"
       placeholder="Indication and clinical question..."

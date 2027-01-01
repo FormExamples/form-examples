@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	gas.ageYears	gas.fio2Percent	gas.pao2MmHg	gas.paco2MmHg	note.clinicalNotes
+Dr P. Patel	doctor	2026-08-22T13:30	icu	GAS-7701	40	21	92	40	Normal room-air ABG.

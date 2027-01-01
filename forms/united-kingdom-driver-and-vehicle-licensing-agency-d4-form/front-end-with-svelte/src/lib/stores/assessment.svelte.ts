@@ -23,6 +23,7 @@ export function createDefaultAssessment(): AssessmentData {
       neurologicalClear: '',
       cardiacBpClear: '',
       sleepApnoeaControlled: '',
+      diabetesStatus: '',
       psychiatricSubstanceClear: '',
       musculoskeletalClear: ''
     },

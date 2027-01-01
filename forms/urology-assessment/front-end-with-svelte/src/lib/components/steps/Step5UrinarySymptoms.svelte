@@ -21,7 +21,7 @@
 
   <RadioGroup
     label="Do you experience urinary urgency?"
-    name="urgency"
+    name="urinaryUrgency"
     options={yesNo}
     bind:value={u.urgency}
   />

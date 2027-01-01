@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "7 is high risk",
+      "source": "Six AJ, Backus BE, Kelder JC. Neth Heart J 2008;16:191-6",
+      "working": "2 + 1 + 2 + 1 + 1 = 7",
+      "set": {
+        "heart.history": "highly-suspicious",
+        "heart.ecg": "nonspecific-repolarisation",
+        "heart.ageBand": "65-or-older",
+        "heart.riskFactors": "one-to-two",
+        "heart.troponin": "one-to-three-x-uln"
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "high-risk"
+      }
+    },
+    {
+      "name": "3 is low risk",
+      "source": "Six AJ, Backus BE, Kelder JC. Neth Heart J 2008;16:191-6",
+      "working": "1 + 0 + 1 + 1 + 0 = 3",
+      "set": {
+        "heart.history": "moderately-suspicious",
+        "heart.ecg": "normal",
+        "heart.ageBand": "45-to-64",
+        "heart.riskFactors": "one-to-two",
+        "heart.troponin": "normal"
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "low-risk"
+      }
+    }
+  ]
+}

@@ -192,6 +192,8 @@ test_form() {
     test_form_front_end_with_html "$form_dir"
     test_form_front_end_with_svelte "$form_dir"
     rust_crate_exists_or_err "$form_dir/back-end-with-axum"
+    # The checks above ask for documents; this one follows the source code.
+    "$top/bin/lib/form_sources.py" "$form_dir" || err "source files are missing: $form_dir"
 }
 
 test_dir_via_pnpm() {

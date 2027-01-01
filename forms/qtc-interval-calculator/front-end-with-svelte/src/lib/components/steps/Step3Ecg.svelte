@@ -26,7 +26,7 @@
     <NumberInput
       id="ecg-heartRateBpm"
       label="Heart rate (bpm)"
-      min={25}
+      min={20}
       max={250}
       step={1}
       bind:value={s.heartRateBpm}

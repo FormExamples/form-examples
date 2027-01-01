@@ -13,7 +13,7 @@ Public-domain haematology/oncology calculator implementing `ANC = WBC × (%Segs 
 
 ## Scoring and grading
 
-Computes `ANC (×10⁹/L) = WBC × (%Segs + %Bands) / 100`: **Normal (>=1.5)**, **Mild (1.0–1.49)**, **Moderate (0.5–0.99)**, **Severe neutropenia (<0.5)**.
+Computes `ANC (×10⁹/L) = WBC × (%Segs + %Bands) / 100`: **Normal (>=1.5)**, **Mild (1.0–1.49)**, **Moderate (above 0.5, below 1.0)**, **Severe neutropenia (<=0.5)**.
 
 ## Wizard steps
 

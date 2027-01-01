@@ -1,7 +1,7 @@
 export const BAND_LABELS: Record<string, string> = {
   'low-risk': 'Low 5-Year Risk (<3%)',
   'moderate-risk': 'Moderate 5-Year Risk (3\u20134.9%)',
-  'high-risk': 'High 5-Year Risk (>=5% \u2014 Refer)'
+  'high-risk': 'High Risk (5-year >=5% or ACR >=70 — Refer)'
 };
 
 export const BAND_COLORS: Record<string, string> = {

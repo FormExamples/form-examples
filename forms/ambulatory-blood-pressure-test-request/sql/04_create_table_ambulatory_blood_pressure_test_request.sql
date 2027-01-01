@@ -27,7 +27,7 @@ CREATE TABLE ambulatory_blood_pressure_test_request.ambulatory_blood_pressure_te
 
     -- Clinic blood pressure
     clinic_bp_systolic INTEGER
-        CHECK (clinic_bp_systolic IS NULL OR clinic_bp_systolic BETWEEN 50 AND 300),
+        CHECK (clinic_bp_systolic IS NULL OR clinic_bp_systolic BETWEEN 40 AND 300),
     clinic_bp_diastolic INTEGER
         CHECK (clinic_bp_diastolic IS NULL OR clinic_bp_diastolic BETWEEN 20 AND 200),
 

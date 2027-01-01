@@ -3,14 +3,13 @@
   import { page } from '$app/state';
   import { certificateStore } from '#lib/stores/certificate.svelte.js';
   import { validateCertificate } from '#lib/engine/validation-rules.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleCertificates } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import Step01CentreAndClinician from '#lib/components/steps/Step01CentreAndClinician.svelte';
   import Step02VaccineeIdentity from '#lib/components/steps/Step02VaccineeIdentity.svelte';
   import Step03VaccineeSignature from '#lib/components/steps/Step03VaccineeSignature.svelte';
@@ -88,12 +87,15 @@
     Complete the eight sections; the certificate is validated against the rules in the form
     specification on submit.
   </p>
-  <Progress label="Certificate sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Certificate sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Certificate sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={certificateStore.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -110,14 +112,30 @@
     label="International Certificate of Vaccination or Prophylaxis"
     onsubmit={submit}
   >
-    <Step01CentreAndClinician />
-    <Step02VaccineeIdentity />
-    <Step03VaccineeSignature />
-    <Step04TravelContext />
-    <Step05EntryDiseaseVaccine />
-    <Step06EntryAdministration />
-    <Step07EntryValidityStamp />
-    <Step08Summary />
+    <div class="contents" data-step="01">
+      <Step01CentreAndClinician />
+    </div>
+    <div class="contents" data-step="02">
+      <Step02VaccineeIdentity />
+    </div>
+    <div class="contents" data-step="03">
+      <Step03VaccineeSignature />
+    </div>
+    <div class="contents" data-step="04">
+      <Step04TravelContext />
+    </div>
+    <div class="contents" data-step="05">
+      <Step05EntryDiseaseVaccine />
+    </div>
+    <div class="contents" data-step="06">
+      <Step06EntryAdministration />
+    </div>
+    <div class="contents" data-step="07">
+      <Step07EntryValidityStamp />
+    </div>
+    <div class="contents" data-step="08">
+      <Step08Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view report</Button>

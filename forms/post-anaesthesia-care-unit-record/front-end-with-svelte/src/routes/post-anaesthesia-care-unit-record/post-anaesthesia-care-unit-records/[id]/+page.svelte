@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculatePacuGrade } from '#lib/engine/pacu-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Context from '#lib/components/steps/Step1Context.svelte';
   import Step2Identification from '#lib/components/steps/Step2Identification.svelte';
@@ -99,12 +98,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the Modified Aldrete score and readiness band are computed on submit.
   </p>
-  <Progress label="Record sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Record sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Record sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -119,16 +121,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="PACU recovery record" onsubmit={submit}>
-    <Step1Context />
-    <Step2Identification />
-    <Step3Activity />
-    <Step4Respiration />
-    <Step5Circulation />
-    <Step6Consciousness />
-    <Step7OxygenSaturation />
-    <Step8Observations />
-    <Step9Padss />
-    <Step10Summary />
+    <div class="contents" data-step="1">
+      <Step1Context />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Identification />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Activity />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Respiration />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Circulation />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Consciousness />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7OxygenSaturation />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Observations />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Padss />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute score &amp; view report</Button>

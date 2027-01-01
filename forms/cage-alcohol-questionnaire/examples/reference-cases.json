@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "name": "two answers are a positive screen",
+      "source": "Ewing JA. JAMA 1984;252:1905-7",
+      "working": "cut down (1) + eye opener (1) = 2",
+      "set": {
+        "criteria.cutDown": "yes",
+        "criteria.annoyed": "no",
+        "criteria.guilty": "no",
+        "criteria.eyeOpener": "yes"
+      },
+      "expected": {
+        "cageScore": 2,
+        "resultBand": "positive"
+      },
+      "flags": [
+        "F-EYE-OPENER-DEPENDENCE-001"
+      ]
+    },
+    {
+      "name": "one answer is negative",
+      "source": "Ewing JA. JAMA 1984;252:1905-7",
+      "working": "cut down only = 1",
+      "set": {
+        "criteria.cutDown": "yes",
+        "criteria.annoyed": "no",
+        "criteria.guilty": "no",
+        "criteria.eyeOpener": "no"
+      },
+      "expected": {
+        "cageScore": 1,
+        "thresholdMet": "no"
+      }
+    }
+  ]
+}

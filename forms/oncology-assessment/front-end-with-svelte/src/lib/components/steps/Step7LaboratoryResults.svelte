@@ -28,7 +28,7 @@
         id="platelets"
         label="Platelets"
         min={0}
-        max={1000}
+        max={3000}
         step={1}
         bind:value={lab.platelets}
       />
@@ -89,7 +89,7 @@
         id="calcium"
         label="Calcium"
         min={0}
-        max={5}
+        max={6}
         step={0.01}
         bind:value={lab.calcium}
       />
@@ -103,7 +103,7 @@
       <NumberInput id="ldh" label="LDH" min={0} max={5000} step={1} bind:value={lab.ldh} />
     </Field>
     <Field label="INR" inputId="inr">
-      <NumberInput id="inr" label="INR" min={0} max={10} step={0.1} bind:value={lab.inr} />
+      <NumberInput id="inr" label="INR" min={0} max={20} step={0.1} bind:value={lab.inr} />
     </Field>
   </div>
 </Fieldset>

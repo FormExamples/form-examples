@@ -502,11 +502,11 @@ function renderStep3() {
   row.className = 'two-col';
   row.appendChild(textInput({
     label: 'Systolic BP', section: 'bloodPressure', field: 'systolicBP',
-    type: 'number', min: 70, max: 250, unit: 'mmHg', required: true
+    type: 'number', min: 40, max: 300, unit: 'mmHg', required: true
   }));
   row.appendChild(textInput({
     label: 'Diastolic BP', section: 'bloodPressure', field: 'diastolicBP',
-    type: 'number', min: 40, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   card.appendChild(row);
 

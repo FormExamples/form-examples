@@ -7,7 +7,7 @@ Public-domain preventive medicine calculator computing pack-years and evaluating
 ## Scope and summary
 
 - **Form slug:** `pack-years-smoking-and-lung-screening-calculator`
-- **Summary:** Calculates cumulative smoking pack-years ((cigarettes/day ÷ 20) × years) and screens for USPSTF 2021 / NHS low-dose CT lung cancer screening eligibility.
+- **Summary:** Calculates cumulative smoking pack-years ((cigarettes/day ÷ 20) × years) and screens for USPSTF 2021 low-dose CT lung cancer screening eligibility. It does not implement the UK NHS lung cancer screening criteria.
 - **PostgreSQL schema:** `pack_years_smoking_and_lung_screening_calculator`
 - **Scoring engine:** Deterministic client-side grading in both `front-end-with-html/` and `front-end-with-svelte/` with 100% parity.
 

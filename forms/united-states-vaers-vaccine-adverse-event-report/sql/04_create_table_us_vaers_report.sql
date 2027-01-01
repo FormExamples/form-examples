@@ -16,6 +16,7 @@ CREATE TABLE united_states_vaers_vaccine_adverse_event_report.us_vaers_report (
     life_threatening_or_death VARCHAR(5) NOT NULL DEFAULT '' CHECK (life_threatening_or_death IN ('yes', 'no', '')),
     hospitalization_or_disability VARCHAR(5) NOT NULL DEFAULT '' CHECK (hospitalization_or_disability IN ('yes', 'no', '')),
     er_or_doctor_visit VARCHAR(5) NOT NULL DEFAULT '' CHECK (er_or_doctor_visit IN ('yes', 'no', '')),
+    reportable_table_event VARCHAR(5) NOT NULL DEFAULT '' CHECK (reportable_table_event IN ('yes', 'no', '')),
     vaccine_lot_recorded VARCHAR(5) NOT NULL DEFAULT '' CHECK (vaccine_lot_recorded IN ('yes', 'no', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );
@@ -42,5 +43,6 @@ COMMENT ON COLUMN united_states_vaers_vaccine_adverse_event_report.us_vaers_repo
 COMMENT ON COLUMN united_states_vaers_vaccine_adverse_event_report.us_vaers_report.life_threatening_or_death IS 'Life-threatening reaction or death.';
 COMMENT ON COLUMN united_states_vaers_vaccine_adverse_event_report.us_vaers_report.hospitalization_or_disability IS 'Hospitalization or permanent disability.';
 COMMENT ON COLUMN united_states_vaers_vaccine_adverse_event_report.us_vaers_report.er_or_doctor_visit IS 'Required ED or urgent visit.';
+COMMENT ON COLUMN united_states_vaers_vaccine_adverse_event_report.us_vaers_report.reportable_table_event IS 'Event in the VAERS Table of Reportable Events, or a package-insert contraindication to further doses.';
 COMMENT ON COLUMN united_states_vaers_vaccine_adverse_event_report.us_vaers_report.vaccine_lot_recorded IS 'Vaccine lot traceability recorded.';
 COMMENT ON COLUMN united_states_vaers_vaccine_adverse_event_report.us_vaers_report.clinical_notes IS 'VAERS event narrative & lot details.';

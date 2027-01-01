@@ -10,10 +10,10 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
   let recommendedAction = '';
 
   if (ev.ibwKg !== null && ev.pctOverIbw !== null && complete) {
-    if (ev.pctOverIbw >= 20) {
+    if (ev.weightClass === 'above') {
       riskBand = 'use-adjusted-body-weight';
       recommendedAction = `Actual weight exceeds IBW by +${ev.pctOverIbw}% — use Adjusted BW (${ev.adjBwKg} kg) for hydrophilic drug dosing and PBW (${ev.ibwKg} kg; 6 mL/kg = ${ev.ardsVtMl} mL) for mechanical ventilation.`;
-    } else if (ev.pctOverIbw <= -15) {
+    } else if (ev.weightClass === 'below') {
       riskBand = 'use-actual-body-weight-underweight';
       recommendedAction = `Actual weight is below IBW (${ev.pctOverIbw}%) — use Actual Body Weight for drug dosing and PBW (${ev.ibwKg} kg; 6 mL/kg = ${ev.ardsVtMl} mL) for ventilation.`;
     } else {

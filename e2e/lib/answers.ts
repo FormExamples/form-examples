@@ -90,10 +90,13 @@ const answerAll = (page: Page, within = CONTROLS): Promise<string[]> =>
 /** Press each "Add" button, and fill in the editor if one opens. */
 async function addRecords(page: Page, copies: number): Promise<void> {
   const add = page.locator('main').getByRole('button', { name: /^(\+ ?)?add\b/i });
-  const names = [...new Set(await add.allInnerTexts())];
-  for (const name of names) {
+  // By place, not by words: several lists may have an "Add medication" button each.
+  const lists = Math.min(await add.count(), 40);
+  for (let list = 0; list < lists; list += 1) {
     for (let copy = 0; copy < copies; copy += 1) {
-      const button = add.filter({ hasText: name }).first();
+      const button = add.nth(list);
+      if (!(await button.count())) break;
+      const name = await button.innerText();
       if (!(await button.isVisible()) || !(await button.isEnabled())) break;
       await button.click();
       const editor = page.locator('dialog[open]');

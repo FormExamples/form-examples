@@ -2,20 +2,19 @@ import type { AssessmentData, FlaggedIssue } from './types.js';
 import type { evaluateScore } from './rules.js';
 
 export function detectFlaggedIssues(
-  data: Partial<AssessmentData>,
+  _data: Partial<AssessmentData>,
   ev: ReturnType<typeof evaluateScore>,
   _riskBand: string
 ): FlaggedIssue[] {
-  const d = data || {};
-  const mascc = d.mascc || ({} as Partial<AssessmentData['mascc']>);
   const flags: FlaggedIssue[] = [];
-  if (ev.totalScore < 21 || mascc.noHypotension === 'no') {
+  // Only once a low score is certain: a blank form says nothing about risk.
+  if (ev.maxScore < 21 || ev.hypotension || ev.severe) {
     flags.push({
       id: 'F-MASCC-HIGH-001',
       category: 'inpatient-iv-sepsis-mandatory',
       priority: 'high',
       description:
-        'MASCC < 21 or hypotension \u2014 high risk of serious medical complications or mortality.',
+        'MASCC below 21, hypotension, or severe or moribund illness — high risk of serious medical complications or death.',
       suggestedAction:
         'Admit immediately for empirical IV antipseudomonal therapy; do NOT discharge on oral antibiotics.'
     });

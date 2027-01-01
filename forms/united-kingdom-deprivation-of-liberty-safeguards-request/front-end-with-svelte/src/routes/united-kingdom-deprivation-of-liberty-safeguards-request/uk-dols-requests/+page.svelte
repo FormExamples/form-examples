@@ -43,8 +43,8 @@
     <div>
       <h1 class="text-2xl font-bold text-base-content">UK DoLS Form 1 clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
-        England &amp; Wales Mental Capacity Act 2005 (Schedule A1) Cheshire West acid-test screen
-        and Urgent (7-day) / Standard DoLS Authorization request.
+        England &amp; Wales Mental Capacity Act 2005 (Schedule A1) deprivation of liberty screen and
+        Urgent (7-day) / Standard DoLS Authorization request.
       </p>
     </div>
     <a
@@ -62,10 +62,8 @@
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
         <option value="dols-not-triggered-review-restrictions">DoLS Not Triggered</option>
-        <option value="standard-dols-request-required">Submit Standard DoLS Form 1</option>
-        <option value="urgent-and-standard-dols-required">
-          Grant 7-Day Urgent + Standard DoLS
-        </option>
+        <option value="standard-dols-request-required">Consider Standard DoLS Form 1</option>
+        <option value="urgent-and-standard-dols-required"> Consider Urgent + Standard DoLS </option>
       </select>
     </label>
   </div>

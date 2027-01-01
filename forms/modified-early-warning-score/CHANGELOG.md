@@ -27,7 +27,9 @@ file only records changes scoped to the **Modified Early Warning Score (MEWS)** 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- A low blood pressure with a total below 2 is reported as medium risk, not low.
+- Reduced consciousness with a total below 2 is reported as medium risk, not low.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

@@ -6,8 +6,8 @@ export function detectFlaggedIssues(_data, ev, riskBand) {
       id: "F-BISHOP-UNFAV-001",
       category: "cervical-ripening-indicated",
       priority: "medium",
-      description: "Unfavourable cervix (Bishop <= 5) \u2014 direct oxytocin induction carries increased risk of failed induction.",
-      suggestedAction: "Offer pharmacological (PGE2) or mechanical cervical ripening per NICE NG207 and review uterine-scar status."
+      description: "Unfavourable cervix (Bishop <= 6) \u2014 direct oxytocin induction carries increased risk of failed induction.",
+      suggestedAction: "Offer cervical ripening per NICE NG207 (score 6 or less): dinoprostone or low-dose oral misoprostol, or a mechanical method if unsuitable; review uterine-scar status."
     });
   }
   if (ev.missingItems.length > 0) {

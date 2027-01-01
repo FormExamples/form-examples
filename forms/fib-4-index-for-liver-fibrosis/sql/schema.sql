@@ -276,7 +276,7 @@ CREATE TABLE fib_4_index_for_liver_fibrosis.fib4_liver_fibrosis_grade (
 
     fib4_liver_fibrosis_id UUID NOT NULL UNIQUE REFERENCES fib_4_index_for_liver_fibrosis.fib4_liver_fibrosis(id) ON DELETE CASCADE,
 
-    score NUMERIC(6,2),
+    score NUMERIC(10,6),
     risk_band VARCHAR(25) NOT NULL DEFAULT '' CHECK (risk_band IN ('low-risk-fibrosis', 'indeterminate', 'high-risk-fibrosis', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

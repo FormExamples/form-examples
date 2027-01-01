@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { review } from '#lib/engine/hypertension-review-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Context from '#lib/components/steps/Step1Context.svelte';
   import Step2Identification from '#lib/components/steps/Step2Identification.svelte';
@@ -95,12 +94,15 @@
     computed on submit. This is a documentation and control-classification instrument — there is no
     numeric score.
   </p>
-  <Progress label="Review sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Review sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Review sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -115,18 +117,42 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Hypertension review" onsubmit={submit}>
-    <Step1Context />
-    <Step2Identification />
-    <Step3Diagnosis />
-    <Step4ClinicBp />
-    <Step5HomeBp />
-    <Step6Medication />
-    <Step7CardiovascularRisk />
-    <Step8Bloods />
-    <Step9Urine />
-    <Step10Lifestyle />
-    <Step11Complications />
-    <Step12Summary />
+    <div class="contents" data-step="1">
+      <Step1Context />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Identification />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Diagnosis />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ClinicBp />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5HomeBp />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Medication />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7CardiovascularRisk />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Bloods />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Urine />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10Lifestyle />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11Complications />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Grade &amp; view report</Button>

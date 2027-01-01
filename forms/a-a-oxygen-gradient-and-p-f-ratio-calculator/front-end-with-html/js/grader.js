@@ -7,6 +7,11 @@ export function calculateGrade(data) {
   let riskBand = '';
   let recommendedAction = '';
 
+  const abnormal = [];
+  if (ev.pao2 !== null && ev.pao2 < 80) abnormal.push(`PaO2 ${ev.pao2} mmHg is below 80`);
+  if (ev.paco2 !== null && ev.paco2 > 45) abnormal.push(`PaCO2 ${ev.paco2} mmHg is above 45`);
+  if (ev.paco2 !== null && ev.paco2 < 35) abnormal.push(`PaCO2 ${ev.paco2} mmHg is below 35`);
+
   if (ev.pfRatio !== null) {
     if (ev.pfRatio <= 100) {
       riskBand = 'severe-hypoxaemia-ards';
@@ -17,6 +22,9 @@ export function calculateGrade(data) {
     } else if (ev.pfRatio <= 300) {
       riskBand = 'mild-hypoxaemia-ards';
       recommendedAction = `Mild hypoxaemia (P/F ${ev.pfRatio} mmHg; Mild ARDS range 201–300) — titrate O2, evaluate A-a gradient for V/Q mismatch/PE/pneumonia, and monitor closely.`;
+    } else if (complete && abnormal.length > 0) {
+      // A P/F ratio above 300 does not make an abnormal blood gas normal.
+      recommendedAction = `P/F ${ev.pfRatio} is above 300 mmHg, but the blood gas is not normal (${abnormal.join('; ')}). Not classified as normal oxygenation — clinical review.`;
     } else if (complete) {
       riskBand = 'normal-oxygenation';
       recommendedAction = `Normal PaO2/FiO2 oxygenation (P/F ${ev.pfRatio} > 300 mmHg); review A-a gradient against age-expected normal (${ev.expectedAa} mmHg).`;

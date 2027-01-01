@@ -27,8 +27,9 @@ file only records changes scoped to the **Mean Arterial Pressure (MAP), Pulse Pr
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Number limits widened so that extreme but real readings are accepted.
+- Hypotension (systolic below 90), severe hypertension, a narrow pulse pressure and impossible or swapped readings are no longer "normal perfusion"; MAP thresholds are compared before rounding.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

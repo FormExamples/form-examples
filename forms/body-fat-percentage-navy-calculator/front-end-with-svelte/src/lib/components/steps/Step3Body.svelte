@@ -60,10 +60,10 @@
     />
   </Field>
 
-  <Field label="Hip circumference (cm)" inputId="body-hipCm">
+  <Field label="Hip circumference (cm) — women only" inputId="body-hipCm">
     <NumberInput
       id="body-hipCm"
-      label="Hip circumference (cm)"
+      label="Hip circumference (cm) — women only"
       min={60}
       max={200}
       step={0.5}

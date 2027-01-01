@@ -89,7 +89,7 @@
         id="gttFasting"
         label="GTT fasting glucose"
         min={0}
-        max={30}
+        max={100}
         step={0.1}
         bind:value={r.gttFasting}
       />
@@ -99,7 +99,7 @@
         id="gttTwoHour"
         label="GTT 2-hour glucose"
         min={0}
-        max={30}
+        max={100}
         step={0.1}
         bind:value={r.gttTwoHour}
       />

@@ -172,8 +172,126 @@
             "id": "F-OSM-HHS-001",
             "category": "hyperosmolar-state",
             "priority": "high",
-            "description": "Marked hyperosmolality (358 mOsm/kg > 320) — meets Hyperosmolar Hyperglycaemic State (HHS) osmolality criterion.",
+            "description": "Marked hyperosmolality (358 mOsm/kg >= 320) — meets Hyperosmolar Hyperglycaemic State (HHS) osmolality criterion.",
             "suggestedAction": "Initiate HHS fluid resuscitation and senior medical/ICU management."
+          }
+        ]
+      }
+    },
+    {
+      "name": "osmolality-exactly-320",
+      "description": "Na 150, glucose 15, urea 5 -> calc osm exactly 320 -> HHS flag and critical band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Rossi",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "ELC-3901"
+        },
+        "labs": {
+          "measuredSodiumMmolL": 150,
+          "glucoseMmolL": 15,
+          "ureaMmolL": 5,
+          "measuredOsmolalityMosmKg": 325
+        },
+        "note": {
+          "clinicalNotes": "Osmolality at the HHS threshold."
+        }
+      },
+      "expected": {
+        "score": 152.7,
+        "riskBand": "critical-dysnatraemia-or-osmolar-gap",
+        "recommendedAction": "Critical electrolyte or osmolar abnormality — initiate urgent senior medical/toxicology/ICU management with strict correction-rate guardrails.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NA-KATZ",
+            "instrument": "na-osm-calculator",
+            "points": 153,
+            "band": "",
+            "category": "corrected-sodium",
+            "description": "Katz corrected Na+ = 152.7 mmol/L (measured 150, glucose 15 mmol/L)."
+          },
+          {
+            "id": "R-OSM-GAP",
+            "instrument": "na-osm-calculator",
+            "points": 5,
+            "band": "",
+            "category": "osmolar-gap",
+            "description": "Calculated osmolality = 320 mOsm/kg; Osmolar gap = 5 mOsm/kg."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-OSM-HHS-001",
+            "category": "hyperosmolar-state",
+            "priority": "high",
+            "description": "Marked hyperosmolality (320 mOsm/kg >= 320) — meets Hyperosmolar Hyperglycaemic State (HHS) osmolality criterion.",
+            "suggestedAction": "Initiate HHS fluid resuscitation and senior medical/ICU management."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hypoglycaemia",
+      "description": "Na 140, glucose 1.0 -> hypoglycaemia flag, normal band withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Rossi",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "ELC-3901"
+        },
+        "labs": {
+          "measuredSodiumMmolL": 140,
+          "glucoseMmolL": 1,
+          "ureaMmolL": 5,
+          "measuredOsmolalityMosmKg": 290
+        },
+        "note": {
+          "clinicalNotes": "Hypoglycaemic sample."
+        }
+      },
+      "expected": {
+        "score": 140,
+        "riskBand": "",
+        "recommendedAction": "Hypoglycaemia (glucose below 4.0 mmol/L) — treat now under the local hypoglycaemia protocol and recheck; no normal classification is given.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NA-KATZ",
+            "instrument": "na-osm-calculator",
+            "points": 140,
+            "band": "",
+            "category": "corrected-sodium",
+            "description": "Katz corrected Na+ = 140 mmol/L (measured 140, glucose 1 mmol/L)."
+          },
+          {
+            "id": "R-OSM-GAP",
+            "instrument": "na-osm-calculator",
+            "points": 4,
+            "band": "",
+            "category": "osmolar-gap",
+            "description": "Calculated osmolality = 286 mOsm/kg; Osmolar gap = 4 mOsm/kg."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-GLU-HYPO-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Hypoglycaemia (glucose 1 mmol/L < 4.0).",
+            "suggestedAction": "Treat now under the local hypoglycaemia protocol and recheck glucose after 10 to 15 minutes."
           }
         ]
       }

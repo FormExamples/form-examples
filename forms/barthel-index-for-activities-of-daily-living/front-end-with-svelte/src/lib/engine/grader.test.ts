@@ -180,6 +180,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'independent-100': ['slight-or-independent', 100],
+  'moderate-65': ['severe-dependency', 60],
+  'severe-50': ['severe-dependency', 50],
+  'total-dependency-0': ['total-dependency', 0],
+  'incomplete-blank': ['', null]
+};
+
 describe('Barthel Index for Activities of Daily Living scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -194,7 +203,7 @@ describe('Barthel Index for Activities of Daily Living scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

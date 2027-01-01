@@ -314,6 +314,13 @@
             "priority": "high",
             "description": "Suspected fetal growth restriction or oligohydramnios requires timely obstetric review.",
             "suggestedAction": "Arrange urgent obstetric clinic or fetal-medicine assessment with serial Doppler surveillance."
+          },
+          {
+            "flagId": "F-MAJOR-001",
+            "category": "urgent-referral",
+            "priority": "high",
+            "description": "Placenta praevia or a structural fetal anomaly recorded.",
+            "suggestedAction": "Arrange obstetric or fetal-medicine review and document the plan."
           }
         ]
       }
@@ -579,7 +586,7 @@
             "flagId": "F-ADEQUACY-001",
             "category": "inadequate-technique",
             "priority": "medium",
-            "description": "Examination adequacy is limited or non-diagnostic.",
+            "description": "Examination adequacy is limited or non-diagnostic (non-diagnostic).",
             "suggestedAction": "Consider a repeat or alternative examination to obtain diagnostic views."
           }
         ]
@@ -647,6 +654,179 @@
             "priority": "low",
             "description": "Missing mandatory report section(s): findingsNarrative, impression.",
             "suggestedAction": "Complete all mandatory fields before final sign-off."
+          }
+        ]
+      }
+    },
+    {
+      "name": "limited-cancelled-no-fetus",
+      "description": "Limited, cancelled viability scan with no fetus.",
+      "state": {
+        "originatingRequestReference": "OBS-US-2026-001",
+        "reportStatus": "cancelled",
+        "performedDate": "2026-08-22",
+        "reportedDate": "2026-08-22",
+        "scanType": "viability",
+        "gestationWeeks": 20,
+        "fetalCount": 0,
+        "scanAdequacy": "limited",
+        "clinicalHistory": "Routine NHS FASP mid-trimester anomaly scan at 20+0 weeks.",
+        "ectopicPregnancy": false,
+        "absentCardiacActivity": false,
+        "vasaPraevia": false,
+        "absentReversedDoppler": false,
+        "placentaPraevia": false,
+        "fetalGrowthRestriction": false,
+        "structuralAnomaly": false,
+        "oligohydramnios": false,
+        "shortenedCervix": false,
+        "breechPresentation": false,
+        "findingsNarrative": "Single live intrauterine fetus. Cardiac activity present. Complete FASP anatomy survey normal. Posterior high placenta. Normal amniotic fluid volume.",
+        "impression": "Normal 20-week fetal anomaly ultrasound.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Continue routine midwifery antenatal care.",
+        "criticalResultCommunicated": false,
+        "reportedTo": ""
+      },
+      "expected": {
+        "resultClassification": "inconclusive",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "Inconclusive",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "urgent",
+        "targetTimeframe": "Within 48 hours",
+        "recommendedAction": "Arrange early-pregnancy assessment with serum hCG, and give advice on what to do if pain or bleeding starts.",
+        "recommendation": "further-imaging",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CLASS-INCONCLUSIVE-01",
+            "instrument": "result-classification",
+            "points": 1,
+            "band": "inconclusive",
+            "category": "classification",
+            "description": "Inadequate or non-diagnostic examination limits exclusion of pathology."
+          },
+          {
+            "id": "R-COMP-FULL-01",
+            "instrument": "report-completeness",
+            "points": 100,
+            "band": "",
+            "category": "completeness",
+            "description": "All mandatory report sections are complete."
+          },
+          {
+            "id": "R-FU-NOFETUS-01",
+            "instrument": "follow-up-urgency",
+            "points": 2,
+            "band": "urgent",
+            "category": "follow-up",
+            "description": "No fetus recorded: exclude ectopic pregnancy or pregnancy loss."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-NOFETUS-001",
+            "category": "urgent-referral",
+            "priority": "high",
+            "description": "No fetus recorded: ectopic pregnancy and pregnancy loss are not excluded.",
+            "suggestedAction": "Arrange early-pregnancy assessment within 48 hours; treat pain, bleeding or collapse as an emergency."
+          },
+          {
+            "flagId": "F-ADEQUACY-001",
+            "category": "inadequate-technique",
+            "priority": "medium",
+            "description": "Examination adequacy is limited or non-diagnostic (limited views; report cancelled; no fetus recorded).",
+            "suggestedAction": "Consider a repeat or alternative examination to obtain diagnostic views."
+          }
+        ]
+      }
+    },
+    {
+      "name": "placenta-praevia-only",
+      "description": "Placenta praevia alone.",
+      "state": {
+        "originatingRequestReference": "OBS-US-2026-001",
+        "reportStatus": "final",
+        "performedDate": "2026-08-22",
+        "reportedDate": "2026-08-22",
+        "scanType": "anomaly",
+        "gestationWeeks": 20,
+        "fetalCount": 1,
+        "scanAdequacy": "adequate",
+        "clinicalHistory": "Routine NHS FASP mid-trimester anomaly scan at 20+0 weeks.",
+        "ectopicPregnancy": false,
+        "absentCardiacActivity": false,
+        "vasaPraevia": false,
+        "absentReversedDoppler": false,
+        "placentaPraevia": true,
+        "fetalGrowthRestriction": false,
+        "structuralAnomaly": false,
+        "oligohydramnios": false,
+        "shortenedCervix": false,
+        "breechPresentation": false,
+        "findingsNarrative": "Single live intrauterine fetus. Cardiac activity present. Complete FASP anatomy survey normal. Posterior high placenta. Normal amniotic fluid volume.",
+        "impression": "Normal 20-week fetal anomaly ultrasound.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Continue routine midwifery antenatal care.",
+        "criticalResultCommunicated": false,
+        "reportedTo": ""
+      },
+      "expected": {
+        "resultClassification": "abnormal",
+        "abnormalitySeverity": "major",
+        "reportingCategory": "Major / critical finding",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "urgent",
+        "targetTimeframe": "Within 48 hours to 2 weeks",
+        "recommendedAction": "Arrange urgent specialist review and targeted management.",
+        "recommendation": "specialist-referral",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CLASS-ABNORMAL-01",
+            "instrument": "result-classification",
+            "points": 2,
+            "band": "abnormal",
+            "category": "classification",
+            "description": "Structured abnormal finding recorded."
+          },
+          {
+            "id": "R-SEV-MAJOR-01",
+            "instrument": "abnormality-severity",
+            "points": 3,
+            "band": "major",
+            "category": "severity",
+            "description": "Major obstetric abnormality (placenta praevia, fetal growth restriction, or structural fetal anomaly)."
+          },
+          {
+            "id": "R-COMP-FULL-01",
+            "instrument": "report-completeness",
+            "points": 100,
+            "band": "",
+            "category": "completeness",
+            "description": "All mandatory report sections are complete."
+          },
+          {
+            "id": "R-FU-URGENT-01",
+            "instrument": "follow-up-urgency",
+            "points": 2,
+            "band": "urgent",
+            "category": "follow-up",
+            "description": "Major abnormality requires urgent specialist review."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-MAJOR-001",
+            "category": "urgent-referral",
+            "priority": "high",
+            "description": "Placenta praevia or a structural fetal anomaly recorded.",
+            "suggestedAction": "Arrange obstetric or fetal-medicine review and document the plan."
           }
         ]
       }

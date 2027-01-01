@@ -21,7 +21,8 @@ export function evaluateFreeWater(data) {
   if (!group || !(group in TBW_FACTOR)) missingItems.push('Total body water (TBW) demographic group');
 
   let deficitL = null;
-  if (wt !== null && na !== null && group && group in TBW_FACTOR) {
+  // In hyponatraemia there is no free-water deficit to estimate.
+  if (wt !== null && na !== null && na >= 135 && group && group in TBW_FACTOR) {
     const tbw = wt * TBW_FACTOR[group];
     deficitL = Math.max(0, Math.round(tbw * (na / 140 - 1) * 100) / 100);
     firedRules.push({

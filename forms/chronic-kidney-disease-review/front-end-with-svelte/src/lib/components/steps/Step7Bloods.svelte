@@ -47,7 +47,7 @@
       id="bloods-bicarbonate"
       label="Bicarbonate (mmol/L)"
       min={1}
-      max={50}
+      max={60}
       step={0.1}
       placeholder="e.g. 24"
       bind:value={b.bicarbonate}
@@ -58,8 +58,8 @@
     <NumberInput
       id="bloods-calcium"
       label="Calcium (mmol/L)"
-      min={1}
-      max={5}
+      min={0.5}
+      max={6}
       step={0.01}
       placeholder="e.g. 2.35"
       bind:value={b.calcium}

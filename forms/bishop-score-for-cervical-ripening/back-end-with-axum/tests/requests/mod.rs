@@ -10,3 +10,4 @@ mod bishop_score;
 mod bishop_score_grade;
 mod bishop_score_grade_rule;
 mod bishop_score_grade_flag;
+mod live_parent;

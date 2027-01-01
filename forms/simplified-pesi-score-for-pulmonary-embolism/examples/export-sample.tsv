@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	spesi.ageOver80	spesi.historyOfCancer	spesi.chronicCardiopulmonaryDisease	spesi.heartRate110OrMore	spesi.systolicBpUnder100	spesi.spo2Under90	note.clinicalNotes
+Dr E. Brooks	doctor	2026-08-22T18:00	emergency-department	PE-9301	no	no	no	no	no	no	Confirmed subsegmental PE on CTPA, stable on room air.

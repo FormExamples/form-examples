@@ -22,7 +22,7 @@ const blankState = {
 const personas = [
   {
     name: 'normal-36',
-    description: 'IFCC 36 mmol/mol -> 5.4% DCCT, eAG 6.0 mmol/L.',
+    description: 'IFCC 36 mmol/mol -> 5.4% DCCT, eAG 6.1 mmol/L.',
     state: {
       context: {
         clinicianName: 'Dr S. Patel',
@@ -132,6 +132,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'normal-36': ['normal-glycaemia', 6.1],
+  'prediabetes-45': ['non-diabetic-hyperglycaemia', 7.4],
+  'diabetes-58': ['diabetes-range', 9.3],
+  'marked-84-rbc-flag': ['markedly-elevated-diabetes', 13],
+  'incomplete-blank': ['', null]
+};
+
 describe('HbA1c (IFCC \u2194 DCCT) & Estimated Average Glucose (eAG) Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -146,7 +155,7 @@ describe('HbA1c (IFCC \u2194 DCCT) & Estimated Average Glucose (eAG) Calculator 
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

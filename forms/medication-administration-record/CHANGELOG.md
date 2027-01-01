@@ -27,8 +27,8 @@ file only records changes scoped to the **Inpatient Medication Administration Re
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- An omitted critical dose is escalated, instead of being told to hold administration.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

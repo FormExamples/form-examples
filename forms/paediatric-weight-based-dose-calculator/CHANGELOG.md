@@ -27,8 +27,8 @@ file only records changes scoped to the **Paediatric Weight-Based Dose & Liquid 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- The dose is no longer rounded before the volume is computed (0.15 mg printed as 0.2 mg), and a volume under 0.1 mL is never reported as ready to prescribe.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

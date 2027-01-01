@@ -68,7 +68,7 @@
       "expected": {
         "score": 33.3,
         "riskBand": "restricted-maintenance-rate",
-        "recommendedAction": "Restricted (2/3) maintenance rate: 33.3 mL/hr (799 mL/24h) of isotonic crystalloid per NICE NG29 — check electrolytes at 12–24 hours.",
+        "recommendedAction": "Restricted (2/3) maintenance rate: 33.3 mL/hr (800 mL/24h) of isotonic crystalloid per NICE NG29 — check electrolytes at 12–24 hours.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -79,7 +79,7 @@
             "points": 33,
             "band": "",
             "category": "maintenance-rate",
-            "description": "Holliday-Segar 4-2-1 maintenance rate = 33.3 mL/hr (799 mL/24h; capped at 100 mL/hr max routine maintenance; restriction: two-thirds)."
+            "description": "Holliday-Segar 4-2-1 maintenance rate = 33.3 mL/hr (800 mL/24h; capped at 100 mL/hr max routine maintenance; restriction: two-thirds)."
           }
         ],
         "flaggedIssues": [
@@ -181,6 +181,62 @@
             "priority": "low",
             "description": "Missing Holliday-Segar input(s) (2): Body weight (kg), Fluid restriction / SIADH status.",
             "suggestedAction": "Provide patient weight (kg) and fluid-restriction status."
+          }
+        ]
+      }
+    },
+    {
+      "name": "restricted-90kg-capped-first",
+      "description": "Restricted above the ceiling.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "IVF-7301"
+        },
+        "fluid": {
+          "weightKg": 90,
+          "fluidRestriction": "two-thirds"
+        },
+        "note": {
+          "clinicalNotes": "Nil by mouth pre-op maintenance."
+        }
+      },
+      "expected": {
+        "score": 66.7,
+        "riskBand": "restricted-maintenance-rate",
+        "recommendedAction": "Restricted (2/3) maintenance rate: 66.7 mL/hr (1600 mL/24h) of isotonic crystalloid per NICE NG29 — check electrolytes at 12–24 hours.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HS-421",
+            "instrument": "holliday-segar",
+            "points": 67,
+            "band": "",
+            "category": "maintenance-rate",
+            "description": "Holliday-Segar 4-2-1 maintenance rate = 66.7 mL/hr (1600 mL/24h; capped at 100 mL/hr max routine maintenance; restriction: two-thirds)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HS-SIADH-001",
+            "category": "fluid-restriction-applied",
+            "priority": "medium",
+            "description": "Two-thirds maintenance restriction applied (e.g. meningitis, pneumonia, bronchiolitis, post-op SIADH risk).",
+            "suggestedAction": "Use isotonic crystalloid (e.g. 0.9% NaCl with 5% glucose + KCl) and monitor plasma Na+ and fluid balance every 12–24 hours."
+          },
+          {
+            "id": "F-HS-CAP-001",
+            "category": "adult-ceiling-cap",
+            "priority": "low",
+            "description": "Weight > 60 kg — routine Holliday-Segar maintenance rate capped at 100 mL/hr (2,400 mL/24h per NICE NG29 / CG174).",
+            "suggestedAction": "Confirm total daily fluid does not exceed 2,000–2,500 mL/day in routine adult maintenance."
           }
         ]
       }

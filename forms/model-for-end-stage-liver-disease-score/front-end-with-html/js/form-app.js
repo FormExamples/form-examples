@@ -538,7 +538,7 @@ function renderStep6() {
   card.appendChild(textInput({
     label: 'Measured serum sodium',
     section: 'sodium', field: 'sodium',
-    type: 'number', min: 100, max: 170, step: 1, unit: 'mEq/L',
+    type: 'number', min: 90, max: 200, step: 1, unit: 'mEq/L',
     hint: 'mEq/L is equivalent to mmol/L. Lower sodium raises the MELD-Na score.'
   }));
 

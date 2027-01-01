@@ -10,3 +10,4 @@ mod pregnancy_ultrasound_test_result;
 mod pregnancy_ultrasound_test_result_grade;
 mod pregnancy_ultrasound_test_result_grade_rule;
 mod pregnancy_ultrasound_test_result_grade_flag;
+mod live_parent;

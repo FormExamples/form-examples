@@ -1,0 +1,16 @@
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day5_dbp_check";
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day5_sbp_check";
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day4_dbp_check";
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day4_sbp_check";
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day3_dbp_check";
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day3_sbp_check";
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day2_dbp_check";
+ALTER TABLE "hbpm_averages" DROP CONSTRAINT IF EXISTS "hbpm_averages_day2_sbp_check";
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day2_sbp_check" CHECK (day2_sbp IS NULL OR day2_sbp BETWEEN 70 AND 260) NOT VALID;
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day2_dbp_check" CHECK (day2_dbp IS NULL OR day2_dbp BETWEEN 40 AND 160) NOT VALID;
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day3_sbp_check" CHECK (day3_sbp IS NULL OR day3_sbp BETWEEN 70 AND 260) NOT VALID;
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day3_dbp_check" CHECK (day3_dbp IS NULL OR day3_dbp BETWEEN 40 AND 160) NOT VALID;
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day4_sbp_check" CHECK (day4_sbp IS NULL OR day4_sbp BETWEEN 70 AND 260) NOT VALID;
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day4_dbp_check" CHECK (day4_dbp IS NULL OR day4_dbp BETWEEN 40 AND 160) NOT VALID;
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day5_sbp_check" CHECK (day5_sbp IS NULL OR day5_sbp BETWEEN 70 AND 260) NOT VALID;
+ALTER TABLE "hbpm_averages" ADD CONSTRAINT "hbpm_averages_day5_dbp_check" CHECK (day5_dbp IS NULL OR day5_dbp BETWEEN 40 AND 160) NOT VALID;

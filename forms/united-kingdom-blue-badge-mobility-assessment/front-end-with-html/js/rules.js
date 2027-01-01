@@ -7,7 +7,7 @@ export function evaluateScore(data) {
 
   {
     const val = String(bb.automaticEligibility ?? '');
-    if (!val) missingItems.push("Automatic statutory eligibility (PIP >=8 Moving Around, PIP 10/12 Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired)");
+    if (!val) missingItems.push("Automatic statutory eligibility (PIP 8+ points Moving Around, PIP 10 points descriptor E Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired, War Pensioners Mobility Supplement, AFCS tariff 1-8)");
   else if (val === "yes") {
     rawScore += 6;
     firedRules.push({ id: "R-BB-AUTO", instrument: "uk-dft-blue-badge", points: 6, band: '', category: "automatic", description: "Meets automatic statutory Blue Badge eligibility (+6)." });

@@ -17,6 +17,7 @@
     inputId="request-functionalLimitation"
   >
     <TextAreaInput
+      autoResize
       id="request-functionalLimitation"
       label="Work-related functional limitation(s) (diagnosis not required)"
       placeholder=""
@@ -26,6 +27,7 @@
 
   <Field label="Requested reasonable accommodation(s)" inputId="request-requestedAccommodation">
     <TextAreaInput
+      autoResize
       id="request-requestedAccommodation"
       label="Requested reasonable accommodation(s)"
       placeholder=""

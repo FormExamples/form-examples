@@ -28,15 +28,15 @@ CREATE TABLE ambulatory_blood_pressure_test_result.ambulatory_blood_pressure_tes
 
     -- Averaged measurements (mmHg)
     daytime_average_systolic NUMERIC(5,1)
-        CHECK (daytime_average_systolic IS NULL OR daytime_average_systolic BETWEEN 50 AND 300),
+        CHECK (daytime_average_systolic IS NULL OR daytime_average_systolic BETWEEN 40 AND 300),
     daytime_average_diastolic NUMERIC(5,1)
         CHECK (daytime_average_diastolic IS NULL OR daytime_average_diastolic BETWEEN 20 AND 200),
     nighttime_average_systolic NUMERIC(5,1)
-        CHECK (nighttime_average_systolic IS NULL OR nighttime_average_systolic BETWEEN 50 AND 300),
+        CHECK (nighttime_average_systolic IS NULL OR nighttime_average_systolic BETWEEN 40 AND 300),
     nighttime_average_diastolic NUMERIC(5,1)
         CHECK (nighttime_average_diastolic IS NULL OR nighttime_average_diastolic BETWEEN 20 AND 200),
     twenty_four_hour_average_systolic NUMERIC(5,1)
-        CHECK (twenty_four_hour_average_systolic IS NULL OR twenty_four_hour_average_systolic BETWEEN 50 AND 300),
+        CHECK (twenty_four_hour_average_systolic IS NULL OR twenty_four_hour_average_systolic BETWEEN 40 AND 300),
     twenty_four_hour_average_diastolic NUMERIC(5,1)
         CHECK (twenty_four_hour_average_diastolic IS NULL OR twenty_four_hour_average_diastolic BETWEEN 20 AND 200),
 

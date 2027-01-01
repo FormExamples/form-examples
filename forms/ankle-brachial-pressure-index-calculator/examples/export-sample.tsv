@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	doppler.leftBrachialMmHg	doppler.rightBrachialMmHg	doppler.highestAnkleMmHg	note.clinicalNotes
+RN E. Ward	nurse-practitioner	2026-08-22T10:00	vascular-clinic	VAS-8001	130	126	136	Triphasic pedal signals, venous leg ulcer safe for compression.

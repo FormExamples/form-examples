@@ -17,6 +17,15 @@ export function detectFlaggedIssues(_data, ev, riskBand) {
       suggestedAction: 'Observe closely in ED (4-6 hours) vs CT based on multiple factors, worsening symptoms, age < 3 months, and parental preference.'
     });
   }
+  if (ev.otherAgeSigns.length > 0) {
+    flags.push({
+      id: 'F-PECARN-AGE-001',
+      category: 'other',
+      priority: 'high',
+      description: `Sign recorded that does not belong to the selected age group: ${ev.otherAgeSigns.join(', ')}.`,
+      suggestedAction: 'Check the age group and the finding; a skull-fracture sign needs senior review and consideration of head CT.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `united_kingdom_notifiable_infectious_disease_report
 
 Triages statutory reporting urgency across disease class, outbreak setting, and IPC isolation: **Not notifiable (0–1)**, **Written NOIDS within 3 days (2–4)**, **Urgent telephone UKHSA HPT immediately (>=5)**.
 
+The setting and isolation points raise the urgency of a notifiable disease; a condition recorded as not notifiable stays `not-statutorily-notifiable`, and no band is given until the disease category is answered.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

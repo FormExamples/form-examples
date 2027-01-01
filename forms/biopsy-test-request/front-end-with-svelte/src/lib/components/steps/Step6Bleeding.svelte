@@ -55,7 +55,7 @@
         id="plateletCount"
         label="Platelet count"
         min={0}
-        max={2000}
+        max={3000}
         step={1}
         bind:value={d.plateletCount}
       />

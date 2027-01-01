@@ -495,6 +495,13 @@
             "priority": "high",
             "description": "Critical endoscopic finding (suspected malignancy, perforation, or active GI bleeding).",
             "suggestedAction": "Escalate immediately to the referring team and initiate emergency management."
+          },
+          {
+            "flagId": "F-ADEQUACY-001",
+            "category": "inadequate-technique",
+            "priority": "medium",
+            "description": "Examination adequacy is limited or non-diagnostic (intended extent not reached).",
+            "suggestedAction": "Consider a repeat or alternative examination to obtain diagnostic views."
           }
         ]
       }
@@ -572,7 +579,7 @@
             "flagId": "F-ADEQUACY-001",
             "category": "inadequate-technique",
             "priority": "medium",
-            "description": "Examination adequacy is limited or non-diagnostic.",
+            "description": "Examination adequacy is limited or non-diagnostic (poor preparation; intended extent not reached).",
             "suggestedAction": "Consider a repeat or alternative examination to obtain diagnostic views."
           }
         ]
@@ -640,6 +647,314 @@
             "priority": "low",
             "description": "Missing mandatory report section(s): findingsNarrative, impression.",
             "suggestedAction": "Complete all mandatory fields before final sign-off."
+          }
+        ]
+      }
+    },
+    {
+      "name": "extent-incomplete",
+      "description": "Extent not reached, no findings.",
+      "state": {
+        "originatingRequestReference": "END-REQ-2026-001",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "procedure": "ogd",
+        "extentReached": "incomplete",
+        "preparationQuality": "good",
+        "sedationUsed": true,
+        "clinicalHistory": "Dysphagia and iron-deficiency anaemia.",
+        "massOrMalignancy": false,
+        "activeBleeding": false,
+        "varicesFound": false,
+        "strictureFound": false,
+        "ulcerFound": false,
+        "barrettsOesophagus": false,
+        "polypsFound": false,
+        "inflammationFound": false,
+        "biopsyTaken": false,
+        "complication": "none",
+        "findingsNarrative": "Oesophagus, stomach, and D2 normal to endoscopic inspection.",
+        "impression": "Normal upper gastrointestinal endoscopy.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Reassure and discharge to GP.",
+        "criticalResultCommunicated": false,
+        "reportedTo": ""
+      },
+      "expected": {
+        "resultClassification": "inconclusive",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "Inconclusive",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "Within 4 to 12 weeks",
+        "recommendedAction": "Arrange planned clinical follow-up, surveillance, or repeat diagnostic examination.",
+        "recommendation": "further-imaging",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CLASS-INCONCLUSIVE-01",
+            "instrument": "result-classification",
+            "points": 1,
+            "band": "inconclusive",
+            "category": "classification",
+            "description": "Inadequate or non-diagnostic examination limits exclusion of pathology."
+          },
+          {
+            "id": "R-COMP-FULL-01",
+            "instrument": "report-completeness",
+            "points": 100,
+            "band": "",
+            "category": "completeness",
+            "description": "All mandatory report sections are complete."
+          },
+          {
+            "id": "R-FU-RECOMMENDED-01",
+            "instrument": "follow-up-urgency",
+            "points": 1,
+            "band": "recommended",
+            "category": "follow-up",
+            "description": "Moderate abnormality or inconclusive study warrants planned follow-up or repeat examination."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-ADEQUACY-001",
+            "category": "inadequate-technique",
+            "priority": "medium",
+            "description": "Examination adequacy is limited or non-diagnostic (intended extent not reached).",
+            "suggestedAction": "Consider a repeat or alternative examination to obtain diagnostic views."
+          }
+        ]
+      }
+    },
+    {
+      "name": "complication-other",
+      "description": "Unspecified complication.",
+      "state": {
+        "originatingRequestReference": "END-REQ-2026-001",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "procedure": "ogd",
+        "extentReached": "d2-duodenum",
+        "preparationQuality": "good",
+        "sedationUsed": true,
+        "clinicalHistory": "Dysphagia and iron-deficiency anaemia.",
+        "massOrMalignancy": false,
+        "activeBleeding": false,
+        "varicesFound": false,
+        "strictureFound": false,
+        "ulcerFound": false,
+        "barrettsOesophagus": false,
+        "polypsFound": false,
+        "inflammationFound": false,
+        "biopsyTaken": false,
+        "complication": "other",
+        "findingsNarrative": "Oesophagus, stomach, and D2 normal to endoscopic inspection.",
+        "impression": "Normal upper gastrointestinal endoscopy.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Reassure and discharge to GP.",
+        "criticalResultCommunicated": false,
+        "reportedTo": ""
+      },
+      "expected": {
+        "resultClassification": "",
+        "abnormalitySeverity": "",
+        "reportingCategory": "",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "",
+        "targetTimeframe": "",
+        "recommendedAction": "",
+        "recommendation": "",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-COMP-FULL-01",
+            "instrument": "report-completeness",
+            "points": 100,
+            "band": "",
+            "category": "completeness",
+            "description": "All mandatory report sections are complete."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-COMPLICATION-002",
+            "category": "abnormal-requiring-action",
+            "priority": "medium",
+            "description": "A procedural complication was recorded as \"other\": the result is not classified as normal.",
+            "suggestedAction": "Describe the complication in the report and arrange any follow-up it needs."
+          }
+        ]
+      }
+    },
+    {
+      "name": "complication-bleeding",
+      "description": "Procedural bleeding.",
+      "state": {
+        "originatingRequestReference": "END-REQ-2026-001",
+        "reportStatus": "final",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "procedure": "ogd",
+        "extentReached": "d2-duodenum",
+        "preparationQuality": "good",
+        "sedationUsed": true,
+        "clinicalHistory": "Dysphagia and iron-deficiency anaemia.",
+        "massOrMalignancy": false,
+        "activeBleeding": false,
+        "varicesFound": false,
+        "strictureFound": false,
+        "ulcerFound": false,
+        "barrettsOesophagus": false,
+        "polypsFound": false,
+        "inflammationFound": false,
+        "biopsyTaken": false,
+        "complication": "bleeding",
+        "findingsNarrative": "Oesophagus, stomach, and D2 normal to endoscopic inspection.",
+        "impression": "Normal upper gastrointestinal endoscopy.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Reassure and discharge to GP.",
+        "criticalResultCommunicated": false,
+        "reportedTo": ""
+      },
+      "expected": {
+        "resultClassification": "abnormal",
+        "abnormalitySeverity": "major",
+        "reportingCategory": "Major / critical finding",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "urgent",
+        "targetTimeframe": "Within 48 hours to 2 weeks",
+        "recommendedAction": "Arrange urgent specialist review and targeted management.",
+        "recommendation": "specialist-referral",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CLASS-ABNORMAL-01",
+            "instrument": "result-classification",
+            "points": 2,
+            "band": "abnormal",
+            "category": "classification",
+            "description": "Structured abnormal finding recorded."
+          },
+          {
+            "id": "R-SEV-MAJOR-01",
+            "instrument": "abnormality-severity",
+            "points": 3,
+            "band": "major",
+            "category": "severity",
+            "description": "Major endoscopic abnormality (varices, stricture, or procedural bleeding)."
+          },
+          {
+            "id": "R-COMP-FULL-01",
+            "instrument": "report-completeness",
+            "points": 100,
+            "band": "",
+            "category": "completeness",
+            "description": "All mandatory report sections are complete."
+          },
+          {
+            "id": "R-FU-URGENT-01",
+            "instrument": "follow-up-urgency",
+            "points": 2,
+            "band": "urgent",
+            "category": "follow-up",
+            "description": "Major abnormality requires urgent specialist review."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-COMPLICATION-001",
+            "category": "abnormal-requiring-action",
+            "priority": "high",
+            "description": "Procedural bleeding recorded.",
+            "suggestedAction": "Review haemodynamic state and haemostasis, and arrange post-procedure observation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "cancelled-report",
+      "description": "Cancelled.",
+      "state": {
+        "originatingRequestReference": "END-REQ-2026-001",
+        "reportStatus": "cancelled",
+        "performedDate": "2026-08-20",
+        "reportedDate": "2026-08-20",
+        "procedure": "ogd",
+        "extentReached": "d2-duodenum",
+        "preparationQuality": "good",
+        "sedationUsed": true,
+        "clinicalHistory": "Dysphagia and iron-deficiency anaemia.",
+        "massOrMalignancy": false,
+        "activeBleeding": false,
+        "varicesFound": false,
+        "strictureFound": false,
+        "ulcerFound": false,
+        "barrettsOesophagus": false,
+        "polypsFound": false,
+        "inflammationFound": false,
+        "biopsyTaken": false,
+        "complication": "none",
+        "findingsNarrative": "Oesophagus, stomach, and D2 normal to endoscopic inspection.",
+        "impression": "Normal upper gastrointestinal endoscopy.",
+        "reportingCategory": "",
+        "recommendedFollowUp": "Reassure and discharge to GP.",
+        "criticalResultCommunicated": false,
+        "reportedTo": ""
+      },
+      "expected": {
+        "resultClassification": "inconclusive",
+        "abnormalitySeverity": "none",
+        "reportingCategory": "Inconclusive",
+        "reportCompletenessPercent": 100,
+        "followUpUrgency": "recommended",
+        "targetTimeframe": "Within 4 to 12 weeks",
+        "recommendedAction": "Arrange planned clinical follow-up, surveillance, or repeat diagnostic examination.",
+        "recommendation": "further-imaging",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CLASS-INCONCLUSIVE-01",
+            "instrument": "result-classification",
+            "points": 1,
+            "band": "inconclusive",
+            "category": "classification",
+            "description": "Inadequate or non-diagnostic examination limits exclusion of pathology."
+          },
+          {
+            "id": "R-COMP-FULL-01",
+            "instrument": "report-completeness",
+            "points": 100,
+            "band": "",
+            "category": "completeness",
+            "description": "All mandatory report sections are complete."
+          },
+          {
+            "id": "R-FU-RECOMMENDED-01",
+            "instrument": "follow-up-urgency",
+            "points": 1,
+            "band": "recommended",
+            "category": "follow-up",
+            "description": "Moderate abnormality or inconclusive study warrants planned follow-up or repeat examination."
+          }
+        ],
+        "flags": [
+          {
+            "flagId": "F-ADEQUACY-001",
+            "category": "inadequate-technique",
+            "priority": "medium",
+            "description": "Examination adequacy is limited or non-diagnostic (report cancelled).",
+            "suggestedAction": "Consider a repeat or alternative examination to obtain diagnostic views."
           }
         ]
       }

@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,cows.restingPulse,cows.sweating,cows.restlessness,cows.pupilSize,cows.boneJointAches,cows.runnyNoseTearing,cows.giUpset,cows.tremor,cows.yawning,cows.anxietyIrritability,cows.goosefleshSkin,note.clinicalNotes
+Dr N. Reid,doctor,2026-08-22T09:30,emergency-department,OP-1201,0,0,0,0,0,0,0,0,0,0,0,Comfortable.

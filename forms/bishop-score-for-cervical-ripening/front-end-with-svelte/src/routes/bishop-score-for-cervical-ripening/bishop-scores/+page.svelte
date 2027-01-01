@@ -61,8 +61,8 @@
       <span class="mr-2 font-medium text-base-content/80">Band</span>
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
-        <option value="unfavourable-ripening-needed">Unfavourable (0–5 — Ripening)</option>
-        <option value="intermediate">Intermediate (6–7)</option>
+        <option value="unfavourable-ripening-needed">Unfavourable (0–6 — Ripening)</option>
+        <option value="intermediate">Intermediate (7)</option>
         <option value="favourable-for-induction">Favourable (&gt;=8)</option>
       </select>
     </label>

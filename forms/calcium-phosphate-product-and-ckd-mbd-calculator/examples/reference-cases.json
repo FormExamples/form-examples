@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "a high product",
+      "source": "KDIGO CKD-MBD guideline update 2017; KDOQI 2003 product limit 55 mg2/dL2 (4.4 mmol2/L2)",
+      "working": "2.5 x 2.4 = 6.0, over 4.4",
+      "set": {
+        "mbd.correctedCalciumMmolL": 2.5,
+        "mbd.serumPhosphateMmolL": 2.4
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "high-vascular-calcification-risk"
+      }
+    },
+    {
+      "name": "within targets",
+      "source": "KDIGO CKD-MBD guideline update 2017; KDOQI 2003 product limit 55 mg2/dL2 (4.4 mmol2/L2)",
+      "working": "2.3 x 1.2 = 2.76",
+      "set": {
+        "mbd.correctedCalciumMmolL": 2.3,
+        "mbd.serumPhosphateMmolL": 1.2
+      },
+      "expected": {
+        "score": 2.76,
+        "riskBand": "within-ckd-mbd-targets"
+      }
+    }
+  ]
+}

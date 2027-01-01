@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,cds.generalAppearance,cds.eyes,cds.mucousMembranes,cds.tears,note.clinicalNotes
+RN C. Walsh,nurse-practitioner,2026-08-22T17:00,paediatric-ed,PED-5201,0,0,0,0,Tolerating oral fluids well.

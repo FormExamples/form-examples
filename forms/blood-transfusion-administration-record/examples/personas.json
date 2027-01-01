@@ -87,6 +87,14 @@
         "missingItems": [],
         "firedRules": [
           {
+            "id": "R-BT-4HR",
+            "instrument": "monitoring",
+            "points": 2,
+            "band": "pause-clinical-review",
+            "category": "monitoring",
+            "description": "Transfusion not completed within 4 hours of removal from controlled storage."
+          },
+          {
             "id": "R-BT-REAC-MILD",
             "instrument": "reaction",
             "points": 2,
@@ -100,7 +108,7 @@
             "id": "F-BT-4HR-001",
             "category": "four-hour-breach",
             "priority": "medium",
-            "description": "Red-cell transfusion exceeded the 4-hour maximum administration window from cold-storage removal.",
+            "description": "Transfusion exceeded the 4-hour maximum administration window from cold-storage removal.",
             "suggestedAction": "Stop the remaining unit immediately due to bacterial proliferation risk and inform transfusion lab."
           }
         ]
@@ -280,6 +288,7 @@
           "patient consent for transfusion documented",
           "pre-transfusion baseline observations",
           "15-minute post-start observations",
+          "4-hour administration window",
           "transfusion reaction assessment"
         ],
         "firedRules": [],
@@ -288,8 +297,190 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing transfusion safety item(s): two-person bedside patient identity & wristband match, ABO/RhD compatibility & unit donation number match, unit expiry date & visual integrity check, special requirements (irradiated / CMV-negative / HbS-neg) check, patient consent for transfusion documented, pre-transfusion baseline observations, 15-minute post-start observations, transfusion reaction assessment.",
+            "description": "Missing transfusion safety item(s): two-person bedside patient identity & wristband match, ABO/RhD compatibility & unit donation number match, unit expiry date & visual integrity check, special requirements (irradiated / CMV-negative / HbS-neg) check, patient consent for transfusion documented, pre-transfusion baseline observations, 15-minute post-start observations, 4-hour administration window, transfusion reaction assessment.",
             "suggestedAction": "Complete all bedside checks and observation records before signing off."
+          }
+        ]
+      }
+    },
+    {
+      "name": "fifteen-minute-obs-missed",
+      "description": "15-minute observations not recorded, window blank: pause for review, incomplete, never safe.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": "G051226123456"
+        },
+        "checks": {
+          "twoPersonIdVerified": "yes",
+          "bloodGroupCompatibilityChecked": "yes",
+          "expiryAndVisualIntegrityOk": "yes",
+          "specialRequirementsChecked": "yes",
+          "informedConsentDocumented": "yes"
+        },
+        "monitoring": {
+          "baselineObsRecorded": "yes",
+          "fifteenMinObsRecorded": "no",
+          "withinFourHourWindow": "",
+          "reactionSeverity": "none"
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "pause-clinical-review",
+        "recommendedAction": "Obtain clinical review: a required transfusion observation was missed or the 4-hour window was exceeded. Record observations now, stop a unit that is over time, and inform the transfusion laboratory.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "4-hour administration window"
+        ],
+        "firedRules": [
+          {
+            "id": "R-BT-OBS-15",
+            "instrument": "monitoring",
+            "points": 2,
+            "band": "pause-clinical-review",
+            "category": "monitoring",
+            "description": "15-minute post-start observations not recorded."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BT-OBS15-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "15-minute post-start observations were not recorded — an early transfusion reaction may be missed.",
+            "suggestedAction": "Record a full set of observations now, review the patient, and report the omission."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing transfusion safety item(s): 4-hour administration window.",
+            "suggestedAction": "Complete all bedside checks and observation records before signing off."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unit-number-blank",
+      "description": "No unit donation number: untraceable, never safe-completed.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": ""
+        },
+        "checks": {
+          "twoPersonIdVerified": "yes",
+          "bloodGroupCompatibilityChecked": "yes",
+          "expiryAndVisualIntegrityOk": "yes",
+          "specialRequirementsChecked": "yes",
+          "informedConsentDocumented": "yes"
+        },
+        "monitoring": {
+          "baselineObsRecorded": "yes",
+          "fifteenMinObsRecorded": "yes",
+          "withinFourHourWindow": "yes",
+          "reactionSeverity": "none"
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "unit donation number"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing transfusion safety item(s): unit donation number.",
+            "suggestedAction": "Complete all bedside checks and observation records before signing off."
+          }
+        ]
+      }
+    },
+    {
+      "name": "four-hour-breach-only",
+      "description": "All else passed but over 4 hours: pause for review.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "inpatient-ward"
+        },
+        "identification": {
+          "patientIdentifier": "BT-4101",
+          "componentType": "red-cells",
+          "unitDonationNumber": "G051226123456"
+        },
+        "checks": {
+          "twoPersonIdVerified": "yes",
+          "bloodGroupCompatibilityChecked": "yes",
+          "expiryAndVisualIntegrityOk": "yes",
+          "specialRequirementsChecked": "yes",
+          "informedConsentDocumented": "yes"
+        },
+        "monitoring": {
+          "baselineObsRecorded": "yes",
+          "fifteenMinObsRecorded": "yes",
+          "withinFourHourWindow": "no",
+          "reactionSeverity": "none"
+        },
+        "note": {
+          "clinicalNotes": "1 unit O RhD-positive RBC transfused over 2.5 hours without incident."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "pause-clinical-review",
+        "recommendedAction": "Obtain clinical review: a required transfusion observation was missed or the 4-hour window was exceeded. Record observations now, stop a unit that is over time, and inform the transfusion laboratory.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BT-4HR",
+            "instrument": "monitoring",
+            "points": 2,
+            "band": "pause-clinical-review",
+            "category": "monitoring",
+            "description": "Transfusion not completed within 4 hours of removal from controlled storage."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BT-4HR-001",
+            "category": "four-hour-breach",
+            "priority": "medium",
+            "description": "Transfusion exceeded the 4-hour maximum administration window from cold-storage removal.",
+            "suggestedAction": "Stop the remaining unit immediately due to bacterial proliferation risk and inform transfusion lab."
           }
         ]
       }

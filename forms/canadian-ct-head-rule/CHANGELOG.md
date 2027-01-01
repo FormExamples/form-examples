@@ -27,8 +27,8 @@ file only records changes scoped to the **Canadian CT Head Rule** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- A negative result now raises a medium flag listing the exclusion criteria, which the form does not ask.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

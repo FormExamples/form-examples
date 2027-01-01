@@ -13,7 +13,7 @@ Public-domain US federal statutory healthcare form modeled on DOL Form WH-380-F 
 
 ## Scoring and grading
 
-Verifies qualifying family relationship, 29 CFR 825.113 serious health condition, employee care need, and leave schedule (0–6): **Certified (6)**, **Clarification needed (3–5)**, **Does not meet criteria (0–2)**.
+Verifies qualifying family relationship, 29 CFR 825.113 serious health condition, employee care need, and leave schedule (0–6): **Certified (6)**, **Clarification needed** (all criteria met but no leave needed), **Does not meet criteria** (family relationship, serious health condition or care need answered "no").
 
 ## Wizard steps
 

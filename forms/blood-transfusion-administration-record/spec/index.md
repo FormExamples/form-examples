@@ -14,6 +14,18 @@ Enforces zero-tolerance bedside identity, ABO/RhD compatibility, expiry/visual i
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
+### Monitoring gaps and traceability
+
+- The blood component type and the unit donation number are required. Without
+  them the unit cannot be traced, so the record is incomplete and is never
+  `safe-completed`.
+- The 4-hour window answer is required (BSH: complete the transfusion within 4
+  hours of removal from temperature-controlled storage).
+- `fifteenMinObsRecorded: no` (flag `F-BT-OBS15-001`, medium) and
+  `withinFourHourWindow: no` (flag `F-BT-4HR-001`, medium) place the record in
+  `pause-clinical-review`, unless a failed bedside check or severe reaction
+  places it higher. Neither is ever `safe-completed`.
+
 ## 4. Safety Flags
 
 Allowed flag categories: `acute-transfusion-reaction`, `bedside-check-failure`, `four-hour-breach`, `incomplete-assessment`, `other`.

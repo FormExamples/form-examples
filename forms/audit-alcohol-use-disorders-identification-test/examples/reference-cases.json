@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "16 without dependence answers is higher risk",
+      "source": "Saunders JB et al. Addiction 1993;88:791-804; Babor TF et al. AUDIT guidelines for use in primary care, WHO 2001",
+      "working": "4 + 4 + 4 (items 1 to 3) + 4 (item 7) = 16; zone III is 16 to 19",
+      "set": {
+        "aud.q1Frequency": "4",
+        "aud.q2TypicalUnits": "4",
+        "aud.q3BingeFreq": "4",
+        "aud.q4ImpairedControl": "0",
+        "aud.q5FailedExpectations": "0",
+        "aud.q6MorningDrink": "0",
+        "aud.q7GuiltRemorse": "4",
+        "aud.q8Blackouts": "0",
+        "aud.q9AlcoholInjury": "0",
+        "aud.q10OthersConcerned": "0"
+      },
+      "expected": {
+        "score": 16,
+        "riskBand": "higher-risk-harmful"
+      }
+    },
+    {
+      "name": "a daily dependence item raises the level",
+      "source": "Saunders JB et al. Addiction 1993;88:791-804; Babor TF et al. AUDIT guidelines for use in primary care, WHO 2001",
+      "working": "4 + 4 + 4 + 4 (item 4) = 16; 2 or more on items 4 to 6 gives the next level",
+      "set": {
+        "aud.q1Frequency": "4",
+        "aud.q2TypicalUnits": "4",
+        "aud.q3BingeFreq": "4",
+        "aud.q4ImpairedControl": "4",
+        "aud.q5FailedExpectations": "0",
+        "aud.q6MorningDrink": "0",
+        "aud.q7GuiltRemorse": "0",
+        "aud.q8Blackouts": "0",
+        "aud.q9AlcoholInjury": "0",
+        "aud.q10OthersConcerned": "0"
+      },
+      "expected": {
+        "score": 16,
+        "riskBand": "possible-alcohol-dependence"
+      }
+    },
+    {
+      "name": "20 is possible dependence",
+      "source": "Saunders JB et al. Addiction 1993;88:791-804; Babor TF et al. AUDIT guidelines for use in primary care, WHO 2001",
+      "working": "4 x 5 (items 1 to 3, 7 and 8) = 20",
+      "set": {
+        "aud.q1Frequency": "4",
+        "aud.q2TypicalUnits": "4",
+        "aud.q3BingeFreq": "4",
+        "aud.q4ImpairedControl": "0",
+        "aud.q5FailedExpectations": "0",
+        "aud.q6MorningDrink": "0",
+        "aud.q7GuiltRemorse": "4",
+        "aud.q8Blackouts": "4",
+        "aud.q9AlcoholInjury": "0",
+        "aud.q10OthersConcerned": "0"
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "possible-alcohol-dependence"
+      }
+    }
+  ]
+}

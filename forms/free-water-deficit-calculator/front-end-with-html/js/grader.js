@@ -7,7 +7,9 @@ export function calculateGrade(data) {
   let riskBand = '';
   let recommendedAction = '';
 
-  if (ev.deficitL !== null && ev.currentNa !== null) {
+  if (ev.currentNa !== null && ev.currentNa < 135) {
+    recommendedAction = `Hyponatraemia (Na+ ${ev.currentNa} mmol/L) — a free-water deficit does not apply. Do not give free water on the basis of this calculator; assess volume status and manage the hyponatraemia.`;
+  } else if (ev.deficitL !== null && ev.currentNa !== null) {
     if (ev.currentNa >= 155) {
       riskBand = 'severe-hypernatraemia';
       recommendedAction = `Severe hypernatraemia (Na+ ${ev.currentNa} mmol/L; deficit ${ev.deficitL} L) — restore intravascular volume with 0.9% NaCl first if shock, then replace free water slowly (<= 8–10 mmol/L per 24h) with 4–6 hourly Na+ checks.`;

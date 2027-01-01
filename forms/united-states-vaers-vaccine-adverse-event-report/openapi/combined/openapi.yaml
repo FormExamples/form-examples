@@ -2140,6 +2140,14 @@ components:
           - 'no'
           - ''
           description: Required ED or urgent visit.
+        reportableTableEvent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Event in the VAERS Table of Reportable Events, or a package-insert contraindication
+            to further doses.
         vaccineLotRecorded:
           type: string
           enum:
@@ -2160,6 +2168,7 @@ components:
       - lifeThreateningOrDeath
       - hospitalizationOrDisability
       - erOrDoctorVisit
+      - reportableTableEvent
       - vaccineLotRecorded
       - clinicalNotes
       description: US CDC/FDA VAERS vaccine adverse event reporting record.
@@ -2227,6 +2236,14 @@ components:
           - 'no'
           - ''
           description: Required ED or urgent visit.
+        reportableTableEvent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Event in the VAERS Table of Reportable Events, or a package-insert contraindication
+            to further doses.
         vaccineLotRecorded:
           type: string
           enum:
@@ -2245,6 +2262,7 @@ components:
       - lifeThreateningOrDeath
       - hospitalizationOrDisability
       - erOrDoctorVisit
+      - reportableTableEvent
       - vaccineLotRecorded
       - clinicalNotes
     UsVaersReportGrade:
@@ -2736,6 +2754,14 @@ components:
           - 'no'
           - ''
           description: Required ED or urgent visit.
+        reportableTableEvent:
+          type: string
+          enum:
+          - 'yes'
+          - 'no'
+          - ''
+          description: Event in the VAERS Table of Reportable Events, or a package-insert contraindication
+            to further doses.
         vaccineLotRecorded:
           type: string
           enum:

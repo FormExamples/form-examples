@@ -34,7 +34,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -64,7 +64,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -94,7 +94,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -124,7 +124,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -154,7 +154,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -184,7 +184,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -210,6 +210,16 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'low-risk-0': ['low-risk-drinking', 0],
+  'increasing-risk-12': ['higher-risk-harmful', 12],
+  'higher-risk-16': ['possible-alcohol-dependence', 16],
+  'dependence-28': ['possible-alcohol-dependence', 28],
+  'severe-dependence-40': ['possible-alcohol-dependence', 40],
+  'incomplete-blank': ['', null]
+};
+
 describe('WHO AUDIT — Alcohol Use Disorders Identification Test scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -224,9 +234,62 @@ describe('WHO AUDIT — Alcohol Use Disorders Identification Test scoring engine
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('dependence and injury items', () => {
+  const grade = (answers: Record<string, string>) =>
+    calculateGrade({
+      ...blankState,
+      aud: {
+        q1Frequency: '0',
+        q2TypicalUnits: '0',
+        q3BingeFreq: '0',
+        q4ImpairedControl: '0',
+        q5FailedExpectations: '0',
+        q6MorningDrink: '0',
+        q7GuiltRemorse: '0',
+        q8Blackouts: '0',
+        q9AlcoholInjury: '0',
+        q10OthersConcerned: '0',
+        ...answers
+      }
+    } as never);
+  const flagIds = (r: ReturnType<typeof calculateGrade>) =>
+    (r.flaggedIssues ?? []).map((f) => f.id);
+
+  it('does not call a weekly morning drink low risk', () => {
+    const result = grade({ q1Frequency: '1', q6MorningDrink: '3' });
+    expect(result.score).toBe(4);
+    expect(result.riskBand).toBe('increasing-risk-hazardous');
+    expect(flagIds(result)).toEqual(['F-AUD-DEP-001']);
+  });
+
+  it('goes up one level for 2 on items 4 to 6, without the dependence flag', () => {
+    const result = grade({ q1Frequency: '2', q4ImpairedControl: '1', q5FailedExpectations: '1' });
+    expect(result.riskBand).toBe('increasing-risk-hazardous');
+    expect(flagIds(result)).toEqual([]);
+  });
+
+  it('stays low risk for 1 on items 4 to 6', () => {
+    const result = grade({ q1Frequency: '2', q4ImpairedControl: '1' });
+    expect(result.riskBand).toBe('low-risk-drinking');
+  });
+
+  it('goes up one level for an injury in the last year', () => {
+    const result = grade({ q1Frequency: '1', q9AlcoholInjury: '4' });
+    expect(result.score).toBe(5);
+    expect(result.riskBand).toBe('increasing-risk-hazardous');
+  });
+
+  it('raises a daily morning drink at a total of 10 to higher risk', () => {
+    const result = grade({ q1Frequency: '4', q2TypicalUnits: '2', q6MorningDrink: '4' });
+    expect(result.score).toBe(10);
+    expect(result.riskBand).toBe('higher-risk-harmful');
+    expect(flagIds(result)).toEqual(['F-AUD-DEP-001']);
+  });
 });

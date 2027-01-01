@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "just under the listing threshold",
+      "source": "Barber K et al. Transplantation 2011;92:469-76; NHS Blood and Transplant liver selection policy (49 or more)",
+      "working": "5.395 ln 1.1 + 1.485 ln 70 + 3.13 ln 17 - 81.565 ln 139 + 435 = 48",
+      "set": {
+        "labs.inr": 1.1,
+        "labs.creatinineUmolL": 70,
+        "labs.bilirubinUmolL": 17,
+        "labs.sodiumMmolL": 139
+      },
+      "expected": {
+        "score": 48,
+        "riskBand": "below-listing-threshold"
+      }
+    },
+    {
+      "name": "a high score",
+      "source": "Barber K et al. Transplantation 2011;92:469-76; NHS Blood and Transplant liver selection policy (49 or more)",
+      "working": "the same equation: 58",
+      "set": {
+        "labs.inr": 1.7,
+        "labs.creatinineUmolL": 110,
+        "labs.bilirubinUmolL": 65,
+        "labs.sodiumMmolL": 134
+      },
+      "expected": {
+        "score": 58
+      }
+    }
+  ]
+}

@@ -27,8 +27,8 @@ file only records changes scoped to the **IV Infusion Pump Rate (mL/hr) & mcg/kg
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- The pump rate is no longer computed from a rounded concentration (up to 8% out).
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

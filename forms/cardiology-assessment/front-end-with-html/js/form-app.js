@@ -870,7 +870,7 @@ function renderStep7() {
   echoHost.appendChild(textInput({
     label: 'Left ventricular ejection fraction (LVEF)',
     section: 'diagnosticResults', field: 'echoLVEF',
-    type: 'number', min: 5, max: 80, unit: '%'
+    type: 'number', min: 1, max: 90, unit: '%'
   }));
   echoHost.appendChild(textArea({
     label: 'Echocardiogram findings',

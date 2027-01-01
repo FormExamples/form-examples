@@ -3,20 +3,17 @@
 
 use std::sync::Arc;
 
-use axa::{
-    AppContext, Environment, Error, Result,
-    prelude::ErrorDetail,
-};
+use axa::{prelude::ErrorDetail, AppContext, Environment, Error, Result};
 use axum::{
     extract::{Request, State},
-    http::{HeaderValue, Method, StatusCode, header},
+    http::{header, HeaderValue, Method, StatusCode},
     middleware::Next,
     response::{IntoResponse, Response},
 };
 use uuid::Uuid;
 
 use crate::support::{
-    audit::{AuditEntry, parse_resource_from_path, record_audit_event},
+    audit::{parse_resource_from_path, record_audit_event, AuditEntry},
     db,
 };
 
@@ -118,11 +115,8 @@ impl AuthConfig {
     /// (or `API_AUTH_REQUIRED=1`) has no configured tokens.
     pub fn from_env(environment: &Environment) -> Result<Self> {
         let raw = std::env::var("API_AUTH_TOKENS").unwrap_or_default();
-        let required = environment.is_production_like()
-            || matches!(
-                std::env::var("API_AUTH_REQUIRED").as_deref(),
-                Ok("1" | "true" | "TRUE")
-            );
+        let setting = std::env::var("API_AUTH_REQUIRED").unwrap_or_default();
+        let required = parse_required(&setting)? || environment.is_production_like();
         Self::parse(&raw, required)
     }
 
@@ -192,6 +186,32 @@ impl AuthConfig {
     }
 }
 
+/// Read `API_AUTH_REQUIRED`. A value that is not understood stops start-up,
+/// rather than leaving authentication off.
+fn parse_required(setting: &str) -> Result<bool> {
+    match setting.trim().to_ascii_lowercase().as_str() {
+        "1" | "true" | "yes" | "on" => Ok(true),
+        "" | "0" | "false" | "no" | "off" => Ok(false),
+        _ => Err(Error::string(
+            "API_AUTH_REQUIRED must be one of 1, true, yes, on, 0, false, no or off",
+        )),
+    }
+}
+
+/// The longest request id that fits `audit_logs.request_id`.
+const MAX_REQUEST_ID: usize = 128;
+
+/// The caller's `x-request-id`, or a new one if theirs could not be stored.
+fn request_id_from(value: Option<&HeaderValue>) -> String {
+    let Some(value) = value else {
+        return String::new();
+    };
+    match value.to_str() {
+        Ok(id) if id.len() <= MAX_REQUEST_ID => id.to_string(),
+        _ => Uuid::new_v4().to_string(),
+    }
+}
+
 fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
     let len_diff = a.len() ^ b.len();
     let max_len = a.len().max(b.len());
@@ -234,14 +254,15 @@ fn problem_response(status: StatusCode, code: &str, title: &str, detail: &str) -
 }
 
 fn is_public_path(path: &str) -> bool {
-    matches!(
-        path,
-        "/_health"
-            | "/_ping"
-            | "/health"
-            | "/ready"
-            | "/api/qrisk3-cardiovascular-disease-risk-score/openapi.yaml"
-    )
+    path.starts_with("/_health/")
+        || matches!(
+            path,
+            "/_health"
+                | "/_ping"
+                | "/health"
+                | "/ready"
+                | "/api/qrisk3-cardiovascular-disease-risk-score/openapi.yaml"
+        )
 }
 
 /// Extract the authenticated principal from request extensions, defaulting to `local_dev`.
@@ -258,12 +279,7 @@ pub async fn auth_and_audit_middleware(
 ) -> Response {
     let path = req.uri().path().to_string();
     let method = req.method().clone();
-    let request_id = req
-        .headers()
-        .get("x-request-id")
-        .and_then(|v| v.to_str().ok())
-        .unwrap_or_default()
-        .to_string();
+    let request_id = request_id_from(req.headers().get("x-request-id"));
 
     if is_public_path(&path) {
         return next.run(req).await;
@@ -295,7 +311,8 @@ pub async fn auth_and_audit_middleware(
                     "Unauthorized",
                     "A valid bearer token is required to access this endpoint",
                 );
-                record_audit_event(
+                // Already refused: a failure to record it is logged by record_audit_event.
+                let _ = record_audit_event(
                     &db(&ctx),
                     &AuditEntry {
                         request_id,
@@ -326,7 +343,8 @@ pub async fn auth_and_audit_middleware(
             "Patient principals are not authorized to modify clinical records",
         );
         let actor_role = principal.role_label().to_string();
-        record_audit_event(
+        // Already refused: a failure to record it is logged by record_audit_event.
+        let _ = record_audit_event(
             &db(&ctx),
             &AuditEntry {
                 request_id,
@@ -347,24 +365,33 @@ pub async fn auth_and_audit_middleware(
     let audit_role = principal.role_label().to_string();
     req.extensions_mut().insert(principal);
 
-    let response = next.run(req).await;
-    if path.starts_with("/api/qrisk3-cardiovascular-disease-risk-score/") {
-        let (resource_type, resource_id) = parse_resource_from_path(&path);
-        record_audit_event(
-            &db(&ctx),
-            &AuditEntry {
-                request_id,
-                actor_subject: audit_subject,
-                actor_role: audit_role,
-                http_method: method.as_str().to_string(),
-                route_path: path,
-                resource_type,
-                resource_id,
-                status_code: i32::from(response.status().as_u16()),
-            },
-        )
-        .await;
+    if !path.starts_with("/api/qrisk3-cardiovascular-disease-risk-score/") {
+        return next.run(req).await;
     }
+    let (resource_type, resource_id) = parse_resource_from_path(&path);
+    let mut entry = AuditEntry {
+        request_id,
+        actor_subject: audit_subject,
+        actor_role: audit_role,
+        http_method: method.as_str().to_string(),
+        route_path: path,
+        resource_type,
+        resource_id,
+        status_code: 0,
+    };
+    // Fail closed: nothing is read or changed without a record of the attempt.
+    if record_audit_event(&db(&ctx), &entry).await.is_err() {
+        return problem_response(
+            StatusCode::SERVICE_UNAVAILABLE,
+            "audit_unavailable",
+            "Service Unavailable",
+            "The audit trail cannot be written, so the request was not carried out",
+        );
+    }
+    let response = next.run(req).await;
+    entry.status_code = i32::from(response.status().as_u16());
+    // The work is done: the attempt row is the record if this one cannot be written.
+    let _ = record_audit_event(&db(&ctx), &entry).await;
     response
 }
 
@@ -389,6 +416,26 @@ mod tests {
         assert!(pt.can_read_patient(pid));
         assert!(!pt.can_read_patient(Uuid::new_v4()));
         assert!(cfg.verify("wrong").is_none());
+    }
+
+    #[test]
+    fn reads_every_spelling_of_required_and_rejects_the_rest() {
+        for on in ["1", "true", "TRUE", "True", "yes", "on", " on "] {
+            assert!(parse_required(on).unwrap(), "{on}");
+        }
+        for off in ["", "0", "false", "no", "off"] {
+            assert!(!parse_required(off).unwrap(), "{off}");
+        }
+        assert!(parse_required("enabled").is_err());
+    }
+
+    #[test]
+    fn replaces_a_request_id_that_cannot_be_stored() {
+        let long = HeaderValue::from_str(&"a".repeat(200)).unwrap();
+        assert_eq!(request_id_from(Some(&long)).len(), 36);
+        let short = HeaderValue::from_static("abc-123");
+        assert_eq!(request_id_from(Some(&short)), "abc-123");
+        assert_eq!(request_id_from(None), "");
     }
 
     #[test]

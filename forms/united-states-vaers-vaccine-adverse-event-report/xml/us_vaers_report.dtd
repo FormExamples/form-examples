@@ -1,4 +1,4 @@
-<!ELEMENT us_vaers_report (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,life_threatening_or_death,hospitalization_or_disability,er_or_doctor_visit,vaccine_lot_recorded,clinical_notes)>
+<!ELEMENT us_vaers_report (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,life_threatening_or_death,hospitalization_or_disability,er_or_doctor_visit,reportable_table_event,vaccine_lot_recorded,clinical_notes)>
 <!ATTLIST us_vaers_report xmlns CDATA #FIXED "https://formexamples.github.io/united-states-vaers-vaccine-adverse-event-report/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -13,5 +13,6 @@
 <!ELEMENT life_threatening_or_death (#PCDATA)>
 <!ELEMENT hospitalization_or_disability (#PCDATA)>
 <!ELEMENT er_or_doctor_visit (#PCDATA)>
+<!ELEMENT reportable_table_event (#PCDATA)>
 <!ELEMENT vaccine_lot_recorded (#PCDATA)>
 <!ELEMENT clinical_notes (#PCDATA)>

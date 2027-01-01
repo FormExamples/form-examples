@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""bin/svelte-form-progress — show how much of each Svelte form is answered.
+
+bin/svelte-form-progress [--check] --all|<slug>...
+
+The single-page Svelte forms hard-coded a full progress bar
+(`value={TOTAL_STEPS} max={TOTAL_STEPS}`) and marked every section "finished",
+so a blank form looked complete. This replaces that block with
+`FormProgress` (from etc/svelte-form-progress/), which counts the questions on
+the page, and marks each step component with `data-step` so that each section
+has its own state. Forms that walk through one step at a time already show
+where they are, and are left alone.
+
+It also names every radio button that has none, after what it is bound to.
+Without a name the browser sees no group: the arrow keys do not move between the
+answers, and the questions cannot be counted.
+
+--check lists every page or component that is out of date and exits 1.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TEMPLATE = ROOT / "etc" / "svelte-form-progress" / "FormProgress.svelte"
+IMPORT = "import FormProgress from '#lib/components/ui/FormProgress.svelte';"
+
+# A progress bar and step list that say everything is done, whatever the answers.
+BLOCK = re.compile(
+    r"""(?P<indent>[ \t]*)(?:<Progress\b[^>]*?/>\s*)?"""
+    r"""<StepList\s+label=(?P<label>"[^"]*")\s+current=\{[\w.]+\}\s*>\s*"""
+    r"""\{\#each\s+(?P<list>.+?)\s+as\s+(?P<var>\w+)\s+\(\w+\.number\)\}\s*"""
+    r"""(?:\{\#if [^}]*\}\s*)?"""
+    r"""<StepListItem\s+status="finished"\s+label=\{\w+\.title\}\s*>\s*\{\w+\.(?P<name>\w+)\}\s*</StepListItem\s*>\s*"""
+    r"""(?:\{/if\}\s*)?\{/each\}\s*</StepList>""",
+    re.S,
+)
+STEP = re.compile(r"^(?P<indent>[ \t]*)(?P<tag><Step(?P<number>\d+)[A-Za-z0-9_]*(?:\s[^<>]*?)?/>)[ \t]*$", re.M)
+# A radio button, whatever its attributes hold.
+RADIO = re.compile(
+    r"""<(?P<tag>input|RadioInput)\b(?P<attrs>(?:[^<>"{}]|"[^"]*"|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|=>)*?)/?>"""
+)
+BOUND = re.compile(r"bind:group=\{(?:[\w]+\.)*?(?P<owner>\w+)\.(?P<field>\w+)\}")
+
+
+def named(text: str, path: Path) -> str:
+    """Give each radio button a name: without one the browser sees no group, so the
+    arrow keys do not move between the answers to a question."""
+
+    def name(match: re.Match) -> str:
+        tag, attrs = match["tag"], match["attrs"]
+        if tag == "input" and 'type="radio"' not in attrs:
+            return match[0]
+        if re.search(r"(?:^|\s)name=|\{name\}|\{\.\.\.", attrs):
+            return match[0]
+        bound = BOUND.search(attrs)
+        if not bound:
+            raise ValueError(f"{path}: a radio button with no name: {' '.join(match[0].split())[:80]}")
+        gap = re.search(r"\s+(?=bind:group)", attrs)[0]
+        attrs = attrs.replace("bind:group", f'name="{bound["owner"]}-{bound["field"]}"{gap}bind:group', 1)
+        end = match[0][match.end("attrs") - match.start() :]
+        return f"<{tag}{attrs}{end}"
+
+    return RADIO.sub(name, text)
+
+
+HARD_CODED = re.compile(r'<StepListItem\s+status="finished"|value=\{TOTAL_STEPS\}\s+max=\{TOTAL_STEPS\}')
+
+
+def used(text: str, name: str) -> bool:
+    """Whether a name appears anywhere but in the imports."""
+    rest = re.sub(r"^\s*import\b.*?;$", "", text, flags=re.M | re.S)
+    return re.search(rf"(?<![\w.'\"-]){name}\b(?![-'\":])", rest) is not None
+
+
+def drop_unused(text: str, names: list[str]) -> str:
+    for name in names:
+        if used(text, name):
+            continue
+        text = re.sub(rf"^[ \t]*import {name} from '[^']*';\n", "", text, flags=re.M)
+
+        def without(match: re.Match, name: str = name) -> str:
+            kept = [part.strip() for part in match["names"].split(",") if part.strip() not in ("", name)]
+            if not kept:
+                return ""
+            return f"{match['head']}{{ {', '.join(kept)} }}{match['tail']}"
+
+        text = re.sub(
+            rf"^(?P<head>[ \t]*import )\{{(?P<names>[^}}]*\b{name}\b[^}}]*)\}}(?P<tail> from '[^']*';\n)",
+            without,
+            text,
+            flags=re.M,
+        )
+    return text
+
+
+def page(text: str, path: Path) -> str:
+    match = BLOCK.search(text)
+    if not match:
+        return text
+    store = re.search(r"\b(\w+)\.loadForId\(", text) or re.search(r"\b(?!page\.)(\w+)\.data\b", text)
+    if not store:
+        raise ValueError(f"{path}: no store")
+    indent, var = match["indent"], match["var"]
+    component = (
+        f"{indent}<FormProgress\n"
+        f"{indent}  label={match['label']}\n"
+        f"{indent}  steps={{{match['list']}.map(({var}) => ({{\n"
+        f"{indent}    number: {var}.number,\n"
+        f"{indent}    name: {var}.{match['name']},\n"
+        f"{indent}    title: {var}.title\n"
+        f"{indent}  }}))}}\n"
+        f"{indent}  data={{{store[1]}.data}}\n"
+        f"{indent}/>"
+    )
+    text = text[: match.start()] + component + text[match.end() :]
+    text, count = STEP.subn(
+        lambda m: (
+            f'{m["indent"]}<div class="contents" data-step="{m["number"]}">\n'
+            f"{m['indent']}  {m['tag']}\n"
+            f"{m['indent']}</div>"
+        ),
+        text,
+    )
+    # Steps drawn from a list of components, each in its own section.
+    text, listed = re.subn(
+        r'^(?P<indent>[ \t]*)id="step-\{i \+ 1\}"\n',
+        lambda m: m[0] + m["indent"] + "data-step={i + 1}\n",
+        text,
+        flags=re.M,
+    )
+    text, bare = re.subn(
+        r"^(?P<head>[ \t]*\{\#each stepComponents as StepComponent, i \(i\)\}\n)(?P<indent>[ \t]*)<StepComponent />\n",
+        lambda m: (
+            f'{m["head"]}{m["indent"]}<div class="contents" data-step={{i + 1}}>\n'
+            f"{m['indent']}  <StepComponent />\n{m['indent']}</div>\n"
+        ),
+        text,
+        flags=re.M,
+    )
+    if count + listed + bare == 0:
+        raise ValueError(f"{path}: no step components to mark")
+    text, count = re.subn(r"^([ \t]*)(import [^\n]*components/[^\n]*;)$", lambda m: f"{m[1]}{IMPORT}\n{m[1]}{m[2]}", text, count=1, flags=re.M)
+    if count != 1:
+        text, count = re.subn(r"(<script[^>]*>\n)", lambda m: f"{m[1]}  {IMPORT}\n", text, count=1)
+    return drop_unused(text, ["StepList", "StepListItem", "Progress", "TOTAL_STEPS", "STEPS", "steps"])
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+    if not args.all and not args.slugs:
+        parser.error("name forms, or pass --all")
+    # A form has its SQL; the other directories under forms/ are shared material.
+    slugs = args.slugs or sorted(p.name for p in (ROOT / "forms").iterdir() if (p / "sql").is_dir())
+    stale, failed, forms = [], [], 0
+    for slug in slugs:
+        front = ROOT / "forms" / slug / "front-end-with-svelte"
+        routes = front / "src" / "routes"
+        if not routes.is_dir():
+            continue
+        forms += 1
+        component = front / "src" / "lib" / "components" / "ui" / "FormProgress.svelte"
+        uses = False
+        for path in sorted(routes.rglob("+page.svelte")):
+            text = path.read_text()
+            try:
+                new = page(text, path)
+            except ValueError as error:
+                failed.append(str(error))
+                continue
+            uses = uses or "<FormProgress" in new
+            if new != text:
+                stale.append(str(path.relative_to(ROOT)))
+                if not args.check:
+                    path.write_text(new)
+            if HARD_CODED.search(new):
+                failed.append(f"{path.relative_to(ROOT)}: still says every step is finished")
+        for path in sorted((front / "src").rglob("*.svelte")):
+            text = path.read_text()
+            try:
+                new = named(text, path)
+            except ValueError as error:
+                failed.append(str(error))
+                continue
+            if new != text:
+                stale.append(str(path.relative_to(ROOT)))
+                if not args.check:
+                    path.write_text(new)
+        if uses and (not component.is_file() or component.read_text() != TEMPLATE.read_text()):
+            stale.append(str(component.relative_to(ROOT)))
+            if not args.check:
+                component.parent.mkdir(parents=True, exist_ok=True)
+                component.write_text(TEMPLATE.read_text())
+    for line in failed[:30]:
+        print(f"FAIL {line}", file=sys.stderr)
+    if args.check:
+        for line in stale[:20]:
+            print(f"  out of date: {line}")
+    verb = "out of date" if args.check else "written"
+    print(f"svelte-form-progress: {forms} form(s), {len(stale)} file(s) {verb}, {len(failed)} not handled")
+    return 1 if failed or (args.check and stale) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

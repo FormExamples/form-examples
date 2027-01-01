@@ -35,7 +35,7 @@ export function emptyAssessment() {
 }
 
 export function bandLabel(band, complete = true) {
-  if (!band) return 'Incomplete';
+  if (!band) return complete ? 'Not banded' : 'Incomplete';
   const label = BAND_LABELS[band] || band;
   return complete ? label : `${label} (provisional)`;
 }

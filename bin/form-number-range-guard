@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""bin/form-number-range-guard — refuse to grade a number outside its own min/max.
+
+bin/form-number-range-guard [--check] --all|<slug>...
+
+A number input's min and max are only hints: every form sets novalidate and
+grades from a click or its own submit handler, so a value typed in the wrong
+unit was scored as if it were real. This installs one guard on both front ends.
+It listens in the capture phase, so it runs before the page's own handler, and
+when a number is out of range it stops the submit and says which.
+
+  HTML     js/range-check.js, loaded by index.html before the page's own modules
+  Svelte   src/lib/components/ui/RangeGuard.svelte, in the form's +layout.svelte
+
+A form's range is therefore its input's min and max: widen them to accept more.
+--check lists every form without the guard, or with a stale copy, and exits 1.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+FORMS = Path(__file__).resolve().parent.parent / "forms"
+TEMPLATES = Path(__file__).resolve().parent.parent / "etc" / "number-range-guard"
+SCRIPT = '<script type="module" src="js/range-check.js"></script>'
+APP = '<script type="module" src="js/'  # the page's own first module
+IMPORT = "import RangeGuard from '#lib/components/ui/RangeGuard.svelte';"
+USE = "<RangeGuard />"
+RENDER = "{@render children()}"
+
+
+def put(path, text, check, found):
+    if path.exists() and path.read_text() == text:
+        return
+    found.append(f"{path.relative_to(FORMS)}: missing or stale")
+    if not check:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+
+def html(form, check, found):
+    root = form / "front-end-with-html"
+    page = root / "index.html"
+    if not page.exists():
+        return
+    text = page.read_text()
+    if not any(f'id="{name}"' in text for name in ('submit-btn', 'grade-button', 'validate-button')):
+        return
+    put(root / "js" / "range-check.js", (TEMPLATES / "range-check.js").read_text(), check, found)
+    if SCRIPT in text:
+        return
+    at = text.find(APP)
+    if at < 0:
+        found.append(f"{page.relative_to(FORMS)}: no module script to load it before (add by hand)")
+        return
+    found.append(f"{page.relative_to(FORMS)}: does not load js/range-check.js")
+    if not check:
+        indent = text[text.rfind("\n", 0, at) + 1 : at]
+        page.write_text(text[:at] + SCRIPT + "\n" + indent + text[at:])
+
+
+def svelte(form, check, found):
+    root = form / "front-end-with-svelte"
+    layout = root / "src" / "routes" / form.name / "+layout.svelte"
+    if not layout.exists():
+        return
+    component = root / "src" / "lib" / "components" / "ui" / "RangeGuard.svelte"
+    put(component, (TEMPLATES / "RangeGuard.svelte").read_text(), check, found)
+    text = layout.read_text()
+    if IMPORT in text and USE in text:
+        return
+    if text.count(RENDER) != 1 or "</script>" not in text:
+        found.append(f"{layout.relative_to(FORMS)}: unexpected layout (add RangeGuard by hand)")
+        return
+    found.append(f"{layout.relative_to(FORMS)}: does not use RangeGuard")
+    if not check:
+        text = text.replace("</script>", f"  {IMPORT}\n</script>", 1)
+        at = text.index(RENDER)
+        indent = text[text.rfind("\n", 0, at) + 1 : at]
+        page = text[:at] + USE + "\n" + indent + text[at:]
+        layout.write_text(page)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("slugs", nargs="*")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    if args.all == bool(args.slugs):
+        parser.error("name form slugs, or --all")
+    forms = sorted(p for p in FORMS.iterdir() if (p / "index.md").is_file()) if args.all else [FORMS / s for s in args.slugs]
+    found = []
+    for form in forms:
+        if not form.is_dir():
+            parser.error(f"no form {form.name}")
+        html(form, args.check, found)
+        svelte(form, args.check, found)
+    by_hand = [line for line in found if "by hand" in line]
+    for line in found if args.check else by_hand:
+        print(line)
+    verb = "left" if args.check else "changed"
+    print(f"form-number-range-guard: {len(found)} {verb} in {len(forms)} form(s)")
+    return 1 if (args.check and found) or by_hand else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

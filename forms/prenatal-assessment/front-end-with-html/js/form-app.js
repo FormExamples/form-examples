@@ -574,12 +574,12 @@ function renderStep6() {
   bpGrid.appendChild(textInput({
     label: 'Blood pressure systolic',
     section: 'vitalSigns', field: 'bloodPressureSystolic',
-    type: 'number', min: 50, max: 250, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   bpGrid.appendChild(textInput({
     label: 'Blood pressure diastolic',
     section: 'vitalSigns', field: 'bloodPressureDiastolic',
-    type: 'number', min: 30, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   card.appendChild(bpGrid);
 
@@ -660,7 +660,7 @@ function renderStep7() {
   labGrid.appendChild(textInput({
     label: 'Glucose',
     section: 'laboratoryResults', field: 'glucose',
-    type: 'number', min: 0, max: 30, step: 0.1, unit: 'mmol/L'
+    type: 'number', min: 0, max: 100, step: 0.1, unit: 'mmol/L'
   }));
   card.appendChild(labGrid);
 

@@ -14,6 +14,8 @@ Evaluates the five statutory serious-health-condition categories (29 CFR 825.114
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
+Bands, first match: provider has not signed → `incomplete-unsigned`; complete, a qualifying category, and leave schedule `none` → `not-qualifying-condition` (no leave is certified, so the certification supports none) with a `medium` `other` flag; complete, a qualifying category and unable to perform essential functions → `certified-serious-condition`; complete → `not-qualifying-condition`.
+
 ## 4. Safety Flags
 
 Allowed flag categories: `unsigned-certification`, `gina-compliance-warning`, `incomplete-assessment`, `other`.

@@ -9,6 +9,24 @@ per-form record, each `forms/<slug>/CHANGELOG.md`.
 
 ## Latest
 
+### 2027-01-01 — v3.2.0 fixes the findings of a forensic audit and reaches 496 forms
+
+An [audit](docs/audits/2026-12-31.md) found that many of the newest calculators
+gave a definite, often reassuring, result for input that was wrong or
+dangerous, while every check passed. This release fixes those findings:
+
+- **Scoring:** wrong and falsely reassuring results are corrected, and four
+  scores no longer report "low" beside a danger sign. No clinician has reviewed
+  the fixes; [`docs/clinical-review.md`](docs/clinical-review.md) lists what one
+  must decide.
+- **Input:** both front ends refuse a number outside its limits.
+- **Back ends:** the QRISK3 audit trail is fixed, and concurrent updates are no
+  longer lost.
+- **Checks:** the engines are now also compared with cases worked from each
+  published method, by an AI tool and not yet checked by a clinician.
+
+These are examples, not for clinical use.
+
 ### 2026-12-30 — v3.1.0 reaches 99% coverage across all 380 scored forms and completes connected back-end and PQ-TLS verification
 
 - **100% of scored forms at >=99% engine line coverage:** All 380 of 380 scored
@@ -183,19 +201,19 @@ representations, both front-ends, and a back-end crate.
 ## Project fact sheet
 
 Figures below are measured from the repository, not estimated. They are current
-as of 2026-12-27 and will drift. `bin/forms-as-kebab-case | wc -l` is the
+as of 2027-01-01 and will drift. `bin/forms-as-kebab-case | wc -l` is the
 authoritative count of forms at any commit.
 
 | | |
 | --- | --- |
-| Forms | 383 |
+| Forms | 496 |
 | Per form | 1 SQL schema, 4 generated representations, 2 front-ends, 1 back-end crate |
-| SQL migrations | 3,687 files |
-| Generated representations | 2,537 XML + DTD pairs, 2,487 FHIR R5 resources, 2,487 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
-| Front-ends | 383 HTML, 383 SvelteKit |
-| Back-end crates | 383 (Rust, axum + axa + sqlx, JSON API) |
-| Toolchain | 148 executable tools under `bin/`, most with a `--check` drift gate |
-| Tracked files | 164,490 |
+| SQL migrations | 5,200 files |
+| Generated representations | 3,215 XML + DTD pairs, 3,165 FHIR R5 resources, 3,165 Protocol Buffers schemas, and an OpenAPI 3.1 specification per entity |
+| Front-ends | 496 HTML, 496 SvelteKit |
+| Back-end crates | 496 (Rust, axum + axa + sqlx, JSON API) |
+| Toolchain | 164 executable tools under `bin/`, most with a `--check` drift gate |
+| Tracked files | 215,323 |
 | Started | 2026-03-13 |
 | Licence | CC BY-SA 4.0 or OGL-UK-3.0, at your choice — see [`LICENSE.md`](LICENSE.md) |
 

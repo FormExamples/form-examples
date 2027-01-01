@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "a woman of 165 cm",
+      "source": "Devine BJ. Drug Intell Clin Pharm 1974;8:650-5",
+      "working": "45.5 + 2.3 x (165 / 2.54 - 60) = 56.9 kg",
+      "set": {
+        "body.heightCm": 165,
+        "body.actualWeightKg": 57,
+        "body.sex": "female"
+      },
+      "expected": {
+        "score": 56.9,
+        "riskBand": "aligned-with-ibw"
+      }
+    },
+    {
+      "name": "a man far over ideal weight",
+      "source": "Devine BJ. Drug Intell Clin Pharm 1974;8:650-5",
+      "working": "50 + 2.3 x (180 / 2.54 - 60) = 75.0 kg; 120 kg is 160% of it",
+      "set": {
+        "body.heightCm": 180,
+        "body.actualWeightKg": 120,
+        "body.sex": "male"
+      },
+      "expected": {
+        "score": 75,
+        "riskBand": "use-adjusted-body-weight"
+      }
+    }
+  ]
+}

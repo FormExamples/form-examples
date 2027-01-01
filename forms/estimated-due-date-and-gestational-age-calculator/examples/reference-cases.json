@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "32 weeks exactly",
+      "source": "Naegele rule; NICE NG201 (due date 280 days after the first day of the last menstrual period)",
+      "working": "2026-01-01 to 2026-08-13 is 224 days = 32 weeks 0 days",
+      "set": {
+        "dating.lmpDate": "2026-01-01",
+        "dating.referenceDate": "2026-08-13",
+        "dating.cycleLengthDays": 28
+      },
+      "expected": {
+        "score": 32,
+        "riskBand": "third-trimester"
+      }
+    },
+    {
+      "name": "13 weeks 6 days is still the first trimester",
+      "source": "Naegele rule; NICE NG201 (due date 280 days after the first day of the last menstrual period)",
+      "working": "2026-03-01 to 2026-06-06 is 97 days = 13 weeks 6 days",
+      "set": {
+        "dating.lmpDate": "2026-03-01",
+        "dating.referenceDate": "2026-06-06",
+        "dating.cycleLengthDays": 28
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "first-trimester"
+      }
+    }
+  ]
+}

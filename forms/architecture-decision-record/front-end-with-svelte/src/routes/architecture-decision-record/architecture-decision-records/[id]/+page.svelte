@@ -2,16 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/adr.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAdrs } from '#lib/data/sample-reports.js';
   import { parseMarkdown } from '#lib/report/parse-markdown.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button } from '@lilydesignsystem/svelte-headless';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step01 from '#lib/components/steps/Step01Author.svelte';
@@ -106,12 +104,15 @@
     Complete the sixteen sections of the Tyree &amp; Akerman template; completeness and flags are
     computed on submit, and the report renders a commit-ready Markdown ADR.
   </p>
-  <Progress label="Record sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Record sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Record sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -126,22 +127,54 @@
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Architecture decision record" onsubmit={submit}>
-    <Step01 />
-    <Step02 />
-    <Step03 />
-    <Step04 />
-    <Step05 />
-    <Step06 />
-    <Step07 />
-    <Step08 />
-    <Step09 />
-    <Step10 />
-    <Step11 />
-    <Step12 />
-    <Step13 />
-    <Step14 />
-    <Step15 />
-    <Step16 />
+    <div class="contents" data-step="01">
+      <Step01 />
+    </div>
+    <div class="contents" data-step="02">
+      <Step02 />
+    </div>
+    <div class="contents" data-step="03">
+      <Step03 />
+    </div>
+    <div class="contents" data-step="04">
+      <Step04 />
+    </div>
+    <div class="contents" data-step="05">
+      <Step05 />
+    </div>
+    <div class="contents" data-step="06">
+      <Step06 />
+    </div>
+    <div class="contents" data-step="07">
+      <Step07 />
+    </div>
+    <div class="contents" data-step="08">
+      <Step08 />
+    </div>
+    <div class="contents" data-step="09">
+      <Step09 />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10 />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11 />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12 />
+    </div>
+    <div class="contents" data-step="13">
+      <Step13 />
+    </div>
+    <div class="contents" data-step="14">
+      <Step14 />
+    </div>
+    <div class="contents" data-step="15">
+      <Step15 />
+    </div>
+    <div class="contents" data-step="16">
+      <Step16 />
+    </div>
 
     <div class="button-group mt-6 flex flex-wrap items-center gap-3">
       <Button type="submit" data-variant="primary">Evaluate &amp; view report</Button>

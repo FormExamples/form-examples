@@ -9,6 +9,15 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       suggestedAction: 'Arrange urgent paediatric clinical assessment, observed feeding support, and check serum Na+, glucose, and bilirubin (especially if >= 12% or lethargic).'
     });
   }
+  if (ev.notRegained && ev.lossPct !== null && ev.lossPct < 10.0) {
+    flags.push({
+      id: 'F-NEO-REGAIN-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Weight is still ${ev.lossPct}% below birth weight after 3 weeks of age.`,
+      suggestedAction: 'Arrange a feeding assessment and clinical review, and re-weigh.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

@@ -27,8 +27,7 @@ file only records changes scoped to the **Waist-to-Height Ratio (NICE NG246) & W
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Waist-to-height and waist-to-hip ratios are compared with their cut-offs before rounding; a ratio just below a cut-off is no longer displayed as equal to it.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

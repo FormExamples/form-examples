@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `heart_score_for_major_cardiac_events` with relation
 
 Sums five domains each scored 0, 1, or 2 (total 0–10): **Low risk (0–3):** 0.9–1.7% 6-week MACE (complete assessment required). **Moderate risk (4–6):** 12–17% MACE. **High risk (7–10):** 50–65% MACE.
 
+A raised troponin (either category) or significant ST-segment deviation excludes the low-risk band whatever the total (HEART Pathway): a total of 0–3 with either finding is graded **moderate-risk** (admit/observe for serial troponins), with rule `R-HEART-OVERRIDE`, also when the assessment is incomplete.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

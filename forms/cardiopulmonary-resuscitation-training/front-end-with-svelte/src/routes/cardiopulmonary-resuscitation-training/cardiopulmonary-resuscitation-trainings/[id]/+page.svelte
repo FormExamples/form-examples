@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeBLS } from '#lib/engine/bls-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1TraineeDetails from '#lib/components/steps/Step1TraineeDetails.svelte';
   import Step2SceneSafetyAssessment from '#lib/components/steps/Step2SceneSafetyAssessment.svelte';
@@ -79,12 +78,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the eight sections; the Pass / Fail outcome and flagged issues are computed on submit.
   </p>
-  <Progress label="Verification sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Verification sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Verification sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -99,14 +101,30 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="BLS skills verification" onsubmit={submit}>
-    <Step1TraineeDetails />
-    <Step2SceneSafetyAssessment />
-    <Step3ResponsivenessBreathing />
-    <Step4ActivateEmergencyResponse />
-    <Step5ChestCompressions />
-    <Step6AirwayRescueBreaths />
-    <Step7AEDShockDelivery />
-    <Step8TeamDynamicsHandoff />
+    <div class="contents" data-step="1">
+      <Step1TraineeDetails />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2SceneSafetyAssessment />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3ResponsivenessBreathing />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ActivateEmergencyResponse />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5ChestCompressions />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6AirwayRescueBreaths />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7AEDShockDelivery />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8TeamDynamicsHandoff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Grade &amp; view report</Button>

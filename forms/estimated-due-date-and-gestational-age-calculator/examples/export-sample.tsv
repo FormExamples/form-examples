@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	dating.lmpDate	dating.referenceDate	dating.cycleLengthDays	note.clinicalNotes
+MW C. Patel	other	2026-08-22T10:00	antenatal-clinic	MAT-9601	2026-06-20	2026-08-22	28	Booking appointment at 9 weeks.

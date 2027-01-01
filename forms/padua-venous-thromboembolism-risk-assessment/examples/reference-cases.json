@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "7 is high risk",
+      "source": "Barbar S et al. J Thromb Haemost 2010;8:2450-7",
+      "working": "active cancer (3) + reduced mobility (3) + age 70 or more (1) = 7; 4 or more is high",
+      "set": {
+        "identification.ageYears": 75,
+        "history.activeCancer": "yes",
+        "history.previousVte": "no",
+        "history.knownThrombophilia": "no",
+        "mobility.reducedMobility": "yes",
+        "mobility.recentTraumaOrSurgery": "no",
+        "cardiorespiratory.heartOrRespiratoryFailure": "no",
+        "cardiorespiratory.acuteMiOrIschaemicStroke": "no",
+        "cardiorespiratory.acuteInfectionOrRheumatological": "no",
+        "metabolic.bodyMassIndex": 24,
+        "metabolic.ongoingHormonalTreatment": "no",
+        "bleeding.activeBleeding": "no",
+        "bleeding.highBleedingRisk": "no"
+      },
+      "expected": {
+        "paduaScore": 7,
+        "riskBand": "high"
+      }
+    },
+    {
+      "name": "2 is low risk",
+      "source": "Barbar S et al. J Thromb Haemost 2010;8:2450-7",
+      "working": "age 70 (1) + BMI 30 (1)",
+      "set": {
+        "identification.ageYears": 70,
+        "history.activeCancer": "no",
+        "history.previousVte": "no",
+        "history.knownThrombophilia": "no",
+        "mobility.reducedMobility": "no",
+        "mobility.recentTraumaOrSurgery": "no",
+        "cardiorespiratory.heartOrRespiratoryFailure": "no",
+        "cardiorespiratory.acuteMiOrIschaemicStroke": "no",
+        "cardiorespiratory.acuteInfectionOrRheumatological": "no",
+        "metabolic.bodyMassIndex": 30,
+        "metabolic.ongoingHormonalTreatment": "no",
+        "bleeding.activeBleeding": "no",
+        "bleeding.highBleedingRisk": "no"
+      },
+      "expected": {
+        "paduaScore": 2,
+        "riskBand": "low"
+      }
+    }
+  ]
+}

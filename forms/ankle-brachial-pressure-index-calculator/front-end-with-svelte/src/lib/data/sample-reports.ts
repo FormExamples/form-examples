@@ -36,7 +36,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'RN E. Ward',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:00',
         careSetting: 'vascular-clinic'
       },
@@ -58,7 +58,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'RN E. Ward',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:00',
         careSetting: 'vascular-clinic'
       },
@@ -80,7 +80,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'RN E. Ward',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:00',
         careSetting: 'vascular-clinic'
       },

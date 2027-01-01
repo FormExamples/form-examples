@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	sb.snoring	sb.tired	sb.observedApnoea	sb.bloodPressure	sb.bmiOver35	sb.ageOver50	sb.neckOver40	sb.maleGender	note.clinicalNotes
+Dr R. Lin	doctor	2026-08-22T10:30	pre-op-clinic	OSA-3301	no	no	no	no	no	no	no	no	No OSA symptoms.

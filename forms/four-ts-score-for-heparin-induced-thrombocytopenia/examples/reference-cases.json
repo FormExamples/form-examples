@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "8 is high probability",
+      "source": "Lo GK et al. J Thromb Haemost 2006;4:759-65",
+      "working": "2 + 2 + 2 + 2 = 8; high is 6 to 8",
+      "set": {
+        "fourTs.thrombocytopenia": "drop-over-50-nadir-20",
+        "fourTs.timing": "days-5-to-10-or-prior-30d",
+        "fourTs.thrombosis": "new-thrombosis-or-skin-necrosis",
+        "fourTs.otherCauses": "none-apparent"
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "high-probability"
+      }
+    },
+    {
+      "name": "4 is intermediate probability",
+      "source": "Lo GK et al. J Thromb Haemost 2006;4:759-65",
+      "working": "1 + 1 + 0 + 2 = 4",
+      "set": {
+        "fourTs.thrombocytopenia": "drop-30-to-50-or-nadir-10-19",
+        "fourTs.timing": "consistent-unclear-or-after-10d",
+        "fourTs.thrombosis": "none",
+        "fourTs.otherCauses": "none-apparent"
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "intermediate-probability"
+      }
+    }
+  ]
+}

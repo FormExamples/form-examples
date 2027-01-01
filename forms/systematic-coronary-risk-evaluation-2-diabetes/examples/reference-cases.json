@@ -1,0 +1,356 @@
+{
+  "cases": [
+    {
+      "name": "male, low region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 8.4% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "low"
+      },
+      "expected": {
+        "tenYearRiskPercent": 8.4
+      }
+    },
+    {
+      "name": "male, low region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 12.9% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "low"
+      },
+      "expected": {
+        "tenYearRiskPercent": 12.9
+      }
+    },
+    {
+      "name": "male, moderate region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 11% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "moderate"
+      },
+      "expected": {
+        "tenYearRiskPercent": 11
+      }
+    },
+    {
+      "name": "male, moderate region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 17.2% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "moderate"
+      },
+      "expected": {
+        "tenYearRiskPercent": 17.2
+      }
+    },
+    {
+      "name": "male, high region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 12.5% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "high"
+      },
+      "expected": {
+        "tenYearRiskPercent": 12.5
+      }
+    },
+    {
+      "name": "male, high region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 21% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "high"
+      },
+      "expected": {
+        "tenYearRiskPercent": 21
+      }
+    },
+    {
+      "name": "male, veryHigh region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 20.3% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "veryHigh"
+      },
+      "expected": {
+        "tenYearRiskPercent": 20.3
+      }
+    },
+    {
+      "name": "male, veryHigh region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 31.2% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "male",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "veryHigh"
+      },
+      "expected": {
+        "tenYearRiskPercent": 31.2
+      }
+    },
+    {
+      "name": "female, low region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 6.1% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "low"
+      },
+      "expected": {
+        "tenYearRiskPercent": 6.1
+      }
+    },
+    {
+      "name": "female, low region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 9.8% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "low"
+      },
+      "expected": {
+        "tenYearRiskPercent": 9.8
+      }
+    },
+    {
+      "name": "female, moderate region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 7.6% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "moderate"
+      },
+      "expected": {
+        "tenYearRiskPercent": 7.6
+      }
+    },
+    {
+      "name": "female, moderate region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 12.7% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "moderate"
+      },
+      "expected": {
+        "tenYearRiskPercent": 12.7
+      }
+    },
+    {
+      "name": "female, high region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 11.1% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "high"
+      },
+      "expected": {
+        "tenYearRiskPercent": 11.1
+      }
+    },
+    {
+      "name": "female, high region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 20.4% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "high"
+      },
+      "expected": {
+        "tenYearRiskPercent": 20.4
+      }
+    },
+    {
+      "name": "female, veryHigh region, newly diagnosed",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 20.6% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 60,
+        "diabetesHistory.hba1cValue": 50,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 90,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "veryHigh"
+      },
+      "expected": {
+        "tenYearRiskPercent": 20.6
+      }
+    },
+    {
+      "name": "female, veryHigh region, diagnosed at 50",
+      "source": "SCORE2-Diabetes Working Group. Eur Heart J 2023;44:2544-56, Figure 3 (the authors' own worked examples)",
+      "working": "published: 34% (non-smoker aged 60, systolic 140, total cholesterol 5.5, HDL 1.3)",
+      "set": {
+        "patientDemographics.sex": "female",
+        "patientDemographics.dateOfBirth": "1966-01-01",
+        "diabetesHistory.diabetesType": "type2",
+        "diabetesHistory.ageAtDiagnosis": 50,
+        "diabetesHistory.hba1cValue": 70,
+        "diabetesHistory.hba1cUnit": "mmol/mol",
+        "bloodPressure.systolicBp": 140,
+        "lipidProfile.totalCholesterol": 5.5,
+        "lipidProfile.hdlCholesterol": 1.3,
+        "renalFunction.egfr": 60,
+        "lifestyleFactors.smokingStatus": "never",
+        "riskAssessmentSummary.riskRegion": "veryHigh"
+      },
+      "expected": {
+        "tenYearRiskPercent": 34
+      }
+    }
+  ]
+}

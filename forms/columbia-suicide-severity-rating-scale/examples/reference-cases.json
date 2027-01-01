@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "intent without a plan is high risk",
+      "source": "Posner K et al. Am J Psychiatry 2011;168:1266-77; C-SSRS screener triage points",
+      "working": "ideation level 4 in the past month",
+      "set": {
+        "ideation.wishToBeDead": "yes",
+        "ideation.nonSpecificActiveThoughts": "yes",
+        "ideation.activeIdeationMethods": "yes",
+        "ideation.activeIdeationIntent": "yes",
+        "ideation.activeIdeationPlan": "no",
+        "ideation.ideationTimeframe": "past-month",
+        "behaviour.actualAttempt": "no",
+        "behaviour.interruptedAttempt": "no",
+        "behaviour.abortedAttempt": "no",
+        "behaviour.preparatoryActs": "no"
+      },
+      "expected": {
+        "ideationLevel": 4,
+        "riskTier": "high"
+      }
+    },
+    {
+      "name": "method without intent is moderate risk",
+      "source": "Posner K et al. Am J Psychiatry 2011;168:1266-77; C-SSRS screener triage points",
+      "working": "ideation level 3",
+      "set": {
+        "ideation.wishToBeDead": "yes",
+        "ideation.nonSpecificActiveThoughts": "yes",
+        "ideation.activeIdeationMethods": "yes",
+        "ideation.activeIdeationIntent": "no",
+        "ideation.activeIdeationPlan": "no",
+        "ideation.ideationTimeframe": "past-month",
+        "behaviour.actualAttempt": "no",
+        "behaviour.interruptedAttempt": "no",
+        "behaviour.abortedAttempt": "no",
+        "behaviour.preparatoryActs": "no"
+      },
+      "expected": {
+        "ideationLevel": 3,
+        "riskTier": "moderate"
+      }
+    },
+    {
+      "name": "a wish to be dead alone is low risk",
+      "source": "Posner K et al. Am J Psychiatry 2011;168:1266-77; C-SSRS screener triage points",
+      "working": "ideation level 1, no behaviour",
+      "set": {
+        "ideation.wishToBeDead": "yes",
+        "ideation.nonSpecificActiveThoughts": "no",
+        "ideation.activeIdeationMethods": "no",
+        "ideation.activeIdeationIntent": "no",
+        "ideation.activeIdeationPlan": "no",
+        "ideation.ideationTimeframe": "past-month",
+        "behaviour.actualAttempt": "no",
+        "behaviour.interruptedAttempt": "no",
+        "behaviour.abortedAttempt": "no",
+        "behaviour.preparatoryActs": "no"
+      },
+      "expected": {
+        "ideationLevel": 1,
+        "riskTier": "low"
+      }
+    }
+  ]
+}

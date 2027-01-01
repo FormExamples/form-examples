@@ -230,6 +230,170 @@
           }
         ]
       }
+    },
+    {
+      "name": "mobile-medical-patient-factors",
+      "description": "Medical patient without reduced mobility: no LMWH advice despite patient factors.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "acute-admission"
+        },
+        "identification": {
+          "patientIdentifier": "VTE-5901"
+        },
+        "vte": {
+          "reducedMobility": "no",
+          "majorSurgeryOrTrauma": "no",
+          "patientVteRiskFactors": "yes",
+          "activeBleedingOrCoagulopathy": "no",
+          "neurosurgeryLumbarOrStroke": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case ambulatory admission, mobile."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-vte-risk-no-prophylaxis",
+        "recommendedAction": "Low VTE risk — a medical patient not expected to have significantly reduced mobility needs no further assessment (Department of Health VTE tool, NICE NG89); pharmacological prophylaxis not routinely required. Reassess if mobility or condition changes; a surgical patient must still be assessed.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-VTE-PAT",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Patient-related VTE risk factors (cancer, age >60, critical care, dehydration, BMI >30, prior VTE, thrombophilia)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-VTE-PAT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Patient-related thrombosis risk factor(s) recorded without significantly reduced mobility or qualifying surgery/trauma: no prophylaxis is indicated for a medical patient.",
+            "suggestedAction": "If this is a surgical admission, assess thrombosis and bleeding risk; reassess if mobility or condition changes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mobile-medical-factors-and-bleeding",
+      "description": "Medical patient without reduced mobility, bleeding risk: low VTE risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "acute-admission"
+        },
+        "identification": {
+          "patientIdentifier": "VTE-5901"
+        },
+        "vte": {
+          "reducedMobility": "no",
+          "majorSurgeryOrTrauma": "no",
+          "patientVteRiskFactors": "yes",
+          "activeBleedingOrCoagulopathy": "yes",
+          "neurosurgeryLumbarOrStroke": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case ambulatory admission, mobile."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-vte-risk-no-prophylaxis",
+        "recommendedAction": "Low VTE risk — a medical patient not expected to have significantly reduced mobility needs no further assessment (Department of Health VTE tool, NICE NG89); pharmacological prophylaxis not routinely required. Reassess if mobility or condition changes; a surgical patient must still be assessed.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-VTE-PAT",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Patient-related VTE risk factors (cancer, age >60, critical care, dehydration, BMI >30, prior VTE, thrombophilia)."
+          },
+          {
+            "id": "R-VTE-BLD1",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "bleeding-risk",
+            "description": "Active bleeding, bleeding disorder, platelets <75, or concurrent full anticoagulation."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-VTE-PAT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Patient-related thrombosis risk factor(s) recorded without significantly reduced mobility or qualifying surgery/trauma: no prophylaxis is indicated for a medical patient.",
+            "suggestedAction": "If this is a surgical admission, assess thrombosis and bleeding risk; reassess if mobility or condition changes."
+          }
+        ]
+      }
+    },
+    {
+      "name": "orthopaedic-mobile-patient-factors",
+      "description": "Orthopaedic ward is not treated as medical: patient factors still indicate prophylaxis.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "orthopaedics"
+        },
+        "identification": {
+          "patientIdentifier": "VTE-5901"
+        },
+        "vte": {
+          "reducedMobility": "no",
+          "majorSurgeryOrTrauma": "no",
+          "patientVteRiskFactors": "yes",
+          "activeBleedingOrCoagulopathy": "no",
+          "neurosurgeryLumbarOrStroke": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case ambulatory admission, mobile."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "pharmacological-prophylaxis-indicated",
+        "recommendedAction": "Thrombosis risk outweighs bleeding risk (NICE NG89) — prescribe pharmacological VTE prophylaxis (LMWH) within 14 hours of admission and reassess at 24 hours.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-VTE-PAT",
+            "instrument": "nhs-vte-ng89",
+            "points": 1,
+            "band": "",
+            "category": "thrombosis-risk",
+            "description": "Patient-related VTE risk factors (cancer, age >60, critical care, dehydration, BMI >30, prior VTE, thrombophilia)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-VTE-RX-001",
+            "category": "vte-prophylaxis-prescribe",
+            "priority": "medium",
+            "description": "Hospital-acquired thrombosis risk outweighs bleeding risk (NICE NG89) — prescribe VTE prophylaxis within 14 hours of admission.",
+            "suggestedAction": "Prescribe weight- and renal-adjusted LMWH (or fondaparinux/DOAC per specialty protocol) and reassess at 24 hours."
+          }
+        ]
+      }
     }
   ]
 }

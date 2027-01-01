@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "tramadol converts at 0.2",
+      "source": "Dowell D et al. CDC Clinical Practice Guideline for Prescribing Opioids, MMWR Recomm Rep 2022;71(3)",
+      "working": "400 x 0.2 = 80",
+      "set": {
+        "opioid.opioidAgent": "tramadol-oral",
+        "opioid.dailyDoseAmount": 400,
+        "opioid.concurrentBenzodiazepine": "no"
+      },
+      "expected": {
+        "score": 80,
+        "riskBand": "elevated-risk-50-to-89"
+      }
+    },
+    {
+      "name": "hydromorphone converts at 5",
+      "source": "Dowell D et al. CDC Clinical Practice Guideline for Prescribing Opioids, MMWR Recomm Rep 2022;71(3)",
+      "working": "20 x 5 = 100; 90 or more",
+      "set": {
+        "opioid.opioidAgent": "hydromorphone-oral",
+        "opioid.dailyDoseAmount": 20,
+        "opioid.concurrentBenzodiazepine": "no"
+      },
+      "expected": {
+        "score": 100,
+        "riskBand": "high-overdose-risk-90-plus"
+      }
+    },
+    {
+      "name": "oxycodone converts at 1.5",
+      "source": "Dowell D et al. CDC Clinical Practice Guideline for Prescribing Opioids, MMWR Recomm Rep 2022;71(3)",
+      "working": "20 x 1.5 = 30",
+      "set": {
+        "opioid.opioidAgent": "oxycodone-oral",
+        "opioid.dailyDoseAmount": 20,
+        "opioid.concurrentBenzodiazepine": "no"
+      },
+      "expected": {
+        "score": 30,
+        "riskBand": "lower-opioid-burden"
+      }
+    }
+  ]
+}

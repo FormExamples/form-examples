@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "a boy",
+      "source": "Tanner JM, Goldstein H, Whitehouse RH. Arch Dis Child 1970;45:755-62",
+      "working": "(164 + 178 + 13) / 2 = 177.5 cm",
+      "set": {
+        "growth.motherHeightCm": 164,
+        "growth.fatherHeightCm": 178,
+        "growth.childSex": "male"
+      },
+      "expected": {
+        "score": 177.5
+      }
+    },
+    {
+      "name": "a girl",
+      "source": "Tanner JM, Goldstein H, Whitehouse RH. Arch Dis Child 1970;45:755-62",
+      "working": "(170 + 180 - 13) / 2 = 168.5 cm",
+      "set": {
+        "growth.motherHeightCm": 170,
+        "growth.fatherHeightCm": 180,
+        "growth.childSex": "female"
+      },
+      "expected": {
+        "score": 168.5
+      }
+    }
+  ]
+}

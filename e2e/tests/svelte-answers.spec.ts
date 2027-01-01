@@ -116,10 +116,37 @@ test(`${SLUG ?? 'svelte'} keeps every answer`, async ({ page }) => {
   await page.goto(BASE_URL + wizard!, { waitUntil: 'networkidle' });
   const form = page.url();
 
-  // 1.
+  // 1. The progress bar starts short of full, and is full once everything is answered.
+  const bar = page.locator('main progress').first();
+  const marked = (await page.locator('main [data-step]').count()) > 0;
+  const unanswered = () => bar.evaluate((b: HTMLProgressElement) => b.max - b.value);
+  if (marked) {
+    expect.soft(await unanswered(), 'a blank form shows as answered').toBeGreaterThan(0);
+  }
   const refused = await answerEverything(page);
   expect(errors, 'errors while answering').toEqual([]);
   expect.soft(refused, 'questions that did not keep their answer').toEqual([]);
+  // Two questions with one name are one group to the browser: answering one clears the other.
+  const shared = await page.evaluate(() => {
+    const groups = new Map<string, Set<Element | null>>();
+    for (const radio of document.querySelectorAll<HTMLInputElement>('main form input[type="radio"]')) {
+      const set = groups.get(radio.name) ?? new Set<Element | null>();
+      groups.set(radio.name, set.add(radio.closest('fieldset, [role="radiogroup"]')));
+    }
+    return [...groups].filter(([name, set]) => name === '' || set.size > 1).map(([name]) => name);
+  });
+  expect.soft(shared, 'radio questions that share a name, or have none').toEqual([]);
+  const twice = await page.evaluate(() => {
+    const ids = [...document.querySelectorAll('main [id]')].map((e) => e.id);
+    return [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  });
+  expect.soft(twice, 'ids given to two elements').toEqual([]);
+  if (marked) {
+    await expect.soft.poll(unanswered, 'answers the progress bar misses').toBe(0);
+    await expect
+      .soft(page.locator('main .step-list-item:not([data-status="finished"])'), 'unfinished steps')
+      .toHaveCount(0);
+  }
   expect.soft(await nonsense(page), 'nonsense on the form').toEqual([]);
   expect.soft(await spills(page), 'labels and buttons whose words do not fit').toEqual([]);
   expect.soft(await faults(page), 'accessibility faults on the form').toEqual([]);

@@ -10,3 +10,4 @@ mod hba1c_eag_calc;
 mod hba1c_eag_calc_grade;
 mod hba1c_eag_calc_grade_rule;
 mod hba1c_eag_calc_grade_flag;
+mod live_parent;

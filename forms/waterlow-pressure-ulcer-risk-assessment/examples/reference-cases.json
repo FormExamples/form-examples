@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "name": "18 is high risk",
+      "source": "Waterlow J. Nurs Times 1985;81:49-55; score card revised 2005 (10 at risk, 15 high, 20 very high)",
+      "working": "male 1 + age 75 to 80 4 + below average 3 + dry skin 1 + doubly incontinent 3 + restricted 3 + lost 5 to 10 kg 2 + eating poorly 1 = 18",
+      "set": {
+        "identification.sex": "male",
+        "identification.ageBand": "75-80",
+        "core.buildWeightForHeight": "below-average",
+        "core.skinType": [
+          "dry"
+        ],
+        "core.continence": "doubly-incontinent",
+        "core.mobility": [
+          "restricted"
+        ],
+        "nutrition.recentWeightLoss": "yes",
+        "nutrition.weightLossAmount": "5-to-10-kg",
+        "nutrition.eatingPoorly": "yes",
+        "special.tissueMalnutrition": [
+          "none"
+        ],
+        "special.neurologicalDeficit": "none",
+        "special.majorSurgeryTrauma": [
+          "none"
+        ],
+        "special.medication": "none",
+        "special.existingPressureDamage": "no"
+      },
+      "expected": {
+        "waterlowScore": 18,
+        "riskBand": "high"
+      }
+    },
+    {
+      "name": "23 is very high risk",
+      "source": "Waterlow J. Nurs Times 1985;81:49-55; score card revised 2005 (10 at risk, 15 high, 20 very high)",
+      "working": "the same with a moderate neurological deficit (5)",
+      "set": {
+        "identification.sex": "male",
+        "identification.ageBand": "75-80",
+        "core.buildWeightForHeight": "below-average",
+        "core.skinType": [
+          "dry"
+        ],
+        "core.continence": "doubly-incontinent",
+        "core.mobility": [
+          "restricted"
+        ],
+        "nutrition.recentWeightLoss": "yes",
+        "nutrition.weightLossAmount": "5-to-10-kg",
+        "nutrition.eatingPoorly": "yes",
+        "special.tissueMalnutrition": [
+          "none"
+        ],
+        "special.neurologicalDeficit": "moderate",
+        "special.majorSurgeryTrauma": [
+          "none"
+        ],
+        "special.medication": "none",
+        "special.existingPressureDamage": "no"
+      },
+      "expected": {
+        "waterlowScore": 23,
+        "riskBand": "very-high"
+      }
+    }
+  ]
+}

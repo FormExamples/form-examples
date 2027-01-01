@@ -19,6 +19,8 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
     } else if (ev.lossPct >= 7.0) {
       riskBand = 'borderline-feeding-review-7-to-9-9';
       recommendedAction = `Borderline weight loss (${ev.lossPct}%; 7.0–9.9%) — perform proactive observed breastfeeding/feeding assessment and schedule early repeat weigh.`;
+    } else if (ev.notRegained) {
+      recommendedAction = `Birth weight not regained after 3 weeks (${ev.lossPct}% below) — not classified as expected: assess feeding and the baby, and re-weigh (NICE NG75).`;
     } else if (complete) {
       riskBand = 'expected-physiological-range';
       recommendedAction = `Within expected physiological postnatal weight range (change: ${ev.lossPct >= 0 ? '-' : '+'}${Math.abs(ev.lossPct)}%) — continue routine midwifery follow-up (expect return to birth weight by 2–3 weeks).`;

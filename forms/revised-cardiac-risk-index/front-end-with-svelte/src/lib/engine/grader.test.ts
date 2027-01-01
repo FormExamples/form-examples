@@ -156,6 +156,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'class-i-zero': ['class-i-low-risk', 0],
+  'class-ii-one': ['class-ii-moderate-risk', 1],
+  'class-iii-two': ['class-iii-elevated-risk', 2],
+  'class-iv-all-six': ['class-iv-high-risk', 6],
+  'incomplete-blank': ['', null]
+};
+
 describe('Revised Cardiac Risk Index (Lee RCRI) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -170,7 +179,7 @@ describe('Revised Cardiac Risk Index (Lee RCRI) scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

@@ -150,8 +150,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 10,
-        "max": 1200,
+        "min": 1,
+        "max": 3000,
         "step": 1
       }
     ]

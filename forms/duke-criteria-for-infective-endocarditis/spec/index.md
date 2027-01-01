@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `duke_criteria_for_infective_endocarditis` with rela
 
 **Definite IE:** Pathologic criteria OR 2 Major OR (1 Major + >=3 Minor) OR 5 Minor. **Possible IE:** (1 Major + 1–2 Minor) OR 3–4 Minor. **Not meeting criteria:** Otherwise (complete assessment only).
 
+All seven 2023 minor domains are recorded, including imaging (PET/CT within 3 months of implantation) and physical examination (new regurgitation when echocardiography is not available).
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

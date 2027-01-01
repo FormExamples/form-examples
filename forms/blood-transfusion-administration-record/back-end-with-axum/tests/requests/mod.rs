@@ -10,3 +10,4 @@ mod blood_transfusion_record;
 mod blood_transfusion_record_grade;
 mod blood_transfusion_record_grade_rule;
 mod blood_transfusion_record_grade_flag;
+mod live_parent;

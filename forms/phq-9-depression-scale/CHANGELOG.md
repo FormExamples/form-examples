@@ -27,8 +27,8 @@ file only records changes scoped to the **PHQ-9 Patient Health Questionnaire (De
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- No minimal or mild band beside a positive item 9, and no mild band from a partial sum.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

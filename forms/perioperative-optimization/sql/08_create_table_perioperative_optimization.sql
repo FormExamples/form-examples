@@ -202,13 +202,13 @@ CREATE TABLE perioperative_optimization.perioperative_optimization (
     frailty_notes TEXT NOT NULL DEFAULT '',
 
     -- Step 13: cardiorespiratory optimization
-    systolic_bp INTEGER CHECK (systolic_bp IS NULL OR systolic_bp BETWEEN 50 AND 300),
+    systolic_bp INTEGER CHECK (systolic_bp IS NULL OR systolic_bp BETWEEN 40 AND 300),
     diastolic_bp INTEGER CHECK (diastolic_bp IS NULL OR diastolic_bp BETWEEN 20 AND 200),
     heart_rate INTEGER CHECK (heart_rate IS NULL OR heart_rate BETWEEN 20 AND 250),
     heart_rhythm VARCHAR(25) NOT NULL DEFAULT '' CHECK (heart_rhythm IN ('sinus', 'atrial-fibrillation', 'flutter', 'heart-block', 'paced', 'other', '')),
     murmur_present VARCHAR(5) NOT NULL DEFAULT '' CHECK (murmur_present IN ('yes', 'no', '')),
     exercise_tolerance VARCHAR(20) NOT NULL DEFAULT '' CHECK (exercise_tolerance IN ('good', 'moderate', 'poor', 'unable', '')),
-    ejection_fraction_percent INTEGER CHECK (ejection_fraction_percent IS NULL OR ejection_fraction_percent BETWEEN 5 AND 80),
+    ejection_fraction_percent INTEGER CHECK (ejection_fraction_percent IS NULL OR ejection_fraction_percent BETWEEN 1 AND 90),
     echo_date DATE,
     asthma_control VARCHAR(20) NOT NULL DEFAULT '' CHECK (asthma_control IN ('none', 'controlled', 'partly-controlled', 'uncontrolled', '')),
     copd_control VARCHAR(20) NOT NULL DEFAULT '' CHECK (copd_control IN ('none', 'controlled', 'partly-controlled', 'uncontrolled', '')),

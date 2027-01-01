@@ -10,7 +10,9 @@ Stored in PostgreSQL schema `absolute_neutrophil_count_calculator` with relation
 
 ## 3. Scoring and Incomplete-Assessment Policy
 
-Computes `ANC (×10⁹/L) = WBC × (%Segs + %Bands) / 100`: **Normal (>=1.5)**, **Mild (1.0–1.49)**, **Moderate (0.5–0.99)**, **Severe neutropenia (<0.5)**.
+Computes `ANC (×10⁹/L) = WBC × (%Segs + %Bands) / 100`: **Normal (>=1.5)**, **Mild (1.0–1.49)**, **Moderate (above 0.5, below 1.0)**, **Severe neutropenia (<=0.5, the NICE CG151 neutropenic sepsis figure)**.
+
+Thresholds are compared on the unrounded count; the displayed count never crosses one. Fever or signs of sepsis with no calculable count raises the high-priority neutropenic sepsis flag (`F-ANC-FEBRILE-001`): suspected neutropenic sepsis is treated before the count is known.
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 

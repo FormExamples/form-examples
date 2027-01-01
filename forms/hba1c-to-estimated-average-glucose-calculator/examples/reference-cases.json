@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "48 mmol/mol is in the diabetes range",
+      "source": "Nathan DM et al. Diabetes Care 2008;31:1473-8 (ADAG); IFCC/NGSP master equation; NICE NG28 / PH38 thresholds",
+      "working": "NGSP = 48 / 10.929 + 2.15 = 6.54%; eAG = 1.59 x 6.54 - 2.59 = 7.8 mmol/L",
+      "set": {
+        "glycaemia.hba1cIfccMmolMol": 48,
+        "glycaemia.alteredRbcTurnover": "no"
+      },
+      "expected": {
+        "score": 7.8,
+        "riskBand": "diabetes-range"
+      }
+    },
+    {
+      "name": "47 mmol/mol is not",
+      "source": "Nathan DM et al. Diabetes Care 2008;31:1473-8 (ADAG); IFCC/NGSP master equation; NICE NG28 / PH38 thresholds",
+      "working": "NGSP 6.45%; eAG 7.7",
+      "set": {
+        "glycaemia.hba1cIfccMmolMol": 47,
+        "glycaemia.alteredRbcTurnover": "no"
+      },
+      "expected": {
+        "score": 7.7,
+        "riskBand": "non-diabetic-hyperglycaemia"
+      }
+    }
+  ]
+}

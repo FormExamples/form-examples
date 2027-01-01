@@ -7,11 +7,12 @@ export function calculateGrade(data) {
   let riskBand = '';
   let recommendedAction = '';
 
-  if (ev.avgSbp !== null && ev.avgDbp !== null && ev.maxSbp !== null && ev.maxDbp !== null) {
-    if (ev.avgSbp >= 180 || ev.avgDbp >= 120 || ev.maxSbp >= 180 || ev.maxDbp >= 120) {
-      riskBand = 'severe-hypertension-same-day-review';
-      recommendedAction = `Severe hypertension (HBPM avg ${ev.avgSbp}/${ev.avgDbp}, peak ${ev.maxSbp}/${ev.maxDbp} mmHg) — urgent same-day assessment for target-organ damage per NICE NG136.`;
-    } else if (ev.avgSbp >= 150 || ev.avgDbp >= 95) {
+  if ((ev.maxSbp !== null && ev.maxSbp >= 180) || (ev.maxDbp !== null && ev.maxDbp >= 120)) {
+    riskBand = 'severe-hypertension-same-day-review';
+    const average = ev.avgSbp !== null ? `HBPM avg ${ev.avgSbp}/${ev.avgDbp}, ` : 'diary incomplete, ';
+    recommendedAction = `Severe hypertension (${average}peak ${ev.maxSbp ?? '—'}/${ev.maxDbp ?? '—'} mmHg) — urgent same-day assessment for target-organ damage per NICE NG136.`;
+  } else if (ev.avgSbp !== null && ev.avgDbp !== null) {
+    if (ev.avgSbp >= 150 || ev.avgDbp >= 95) {
       riskBand = 'stage-2-hypertension';
       recommendedAction = `Stage 2 Hypertension (HBPM >= 150/95 mmHg; avg ${ev.avgSbp}/${ev.avgDbp}) — offer antihypertensive drug therapy alongside lifestyle changes and target-organ screening (ECG, U&E, ACR, fundoscopy).`;
     } else if (ev.avgSbp >= 135 || ev.avgDbp >= 85) {

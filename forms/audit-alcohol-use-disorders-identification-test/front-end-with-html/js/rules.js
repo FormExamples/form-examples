@@ -190,5 +190,20 @@ export function evaluateScore(data) {
   }
   }
   const totalScore = rawScore;
-  return { rawScore, totalScore, firedRules, missingItems };
+
+  // WHO AUDIT manual (Babor et al. 2001): items 4-6 are the dependence items.
+  // Give the next highest level of intervention for 2 or more on items 4-6, or
+  // 4 on item 9 or item 10. A weekly or daily answer on items 4-6 implies the
+  // presence or incipience of dependence.
+  const dependence = [aud.q4ImpairedControl, aud.q5FailedExpectations, aud.q6MorningDrink].map(
+    (v) => Number(v || 0)
+  );
+  const dependenceSum = dependence[0] + dependence[1] + dependence[2];
+  const stepUp =
+    dependenceSum >= 2 ||
+    String(aud.q9AlcoholInjury ?? "") === "4" ||
+    String(aud.q10OthersConcerned ?? "") === "4";
+  const dependenceIndicated =
+    totalScore >= 20 || dependenceSum >= 4 || dependence.some((v) => v >= 3);
+  return { rawScore, totalScore, firedRules, missingItems, stepUp, dependenceIndicated };
 }

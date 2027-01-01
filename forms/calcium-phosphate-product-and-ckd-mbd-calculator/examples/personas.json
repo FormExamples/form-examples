@@ -176,6 +176,202 @@
           }
         ]
       }
+    },
+    {
+      "name": "severe-low-phosphate",
+      "description": "Phosphate 0.3.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": 2.3,
+          "serumPhosphateMmolL": 0.3
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": 0.69,
+        "riskBand": "individual-mineral-abnormality",
+        "recommendedAction": "Ca × PO4 product (0.69 mmol²/L²) is <= 4.4, but individual calcium (2.3) or phosphate (0.3) is outside target — adjust CKD-MBD regimen per KDIGO 2017 trends.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MBD-CAPO4",
+            "instrument": "ckd-mbd-ca-po4",
+            "points": 69,
+            "band": "",
+            "category": "mineral-bone-product",
+            "description": "Ca × PO4 product = 0.69 mmol²/L² (8.6 mg²/dL²; target <= 4.4 mmol²/L² / 55 mg²/dL²)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MBD-PHOS-LOW-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Severe hypophosphataemia (0.3 mmol/L; reference 0.8–1.5).",
+            "suggestedAction": "Urgent medical review and phosphate replacement by local protocol; review phosphate binders."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mild-low-phosphate",
+      "description": "Phosphate 0.6.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": 2.3,
+          "serumPhosphateMmolL": 0.6
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": 1.38,
+        "riskBand": "individual-mineral-abnormality",
+        "recommendedAction": "Ca × PO4 product (1.38 mmol²/L²) is <= 4.4, but individual calcium (2.3) or phosphate (0.6) is outside target — adjust CKD-MBD regimen per KDIGO 2017 trends.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MBD-CAPO4",
+            "instrument": "ckd-mbd-ca-po4",
+            "points": 138,
+            "band": "",
+            "category": "mineral-bone-product",
+            "description": "Ca × PO4 product = 1.38 mmol²/L² (17.1 mg²/dL²; target <= 4.4 mmol²/L² / 55 mg²/dL²)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MBD-PHOS-LOW-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Low serum phosphate (0.6 mmol/L; reference 0.8–1.5).",
+            "suggestedAction": "Review phosphate binders and nutrition, and recheck."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-hypercalcaemia",
+      "description": "Calcium 3.6.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": 3.6,
+          "serumPhosphateMmolL": 1.2
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": 4.32,
+        "riskBand": "individual-mineral-abnormality",
+        "recommendedAction": "Ca × PO4 product (4.32 mmol²/L²) is <= 4.4, but individual calcium (3.6) or phosphate (1.2) is outside target — adjust CKD-MBD regimen per KDIGO 2017 trends.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MBD-CAPO4",
+            "instrument": "ckd-mbd-ca-po4",
+            "points": 432,
+            "band": "",
+            "category": "mineral-bone-product",
+            "description": "Ca × PO4 product = 4.32 mmol²/L² (53.6 mg²/dL²; target <= 4.4 mmol²/L² / 55 mg²/dL²)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MBD-CA-SEVERE-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Severe hypercalcaemia (corrected calcium 3.6 mmol/L).",
+            "suggestedAction": "Same-day medical review, ECG and treatment by local protocol."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-hypocalcaemia",
+      "description": "Calcium 1.6.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "nephrology"
+        },
+        "identification": {
+          "patientIdentifier": "MBD-1701"
+        },
+        "mbd": {
+          "correctedCalciumMmolL": 1.6,
+          "serumPhosphateMmolL": 1.2
+        },
+        "note": {
+          "clinicalNotes": "Monthly haemodialysis CKD-MBD bloods."
+        }
+      },
+      "expected": {
+        "score": 1.92,
+        "riskBand": "individual-mineral-abnormality",
+        "recommendedAction": "Ca × PO4 product (1.92 mmol²/L²) is <= 4.4, but individual calcium (1.6) or phosphate (1.2) is outside target — adjust CKD-MBD regimen per KDIGO 2017 trends.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MBD-CAPO4",
+            "instrument": "ckd-mbd-ca-po4",
+            "points": 192,
+            "band": "",
+            "category": "mineral-bone-product",
+            "description": "Ca × PO4 product = 1.92 mmol²/L² (23.8 mg²/dL²; target <= 4.4 mmol²/L² / 55 mg²/dL²)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MBD-CA-SEVERE-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Severe hypocalcaemia (corrected calcium 1.6 mmol/L).",
+            "suggestedAction": "Same-day medical review, ECG and treatment by local protocol."
+          }
+        ]
+      }
     }
   ]
 }

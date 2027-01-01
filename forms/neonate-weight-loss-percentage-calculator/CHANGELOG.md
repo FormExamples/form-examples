@@ -27,8 +27,8 @@ file only records changes scoped to the **Newborn Postnatal Weight-Loss Percenta
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- A baby still below birth weight after 3 weeks is no longer "expected", and weights outside the input limits are not used.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

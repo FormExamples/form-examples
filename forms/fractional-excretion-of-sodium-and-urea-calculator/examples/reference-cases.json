@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "pre-renal",
+      "source": "Espinel CH. JAMA 1976;236:579-81; Steiner RW. Am J Med 1984;77:699-702",
+      "working": "(10 x 0.2) / (140 x 10) x 100 = 0.14%",
+      "set": {
+        "labs.serumSodiumMmolL": 140,
+        "labs.urineSodiumMmolL": 10,
+        "labs.serumCreatinineUmolL": 200,
+        "labs.urineCreatinineMmolL": 10,
+        "labs.serumUreaMmolL": 14,
+        "labs.urineUreaMmolL": 180,
+        "labs.onDiuretics": "no"
+      },
+      "expected": {
+        "score": 0.14,
+        "riskBand": "pre-renal-azotaemia"
+      }
+    },
+    {
+      "name": "intrinsic",
+      "source": "Espinel CH. JAMA 1976;236:579-81; Steiner RW. Am J Med 1984;77:699-702",
+      "working": "(60 x 0.27) / (140 x 5) x 100 = 2.31%",
+      "set": {
+        "labs.serumSodiumMmolL": 140,
+        "labs.urineSodiumMmolL": 60,
+        "labs.serumCreatinineUmolL": 270,
+        "labs.urineCreatinineMmolL": 5,
+        "labs.serumUreaMmolL": 14,
+        "labs.urineUreaMmolL": 180,
+        "labs.onDiuretics": "no"
+      },
+      "expected": {
+        "score": 2.31,
+        "riskBand": "intrinsic-renal-atn"
+      }
+    }
+  ]
+}

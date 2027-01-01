@@ -439,12 +439,12 @@ function renderStep4() {
   });
   card.appendChild(numberInput({
     label: 'Clinic systolic (mmHg)', section: 'clinicBp', field: 'clinicSystolic',
-    min: 50, max: 300, step: 1, placeholder: 'e.g. 148',
+    min: 40, max: 300, step: 1, placeholder: 'e.g. 148',
     hint: '>= 180 raises a severe-hypertension flag.'
   }));
   card.appendChild(numberInput({
     label: 'Clinic diastolic (mmHg)', section: 'clinicBp', field: 'clinicDiastolic',
-    min: 30, max: 200, step: 1, placeholder: 'e.g. 92',
+    min: 20, max: 200, step: 1, placeholder: 'e.g. 92',
     hint: '>= 120 raises a severe-hypertension flag.'
   }));
   card.appendChild(selectInput({
@@ -463,11 +463,11 @@ function renderStep5() {
   });
   card.appendChild(numberInput({
     label: 'Home/ambulatory systolic (mmHg)', section: 'homeBp',
-    field: 'homeSystolic', min: 50, max: 300, step: 1, placeholder: 'e.g. 138'
+    field: 'homeSystolic', min: 40, max: 300, step: 1, placeholder: 'e.g. 138'
   }));
   card.appendChild(numberInput({
     label: 'Home/ambulatory diastolic (mmHg)', section: 'homeBp',
-    field: 'homeDiastolic', min: 30, max: 200, step: 1, placeholder: 'e.g. 84'
+    field: 'homeDiastolic', min: 20, max: 200, step: 1, placeholder: 'e.g. 84'
   }));
   card.appendChild(selectInput({
     label: 'Monitoring method', section: 'homeBp', field: 'monitoringMethod',

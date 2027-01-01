@@ -32,7 +32,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -60,7 +60,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -88,7 +88,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -116,7 +116,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -144,7 +144,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T11:00',
         careSetting: 'primary-care'
       },
@@ -168,6 +168,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  normotensive: ['normotensive-hbpm', 124],
+  'stage-1': ['stage-1-hypertension', 142],
+  'stage-2': ['stage-2-hypertension', 158],
+  'severe-crisis': ['severe-hypertension-same-day-review', 184],
+  'incomplete-blank': ['', null]
+};
+
 describe('Home Blood Pressure Monitoring (HBPM) Average Calculator (NICE NG136) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -182,9 +191,58 @@ describe('Home Blood Pressure Monitoring (HBPM) Average Calculator (NICE NG136) 
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'severe-with-day-5-blank',
+      state: {
+        context: {
+          clinicianName: 'RN S. Green',
+          clinicianRole: 'nurse-practitioner',
+          assessedAt: '2026-08-22T11:00',
+          careSetting: 'primary-care'
+        },
+        identification: {
+          patientIdentifier: 'HBP-1101'
+        },
+        bp: {
+          day2Sbp: 220,
+          day2Dbp: 130,
+          day3Sbp: 182,
+          day3Dbp: 114,
+          day4Sbp: 184,
+          day4Dbp: 118,
+          day5Sbp: null,
+          day5Dbp: null
+        },
+        note: {
+          clinicalNotes: 'Validated upper-arm cuff; Day 1 excluded per NICE NG136.'
+        }
+      },
+      expect: {
+        riskBand: 'severe-hypertension-same-day-review'
+      },
+      flags: ['F-HBPM-CRISIS-001', 'F-INCOMPLETE-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

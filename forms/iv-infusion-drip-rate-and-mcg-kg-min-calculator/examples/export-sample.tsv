@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	infusion.weightKg	infusion.targetMcgKgMin	infusion.drugAmountMg	infusion.diluentVolumeMl	infusion.isVasopressorOrHighAlert	note.clinicalNotes
+RN J. Morales	nurse-practitioner	2026-08-22T11:30	icu	INF-9301	75	0.1	4	50	yes	Noradrenaline single-strength 4 mg in 50 mL via central line.

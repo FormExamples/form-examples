@@ -29,6 +29,8 @@ pub struct Model {
     pub clinical_notes: String,
     pub patient_id: Uuid,
     pub clinician_id: Option<Uuid>,
+    pub minor_imaging: String,
+    pub minor_physical_exam: String,
 }
 
 impl Model {

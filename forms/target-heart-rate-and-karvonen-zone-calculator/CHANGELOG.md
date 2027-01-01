@@ -27,8 +27,7 @@ file only records changes scoped to the **Target Heart Rate & Karvonen Training 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Zones now follow the ACSM %HRR classes (light below 40%, moderate 40–59%, vigorous 60% and above); the intensity input accepts 30–95% (was 40–95%, `sql/` and crate migration updated); no target is given, and a high-priority flag is raised, when the resting heart rate reaches the predicted maximum.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

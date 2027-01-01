@@ -13,7 +13,7 @@ Bedside implementation of the published Canadian C-Spine Rule (Stiell et al., JA
 
 ## Scoring and grading
 
-Three-step branching decision tree: Step 1 checks any **high-risk factor** (age >=65, dangerous mechanism, extremity paraesthesias) → immediate imaging; Step 2 checks any **low-risk factor** permitting safe ROM assessment (simple rear-end MVC, sitting in ED, ambulatory, delayed pain, no midline tenderness) → if none, imaging required; Step 3 checks **active 45° bilateral neck rotation** → only if able (and all prior steps complete) is `no-imaging-indicated` returned.
+Three-step branching decision tree: Step 1 checks any **high-risk factor** (age >=65, dangerous mechanism, extremity paraesthesias) → immediate imaging; Step 2 checks any **low-risk factor** permitting safe ROM assessment (simple rear-end MVC, sitting in ED, ambulatory, delayed pain, no midline tenderness) → if none, imaging required; Step 3 checks **active 45° bilateral neck rotation** → only if able (and all prior steps complete) is `no-imaging-indicated` returned. The rule's exclusion criteria are not asked: a negative result is flagged with the list to confirm.
 
 ## Wizard steps
 

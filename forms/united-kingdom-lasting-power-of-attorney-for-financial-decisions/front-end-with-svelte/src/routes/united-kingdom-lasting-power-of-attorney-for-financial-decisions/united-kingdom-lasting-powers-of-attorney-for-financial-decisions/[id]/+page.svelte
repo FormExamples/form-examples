@@ -2,14 +2,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/lpa.svelte.js';
-  import { STEPS, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { STEPS } from '#lib/config/steps.js';
   import { findSampleLpa } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import Step1Donor from '#lib/components/steps/Step1Donor.svelte';
   import Step2Attorneys from '#lib/components/steps/Step2Attorneys.svelte';
   import Step3DecisionMode from '#lib/components/steps/Step3DecisionMode.svelte';
@@ -86,12 +85,15 @@
     Complete all 15 LP1F sections; the validity band, composite risk, statutory blockers and flags
     are computed live and shown on the report.
   </p>
-  <Progress label="LP1F sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="LP1F sections" current={TOTAL_STEPS}>
-    {#each STEPS as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.short}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="LP1F sections"
+    steps={STEPS.map((step) => ({
+      number: step.number,
+      name: step.short,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -105,21 +107,51 @@
 
   <Form novalidate label="Lasting power of attorney (LP1F)" onsubmit={submit}>
     <div class="space-y-8">
-      <Step1Donor />
-      <Step2Attorneys />
-      <Step3DecisionMode />
-      <Step4ReplacementAttorneys />
-      <Step5WhenAttorneysCanAct />
-      <Step6PeopleToNotify />
-      <Step7PreferencesAndInstructions />
-      <Step8LegalRights />
-      <Step9DonorSignature />
-      <Step10CertificateProviderSignature />
-      <Step11AttorneySignatures />
-      <Step12Applicant />
-      <Step13Recipient />
-      <Step14ApplicationFee />
-      <Step15RegistrationSignature />
+      <div class="contents" data-step="1">
+        <Step1Donor />
+      </div>
+      <div class="contents" data-step="2">
+        <Step2Attorneys />
+      </div>
+      <div class="contents" data-step="3">
+        <Step3DecisionMode />
+      </div>
+      <div class="contents" data-step="4">
+        <Step4ReplacementAttorneys />
+      </div>
+      <div class="contents" data-step="5">
+        <Step5WhenAttorneysCanAct />
+      </div>
+      <div class="contents" data-step="6">
+        <Step6PeopleToNotify />
+      </div>
+      <div class="contents" data-step="7">
+        <Step7PreferencesAndInstructions />
+      </div>
+      <div class="contents" data-step="8">
+        <Step8LegalRights />
+      </div>
+      <div class="contents" data-step="9">
+        <Step9DonorSignature />
+      </div>
+      <div class="contents" data-step="10">
+        <Step10CertificateProviderSignature />
+      </div>
+      <div class="contents" data-step="11">
+        <Step11AttorneySignatures />
+      </div>
+      <div class="contents" data-step="12">
+        <Step12Applicant />
+      </div>
+      <div class="contents" data-step="13">
+        <Step13Recipient />
+      </div>
+      <div class="contents" data-step="14">
+        <Step14ApplicationFee />
+      </div>
+      <div class="contents" data-step="15">
+        <Step15RegistrationSignature />
+      </div>
     </div>
 
     <div class="button-group mt-8">

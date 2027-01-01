@@ -28,7 +28,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN K. Morris',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T12:00',
         careSetting: 'primary-care'
       },
@@ -53,7 +53,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN K. Morris',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T12:00',
         careSetting: 'primary-care'
       },
@@ -77,7 +77,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN K. Morris',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T12:00',
         careSetting: 'primary-care'
       },
@@ -101,7 +101,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN K. Morris',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T12:00',
         careSetting: 'primary-care'
       },
@@ -121,6 +121,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'healthy-female': ['healthy-central-adiposity', 0.45],
+  'increased-male': ['increased-central-adiposity', 0.54],
+  'high-central-adiposity': ['high-central-adiposity', 0.65],
+  'incomplete-blank': ['', null]
+};
+
 describe('Waist-to-Height Ratio (NICE NG246) & Waist-to-Hip Ratio Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -135,9 +143,59 @@ describe('Waist-to-Height Ratio (NICE NG246) & Waist-to-Hip Ratio Calculator sco
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('published cut-offs', () => {
+  it('WHtR 0.497 is below 0.5 and WHR 0.895 below 0.90', () => {
+    const result = calculateGrade({
+      ...blankState,
+      measures: {
+        ...blankState.measures,
+        waistCm: 89.5,
+        hipCm: 100,
+        heightCm: 180,
+        sex: 'male'
+      }
+    } as never);
+    expect(result.score).toBe(0.49);
+    expect(result.riskBand).toBe('healthy-central-adiposity');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([]);
+  });
+
+  it('WHtR 0.597 is below 0.6', () => {
+    const result = calculateGrade({
+      ...blankState,
+      measures: {
+        ...blankState.measures,
+        waistCm: 101.5,
+        hipCm: 130,
+        heightCm: 170,
+        sex: 'female'
+      }
+    } as never);
+    expect(result.score).toBe(0.59);
+    expect(result.riskBand).toBe('increased-central-adiposity');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([]);
+  });
+
+  it('WHtR exactly 0.6 and WHR exactly 0.85 meet their cut-offs', () => {
+    const result = calculateGrade({
+      ...blankState,
+      measures: {
+        ...blankState.measures,
+        waistCm: 102,
+        hipCm: 120,
+        heightCm: 170,
+        sex: 'female'
+      }
+    } as never);
+    expect(result.score).toBe(0.6);
+    expect(result.riskBand).toBe('high-central-adiposity');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual(['F-WHR-WHO-001']);
+  });
 });

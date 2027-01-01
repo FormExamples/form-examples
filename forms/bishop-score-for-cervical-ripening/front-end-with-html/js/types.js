@@ -1,8 +1,8 @@
 // Types, defaults, and display labels for Bishop Score for Cervical Ripening.
 
 export const BAND_LABELS = {
-  "unfavourable-ripening-needed": "Unfavourable (0\u20135 \u2014 Ripening)",
-  "intermediate": "Intermediate (6\u20137)",
+  "unfavourable-ripening-needed": "Unfavourable (0\u20136 \u2014 Ripening)",
+  "intermediate": "Intermediate (7)",
   "favourable-for-induction": "Favourable (>=8)"
 };
 

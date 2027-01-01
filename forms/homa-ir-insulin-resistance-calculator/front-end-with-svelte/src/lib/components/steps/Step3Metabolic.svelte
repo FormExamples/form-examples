@@ -20,8 +20,8 @@
     <NumberInput
       id="metabolic-fastingGlucoseMmolL"
       label="Fasting plasma glucose (mmol/L; divide mg/dL by 18)"
-      min={2.0}
-      max={30.0}
+      min={0.5}
+      max={100}
       step={0.1}
       bind:value={s.fastingGlucoseMmolL}
     />

@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "the highest score is 26",
+      "source": "Klastersky J et al. J Clin Oncol 2000;18:3038-51",
+      "working": "5 + 5 + 4 + 4 + 3 + 3 + 2 = 26; 21 or more is low risk",
+      "set": {
+        "mascc.burdenOfIllness": "no-or-mild",
+        "mascc.noHypotension": "yes",
+        "mascc.noCopd": "yes",
+        "mascc.solidTumourOrNoFungal": "yes",
+        "mascc.noDehydrationIv": "yes",
+        "mascc.outpatientStatus": "yes",
+        "mascc.ageUnder60": "yes"
+      },
+      "expected": {
+        "score": 26,
+        "riskBand": "low-risk-outpatient-eligible"
+      }
+    },
+    {
+      "name": "19 is high risk",
+      "source": "Klastersky J et al. J Clin Oncol 2000;18:3038-51",
+      "working": "moderate symptoms (3), hypotension (0), the rest 16",
+      "set": {
+        "mascc.burdenOfIllness": "moderate",
+        "mascc.noHypotension": "no",
+        "mascc.noCopd": "yes",
+        "mascc.solidTumourOrNoFungal": "yes",
+        "mascc.noDehydrationIv": "yes",
+        "mascc.outpatientStatus": "yes",
+        "mascc.ageUnder60": "yes"
+      },
+      "expected": {
+        "score": 19,
+        "riskBand": "high-risk-inpatient-iv-therapy"
+      }
+    }
+  ]
+}

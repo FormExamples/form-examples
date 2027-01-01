@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN C. Walsh",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T17:00",
           "careSetting": "paediatric-ed"
         },
@@ -43,7 +43,7 @@
       "state": {
         "context": {
           "clinicianName": "RN C. Walsh",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T17:00",
           "careSetting": "paediatric-ed"
         },
@@ -110,7 +110,7 @@
       "state": {
         "context": {
           "clinicianName": "RN C. Walsh",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T17:00",
           "careSetting": "paediatric-ed"
         },
@@ -185,7 +185,7 @@
       "state": {
         "context": {
           "clinicianName": "RN C. Walsh",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T17:00",
           "careSetting": "paediatric-ed"
         },

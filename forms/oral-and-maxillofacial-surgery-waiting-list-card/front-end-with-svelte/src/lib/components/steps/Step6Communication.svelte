@@ -10,6 +10,7 @@
       <input
         type="radio"
         class="radio-input"
+        name="communication-consentToReminders"
         bind:group={store.data.communication.consentToReminders}
         value="yes"
       /> Yes
@@ -18,6 +19,7 @@
       <input
         type="radio"
         class="radio-input"
+        name="communication-consentToReminders"
         bind:group={store.data.communication.consentToReminders}
         value="no"
       /> No

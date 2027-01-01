@@ -20,6 +20,10 @@ export function calculateGrade(data) {
     riskBand = 'pause-clinical-review';
     score = 2;
     recommendedAction = 'Temporarily pause transfusion, re-check patient/unit ID and vitals, obtain medical review for symptomatic therapy, and monitor closely.';
+  } else if (ev.monitoringGaps > 0) {
+    riskBand = 'pause-clinical-review';
+    score = 2;
+    recommendedAction = 'Obtain clinical review: a required transfusion observation was missed or the 4-hour window was exceeded. Record observations now, stop a unit that is over time, and inform the transfusion laboratory.';
   } else if (complete) {
     riskBand = 'safe-completed';
     score = 0;

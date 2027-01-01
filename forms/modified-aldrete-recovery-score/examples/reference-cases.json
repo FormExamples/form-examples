@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "9 is ready",
+      "source": "Aldrete JA. J Clin Anesth 1995;7:89-91",
+      "working": "2 + 2 + 2 + 2 + 1 = 9",
+      "set": {
+        "rec.activity": "2",
+        "rec.respiration": "2",
+        "rec.circulation": "2",
+        "rec.consciousness": "2",
+        "rec.oxygenSaturation": "1"
+      },
+      "expected": {
+        "score": 9,
+        "riskBand": "ready-for-pacu-discharge"
+      }
+    },
+    {
+      "name": "8 stays",
+      "source": "Aldrete JA. J Clin Anesth 1995;7:89-91",
+      "working": "1 + 1 + 2 + 2 + 2 = 8",
+      "set": {
+        "rec.activity": "1",
+        "rec.respiration": "1",
+        "rec.circulation": "2",
+        "rec.consciousness": "2",
+        "rec.oxygenSaturation": "2"
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "continue-pacu-monitoring"
+      }
+    }
+  ]
+}

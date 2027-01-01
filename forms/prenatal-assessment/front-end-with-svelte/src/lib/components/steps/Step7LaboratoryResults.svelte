@@ -65,7 +65,7 @@
         id="glucose"
         label="Glucose"
         min={1}
-        max={30}
+        max={100}
         step={0.1}
         bind:value={l.glucose}
       />

@@ -27,7 +27,8 @@ file only records changes scoped to the **Objectives and Key Results tracker** f
 - _Pending._
 
 ### Fixed
-- Clear stale results after edits and recalculate PDF and clipboard grades.
+-- A stretch tier outside 1 to 3 no longer stops grading.
+ Clear stale results after edits and recalculate PDF and clipboard grades.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

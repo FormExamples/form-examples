@@ -12,6 +12,10 @@ file only records changes scoped to the **LDL Cholesterol Calculator (Friedewald
 
 ## [Unreleased]
 
+### Fixed
+
+- LDL-C is now withheld, not reported or clamped to 0, when triglycerides exceed 9.03 mmol/L (Sampson limit), HDL-C is not below total cholesterol, or the equation gives zero or less.
+
 ### Added
 - _Pending — record new fields, new fired-rule categories, new schema columns,
   new front-end steps, new clinical references, new examples, etc._

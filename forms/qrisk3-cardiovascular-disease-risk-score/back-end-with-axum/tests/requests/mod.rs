@@ -1,5 +1,6 @@
-mod crud_all;
 mod access_control;
+mod audit_trail;
+mod crud_all;
 mod db_commands;
 mod pagination;
 mod patch;

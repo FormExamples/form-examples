@@ -3,15 +3,14 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { assess } from '#lib/engine/note-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1NoteIdentification from '#lib/components/steps/Step1NoteIdentification.svelte';
   import Step2PatientAndAdmission from '#lib/components/steps/Step2PatientAndAdmission.svelte';
@@ -140,12 +139,15 @@
     grades the record against the components required for the note type you pick on step 1; the
     acuity engine bands the observations. Neither is a diagnosis.
   </p>
-  <Progress label="Note sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Note sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Note sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -160,18 +162,42 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Inpatient clinical note" onsubmit={submit}>
-    <Step1NoteIdentification />
-    <Step2PatientAndAdmission />
-    <Step3IntervalHistory />
-    <Step4ObservationsAndNews2 />
-    <Step5Examination />
-    <Step6Investigations />
-    <Step7Problems />
-    <Step8Medications />
-    <Step9RiskAssessments />
-    <Step10AssessmentAndImpression />
-    <Step11PlanAndEscalation />
-    <Step12CommunicationAndSignOff />
+    <div class="contents" data-step="1">
+      <Step1NoteIdentification />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2PatientAndAdmission />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3IntervalHistory />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ObservationsAndNews2 />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Examination />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Investigations />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Problems />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Medications />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9RiskAssessments />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10AssessmentAndImpression />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11PlanAndEscalation />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12CommunicationAndSignOff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Grade & view report</Button>

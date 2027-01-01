@@ -234,6 +234,8 @@ CREATE TABLE duke_criteria_for_infective_endocarditis.duke_ie_criteria (
     minor_vascular VARCHAR(5) NOT NULL DEFAULT '' CHECK (minor_vascular IN ('yes', 'no', '')),
     minor_immunologic VARCHAR(5) NOT NULL DEFAULT '' CHECK (minor_immunologic IN ('yes', 'no', '')),
     minor_microbiology VARCHAR(5) NOT NULL DEFAULT '' CHECK (minor_microbiology IN ('yes', 'no', '')),
+    minor_imaging VARCHAR(5) NOT NULL DEFAULT '' CHECK (minor_imaging IN ('yes', 'no', '')),
+    minor_physical_exam VARCHAR(5) NOT NULL DEFAULT '' CHECK (minor_physical_exam IN ('yes', 'no', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );
 
@@ -264,6 +266,8 @@ COMMENT ON COLUMN duke_criteria_for_infective_endocarditis.duke_ie_criteria.mino
 COMMENT ON COLUMN duke_criteria_for_infective_endocarditis.duke_ie_criteria.minor_vascular IS 'Minor vascular phenomena criterion met.';
 COMMENT ON COLUMN duke_criteria_for_infective_endocarditis.duke_ie_criteria.minor_immunologic IS 'Minor immunologic phenomena criterion met.';
 COMMENT ON COLUMN duke_criteria_for_infective_endocarditis.duke_ie_criteria.minor_microbiology IS 'Minor microbiologic criterion met.';
+COMMENT ON COLUMN duke_criteria_for_infective_endocarditis.duke_ie_criteria.minor_imaging IS 'Minor imaging criterion met.';
+COMMENT ON COLUMN duke_criteria_for_infective_endocarditis.duke_ie_criteria.minor_physical_exam IS 'Minor physical examination criterion met.';
 COMMENT ON COLUMN duke_criteria_for_infective_endocarditis.duke_ie_criteria.clinical_notes IS 'Endocarditis MDT notes.';
 
 -- ========================================================================

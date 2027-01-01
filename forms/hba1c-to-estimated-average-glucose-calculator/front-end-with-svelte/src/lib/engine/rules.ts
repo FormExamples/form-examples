@@ -22,9 +22,11 @@ export function evaluateHba1c(data: Partial<AssessmentData>) {
   let eagMgDl: number | null = null;
 
   if (ifcc !== null) {
-    dcctPct = Math.round((ifcc / 10.929 + 2.15) * 10) / 10;
-    eagMgDl = Math.round(28.7 * dcctPct - 46.7);
-    eagMmolL = Math.round((1.59 * dcctPct - 2.59) * 10) / 10;
+    // Convert from the unrounded percentage; round only what is shown.
+    const percent = ifcc / 10.929 + 2.15;
+    dcctPct = Math.round(percent * 10) / 10;
+    eagMgDl = Math.round(28.7 * percent - 46.7);
+    eagMmolL = Math.round((1.59 * percent - 2.59) * 10) / 10;
     firedRules.push({
       id: 'R-A1C-ADAG',
       instrument: 'hba1c-eag',

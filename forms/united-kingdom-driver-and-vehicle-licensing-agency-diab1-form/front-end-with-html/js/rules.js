@@ -1,3 +1,13 @@
+// DVLA requires glucose testing around driving for insulin, and for a
+// sulphonylurea or glinide in Group 2. It is only advisory for Group 1 on those,
+// and not required for diet or metformin.
+function testingRequired(dvla) {
+  return (
+    dvla.insulinOrSulphonylurea === 'insulin' ||
+    (dvla.insulinOrSulphonylurea === 'sulphonylurea' && dvla.licenceGroup === 'group-2')
+  );
+}
+
 export function evaluateScore(data) {
   const d = data || {};
   const dvla = d.dvla || {};
@@ -48,7 +58,7 @@ export function evaluateScore(data) {
   {
     const val = String(dvla.glucoseMonitoringCompliant ?? '');
     if (!val) missingItems.push("Checks glucose <=2h before driving and every 2h while driving (or CGM with confirmatory finger-prick)");
-  else if (val === "no") {
+  else if (val === "no" && testingRequired(dvla)) {
     rawScore += 2;
     firedRules.push({ id: "R-DIAB1-MON", instrument: "dvla-diab1", points: 2, band: '', category: "monitoring", description: "Does not meet statutory blood-glucose testing standard before/during driving (+2)." });
   }

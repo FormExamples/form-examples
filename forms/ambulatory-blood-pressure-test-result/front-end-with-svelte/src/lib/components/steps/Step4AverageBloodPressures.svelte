@@ -22,7 +22,7 @@
       <NumberInput
         id="daytimeAverageSystolic"
         label="Daytime average systolic (mmHg)"
-        min={50}
+        min={40}
         max={300}
         step={0.1}
         bind:value={d.daytimeAverageSystolic}
@@ -43,7 +43,7 @@
       <NumberInput
         id="nighttimeAverageSystolic"
         label="Nighttime average systolic (mmHg)"
-        min={50}
+        min={40}
         max={300}
         step={0.1}
         bind:value={d.nighttimeAverageSystolic}
@@ -64,7 +64,7 @@
       <NumberInput
         id="twentyFourHourAverageSystolic"
         label="24-hour average systolic (mmHg)"
-        min={50}
+        min={40}
         max={300}
         step={0.1}
         bind:value={d.twentyFourHourAverageSystolic}

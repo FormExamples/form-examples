@@ -5,7 +5,7 @@
   "personas": [
     {
       "name": "normal-36",
-      "description": "IFCC 36 mmol/mol -> 5.4% DCCT, eAG 6.0 mmol/L.",
+      "description": "IFCC 36 mmol/mol -> 5.4% DCCT, eAG 6.1 mmol/L.",
       "state": {
         "context": {
           "clinicianName": "Dr S. Patel",
@@ -25,9 +25,9 @@
         }
       },
       "expected": {
-        "score": 6,
+        "score": 6.1,
         "riskBand": "normal-glycaemia",
-        "recommendedAction": "Normal glycaemic range (HbA1c 36 mmol/mol = 5.4%; eAG 6 mmol/L) — routine preventive care.",
+        "recommendedAction": "Normal glycaemic range (HbA1c 36 mmol/mol = 5.4%; eAG 6.1 mmol/L) — routine preventive care.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -38,7 +38,7 @@
             "points": 36,
             "band": "",
             "category": "glycaemic-conversion",
-            "description": "IFCC 36 mmol/mol = DCCT 5.4% = ADAG eAG 6 mmol/L (108 mg/dL)."
+            "description": "IFCC 36 mmol/mol = DCCT 5.4% = ADAG eAG 6.1 mmol/L (110 mg/dL)."
           }
         ],
         "flaggedIssues": []
@@ -79,7 +79,7 @@
             "points": 45,
             "band": "",
             "category": "glycaemic-conversion",
-            "description": "IFCC 45 mmol/mol = DCCT 6.3% = ADAG eAG 7.4 mmol/L (134 mg/dL)."
+            "description": "IFCC 45 mmol/mol = DCCT 6.3% = ADAG eAG 7.4 mmol/L (133 mg/dL)."
           }
         ],
         "flaggedIssues": []
@@ -120,7 +120,7 @@
             "points": 58,
             "band": "",
             "category": "glycaemic-conversion",
-            "description": "IFCC 58 mmol/mol = DCCT 7.5% = ADAG eAG 9.3 mmol/L (169 mg/dL)."
+            "description": "IFCC 58 mmol/mol = DCCT 7.5% = ADAG eAG 9.3 mmol/L (167 mg/dL)."
           }
         ],
         "flaggedIssues": []
@@ -150,7 +150,7 @@
       "expected": {
         "score": 13,
         "riskBand": "markedly-elevated-diabetes",
-        "recommendedAction": "Markedly elevated HbA1c (84 mmol/mol = 9.8%; eAG 13 mmol/L) — urgent glycaemic intensification and ketone/symptom screen.",
+        "recommendedAction": "HbA1c 84 mmol/mol is markedly raised but unreliable here — check capillary glucose and ketones now, and confirm with fasting plasma glucose, OGTT or CGM. Do not titrate from HbA1c.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -161,7 +161,7 @@
             "points": 84,
             "band": "",
             "category": "glycaemic-conversion",
-            "description": "IFCC 84 mmol/mol = DCCT 9.8% = ADAG eAG 13 mmol/L (235 mg/dL)."
+            "description": "IFCC 84 mmol/mol = DCCT 9.8% = ADAG eAG 13 mmol/L (236 mg/dL)."
           }
         ],
         "flaggedIssues": [
@@ -221,6 +221,153 @@
             "priority": "low",
             "description": "Missing HbA1c input(s) (2): HbA1c (IFCC mmol/mol), Altered RBC turnover / haemoglobinopathy status.",
             "suggestedAction": "Provide IFCC HbA1c (mmol/mol) and altered RBC turnover status."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unreliable-36-not-normal",
+      "description": "HbA1c 36 with altered red-cell turnover: cannot be called normal.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": 36,
+          "alteredRbcTurnover": "yes"
+        },
+        "note": {
+          "clinicalNotes": "HbA1c 36 with altered red-cell turnover: cannot be called normal."
+        }
+      },
+      "expected": {
+        "score": 6.1,
+        "riskBand": "",
+        "recommendedAction": "HbA1c 36 mmol/mol cannot be classified because HbA1c is unreliable here — do not treat it as normal; confirm with fasting plasma glucose, OGTT or CGM.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-A1C-ADAG",
+            "instrument": "hba1c-eag",
+            "points": 36,
+            "band": "",
+            "category": "glycaemic-conversion",
+            "description": "IFCC 36 mmol/mol = DCCT 5.4% = ADAG eAG 6.1 mmol/L (110 mg/dL)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-A1C-RBC-001",
+            "category": "hba1c-unreliable-rbc",
+            "priority": "high",
+            "description": "Altered red-cell turnover, pregnancy, haemolysis, CKD/EPO, or haemoglobinopathy — HbA1c is unreliable for diagnosis or titration.",
+            "suggestedAction": "Use fasting plasma glucose, OGTT, fructosamine, or continuous glucose monitoring (CGM/GMI) instead."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unreliable-45-not-classified",
+      "description": "HbA1c 45 with altered red-cell turnover: no prediabetes label.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": 45,
+          "alteredRbcTurnover": "yes"
+        },
+        "note": {
+          "clinicalNotes": "HbA1c 45 with altered red-cell turnover: no prediabetes label."
+        }
+      },
+      "expected": {
+        "score": 7.4,
+        "riskBand": "",
+        "recommendedAction": "HbA1c 45 mmol/mol cannot be classified because HbA1c is unreliable here — do not treat it as normal; confirm with fasting plasma glucose, OGTT or CGM.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-A1C-ADAG",
+            "instrument": "hba1c-eag",
+            "points": 45,
+            "band": "",
+            "category": "glycaemic-conversion",
+            "description": "IFCC 45 mmol/mol = DCCT 6.3% = ADAG eAG 7.4 mmol/L (133 mg/dL)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-A1C-RBC-001",
+            "category": "hba1c-unreliable-rbc",
+            "priority": "high",
+            "description": "Altered red-cell turnover, pregnancy, haemolysis, CKD/EPO, or haemoglobinopathy — HbA1c is unreliable for diagnosis or titration.",
+            "suggestedAction": "Use fasting plasma glucose, OGTT, fructosamine, or continuous glucose monitoring (CGM/GMI) instead."
+          }
+        ]
+      }
+    },
+    {
+      "name": "unreliable-58-warning",
+      "description": "HbA1c 58 with altered red-cell turnover: warning kept, no diagnosis from it.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "A1C-8601"
+        },
+        "glycaemia": {
+          "hba1cIfccMmolMol": 58,
+          "alteredRbcTurnover": "yes"
+        },
+        "note": {
+          "clinicalNotes": "HbA1c 58 with altered red-cell turnover: warning kept, no diagnosis from it."
+        }
+      },
+      "expected": {
+        "score": 9.3,
+        "riskBand": "diabetes-range",
+        "recommendedAction": "HbA1c 58 mmol/mol is in the diabetes range but is unreliable here — do not diagnose or titrate from it; confirm with fasting plasma glucose, OGTT or CGM.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-A1C-ADAG",
+            "instrument": "hba1c-eag",
+            "points": 58,
+            "band": "",
+            "category": "glycaemic-conversion",
+            "description": "IFCC 58 mmol/mol = DCCT 7.5% = ADAG eAG 9.3 mmol/L (167 mg/dL)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-A1C-RBC-001",
+            "category": "hba1c-unreliable-rbc",
+            "priority": "high",
+            "description": "Altered red-cell turnover, pregnancy, haemolysis, CKD/EPO, or haemoglobinopathy — HbA1c is unreliable for diagnosis or titration.",
+            "suggestedAction": "Use fasting plasma glucose, OGTT, fructosamine, or continuous glucose monitoring (CGM/GMI) instead."
           }
         ]
       }

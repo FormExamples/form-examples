@@ -12,6 +12,7 @@ export interface AssessmentData {
     lifeThreateningOrDeath: string;
     hospitalizationOrDisability: string;
     erOrDoctorVisit: string;
+    reportableTableEvent: string;
     vaccineLotRecorded: string;
   };
   note: {

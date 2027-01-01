@@ -1,6 +1,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -26,12 +27,22 @@ pub struct Params {
     pub clinical_notes: String,
     pub patient_id: Uuid,
     pub clinician_id: Option<Uuid>,
+    #[serde(default)]
+    pub minor_imaging: Option<String>,
+    #[serde(default)]
+    pub minor_physical_exam: Option<String>,
 }
 
 impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO duke_ie_criterias (status, patient_identifier, assessed_at, care_setting, pathologic_criteria, major_microbiology, major_imaging_or_surgical, minor_predisposition, minor_fever, minor_vascular, minor_immunologic, minor_microbiology, clinical_notes, patient_id, clinician_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15) RETURNING *",
+            "INSERT INTO duke_ie_criterias (status, patient_identifier, assessed_at, \
+            care_setting, pathologic_criteria, major_microbiology, \
+            major_imaging_or_surgical, minor_predisposition, minor_fever, \
+            minor_vascular, minor_immunologic, minor_microbiology, clinical_notes, \
+            patient_id, clinician_id, minor_imaging, minor_physical_exam) VALUES ($1, \
+            $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, COALESCE($16, \
+            ''), COALESCE($17, '')) RETURNING *",
         )
         .bind(&self.status)
         .bind(&self.patient_identifier)
@@ -48,13 +59,29 @@ impl Params {
         .bind(&self.clinical_notes)
         .bind(self.patient_id)
         .bind(self.clinician_id)
+        .bind(&self.minor_imaging)
+        .bind(&self.minor_physical_exam)
         .fetch_one(db)
         .await
     }
 
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE duke_ie_criterias SET status = $2, patient_identifier = $3, assessed_at = $4, care_setting = $5, pathologic_criteria = $6, major_microbiology = $7, major_imaging_or_surgical = $8, minor_predisposition = $9, minor_fever = $10, minor_vascular = $11, minor_immunologic = $12, minor_microbiology = $13, clinical_notes = $14, patient_id = $15, clinician_id = $16, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE duke_ie_criterias SET status = $2, patient_identifier = $3, \
+            assessed_at = $4, care_setting = $5, pathologic_criteria = $6, \
+            major_microbiology = $7, major_imaging_or_surgical = $8, \
+            minor_predisposition = $9, minor_fever = $10, minor_vascular = $11, \
+            minor_immunologic = $12, minor_microbiology = $13, clinical_notes = $14, \
+            patient_id = $15, clinician_id = $16, minor_imaging = COALESCE($17, \
+            minor_imaging), minor_physical_exam = COALESCE($18, minor_physical_exam), \
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL AND ($19::timestamptz IS NULL OR updated_at = $19) RETURNING *",
         )
         .bind(id)
         .bind(&self.status)
@@ -72,6 +99,9 @@ impl Params {
         .bind(&self.clinical_notes)
         .bind(self.patient_id)
         .bind(self.clinician_id)
+        .bind(&self.minor_imaging)
+        .bind(&self.minor_physical_exam)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -127,6 +157,10 @@ pub struct PatchParams {
     #[serde(default)]
     pub minor_microbiology: PatchValue<String>,
     #[serde(default)]
+    pub minor_imaging: PatchValue<String>,
+    #[serde(default)]
+    pub minor_physical_exam: PatchValue<String>,
+    #[serde(default)]
     pub clinical_notes: PatchValue<String>,
     #[serde(default)]
     pub patient_id: PatchValue<Uuid>,
@@ -149,6 +183,8 @@ impl PatchParams {
             minor_vascular: self.minor_vascular.apply(current.minor_vascular),
             minor_immunologic: self.minor_immunologic.apply(current.minor_immunologic),
             minor_microbiology: self.minor_microbiology.apply(current.minor_microbiology),
+            minor_imaging: Some(self.minor_imaging.apply(current.minor_imaging)),
+            minor_physical_exam: Some(self.minor_physical_exam.apply(current.minor_physical_exam)),
             clinical_notes: self.clinical_notes.apply(current.clinical_notes),
             patient_id: self.patient_id.apply(current.patient_id),
             clinician_id: self.clinician_id.apply(current.clinician_id),
@@ -162,11 +198,18 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    merged.validate().map_err(|e| unprocessable(&e))?;
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        merged.validate().map_err(|e| unprocessable(&e))?;
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 #[debug_handler]
@@ -176,7 +219,7 @@ pub async fn update(
     Json(params): Json<Params>,
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

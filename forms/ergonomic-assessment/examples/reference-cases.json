@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "name": "a high-risk posture scores 9",
+      "source": "Hignett S, McAtamney L. Rapid Entire Body Assessment (REBA). Appl Ergon 2000;31:201-5, Tables A, B and C",
+      "working": "table A (neck 2, trunk 3, legs 2) = 5, plus load 8 kg 1 = 6; table B (upper 3, lower 2, wrist 2) = 5, plus fair coupling 1 = 6; table C (6, 6) = 8; plus repeated movement 1 = 9",
+      "set": {
+        "postureAssessment.neckScore": 2,
+        "postureAssessment.trunkScore": 3,
+        "postureAssessment.legScore": 2,
+        "postureAssessment.upperArmScore": 3,
+        "postureAssessment.lowerArmScore": 2,
+        "postureAssessment.wristScore": 2,
+        "manualHandling.liftingFrequency": "occasional",
+        "manualHandling.loadWeightKg": 8,
+        "manualHandling.shockForce": "no",
+        "manualHandling.couplingQuality": "fair",
+        "manualHandling.pushPullForces": "none",
+        "repetitiveTasks.staticPosture": "no",
+        "repetitiveTasks.repeatedSmallMovements": "yes",
+        "repetitiveTasks.rapidPostureChange": "no"
+      },
+      "expected": {
+        "rebaScore": 9
+      }
+    },
+    {
+      "name": "the best posture scores 1",
+      "source": "Hignett S, McAtamney L. Rapid Entire Body Assessment (REBA). Appl Ergon 2000;31:201-5, Tables A, B and C",
+      "working": "table A 1, table B 1, table C 1, nothing added",
+      "set": {
+        "postureAssessment.neckScore": 1,
+        "postureAssessment.trunkScore": 1,
+        "postureAssessment.legScore": 1,
+        "postureAssessment.upperArmScore": 1,
+        "postureAssessment.lowerArmScore": 1,
+        "postureAssessment.wristScore": 1,
+        "manualHandling.liftingFrequency": "occasional",
+        "manualHandling.loadWeightKg": 0,
+        "manualHandling.shockForce": "no",
+        "manualHandling.couplingQuality": "good",
+        "manualHandling.pushPullForces": "none",
+        "repetitiveTasks.staticPosture": "no",
+        "repetitiveTasks.repeatedSmallMovements": "no",
+        "repetitiveTasks.rapidPostureChange": "no"
+      },
+      "expected": {
+        "rebaScore": 1
+      }
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 import type { AssessmentData, FiredRule } from './types.js';
 
+// ICH E2A seriousness criteria that make a suspected reaction "serious".
+export const SERIOUS_REACTIONS: Record<string, string> = {
+  hospitalisation: 'caused or prolonged hospitalization',
+  'life-threatening': 'life-threatening',
+  fatal: 'fatal',
+  disability: 'persistent or significant disability',
+  'congenital-anomaly': 'congenital anomaly'
+};
+
 export function evaluateScore(data: Partial<AssessmentData>) {
   const d = data || {};
   const naranjo = d.naranjo || ({} as Partial<AssessmentData['naranjo']>);

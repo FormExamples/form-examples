@@ -144,6 +144,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'normal-room-air': ['normal-oxygenation', 438],
+  'mild-ards-250': ['mild-hypoxaemia-ards', 250],
+  'moderate-ards-160': ['moderate-hypoxaemia-ards', 160],
+  'severe-ards-78': ['severe-hypoxaemia-ards', 78],
+  'incomplete-blank': ['', null]
+};
+
 describe('A-a Oxygen Gradient & PaO\u2082/FiO\u2082 (P/F) Ratio Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -158,9 +167,44 @@ describe('A-a Oxygen Gradient & PaO\u2082/FiO\u2082 (P/F) Ratio Calculator scori
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('abnormal blood gas with a P/F ratio above 300', () => {
+  const grade = (pao2MmHg: number, paco2MmHg: number) =>
+    calculateGrade({
+      ...blankState,
+      gas: { ageYears: 40, fio2Percent: 21, pao2MmHg, paco2MmHg }
+    } as never);
+  const flagIds = (r: ReturnType<typeof calculateGrade>) =>
+    (r.flaggedIssues ?? []).map((f) => f.id);
+
+  it('withholds the normal band for hypercapnia', () => {
+    const result = grade(70, 60);
+    expect(result.score).toBe(333);
+    expect(result.riskBand).toBe('');
+    expect(flagIds(result)).toEqual(['F-GAS-HYPOX-001', 'F-GAS-HYPERCAP-001']);
+  });
+
+  it('withholds the normal band for hypocapnia', () => {
+    const result = grade(100, 28);
+    expect(result.riskBand).toBe('');
+    expect(flagIds(result)).toEqual(['F-GAS-SHUNT-001', 'F-GAS-HYPOCAP-001']);
+  });
+
+  it('withholds the normal band for hypoxaemia', () => {
+    const result = grade(65, 40);
+    expect(result.riskBand).toBe('');
+    expect(flagIds(result)).toEqual(['F-GAS-SHUNT-001', 'F-GAS-HYPOX-001']);
+  });
+
+  it('is normal at the limits', () => {
+    const result = grade(80, 45);
+    expect(result.riskBand).toBe('normal-oxygenation');
+    expect(flagIds(result)).toEqual([]);
+  });
 });

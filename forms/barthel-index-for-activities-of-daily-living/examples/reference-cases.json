@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "full marks are 100",
+      "source": "Mahoney FI, Barthel DW. Md State Med J 1965;14:61-5; Shah S et al. J Clin Epidemiol 1989;42:703-9",
+      "working": "10 + 5 + 5 + 10 + 10 + 10 + 10 + 15 + 15 + 10 = 100",
+      "set": {
+        "adl.feeding": "10",
+        "adl.bathing": "5",
+        "adl.grooming": "5",
+        "adl.dressing": "10",
+        "adl.bowels": "10",
+        "adl.bladder": "10",
+        "adl.toiletUse": "10",
+        "adl.transfers": "15",
+        "adl.mobility": "15",
+        "adl.stairs": "10"
+      },
+      "expected": {
+        "score": 100,
+        "riskBand": "slight-or-independent"
+      }
+    },
+    {
+      "name": "60 is severe dependency",
+      "source": "Mahoney FI, Barthel DW. Md State Med J 1965;14:61-5; Shah S et al. J Clin Epidemiol 1989;42:703-9",
+      "working": "10 + 0 + 0 + 5 + 10 + 10 + 5 + 10 + 10 + 0 = 60; severe is 21 to 60",
+      "set": {
+        "adl.feeding": "10",
+        "adl.bathing": "0",
+        "adl.grooming": "0",
+        "adl.dressing": "5",
+        "adl.bowels": "10",
+        "adl.bladder": "10",
+        "adl.toiletUse": "5",
+        "adl.transfers": "10",
+        "adl.mobility": "10",
+        "adl.stairs": "0"
+      },
+      "expected": {
+        "score": 60,
+        "riskBand": "severe-dependency"
+      }
+    }
+  ]
+}

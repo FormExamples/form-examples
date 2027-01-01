@@ -243,6 +243,35 @@ const STEPS = [
         "min": null,
         "max": null,
         "step": null
+      },
+      {
+        "key": "diabetesStatus",
+        "label": "Diabetes mellitus — treatment and Group 2 standard",
+        "type": "radio",
+        "required": false,
+        "placeholder": "",
+        "hint": "",
+        "options": [
+          [
+            "none-or-diet",
+            "No diabetes, or diet alone"
+          ],
+          [
+            "other-medication",
+            "Treated with medication that does not cause hypoglycaemia (notify DVLA)"
+          ],
+          [
+            "insulin-or-hypo-risk",
+            "Insulin, sulfonylurea or glinide, meeting the Group 2 standard (notify DVLA)"
+          ],
+          [
+            "standard-not-met",
+            "Severe hypoglycaemia in the last 12 months, reduced awareness, or a disqualifying complication"
+          ]
+        ],
+        "min": null,
+        "max": null,
+        "step": null
       }
     ]
   },

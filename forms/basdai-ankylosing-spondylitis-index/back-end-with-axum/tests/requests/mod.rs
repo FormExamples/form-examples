@@ -10,3 +10,4 @@ mod basdai_spa_index;
 mod basdai_spa_index_grade;
 mod basdai_spa_index_grade_rule;
 mod basdai_spa_index_grade_flag;
+mod live_parent;

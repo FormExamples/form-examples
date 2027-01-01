@@ -10,7 +10,9 @@ Stored in PostgreSQL schema `mean_arterial_pressure_and_pulse_pressure_calculato
 
 ## 3. Scoring and Incomplete-Assessment Policy
 
-Computes **MAP (mmHg)**, **Pulse Pressure (mmHg)**, and **Shock Index (HR / SBP)**: **Normal perfusion** (MAP 65–110 & SI < 0.90), **Hypertensive elevation** (MAP > 110), **Haemodynamic instability / shock** (MAP < 65 or SI >= 0.90).
+Computes **MAP (mmHg)**, **Pulse Pressure (mmHg)**, and **Shock Index (HR / SBP)**: **Normal perfusion** (systolic 90–179, diastolic < 120, MAP 65–110, pulse pressure at least a quarter of systolic, SI < 0.90), **Hypertensive elevation** (MAP > 110, systolic >= 180 or diastolic >= 120), **Haemodynamic instability / shock** (systolic < 90, MAP < 65 or SI >= 0.90).
+
+Diastolic at or above systolic is impossible: no MAP, pulse pressure or band is derived from the pair, and a high-priority flag is raised. A narrow pulse pressure (below a quarter of systolic) withholds the normal band. MAP thresholds are compared before rounding.
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 

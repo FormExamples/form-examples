@@ -13,7 +13,7 @@ Public-domain oncology SACT calculator implementing the Calvert Formula (Calvert
 
 ## Scoring and grading
 
-Computes `Dose (mg) = Target AUC × (min(GFR, 125) + 25)`: **Standard Calvert dose**, **Capped at GFR 125 limit**, or **Severe renal hold review (GFR < 20)**.
+Computes `Dose (mg) = Target AUC × (min(GFR, 125) + 25)`: **Standard Calvert dose**, **Capped at GFR 125 limit**, or **Severe renal hold review (GFR < 30)**.
 
 ## Wizard steps
 

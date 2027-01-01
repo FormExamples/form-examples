@@ -37,7 +37,7 @@
         id="plateletCount"
         label="Platelet Count"
         min={0}
-        max={1000}
+        max={3000}
         bind:value={d.plateletCount}
       />
     </Field>

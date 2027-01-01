@@ -14,7 +14,7 @@
       <h2 class="text-lg font-semibold">Start a new assessment</h2>
       <p class="mt-2 text-sm text-primary-content/80">
         Vaccine Adverse Event Reporting System (VAERS) clinical triage and statutory serious-AEFI
-        reporting checklist (21 CFR 600.80).
+        reporting checklist (42 U.S.C. 300aa-25).
       </p>
       <span class="mt-4 inline-block text-sm font-semibold">Open the form &rarr;</span>
     </a>

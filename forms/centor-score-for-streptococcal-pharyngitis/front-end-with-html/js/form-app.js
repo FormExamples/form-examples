@@ -481,7 +481,7 @@ function renderStep5() {
   card.appendChild(textInput({
     label: 'Measured temperature (optional)',
     section: 'fever', field: 'measuredTemperatureCelsius',
-    type: 'number', min: 30, max: 45, step: 0.1, unit: '°C',
+    type: 'number', min: 25, max: 45, step: 0.1, unit: '°C',
     hint: 'Optional. A value above 38.0 °C sets the fever criterion even if the flag above is left blank.'
   }));
   card.appendChild(readOnlyReadout({

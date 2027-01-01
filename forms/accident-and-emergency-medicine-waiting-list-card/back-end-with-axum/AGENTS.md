@@ -22,8 +22,7 @@ Alpine.js, no CSS, no Lily Design System.**
 A RESTful JSON resource is served per domain table under `/api/accident-and-emergency-medicine-waiting-list-card/…`, each
 supporting list (`GET`), create (`POST`), and `GET` / `PUT` / `PATCH` /
 `DELETE` by id. All bodies are `application/json` with camelCase keys via
-`serde(rename_all = "camelCase")`. Prometheus metrics are exposed at
-`/metrics`. The registered domain controllers are:
+`serde(rename_all = "camelCase")`. The registered domain controllers are:
 
   - `ae_medicine_waiting_list_card`
   - `ae_medicine_waiting_list_card_appointment`

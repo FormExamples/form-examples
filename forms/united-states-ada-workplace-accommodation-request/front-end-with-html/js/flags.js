@@ -27,6 +27,15 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       suggestedAction: 'Schedule good-faith interactive meeting promptly to identify effective accommodations.'
     });
   }
+  if (ev.affectsEssentialFunctions === "no") {
+    flags.push({
+      id: "F-ADA-NEXUS-001",
+      category: "interactive-process-required",
+      priority: "medium",
+      description: "No work-related nexus reported: the limitation is said not to affect essential job functions or equal benefits of employment.",
+      suggestedAction: "Clarify with the employee through the interactive process and involve the ADA Coordinator before any decision."
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

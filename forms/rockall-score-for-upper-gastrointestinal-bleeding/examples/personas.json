@@ -611,6 +611,406 @@
           }
         ]
       }
+    },
+    {
+      "name": "shock-never-low",
+      "description": "A heart rate of exactly 100 scores 1 for shock: the total is still in the low range, but the band is raised to intermediate.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gastroenterologist",
+          "assessedAt": "",
+          "careSetting": "ward",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 45,
+          "sex": "female"
+        },
+        "shock": {
+          "systolicBloodPressure": 100,
+          "heartRate": 100
+        },
+        "comorbidityStep": {
+          "comorbidity": "none"
+        },
+        "endoscopy": {
+          "endoscopyPerformed": "yes",
+          "diagnosis": "mallory-weiss-or-none",
+          "stigmata": "none-or-dark-spot"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 0,
+        "shockPoints": 1,
+        "comorbidityPoints": 0,
+        "clinicalRockallScore": 1,
+        "minimumClinicalScore": 1,
+        "diagnosisPoints": 0,
+        "stigmataPoints": 0,
+        "fullRockallScore": 1,
+        "minimumScore": 1,
+        "riskBand": "intermediate",
+        "score": 1,
+        "complete": true,
+        "provisional": false,
+        "endoscopyDone": true,
+        "firedRules": [
+          {
+            "id": "R-AGE-0POINT-01",
+            "parameter": "age",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "Age < 60 years"
+          },
+          {
+            "id": "R-SHOCK-1POINT-01",
+            "parameter": "shock",
+            "points": 1,
+            "category": "clinical-parameter",
+            "description": "Tachycardia (heart rate >= 100 bpm, systolic BP >= 100 mmHg)"
+          },
+          {
+            "id": "R-COMORBIDITY-0POINT-01",
+            "parameter": "comorbidity",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "No major comorbidity"
+          },
+          {
+            "id": "R-DIAGNOSIS-0POINT-01",
+            "parameter": "diagnosis",
+            "points": 0,
+            "category": "endoscopic-parameter",
+            "description": "Mallory-Weiss tear, no lesion, and no stigmata of recent haemorrhage"
+          },
+          {
+            "id": "R-STIGMATA-0POINT-01",
+            "parameter": "stigmata",
+            "points": 0,
+            "category": "endoscopic-parameter",
+            "description": "No stigmata, or dark spot only"
+          },
+          {
+            "id": "R-BAND-INTERMEDIATE-01",
+            "parameter": "band",
+            "points": null,
+            "category": "risk-band",
+            "description": "Full Rockall score 1 of 11 → intermediate risk (raised from low: shock)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SHOCK-001",
+            "category": "shock",
+            "priority": "high",
+            "description": "Tachycardia (heart rate 100 bpm, >= 100) — early shock.",
+            "suggestedAction": "Resuscitate and monitor: secure IV access, fluids / blood as indicated, and continuous observation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "stigmata-never-low",
+      "description": "High-risk stigmata at endoscopy score 2 with no shock: the band is raised to intermediate.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gastroenterologist",
+          "assessedAt": "",
+          "careSetting": "ward",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 45,
+          "sex": "female"
+        },
+        "shock": {
+          "systolicBloodPressure": 124,
+          "heartRate": 80
+        },
+        "comorbidityStep": {
+          "comorbidity": "none"
+        },
+        "endoscopy": {
+          "endoscopyPerformed": "yes",
+          "diagnosis": "mallory-weiss-or-none",
+          "stigmata": "high-risk"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 0,
+        "shockPoints": 0,
+        "comorbidityPoints": 0,
+        "clinicalRockallScore": 0,
+        "minimumClinicalScore": 0,
+        "diagnosisPoints": 0,
+        "stigmataPoints": 2,
+        "fullRockallScore": 2,
+        "minimumScore": 2,
+        "riskBand": "intermediate",
+        "score": 2,
+        "complete": true,
+        "provisional": false,
+        "endoscopyDone": true,
+        "firedRules": [
+          {
+            "id": "R-AGE-0POINT-01",
+            "parameter": "age",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "Age < 60 years"
+          },
+          {
+            "id": "R-SHOCK-0POINT-01",
+            "parameter": "shock",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "No shock (systolic BP >= 100 mmHg and heart rate < 100 bpm)"
+          },
+          {
+            "id": "R-COMORBIDITY-0POINT-01",
+            "parameter": "comorbidity",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "No major comorbidity"
+          },
+          {
+            "id": "R-DIAGNOSIS-0POINT-01",
+            "parameter": "diagnosis",
+            "points": 0,
+            "category": "endoscopic-parameter",
+            "description": "Mallory-Weiss tear, no lesion, and no stigmata of recent haemorrhage"
+          },
+          {
+            "id": "R-STIGMATA-2POINT-01",
+            "parameter": "stigmata",
+            "points": 2,
+            "category": "endoscopic-parameter",
+            "description": "Blood in the upper GI tract, adherent clot, or visible / spurting vessel"
+          },
+          {
+            "id": "R-BAND-INTERMEDIATE-01",
+            "parameter": "band",
+            "points": null,
+            "category": "risk-band",
+            "description": "Full Rockall score 2 of 11 → intermediate risk (raised from low: high-risk stigmata)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HIGH-RISK-STIGMATA-001",
+            "category": "high-risk-stigmata",
+            "priority": "high",
+            "description": "High-risk stigmata of recent haemorrhage — active bleeding, non-bleeding visible vessel, or adherent clot.",
+            "suggestedAction": "Endoscopic haemostatic therapy is indicated; plan for possible rebleeding and repeat endoscopy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "age-boundary-80",
+      "description": "Aged exactly 80 scores 2 for age.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gastroenterologist",
+          "assessedAt": "",
+          "careSetting": "ward",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 80,
+          "sex": "female"
+        },
+        "shock": {
+          "systolicBloodPressure": 124,
+          "heartRate": 80
+        },
+        "comorbidityStep": {
+          "comorbidity": "none"
+        },
+        "endoscopy": {
+          "endoscopyPerformed": "yes",
+          "diagnosis": "mallory-weiss-or-none",
+          "stigmata": "none-or-dark-spot"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 2,
+        "shockPoints": 0,
+        "comorbidityPoints": 0,
+        "clinicalRockallScore": 2,
+        "minimumClinicalScore": 2,
+        "diagnosisPoints": 0,
+        "stigmataPoints": 0,
+        "fullRockallScore": 2,
+        "minimumScore": 2,
+        "riskBand": "low",
+        "score": 2,
+        "complete": true,
+        "provisional": false,
+        "endoscopyDone": true,
+        "firedRules": [
+          {
+            "id": "R-AGE-2POINT-01",
+            "parameter": "age",
+            "points": 2,
+            "category": "clinical-parameter",
+            "description": "Age >= 80 years"
+          },
+          {
+            "id": "R-SHOCK-0POINT-01",
+            "parameter": "shock",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "No shock (systolic BP >= 100 mmHg and heart rate < 100 bpm)"
+          },
+          {
+            "id": "R-COMORBIDITY-0POINT-01",
+            "parameter": "comorbidity",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "No major comorbidity"
+          },
+          {
+            "id": "R-DIAGNOSIS-0POINT-01",
+            "parameter": "diagnosis",
+            "points": 0,
+            "category": "endoscopic-parameter",
+            "description": "Mallory-Weiss tear, no lesion, and no stigmata of recent haemorrhage"
+          },
+          {
+            "id": "R-STIGMATA-0POINT-01",
+            "parameter": "stigmata",
+            "points": 0,
+            "category": "endoscopic-parameter",
+            "description": "No stigmata, or dark spot only"
+          },
+          {
+            "id": "R-BAND-LOW-01",
+            "parameter": "band",
+            "points": null,
+            "category": "risk-band",
+            "description": "Full Rockall score 2 of 11 → low risk"
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "age-boundary-60",
+      "description": "Aged exactly 60 scores 1 for age; a systolic pressure of 99 scores 2 for shock.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "gastroenterologist",
+          "assessedAt": "",
+          "careSetting": "ward",
+          "presentingComplaint": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 60,
+          "sex": "female"
+        },
+        "shock": {
+          "systolicBloodPressure": 99,
+          "heartRate": 80
+        },
+        "comorbidityStep": {
+          "comorbidity": "none"
+        },
+        "endoscopy": {
+          "endoscopyPerformed": "yes",
+          "diagnosis": "mallory-weiss-or-none",
+          "stigmata": "none-or-dark-spot"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 1,
+        "shockPoints": 2,
+        "comorbidityPoints": 0,
+        "clinicalRockallScore": 3,
+        "minimumClinicalScore": 3,
+        "diagnosisPoints": 0,
+        "stigmataPoints": 0,
+        "fullRockallScore": 3,
+        "minimumScore": 3,
+        "riskBand": "intermediate",
+        "score": 3,
+        "complete": true,
+        "provisional": false,
+        "endoscopyDone": true,
+        "firedRules": [
+          {
+            "id": "R-AGE-1POINT-01",
+            "parameter": "age",
+            "points": 1,
+            "category": "clinical-parameter",
+            "description": "Age 60-79 years"
+          },
+          {
+            "id": "R-SHOCK-2POINT-01",
+            "parameter": "shock",
+            "points": 2,
+            "category": "clinical-parameter",
+            "description": "Hypotension (systolic BP < 100 mmHg)"
+          },
+          {
+            "id": "R-COMORBIDITY-0POINT-01",
+            "parameter": "comorbidity",
+            "points": 0,
+            "category": "clinical-parameter",
+            "description": "No major comorbidity"
+          },
+          {
+            "id": "R-DIAGNOSIS-0POINT-01",
+            "parameter": "diagnosis",
+            "points": 0,
+            "category": "endoscopic-parameter",
+            "description": "Mallory-Weiss tear, no lesion, and no stigmata of recent haemorrhage"
+          },
+          {
+            "id": "R-STIGMATA-0POINT-01",
+            "parameter": "stigmata",
+            "points": 0,
+            "category": "endoscopic-parameter",
+            "description": "No stigmata, or dark spot only"
+          },
+          {
+            "id": "R-BAND-INTERMEDIATE-01",
+            "parameter": "band",
+            "points": null,
+            "category": "risk-band",
+            "description": "Full Rockall score 3 of 11 → intermediate risk"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SHOCK-001",
+            "category": "shock",
+            "priority": "high",
+            "description": "Hypotension (systolic BP 99 mmHg, < 100) — haemodynamic instability.",
+            "suggestedAction": "Resuscitate and monitor: secure IV access, fluids / blood as indicated, and continuous observation."
+          }
+        ]
+      }
     }
   ]
 }

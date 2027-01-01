@@ -28,6 +28,7 @@ export function emptyAssessment() {
     "neurologicalClear": "",
     "cardiacBpClear": "",
     "sleepApnoeaControlled": "",
+    "diabetesStatus": "",
     "psychiatricSubstanceClear": "",
     "musculoskeletalClear": ""
   },

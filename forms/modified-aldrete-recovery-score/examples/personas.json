@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T14:00",
           "careSetting": "pacu"
         },
@@ -85,7 +85,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T14:00",
           "careSetting": "pacu"
         },
@@ -161,7 +161,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T14:00",
           "careSetting": "pacu"
         },
@@ -237,7 +237,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T14:00",
           "careSetting": "pacu"
         },
@@ -280,7 +280,7 @@
       "state": {
         "context": {
           "clinicianName": "RN H. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T14:00",
           "careSetting": "pacu"
         },

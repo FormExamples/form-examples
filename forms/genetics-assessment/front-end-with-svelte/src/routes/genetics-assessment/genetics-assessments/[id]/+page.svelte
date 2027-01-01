@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeGenetics } from '#lib/engine/genetics-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1ProbandDemographics from '#lib/components/steps/Step1ProbandDemographics.svelte';
   import Step2PresentingConcern from '#lib/components/steps/Step2PresentingConcern.svelte';
@@ -82,12 +81,15 @@
     Complete the nine sections; the Manchester / Bethesda / PREMM5 scores and overall genetic risk
     are computed on submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -102,15 +104,33 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Genetics assessment" onsubmit={submit}>
-    <Step1ProbandDemographics />
-    <Step2PresentingConcern />
-    <Step3PersonalMedicalHistory />
-    <Step4FamilyPedigree />
-    <Step5ConsanguinityAncestry />
-    <Step6TargetedRiskScoring />
-    <Step7PriorGeneticTesting />
-    <Step8PatientUnderstandingConcerns />
-    <Step9RecommendationReferralPlan />
+    <div class="contents" data-step="1">
+      <Step1ProbandDemographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2PresentingConcern />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3PersonalMedicalHistory />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4FamilyPedigree />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5ConsanguinityAncestry />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6TargetedRiskScoring />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7PriorGeneticTesting />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8PatientUnderstandingConcerns />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9RecommendationReferralPlan />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute risk &amp; view report</Button>

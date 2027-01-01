@@ -9,7 +9,25 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       suggestedAction: 'Withhold warfarin immediately, check for active bleeding (PCC + IV vitamin K if major bleed), and repeat INR in 24 hours.'
     });
   }
-  if (ev.ttrPct !== null && ev.ttrPct < 65) {
+  if (ev.impossible) {
+    flags.push({
+      id: 'F-WARF-INPUT-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'More INR results in range than tests taken: no time-in-range figure is given.',
+      suggestedAction: 'Correct the number of tests and the number in range.'
+    });
+  }
+  if (ev.inrOutside && ev.latestInr !== null && ev.latestInr < 5.0) {
+    flags.push({
+      id: 'F-WARF-LATEST-001',
+      category: 'other',
+      priority: ev.latestInr < 1.5 ? 'high' : 'medium',
+      description: `Latest INR ${ev.latestInr} is ${ev.latestInr < 2 ? 'below' : 'above'} the usual target ranges${ev.latestInr < 1.5 ? ': markedly subtherapeutic, with a high risk of thrombosis' : ''}.`,
+      suggestedAction: 'Check the target range, adherence and interacting drugs, adjust the dose by protocol and recheck the INR.'
+    });
+  }
+  if (ev.ttrPct !== null && ev.ttrExact < 65) {
     flags.push({
       id: 'F-WARF-DOAC-001',
       category: 'poor-ttr-doac-review',

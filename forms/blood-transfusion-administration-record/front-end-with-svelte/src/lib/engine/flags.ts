@@ -27,13 +27,24 @@ export function detectFlaggedIssues(
         'DO NOT transfuse. Quarantine the unit, contact the transfusion laboratory immediately, and raise a haemovigilance incident.'
     });
   }
+  if (ev.fifteenMinObsRecorded === 'no') {
+    flags.push({
+      id: 'F-BT-OBS15-001',
+      category: 'other',
+      priority: 'medium',
+      description:
+        '15-minute post-start observations were not recorded — an early transfusion reaction may be missed.',
+      suggestedAction:
+        'Record a full set of observations now, review the patient, and report the omission.'
+    });
+  }
   if (ev.withinFourHourWindow === 'no') {
     flags.push({
       id: 'F-BT-4HR-001',
       category: 'four-hour-breach',
       priority: 'medium',
       description:
-        'Red-cell transfusion exceeded the 4-hour maximum administration window from cold-storage removal.',
+        'Transfusion exceeded the 4-hour maximum administration window from cold-storage removal.',
       suggestedAction:
         'Stop the remaining unit immediately due to bacterial proliferation risk and inform transfusion lab.'
     });

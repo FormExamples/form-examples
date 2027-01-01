@@ -255,6 +255,16 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'routine-green': ['routine', 0],
+  'single-yellow-tachycardia': ['repeat-observations', 1],
+  'two-yellow-preeclampsia': ['urgent-review', 9],
+  'single-red-severe-htn': ['emergency', 4],
+  'emergency-sepsis-collapse': ['emergency', 12],
+  'incomplete-missing-obs': ['', null]
+};
+
 describe('Modified Early Obstetric Warning Score (MEOWS) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -269,9 +279,106 @@ describe('Modified Early Obstetric Warning Score (MEOWS) scoring engine', () => 
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'systolic-92',
+      state: {
+        context: {
+          clinicianName: 'Midwife A. Patel',
+          clinicianRole: 'midwife',
+          assessedAt: '2026-08-22T09:00',
+          careSetting: 'antenatal-ward'
+        },
+        identification: {
+          patientIdentifier: 'NHS-4401',
+          gestationPhase: 'antenatal'
+        },
+        obs: {
+          respiratoryRate: 16,
+          oxygenSaturation: 99,
+          temperatureC: 36.7,
+          heartRate: 82,
+          systolicBp: 92,
+          diastolicBp: 50
+        },
+        neuro: {
+          neuroResponse: 'alert'
+        },
+        obstetric: {
+          proteinuria: 'none-or-trace',
+          painScore: '0-1-mild',
+          lochiaAbnormal: 'no',
+          looksUnwell: 'no'
+        },
+        note: {
+          clinicalNotes: 'Comfortable and normotensive.'
+        }
+      },
+      expect: {
+        riskBand: 'repeat-observations'
+      },
+      flags: ['F-MEOWS-YELLOW-001'],
+      noflags: []
+    },
+    {
+      name: 'lochia-unanswered',
+      state: {
+        context: {
+          clinicianName: 'Midwife A. Patel',
+          clinicianRole: 'midwife',
+          assessedAt: '2026-08-22T09:00',
+          careSetting: 'antenatal-ward'
+        },
+        identification: {
+          patientIdentifier: 'NHS-4401',
+          gestationPhase: 'antenatal'
+        },
+        obs: {
+          respiratoryRate: 16,
+          oxygenSaturation: 99,
+          temperatureC: 36.7,
+          heartRate: 82,
+          systolicBp: 118,
+          diastolicBp: 74
+        },
+        neuro: {
+          neuroResponse: 'alert'
+        },
+        obstetric: {
+          proteinuria: 'none-or-trace',
+          painScore: '0-1-mild',
+          lochiaAbnormal: '',
+          looksUnwell: 'no'
+        },
+        note: {
+          clinicalNotes: 'Comfortable and normotensive.'
+        }
+      },
+      expect: {
+        riskBand: ''
+      },
+      flags: ['F-INCOMPLETE-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

@@ -22,8 +22,8 @@
       id="sodium-sodium"
       aria-describedby="sodium-sodium-desc"
       label="Serum sodium"
-      min={100}
-      max={170}
+      min={90}
+      max={200}
       step={1}
       bind:value={s.sodium}
     />

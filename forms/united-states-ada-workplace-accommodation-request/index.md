@@ -13,7 +13,7 @@ Structured US ADA Title I (42 U.S.C. § 12112 / 29 CFR Part 1630) workplace reas
 
 ## Scoring and grading
 
-Tracks functional-limitation clarity, accommodation proposal, good-faith interactive dialogue, undue-hardship assertions, and 42 U.S.C. 12112(d)(3) medical-file separation.
+Tracks functional-limitation clarity, accommodation proposal, good-faith interactive dialogue, undue-hardship assertions, and 42 U.S.C. 12112(d)(3) medical-file separation. A limitation reported as affecting neither essential job functions nor equal benefits is never "Ready to Implement".
 
 ## Wizard steps
 

@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -56,7 +56,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -103,7 +103,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -150,7 +150,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -205,7 +205,7 @@
       "state": {
         "context": {
           "clinicianName": "RN S. Green",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T11:00",
           "careSetting": "primary-care"
         },
@@ -249,6 +249,62 @@
             "category": "incomplete-assessment",
             "priority": "low",
             "description": "Missing HBPM diary input(s) (8): Day 2 average systolic BP (mmHg), Day 2 average diastolic BP (mmHg), Day 3 average systolic BP (mmHg), Day 3 average diastolic BP (mmHg), Day 4 average systolic BP (mmHg), Day 4 average diastolic BP (mmHg), Day 5 average systolic BP (mmHg), Day 5 average diastolic BP (mmHg).",
+            "suggestedAction": "Complete at least Days 2–5 seated home BP readings (Day 1 automatically excluded per NICE NG136)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-with-day-5-blank",
+      "description": "Three days near 220/130, day 5 blank.",
+      "state": {
+        "context": {
+          "clinicianName": "RN S. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "HBP-1101"
+        },
+        "bp": {
+          "day2Sbp": 220,
+          "day2Dbp": 130,
+          "day3Sbp": 182,
+          "day3Dbp": 114,
+          "day4Sbp": 184,
+          "day4Dbp": 118,
+          "day5Sbp": null,
+          "day5Dbp": null
+        },
+        "note": {
+          "clinicalNotes": "Validated upper-arm cuff; Day 1 excluded per NICE NG136."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "severe-hypertension-same-day-review",
+        "recommendedAction": "Severe hypertension (diary incomplete, peak 220/130 mmHg) — urgent same-day assessment for target-organ damage per NICE NG136.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Day 5 average systolic BP (mmHg)",
+          "Day 5 average diastolic BP (mmHg)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-HBPM-CRISIS-001",
+            "category": "severe-hypertension-emergency",
+            "priority": "high",
+            "description": "Severe hypertension detected (mean or peak >= 180/120 mmHg) — same-day clinical assessment for accelerated/malignant hypertension (NICE NG136).",
+            "suggestedAction": "Assess immediately for retinal haemorrhage/papilloedema, chest pain, neurology, heart failure, or AKI; refer same-day to hospital if end-organ symptoms present."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing HBPM diary input(s) (2): Day 5 average systolic BP (mmHg), Day 5 average diastolic BP (mmHg).",
             "suggestedAction": "Complete at least Days 2–5 seated home BP readings (Day 1 automatically excluded per NICE NG136)."
           }
         ]

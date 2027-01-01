@@ -10,3 +10,4 @@ mod diabetes_annual_review;
 mod diabetes_annual_review_grade;
 mod diabetes_annual_review_grade_rule;
 mod diabetes_annual_review_grade_flag;
+mod live_parent;

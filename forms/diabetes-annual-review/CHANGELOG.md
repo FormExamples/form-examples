@@ -27,8 +27,8 @@ file only records changes scoped to the **Diabetes Annual Review** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Any item off target is no longer "on target", and an active foot ulcer or severe hypoglycaemia is urgent whatever the total.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

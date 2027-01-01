@@ -14,8 +14,8 @@
     <NumberInput
       id="obs-respiratoryRate"
       label="Respiratory rate (breaths/min)"
-      min={4}
-      max={60}
+      min={1}
+      max={80}
       step={1}
       bind:value={s.respiratoryRate}
     />
@@ -36,8 +36,8 @@
     <NumberInput
       id="obs-temperatureC"
       label="Temperature (°C)"
-      min={32}
-      max={43}
+      min={25}
+      max={45}
       step={0.1}
       bind:value={s.temperatureC}
     />
@@ -47,8 +47,8 @@
     <NumberInput
       id="obs-heartRate"
       label="Heart rate (beats/min)"
-      min={25}
-      max={220}
+      min={20}
+      max={250}
       step={1}
       bind:value={s.heartRate}
     />
@@ -58,8 +58,8 @@
     <NumberInput
       id="obs-systolicBp"
       label="Systolic blood pressure (mmHg)"
-      min={50}
-      max={260}
+      min={40}
+      max={300}
       step={1}
       bind:value={s.systolicBp}
     />
@@ -69,8 +69,8 @@
     <NumberInput
       id="obs-diastolicBp"
       label="Diastolic blood pressure (mmHg)"
-      min={30}
-      max={160}
+      min={20}
+      max={200}
       step={1}
       bind:value={s.diastolicBp}
     />

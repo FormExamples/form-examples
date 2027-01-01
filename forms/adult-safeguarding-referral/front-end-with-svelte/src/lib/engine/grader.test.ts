@@ -243,6 +243,16 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'no-safeguarding-action': ['no-safeguarding-action', 0],
+  'early-help-support': ['early-help-and-support', 1],
+  's42-with-consent': ['section-42-referral', 3],
+  's42-no-consent-discussion': ['section-42-referral', 3],
+  'immediate-emergency-crime-override': ['immediate-emergency', 6],
+  'incomplete-blank': ['', null]
+};
+
 describe('Adult Safeguarding Referral (Care Act 2014 s.42) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -257,9 +267,47 @@ describe('Adult Safeguarding Referral (Care Act 2014 s.42) scoring engine', () =
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('wider risk factors', () => {
+  const none = personas[0]!.state;
+  const grade = (risk: object) =>
+    calculateGrade({ ...none, risk: { ...none.risk, ...risk } } as never);
+
+  it('never says no safeguarding action when a crime, coercion or others are at risk', () => {
+    const result = grade({ suspectedCrime: 'yes', othersAtRisk: 'yes', coercionOrDuress: 'yes' });
+    expect(result.riskBand).toBe('early-help-and-support');
+    expect(result.score).toBe(0);
+    expect((result.flaggedIssues ?? []).map((f) => [f.id, f.priority])).toEqual([
+      ['F-SG-CRIME-001', 'high'],
+      ['F-SG-OTHERS-001', 'high'],
+      ['F-SG-COERCION-001', 'high']
+    ]);
+  });
+
+  it('treats each factor on its own the same way', () => {
+    for (const key of ['suspectedCrime', 'othersAtRisk', 'coercionOrDuress']) {
+      expect(grade({ [key]: 'yes' }).riskBand).toBe('early-help-and-support');
+    }
+  });
+
+  it('withholds the band when the three answers are blank', () => {
+    const result = grade({ suspectedCrime: '', othersAtRisk: '', coercionOrDuress: '' });
+    expect(result.riskBand).toBe('');
+    expect(result.complete).toBe(false);
+    expect(result.missingItems).toEqual([
+      'suspected criminal offence check',
+      'others at risk check',
+      'coercion or duress check'
+    ]);
+  });
+
+  it('keeps no safeguarding action when every answer is no', () => {
+    expect(grade({}).riskBand).toBe('no-safeguarding-action');
+  });
 });

@@ -1,6 +1,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -60,9 +61,16 @@ impl Params {
     }
 
     /// Update the row with this id, if there is one.
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE united_states_birth_certificate_applications SET applicant_id = $2, registrant_id = $3, requester_relationship = $4, purpose = $5, needs_apostille = $6, apostille_country = $7, certificate_type = $8, copies = $9, delivery_method = $10, fee_enclosed_usd = $11, id_type = $12, id_unexpired = $13, proof_of_relationship = $14, authority_document = $15, notarized_sworn_statement = $16, declaration_signed = $17, application_note = $18, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE united_states_birth_certificate_applications SET applicant_id = $2, registrant_id = $3, requester_relationship = $4, purpose = $5, needs_apostille = $6, apostille_country = $7, certificate_type = $8, copies = $9, delivery_method = $10, fee_enclosed_usd = $11, id_type = $12, id_unexpired = $13, proof_of_relationship = $14, authority_document = $15, notarized_sworn_statement = $16, declaration_signed = $17, application_note = $18, updated_at = now() WHERE id = $1 AND deleted_at IS NULL AND ($19::timestamptz IS NULL OR updated_at = $19) RETURNING *",
         )
         .bind(id)
         .bind(self.applicant_id)
@@ -82,6 +90,7 @@ impl Params {
         .bind(&self.notarized_sworn_statement)
         .bind(&self.declaration_signed)
         .bind(&self.application_note)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -178,11 +187,18 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    merged.validate().map_err(|e| unprocessable(&e))?;
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        merged.validate().map_err(|e| unprocessable(&e))?;
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 #[debug_handler]
@@ -192,7 +208,7 @@ pub async fn update(
     Json(params): Json<Params>,
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

@@ -15,8 +15,8 @@
       <NumberInput
         id="bpSystolic"
         label="Systolic"
-        min={60}
-        max={250}
+        min={40}
+        max={300}
         required
         bind:value={v.bloodPressureSystolic}
       />
@@ -25,8 +25,8 @@
       <NumberInput
         id="bpDiastolic"
         label="Diastolic"
-        min={30}
-        max={150}
+        min={20}
+        max={200}
         required
         bind:value={v.bloodPressureDiastolic}
       />
@@ -68,8 +68,8 @@
     <NumberInput
       id="fetalHeartRate"
       label="Fetal heart rate"
-      min={60}
-      max={220}
+      min={20}
+      max={250}
       bind:value={v.fetalHeartRate}
     />
   </Field>

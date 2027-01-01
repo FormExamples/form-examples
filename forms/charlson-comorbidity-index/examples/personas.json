@@ -332,7 +332,7 @@
             "points": 3,
             "band": "",
             "category": "systemic",
-            "description": "Three or more 1-point systemic comorbidities (+3)."
+            "description": "Three 1-point systemic comorbidities (+3)."
           },
           {
             "id": "R-CCI-LIV",
@@ -425,6 +425,110 @@
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "five-systemic-conditions",
+      "description": "Five systemic comorbidities.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "under-50",
+          "miOrChfOrPvd": "0",
+          "cvaDementiaCopd": "5",
+          "diabetesTier": "none",
+          "liverTier": "none",
+          "renalDisease": "no",
+          "hemiplegia": "no",
+          "malignancyTier": "none",
+          "aids": "no"
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "very-high-comorbidity",
+        "recommendedAction": "Age-adjusted CCI >= 5 (estimated 10-year survival <= 21%) — prioritize goals-of-care discussion, multidisciplinary optimization, and conservative perioperative risk counselling.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCI-GEN",
+            "instrument": "charlson-cci",
+            "points": 5,
+            "band": "",
+            "category": "systemic",
+            "description": "5 1-point systemic comorbidities (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CCI-HIGH-001",
+            "category": "high-mortality-burden",
+            "priority": "high",
+            "description": "Age-adjusted Charlson Comorbidity Index >= 5 predicts <= 21% estimated 10-year survival.",
+            "suggestedAction": "Incorporate comorbidity prognosis into shared decision-making and advance care planning."
+          }
+        ]
+      }
+    },
+    {
+      "name": "four-systemic-conditions",
+      "description": "Four systemic comorbidities.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr L. Meyer",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "inpatient"
+        },
+        "identification": {
+          "patientIdentifier": "CCI-3601"
+        },
+        "cci": {
+          "ageBand": "under-50",
+          "miOrChfOrPvd": "0",
+          "cvaDementiaCopd": "4",
+          "diabetesTier": "none",
+          "liverTier": "none",
+          "renalDisease": "no",
+          "hemiplegia": "no",
+          "malignancyTier": "none",
+          "aids": "no"
+        },
+        "note": {
+          "clinicalNotes": "No significant comorbidities."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "moderate-high-comorbidity",
+        "recommendedAction": "Age-adjusted CCI 3–4 (estimated 10-year survival 53–77%) — heightened morbidity burden; review polypharmacy and perioperative/oncology fitness.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CCI-GEN",
+            "instrument": "charlson-cci",
+            "points": 4,
+            "band": "",
+            "category": "systemic",
+            "description": "4 1-point systemic comorbidities (+4)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

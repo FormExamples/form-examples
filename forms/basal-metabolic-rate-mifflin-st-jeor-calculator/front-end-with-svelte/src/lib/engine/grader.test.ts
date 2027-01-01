@@ -126,6 +126,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'standard-adult-male': ['standard-energy-requirement', 2517],
+  'underweight-low-tdee': ['low-energy-requirement', 1152],
+  'athlete-high-tdee': ['high-energy-requirement', 3193],
+  'incomplete-blank': ['', null]
+};
+
 describe('Basal Metabolic Rate (Mifflin-St Jeor) & TDEE Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -140,7 +148,7 @@ describe('Basal Metabolic Rate (Mifflin-St Jeor) & TDEE Calculator scoring engin
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

@@ -43,6 +43,7 @@ export function evaluateAda(data: Partial<AssessmentData>) {
   }
   return {
     readiness,
+    affectsEssentialFunctions: req.affectsEssentialFunctions,
     interactiveDialogueHeld: rev.interactiveDialogueHeld,
     undueHardshipClaimed: rev.undueHardshipClaimed,
     confidentialFileSeparated: rev.confidentialFileSeparated,

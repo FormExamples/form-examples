@@ -36,7 +36,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'Pharm D. Chen',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T13:00',
         careSetting: 'vaccination-clinic'
       },
@@ -47,6 +47,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         lifeThreateningOrDeath: 'no',
         hospitalizationOrDisability: 'no',
         erOrDoctorVisit: 'no',
+        reportableTableEvent: 'no',
         vaccineLotRecorded: 'yes'
       },
       note: {
@@ -59,7 +60,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'Pharm D. Chen',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T13:00',
         careSetting: 'vaccination-clinic'
       },
@@ -70,6 +71,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         lifeThreateningOrDeath: 'no',
         hospitalizationOrDisability: 'no',
         erOrDoctorVisit: 'yes',
+        reportableTableEvent: 'no',
         vaccineLotRecorded: 'yes'
       },
       note: {
@@ -82,7 +84,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'Pharm D. Chen',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T13:00',
         careSetting: 'vaccination-clinic'
       },
@@ -93,6 +95,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         lifeThreateningOrDeath: 'yes',
         hospitalizationOrDisability: 'yes',
         erOrDoctorVisit: 'yes',
+        reportableTableEvent: 'no',
         vaccineLotRecorded: 'no'
       },
       note: {

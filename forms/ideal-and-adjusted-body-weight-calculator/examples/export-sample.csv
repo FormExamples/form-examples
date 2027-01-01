@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,body.heightCm,body.actualWeightKg,body.sex,note.clinicalNotes
+Dr R. Patel,doctor,2026-08-22T11:30,icu,IBW-8301,175,72,male,Lung-protective ventilation setup.

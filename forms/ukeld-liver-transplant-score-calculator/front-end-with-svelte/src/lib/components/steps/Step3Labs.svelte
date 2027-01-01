@@ -13,7 +13,7 @@
   </p>
 
   <Field label="INR" inputId="labs-inr">
-    <NumberInput id="labs-inr" label="INR" min={0.8} max={12.0} step={0.1} bind:value={s.inr} />
+    <NumberInput id="labs-inr" label="INR" min={0.5} max={20} step={0.1} bind:value={s.inr} />
   </Field>
 
   <Field label="Serum creatinine (µmol/L)" inputId="labs-creatinineUmolL">
@@ -42,8 +42,8 @@
     <NumberInput
       id="labs-sodiumMmolL"
       label="Serum sodium (mmol/L)"
-      min={110}
-      max={160}
+      min={90}
+      max={200}
       step={1}
       bind:value={s.sodiumMmolL}
     />

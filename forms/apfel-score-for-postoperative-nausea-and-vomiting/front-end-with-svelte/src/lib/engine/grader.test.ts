@@ -121,6 +121,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'low-risk-0': ['low-risk', 0],
+  'moderate-risk-2': ['moderate-risk', 2],
+  'high-risk-4': ['high-risk', 4],
+  'incomplete-blank': ['', null]
+};
+
 describe('Apfel Score for Postoperative Nausea and Vomiting (PONV) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -135,9 +143,36 @@ describe('Apfel Score for Postoperative Nausea and Vomiting (PONV) scoring engin
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('antiemetic advice by number of risk factors', () => {
+  const grade = (femaleSex: string) =>
+    calculateGrade({
+      ...blankState,
+      apfel: {
+        femaleSex,
+        nonSmoker: 'no',
+        historyPonvOrMotionSickness: 'no',
+        postopOpioidsExpected: 'no'
+      }
+    } as never);
+
+  it('advises two antiemetics for one risk factor, in the low band', () => {
+    const result = grade('yes');
+    expect(result.score).toBe(1);
+    expect(result.riskBand).toBe('low-risk');
+    expect(result.recommendedAction).toContain('administer 2 prophylactic antiemetics');
+  });
+
+  it('advises no routine multimodal prophylaxis for none', () => {
+    const result = grade('no');
+    expect(result.score).toBe(0);
+    expect(result.riskBand).toBe('low-risk');
+    expect(result.recommendedAction).toContain('no routine multimodal prophylaxis');
+  });
 });

@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	labs.ageYears	labs.astUL	labs.altUL	labs.platelets10e9L	note.clinicalNotes
+Dr S. Kaur	doctor	2026-08-22T12:00	primary-care	LIV-2501	45	24	25	250	Routine MASLD fibrosis screen.

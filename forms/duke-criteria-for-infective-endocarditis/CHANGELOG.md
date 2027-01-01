@@ -27,8 +27,8 @@ file only records changes scoped to the **2023 Duke-ISCVID Criteria for Infectiv
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- The two missing 2023 Duke-ISCVID minor criteria (imaging and physical examination) are recorded and counted.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

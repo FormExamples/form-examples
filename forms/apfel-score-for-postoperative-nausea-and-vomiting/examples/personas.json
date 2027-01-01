@@ -29,7 +29,7 @@
       "expected": {
         "score": 0,
         "riskBand": "low-risk",
-        "recommendedAction": "Low PONV risk (10–21%) — consider 0–1 prophylactic antiemetic or wait-and-see with rescue antiemetic prescribed (SAMBA 2020 guidelines).",
+        "recommendedAction": "Low PONV risk (about 10%; no risk factors) — no routine multimodal prophylaxis; a single antiemetic or rescue antiemetic as clinically indicated (Fourth Consensus Guidelines, 2020).",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -208,6 +208,49 @@
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "low-risk-1",
+      "description": "One Apfel risk factor: two antiemetics are advised (Gan et al. 2020), band stays low.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr F. Morris",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T08:00",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "ANA-2401"
+        },
+        "apfel": {
+          "femaleSex": "yes",
+          "nonSmoker": "no",
+          "historyPonvOrMotionSickness": "no",
+          "postopOpioidsExpected": "no"
+        },
+        "note": {
+          "clinicalNotes": "Day-case hernia repair under local/regional anaesthesia."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-risk",
+        "recommendedAction": "Low PONV risk (about 21%; 1 risk factor) — administer 2 prophylactic antiemetics from distinct classes; the Fourth Consensus Guidelines (2020) recommend multimodal prophylaxis for adults with any risk factor.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APFEL-SEX",
+            "instrument": "apfel-ponv",
+            "points": 1,
+            "band": "",
+            "category": "patient-factor",
+            "description": "Female sex (+1)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

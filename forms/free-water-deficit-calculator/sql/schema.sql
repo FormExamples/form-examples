@@ -227,7 +227,7 @@ CREATE TABLE free_water_deficit_calculator.free_water_deficit (
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('icu', 'acute-medicine', 'geriatrics', '')),
     weight_kg NUMERIC(5,1) CHECK (weight_kg IS NULL OR weight_kg BETWEEN 3 AND 250),
-    serum_sodium_mmol_l NUMERIC(5,1) CHECK (serum_sodium_mmol_l IS NULL OR serum_sodium_mmol_l BETWEEN 120 AND 200),
+    serum_sodium_mmol_l NUMERIC(5,1) CHECK (serum_sodium_mmol_l IS NULL OR serum_sodium_mmol_l BETWEEN 90 AND 200),
     tbw_group VARCHAR(20) NOT NULL DEFAULT '' CHECK (tbw_group IN ('adult-male', 'adult-female', 'elderly-male', 'elderly-female', 'child', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );

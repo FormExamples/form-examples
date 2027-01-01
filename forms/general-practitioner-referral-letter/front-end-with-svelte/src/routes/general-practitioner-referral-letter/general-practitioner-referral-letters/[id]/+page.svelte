@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeReferral } from '#lib/engine/gp-referral-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Referrer from '#lib/components/steps/Step1Referrer.svelte';
   import Step2Patient from '#lib/components/steps/Step2Patient.svelte';
@@ -101,12 +100,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the nine sections; the completeness status, urgency, and flags are computed on submit.
   </p>
-  <Progress label="Referral sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Referral sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Referral sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -121,15 +123,33 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="General practitioner referral letter" onsubmit={submit}>
-    <Step1Referrer />
-    <Step2Patient />
-    <Step3Destination />
-    <Step4Urgency />
-    <Step5Clinical />
-    <Step6Examination />
-    <Step7Medications />
-    <Step8Expectations />
-    <Step9Review />
+    <div class="contents" data-step="1">
+      <Step1Referrer />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Patient />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Destination />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Urgency />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Clinical />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Examination />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Medications />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Expectations />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Review />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check referral &amp; view report</Button>

@@ -1,6 +1,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -79,9 +80,16 @@ impl Params {
         .await
     }
 
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE pregnancy_ultrasound_test_results SET status = $2, originating_request_reference = $3, report_status = $4, performed_date = $5, reported_date = $6, scan_type = $7, gestation_weeks = $8, fetal_count = $9, scan_adequacy = $10, clinical_history = $11, ectopic_pregnancy = $12, absent_cardiac_activity = $13, vasa_praevia = $14, absent_reversed_doppler = $15, placenta_praevia = $16, fetal_growth_restriction = $17, structural_anomaly = $18, oligohydramnios = $19, shortened_cervix = $20, breech_presentation = $21, findings_narrative = $22, impression = $23, reporting_category = $24, recommended_follow_up = $25, critical_result_communicated = $26, reported_to = $27, patient_id = $28, clinician_id = $29, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE pregnancy_ultrasound_test_results SET status = $2, originating_request_reference = $3, report_status = $4, performed_date = $5, reported_date = $6, scan_type = $7, gestation_weeks = $8, fetal_count = $9, scan_adequacy = $10, clinical_history = $11, ectopic_pregnancy = $12, absent_cardiac_activity = $13, vasa_praevia = $14, absent_reversed_doppler = $15, placenta_praevia = $16, fetal_growth_restriction = $17, structural_anomaly = $18, oligohydramnios = $19, shortened_cervix = $20, breech_presentation = $21, findings_narrative = $22, impression = $23, reporting_category = $24, recommended_follow_up = $25, critical_result_communicated = $26, reported_to = $27, patient_id = $28, clinician_id = $29, updated_at = now() WHERE id = $1 AND deleted_at IS NULL AND ($30::timestamptz IS NULL OR updated_at = $30) RETURNING *",
         )
         .bind(id)
         .bind(&self.status)
@@ -112,6 +120,7 @@ impl Params {
         .bind(&self.reported_to)
         .bind(self.patient_id)
         .bind(self.clinician_id)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -241,11 +250,18 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    merged.validate().map_err(|e| unprocessable(&e))?;
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        merged.validate().map_err(|e| unprocessable(&e))?;
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 #[debug_handler]
@@ -255,7 +271,7 @@ pub async fn update(
     Json(params): Json<Params>,
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

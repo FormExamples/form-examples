@@ -1,0 +1,49 @@
+{
+  "cases": [
+    {
+      "name": "5 is moderate to severe",
+      "source": "Goldman RD, Friedman JN, Parkin PC. Pediatrics 2008;122:545-9",
+      "working": "2 + 1 + 1 + 1 = 5",
+      "set": {
+        "cds.generalAppearance": "2",
+        "cds.eyes": "1",
+        "cds.mucousMembranes": "1",
+        "cds.tears": "1"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-to-severe-dehydration"
+      }
+    },
+    {
+      "name": "1 is some dehydration",
+      "source": "Goldman RD, Friedman JN, Parkin PC. Pediatrics 2008;122:545-9",
+      "working": "1 to 4 is some dehydration",
+      "set": {
+        "cds.generalAppearance": "1",
+        "cds.eyes": "0",
+        "cds.mucousMembranes": "0",
+        "cds.tears": "0"
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "some-dehydration"
+      }
+    },
+    {
+      "name": "0 is none",
+      "source": "Goldman RD, Friedman JN, Parkin PC. Pediatrics 2008;122:545-9",
+      "working": "no sign",
+      "set": {
+        "cds.generalAppearance": "0",
+        "cds.eyes": "0",
+        "cds.mucousMembranes": "0",
+        "cds.tears": "0"
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "no-dehydration"
+      }
+    }
+  ]
+}

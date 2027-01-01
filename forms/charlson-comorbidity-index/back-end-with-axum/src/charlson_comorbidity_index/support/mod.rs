@@ -3,6 +3,7 @@
 //! carries an identical copy of this module.
 
 pub mod model;
+pub mod nul;
 pub mod patch;
 pub mod prelude;
 pub mod seed;

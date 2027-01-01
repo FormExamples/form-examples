@@ -34,10 +34,15 @@ enum PressureUlcerPushLengthXWidthEnum {
   LENGTHXWIDTH_UNSPECIFIED = 0;
   LENGTHXWIDTH_V_0 = 1;  // 0
   LENGTHXWIDTH_V_1 = 2;  // 1
-  LENGTHXWIDTH_V_3 = 3;  // 3
-  LENGTHXWIDTH_V_6 = 4;  // 6
-  LENGTHXWIDTH_V_8 = 5;  // 8
-  LENGTHXWIDTH_V_10 = 6;  // 10
+  LENGTHXWIDTH_V_2 = 3;  // 2
+  LENGTHXWIDTH_V_3 = 4;  // 3
+  LENGTHXWIDTH_V_4 = 5;  // 4
+  LENGTHXWIDTH_V_5 = 6;  // 5
+  LENGTHXWIDTH_V_6 = 7;  // 6
+  LENGTHXWIDTH_V_7 = 8;  // 7
+  LENGTHXWIDTH_V_8 = 9;  // 8
+  LENGTHXWIDTH_V_9 = 10;  // 9
+  LENGTHXWIDTH_V_10 = 11;  // 10
 }
 
 enum PressureUlcerPushExudateAmountEnum {

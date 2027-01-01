@@ -162,6 +162,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'low-probability-0': ['low-probability', 0],
+  'equivocal-5': ['equivocal', 5],
+  'high-probability-10': ['high-probability', 10],
+  'incomplete-blank': ['', null]
+};
+
 describe('Alvarado Score for Acute Appendicitis (MANTRELS) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -176,7 +184,7 @@ describe('Alvarado Score for Acute Appendicitis (MANTRELS) scoring engine', () =
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

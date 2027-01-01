@@ -15,7 +15,7 @@
       id="vitals-systolicBpMmHg"
       label="Systolic blood pressure (mmHg)"
       min={40}
-      max={280}
+      max={300}
       step={1}
       bind:value={s.systolicBpMmHg}
     />
@@ -26,7 +26,7 @@
       id="vitals-diastolicBpMmHg"
       label="Diastolic blood pressure (mmHg)"
       min={20}
-      max={180}
+      max={200}
       step={1}
       bind:value={s.diastolicBpMmHg}
     />
@@ -36,8 +36,8 @@
     <NumberInput
       id="vitals-heartRateBpm"
       label="Heart rate (bpm)"
-      min={25}
-      max={240}
+      min={20}
+      max={250}
       step={1}
       bind:value={s.heartRateBpm}
     />

@@ -44,6 +44,14 @@ enum UkDvlaD4SleepApnoeaControlledEnum {
   SLEEPAPNOEACONTROLLED_NO = 2;  // no
 }
 
+enum UkDvlaD4DiabetesStatusEnum {
+  DIABETESSTATUS_UNSPECIFIED = 0;
+  DIABETESSTATUS_NONE_OR_DIET = 1;  // none-or-diet
+  DIABETESSTATUS_OTHER_MEDICATION = 2;  // other-medication
+  DIABETESSTATUS_INSULIN_OR_HYPO_RISK = 3;  // insulin-or-hypo-risk
+  DIABETESSTATUS_STANDARD_NOT_MET = 4;  // standard-not-met
+}
+
 enum UkDvlaD4PsychiatricSubstanceClearEnum {
   PSYCHIATRICSUBSTANCECLEAR_UNSPECIFIED = 0;
   PSYCHIATRICSUBSTANCECLEAR_YES = 1;  // yes
@@ -71,7 +79,8 @@ message UkDvlaD4 {
   UkDvlaD4NeurologicalClearEnum neurological_clear = 12;  // VARCHAR(5)
   UkDvlaD4CardiacBpClearEnum cardiac_bp_clear = 13;  // VARCHAR(5)
   UkDvlaD4SleepApnoeaControlledEnum sleep_apnoea_controlled = 14;  // VARCHAR(5)
-  UkDvlaD4PsychiatricSubstanceClearEnum psychiatric_substance_clear = 15;  // VARCHAR(5)
-  UkDvlaD4MusculoskeletalClearEnum musculoskeletal_clear = 16;  // VARCHAR(5)
-  string clinical_notes = 17;  // TEXT
+  UkDvlaD4DiabetesStatusEnum diabetes_status = 15;  // VARCHAR(30)
+  UkDvlaD4PsychiatricSubstanceClearEnum psychiatric_substance_clear = 16;  // VARCHAR(5)
+  UkDvlaD4MusculoskeletalClearEnum musculoskeletal_clear = 17;  // VARCHAR(5)
+  string clinical_notes = 18;  // TEXT
 }

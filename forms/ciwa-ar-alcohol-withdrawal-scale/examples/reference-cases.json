@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "odd ratings are counted",
+      "source": "Sullivan JT et al. Br J Addict 1989;84:1353-7",
+      "working": "nine items at 3 = 27: severe (over 15)",
+      "set": {
+        "ciwa.nauseaVomiting": "3",
+        "ciwa.tremor": "3",
+        "ciwa.paroxysmalSweats": "3",
+        "ciwa.anxiety": "3",
+        "ciwa.agitation": "3",
+        "ciwa.tactileDisturbances": "3",
+        "ciwa.auditoryDisturbances": "3",
+        "ciwa.visualDisturbances": "3",
+        "ciwa.headache": "3",
+        "ciwa.orientation": "0"
+      },
+      "expected": {
+        "score": 27,
+        "riskBand": "severe-withdrawal"
+      }
+    },
+    {
+      "name": "a low total is mild",
+      "source": "Sullivan JT et al. Br J Addict 1989;84:1353-7",
+      "working": "2 + 2 = 4",
+      "set": {
+        "ciwa.nauseaVomiting": "2",
+        "ciwa.tremor": "2",
+        "ciwa.paroxysmalSweats": "0",
+        "ciwa.anxiety": "0",
+        "ciwa.agitation": "0",
+        "ciwa.tactileDisturbances": "0",
+        "ciwa.auditoryDisturbances": "0",
+        "ciwa.visualDisturbances": "0",
+        "ciwa.headache": "0",
+        "ciwa.orientation": "0"
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "absent-or-mild"
+      }
+    }
+  ]
+}

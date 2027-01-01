@@ -13,10 +13,10 @@ CREATE TABLE ukeld_liver_transplant_score_calculator.ukeld_liver_score (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('hepatology', 'inpatient', '')),
-    inr NUMERIC(4,2) CHECK (inr IS NULL OR inr BETWEEN 0.8 AND 12.0),
+    inr NUMERIC(4,2) CHECK (inr IS NULL OR inr BETWEEN 0.5 AND 20.0),
     creatinine_umol_l NUMERIC(6,1) CHECK (creatinine_umol_l IS NULL OR creatinine_umol_l BETWEEN 20 AND 1000),
     bilirubin_umol_l NUMERIC(6,1) CHECK (bilirubin_umol_l IS NULL OR bilirubin_umol_l BETWEEN 2 AND 1200),
-    sodium_mmol_l NUMERIC(5,1) CHECK (sodium_mmol_l IS NULL OR sodium_mmol_l BETWEEN 110 AND 160),
+    sodium_mmol_l NUMERIC(5,1) CHECK (sodium_mmol_l IS NULL OR sodium_mmol_l BETWEEN 90 AND 200),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );
 

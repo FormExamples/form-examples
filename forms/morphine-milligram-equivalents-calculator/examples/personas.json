@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -51,7 +51,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -101,7 +101,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -158,7 +158,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -192,6 +192,249 @@
             "category": "incomplete-assessment",
             "priority": "low",
             "description": "Missing MME input(s) (3): Primary opioid agent, Total 24-hour dose (mg/day or mcg/hr for fentanyl patch), Concurrent benzodiazepine/gabapentinoid status.",
+            "suggestedAction": "Provide opioid agent, 24-hour dose, and concurrent CNS depressant status."
+          }
+        ]
+      }
+    },
+    {
+      "name": "tramadol-400-elevated",
+      "description": "Tramadol 400 mg/day x0.2 = 80 MME/day (CDC 2022).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "tramadol-oral",
+          "dailyDoseAmount": 400,
+          "concurrentBenzodiazepine": "no"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": 80,
+        "riskBand": "elevated-risk-50-to-89",
+        "recommendedAction": "Elevated opioid burden (80 MME/day; 50–89) — reassess benefit vs harm, co-prescribe naloxone, and optimize non-opioid analgesia.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MME-CALC",
+            "instrument": "cdc-mme",
+            "points": 80,
+            "band": "",
+            "category": "opioid-equivalence",
+            "description": "Oral MME/day = 80 mg/day (400 × Oral tramadol (×0.2))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MME-NALOX-001",
+            "category": "naloxone-and-overdose-review",
+            "priority": "high",
+            "description": "Daily opioid exposure (80 MME/day >= 50) — markedly increased respiratory depression and overdose risk (CDC 2022).",
+            "suggestedAction": "Co-prescribe take-home naloxone, educate patient/carers, and evaluate multimodal non-opioid tapering plan (never use MME directly for opioid rotation without cross-tolerance reduction)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hydromorphone-20-high",
+      "description": "Hydromorphone 20 mg/day x5 = 100 MME/day (CDC 2022).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "hydromorphone-oral",
+          "dailyDoseAmount": 20,
+          "concurrentBenzodiazepine": "no"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": 100,
+        "riskBand": "high-overdose-risk-90-plus",
+        "recommendedAction": "High daily opioid burden (100 >= 90 MME/day) — specialist pain review, take-home naloxone, and collaborative slow tapering; avoid abrupt cessation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MME-CALC",
+            "instrument": "cdc-mme",
+            "points": 100,
+            "band": "",
+            "category": "opioid-equivalence",
+            "description": "Oral MME/day = 100 mg/day (20 × Oral hydromorphone (×5.0))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MME-NALOX-001",
+            "category": "naloxone-and-overdose-review",
+            "priority": "high",
+            "description": "Daily opioid exposure (100 MME/day >= 50) — markedly increased respiratory depression and overdose risk (CDC 2022).",
+            "suggestedAction": "Co-prescribe take-home naloxone, educate patient/carers, and evaluate multimodal non-opioid tapering plan (never use MME directly for opioid rotation without cross-tolerance reduction)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "morphine-just-under-50",
+      "description": "49.96 MME/day is below 50; display never rounds it up to 50.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "morphine-oral",
+          "dailyDoseAmount": 49.96,
+          "concurrentBenzodiazepine": "no"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": 49.9,
+        "riskBand": "lower-opioid-burden",
+        "recommendedAction": "Lower daily opioid exposure (49.9 < 50 MME/day) — maintain lowest effective dose for shortest necessary duration and review regularly.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MME-CALC",
+            "instrument": "cdc-mme",
+            "points": 49,
+            "band": "",
+            "category": "opioid-equivalence",
+            "description": "Oral MME/day = 49.9 mg/day (49.96 × Oral morphine (×1.0))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "morphine-30-with-benzo",
+      "description": "Below 50 MME/day with a benzodiazepine: band withheld, high flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "morphine-oral",
+          "dailyDoseAmount": 30,
+          "concurrentBenzodiazepine": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": 30,
+        "riskBand": "",
+        "recommendedAction": "Band withheld: 30 MME/day is below 50, but a benzodiazepine or other CNS depressant is co-prescribed — review the combination urgently.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MME-CALC",
+            "instrument": "cdc-mme",
+            "points": 30,
+            "band": "",
+            "category": "opioid-equivalence",
+            "description": "Oral MME/day = 30 mg/day (30 × Oral morphine (×1.0))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MME-BENZO-001",
+            "category": "sedative-co-prescription-alert",
+            "priority": "high",
+            "description": "Concurrent benzodiazepine / CNS depressant with opioid therapy — FDA Boxed Warning for fatal respiratory depression.",
+            "suggestedAction": "Review urgent deprescribing/tapering of concurrent benzodiazepine and supply take-home naloxone."
+          }
+        ]
+      }
+    },
+    {
+      "name": "benzo-without-dose",
+      "description": "Benzodiazepine recorded but no opioid dose: still flagged.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "MME-9001"
+        },
+        "opioid": {
+          "opioidAgent": "",
+          "dailyDoseAmount": null,
+          "concurrentBenzodiazepine": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Short-course postoperative analgesia."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Primary opioid agent",
+          "Total 24-hour dose (mg/day or mcg/hr for fentanyl patch)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-MME-BENZO-001",
+            "category": "sedative-co-prescription-alert",
+            "priority": "high",
+            "description": "Concurrent benzodiazepine / CNS depressant with opioid therapy — FDA Boxed Warning for fatal respiratory depression.",
+            "suggestedAction": "Review urgent deprescribing/tapering of concurrent benzodiazepine and supply take-home naloxone."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing MME input(s) (2): Primary opioid agent, Total 24-hour dose (mg/day or mcg/hr for fentanyl patch).",
             "suggestedAction": "Provide opioid agent, 24-hour dose, and concurrent CNS depressant status."
           }
         ]

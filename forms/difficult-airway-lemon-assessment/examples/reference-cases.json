@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "name": "one point from four parts",
+      "source": "Reed MJ et al. Emerg Med J 2005;22:99-102",
+      "working": "look (1) + 3-3-2 (1) + Mallampati 3 (1) + neck (1) = 4",
+      "set": {
+        "airway.lookExternally": "one-feature",
+        "airway.evaluate332": "one-abnormal",
+        "airway.mallampatiClass": "class-3",
+        "airway.obstructionObesity": "none",
+        "airway.neckMobility": "restricted"
+      },
+      "expected": {
+        "score": 4
+      }
+    },
+    {
+      "name": "nothing abnormal",
+      "source": "Reed MJ et al. Emerg Med J 2005;22:99-102",
+      "working": "0",
+      "set": {
+        "airway.lookExternally": "none",
+        "airway.evaluate332": "all-normal",
+        "airway.mallampatiClass": "class-1",
+        "airway.obstructionObesity": "none",
+        "airway.neckMobility": "normal"
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-difficult-airway-risk"
+      }
+    }
+  ]
+}

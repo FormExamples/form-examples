@@ -1,5 +1,14 @@
 import type { AssessmentData, FiredRule } from './types.js';
 
+// Thresholds are compared on the unrounded value: the shown value gains decimals
+// until it falls on the same side of each one.
+function showDas28(exact: number): number {
+  const sides = (x: number) => [x > 5.1, x > 3.2, x >= 2.6].join();
+  let scale = 100;
+  while (scale < 1e6 && sides(Math.round(exact * scale) / scale) !== sides(exact)) scale *= 10;
+  return Math.round(exact * scale) / scale;
+}
+
 export function evaluateDas28(data: Partial<AssessmentData>) {
   const d = data || {};
   const ra = d.ra || ({} as Partial<AssessmentData['ra']>);
@@ -37,7 +46,7 @@ export function evaluateDas28(data: Partial<AssessmentData>) {
   let das28: number | null = null;
   if (tjc !== null && sjc !== null && esr !== null && gh !== null) {
     const raw = 0.56 * Math.sqrt(tjc) + 0.28 * Math.sqrt(sjc) + 0.7 * Math.log(esr) + 0.014 * gh;
-    das28 = Math.round(raw * 100) / 100;
+    das28 = showDas28(Number(raw.toFixed(9)));
     firedRules.push({
       id: 'R-DAS28-ESR',
       instrument: 'das28-esr',

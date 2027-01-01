@@ -18,8 +18,12 @@
     >
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -28,8 +32,12 @@
     <Select id="ciwa-tremor" label="Tremor (0–7)" bind:value={s.tremor}>
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -42,8 +50,12 @@
     >
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -52,8 +64,12 @@
     <Select id="ciwa-anxiety" label="Anxiety (0–7)" bind:value={s.anxiety}>
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -62,8 +78,12 @@
     <Select id="ciwa-agitation" label="Agitation (0–7)" bind:value={s.agitation}>
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -76,8 +96,12 @@
     >
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -90,8 +114,12 @@
     >
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -104,8 +132,12 @@
     >
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>
@@ -114,8 +146,12 @@
     <Select id="ciwa-headache" label="Headache / fullness in head (0–7)" bind:value={s.headache}>
       <option value="">— Select —</option>
       <option value="0">0 — None</option>
+      <option value="1">1 — Very mild</option>
       <option value="2">2 — Mild</option>
+      <option value="3">3 — Mild to moderate</option>
       <option value="4">4 — Moderate</option>
+      <option value="5">5 — Moderately severe</option>
+      <option value="6">6 — Severe</option>
       <option value="7">7 — Severe / constant</option>
     </Select>
   </Field>

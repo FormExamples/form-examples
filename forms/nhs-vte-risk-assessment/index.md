@@ -15,6 +15,8 @@ Open-government NHS England / NICE NG89 National VTE Risk Assessment implementat
 
 Balances mobility/surgical/patient VTE risk factors against active/procedural bleeding risks: **Low VTE risk** (early mobilization), **Pharmacological prophylaxis indicated** (VTE risk + no bleeding risk), **Mechanical prophylaxis only** (VTE risk + bleeding contraindication).
 
+As in the Department of Health VTE risk assessment tool, a medical patient not expected to have significantly reduced mobility needs no further assessment: with no significantly reduced mobility and no qualifying surgery or trauma, in the `acute-admission` care setting (or none recorded), the result is **Low VTE risk** even if patient-related factors are present (flagged medium, because a surgical patient must still be assessed). This does not apply in the `orthopaedics` or `maternity` care settings.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

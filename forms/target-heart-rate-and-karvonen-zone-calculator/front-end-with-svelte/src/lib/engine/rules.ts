@@ -32,10 +32,16 @@ export function evaluateKarvonen(data: Partial<AssessmentData>) {
   let maxHr: number | null = null;
   let hrr: number | null = null;
   let targetHr: number | null = null;
+  let contradiction = '';
 
-  if (age !== null && rhr !== null && pct !== null) {
+  if (age !== null && rhr !== null && rhr >= 208 - 0.7 * age) {
     maxHr = Math.round(208 - 0.7 * age);
-    hrr = Math.max(0, maxHr - rhr);
+    contradiction = `Resting heart rate ${rhr} bpm is at or above the age-predicted maximum of ${maxHr} bpm`;
+  } else if (pct !== null && pct > 100) {
+    contradiction = `Target intensity ${pct}% is more than 100% of heart rate reserve`;
+  } else if (age !== null && rhr !== null && pct !== null) {
+    maxHr = Math.round(208 - 0.7 * age);
+    hrr = maxHr - rhr;
     targetHr = Math.round(rhr + hrr * (pct / 100));
     firedRules.push({
       id: 'R-KARV-CALC',
@@ -53,6 +59,7 @@ export function evaluateKarvonen(data: Partial<AssessmentData>) {
     restingHr: rhr,
     betaBlocker,
     intensityPct: pct,
+    contradiction,
     firedRules,
     missingItems
   };

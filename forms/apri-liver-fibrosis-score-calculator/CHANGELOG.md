@@ -12,6 +12,11 @@ file only records changes scoped to the **APRI — AST-to-Platelet Ratio Index C
 
 ## [Unreleased]
 
+### Fixed
+
+- Number limits widened so that extreme but real readings are accepted.
+- APRI now uses the WHO 2024 cut-offs the form cites: above 0.5 significant fibrosis, above 1.0 cirrhosis (was 1.5 and 2.0). The indeterminate band is no longer produced.
+
 ### Added
 - _Pending — record new fields, new fired-rule categories, new schema columns,
   new front-end steps, new clinical references, new examples, etc._

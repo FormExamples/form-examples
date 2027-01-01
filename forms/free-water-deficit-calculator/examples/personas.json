@@ -138,6 +138,88 @@
       }
     },
     {
+      "name": "profound-hyponatraemia-120",
+      "description": "Na 120 -> calculator not applicable; high hyponatraemia flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Reed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "FWD-7201"
+        },
+        "fluid": {
+          "weightKg": 70,
+          "serumSodiumMmolL": 120,
+          "tbwGroup": "adult-male"
+        },
+        "note": {
+          "clinicalNotes": "Hyponatraemic."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Hyponatraemia (Na+ 120 mmol/L) — a free-water deficit does not apply. Do not give free water on the basis of this calculator; assess volume status and manage the hyponatraemia.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-FWD-HYPONA-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Profound hyponatraemia (Na+ 120 mmol/L) — outside the scope of a free-water deficit calculation.",
+            "suggestedAction": "Do not give free water or hypotonic fluid; check symptoms, volume status, osmolality and urine sodium, and seek urgent senior review if symptomatic or below 125 mmol/L."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mild-hyponatraemia-132",
+      "description": "Na 132 -> not applicable; medium hyponatraemia flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Reed",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "FWD-7201"
+        },
+        "fluid": {
+          "weightKg": 70,
+          "serumSodiumMmolL": 132,
+          "tbwGroup": "adult-male"
+        },
+        "note": {
+          "clinicalNotes": "Hyponatraemic."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Hyponatraemia (Na+ 132 mmol/L) — a free-water deficit does not apply. Do not give free water on the basis of this calculator; assess volume status and manage the hyponatraemia.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-FWD-HYPONA-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Hyponatraemia (Na+ 132 mmol/L) — outside the scope of a free-water deficit calculation.",
+            "suggestedAction": "Do not give free water or hypotonic fluid; check symptoms, volume status, osmolality and urine sodium, and seek urgent senior review if symptomatic or below 125 mmol/L."
+          }
+        ]
+      }
+    },
+    {
       "name": "incomplete-blank",
       "description": "Blank inputs — withheld normal clearance.",
       "state": {

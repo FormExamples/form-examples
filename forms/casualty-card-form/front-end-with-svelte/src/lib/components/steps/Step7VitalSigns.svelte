@@ -36,7 +36,7 @@
       name="respiratoryRate"
       bind:value={v.respiratoryRate}
       min={0}
-      max={60}
+      max={80}
       unit="/min"
     />
   </div>

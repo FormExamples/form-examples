@@ -71,7 +71,7 @@
         aria-describedby="indication-currentPlatelets-desc"
         label="Current platelet count"
         min={0}
-        max={1000}
+        max={3000}
         bind:value={d.currentPlatelets}
       />
     </Field>

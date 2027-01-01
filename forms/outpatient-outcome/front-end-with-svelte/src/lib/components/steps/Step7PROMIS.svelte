@@ -196,8 +196,7 @@
       value={String(d.item9Pain ?? '')}
       oninput={(e) => {
         const v = (e.target as HTMLInputElement).value;
-        assessment.data.promPromis.item9Pain =
-          v === '' ? null : Math.min(10, Math.max(0, parseInt(v)));
+        assessment.data.promPromis.item9Pain = v === '' ? null : Number(v);
       }}
       class="w-full rounded-lg border border-base-300 px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
     />

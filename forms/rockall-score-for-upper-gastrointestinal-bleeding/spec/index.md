@@ -109,6 +109,10 @@ riskBand   = fullRockallScore != null
              : (clinicalRockallScore == 0 ? 'low' : 'clinical-only')
 ```
 
+- **Shock and high-risk stigmata are never low risk.** When the band would be
+  `low` and a shock point is scored, or endoscopy found high-risk stigmata, the
+  band is `intermediate`, because the low band advises early discharge. This is the form's own rule; the published score is unchanged.
+
 - **Shock** is derived from the two vital signs: hypotension (SBP < 100) takes
   precedence (2 points) over tachycardia (HR ≥ 100, 1 point) over no shock (0).
 - The **full score** is only computed when `endoscopyPerformed == 'yes'`;

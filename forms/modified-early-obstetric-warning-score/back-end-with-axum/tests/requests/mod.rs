@@ -10,3 +10,4 @@ mod meows_assessment;
 mod meows_assessment_grade;
 mod meows_assessment_grade_rule;
 mod meows_assessment_grade_flag;
+mod live_parent;

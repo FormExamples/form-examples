@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "a moderately active man",
+      "source": "Mifflin MD et al. Am J Clin Nutr 1990;51:241-7; activity factors from Harris-Benedict usage",
+      "working": "(10 x 70 + 6.25 x 175 - 5 x 35 + 5) = 1623.75; x 1.55 = 2516.8, rounds to 2517",
+      "set": {
+        "nutrition.ageYears": 35,
+        "nutrition.weightKg": 70,
+        "nutrition.heightCm": 175,
+        "nutrition.sex": "male",
+        "nutrition.activityLevel": "moderately-active"
+      },
+      "expected": {
+        "score": 2517
+      }
+    },
+    {
+      "name": "a sedentary woman",
+      "source": "Mifflin MD et al. Am J Clin Nutr 1990;51:241-7; activity factors from Harris-Benedict usage",
+      "working": "(10 x 60 + 6.25 x 165 - 5 x 30 - 161) = 1320.25; x 1.2 = 1584.3",
+      "set": {
+        "nutrition.ageYears": 30,
+        "nutrition.weightKg": 60,
+        "nutrition.heightCm": 165,
+        "nutrition.sex": "female",
+        "nutrition.activityLevel": "sedentary"
+      },
+      "expected": {
+        "score": 1584
+      }
+    }
+  ]
+}

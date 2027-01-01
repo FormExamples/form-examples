@@ -27,6 +27,9 @@ file only records changes scoped to the **Bishop Score for Cervical Ripening** f
 - _Pending._
 
 ### Fixed
+- Scoring: the NICE NG207 cut is applied — 6 or less is unfavourable
+  (ripening), 7 is intermediate (amniotomy and oxytocin), 8 or more
+  favourable. Previously 6 was intermediate.
 - _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 

@@ -220,7 +220,7 @@ const STEPS = [
         "type": "radio",
         "required": false,
         "placeholder": "",
-        "hint": "",
+        "hint": "Required for insulin, and for Group 2 drivers on a sulphonylurea or glinide. Advisory for Group 1 on a sulphonylurea or glinide; not required for diet or metformin.",
         "options": [
           [
             "yes",

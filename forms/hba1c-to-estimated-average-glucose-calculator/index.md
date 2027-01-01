@@ -15,6 +15,8 @@ Public-domain diabetes conversion calculator implementing the IFCC-DCCT Master E
 
 Converts IFCC `mmol/mol` to `DCCT % = IFCC/10.929 + 2.15` and `eAG (mmol/L) = 1.59 × DCCT% − 2.59`: **Normal (<42 mmol/mol)**, **Prediabetes / NDH (42–47)**, **Diabetes range (48–74)**, **Markedly elevated (>=75)**.
 
+When altered red-cell turnover is "yes", HbA1c cannot classify the patient. Below 48 mmol/mol the band is withheld (never "normal" or "prediabetes"). From 48 mmol/mol the band is kept as a warning, and the recommended action says not to diagnose or titrate from HbA1c and to confirm with glucose-based tests.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

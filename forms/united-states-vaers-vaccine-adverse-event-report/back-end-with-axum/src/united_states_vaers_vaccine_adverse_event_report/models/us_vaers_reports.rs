@@ -25,6 +25,7 @@ pub struct Model {
     pub clinical_notes: String,
     pub patient_id: Uuid,
     pub clinician_id: Option<Uuid>,
+    pub reportable_table_event: String,
 }
 
 impl Model {

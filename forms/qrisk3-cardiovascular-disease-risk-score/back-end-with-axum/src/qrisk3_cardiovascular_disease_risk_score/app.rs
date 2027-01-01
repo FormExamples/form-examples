@@ -159,6 +159,7 @@ impl App {
         );
         let routes = Self::routes(ctx)
             .into_router(ctx.clone())
+            .layer(axum::middleware::from_fn(support::nul::refuse_nul))
             .layer(auth_audit)
             .layer(limit);
         axa::middleware::apply(routes, &ctx.config.http)

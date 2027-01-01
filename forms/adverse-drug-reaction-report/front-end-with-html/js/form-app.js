@@ -658,7 +658,7 @@ function renderReport(result) {
     )
     .join('');
   el.innerHTML = `
-    <div class="report-banner ${esc(bandClass(result.riskBand))}">
+    <div class="report-banner ${esc((result.flaggedIssues || []).some((f) => f.priority === 'high') ? 'risk-high' : bandClass(result.riskBand))}">
       <h2>ADR / Naranjo report</h2>
       <p class="report-score">Score: <strong>${esc(scoreText)}</strong> — <strong>${esc(bandLabel(result.riskBand, result.complete))}</strong></p>
       <p>${esc(result.recommendedAction || 'Complete all required scored items to determine the recommended action.')}</p>

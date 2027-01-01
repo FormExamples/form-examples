@@ -458,7 +458,7 @@ function renderStep4() {
   grid.appendChild(textInput({
     label: 'Daytime average systolic',
     field: 'daytimeAverageSystolic',
-    type: 'number', min: 50, max: 300, step: 0.1, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, step: 0.1, unit: 'mmHg'
   }));
   grid.appendChild(textInput({
     label: 'Daytime average diastolic',
@@ -468,7 +468,7 @@ function renderStep4() {
   grid.appendChild(textInput({
     label: 'Nighttime average systolic',
     field: 'nighttimeAverageSystolic',
-    type: 'number', min: 50, max: 300, step: 0.1, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, step: 0.1, unit: 'mmHg'
   }));
   grid.appendChild(textInput({
     label: 'Nighttime average diastolic',
@@ -478,7 +478,7 @@ function renderStep4() {
   grid.appendChild(textInput({
     label: '24-hour average systolic',
     field: 'twentyFourHourAverageSystolic',
-    type: 'number', min: 50, max: 300, step: 0.1, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, step: 0.1, unit: 'mmHg'
   }));
   grid.appendChild(textInput({
     label: '24-hour average diastolic',

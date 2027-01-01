@@ -44,7 +44,7 @@
       <h1 class="text-2xl font-bold text-base-content">US VAERS Report clinician dashboard</h1>
       <p class="mt-1 text-sm text-base-content/70">
         Vaccine Adverse Event Reporting System (VAERS) clinical triage and statutory serious-AEFI
-        reporting checklist (21 CFR 600.80).
+        reporting checklist (42 U.S.C. 300aa-25).
       </p>
     </div>
     <a

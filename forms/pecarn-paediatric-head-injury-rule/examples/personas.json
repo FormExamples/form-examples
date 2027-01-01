@@ -562,6 +562,328 @@
           }
         ]
       }
+    },
+    {
+      "name": "under-2-basilar-sign",
+      "description": "Under 2 with basilar skull fracture signs recorded: not discharged.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201",
+          "ageGroup": "under-2"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "no",
+          "palpableSkullFracture": "no",
+          "basilarSkullFractureSign": "yes"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "no",
+          "locFiveSecOrMore": "no",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "no",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Not classified: a skull-fracture sign from the other age group is recorded. Do not discharge on this rule — check the age group and the finding, and get senior paediatric emergency review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-AGE-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Sign recorded that does not belong to the selected age group: signs of basilar skull fracture (2-and-older rule).",
+            "suggestedAction": "Check the age group and the finding; a skull-fracture sign needs senior review and consideration of head CT."
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-plus-palpable-fracture",
+      "description": "2 and older with palpable skull fracture recorded: not discharged.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9202",
+          "ageGroup": "2-and-older"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "no",
+          "palpableSkullFracture": "yes",
+          "basilarSkullFractureSign": "no"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "",
+          "locFiveSecOrMore": "",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "",
+          "anyLoc": "no",
+          "historyOfVomiting": "no",
+          "severeHeadache": "no"
+        },
+        "note": {
+          "clinicalNotes": "7-year-old bumped forehead at playground, no LOC or vomiting."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Not classified: a skull-fracture sign from the other age group is recorded. Do not discharge on this rule — check the age group and the finding, and get senior paediatric emergency review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-AGE-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Sign recorded that does not belong to the selected age group: palpable skull fracture (under-2 rule).",
+            "suggestedAction": "Check the age group and the finding; a skull-fracture sign needs senior review and consideration of head CT."
+          }
+        ]
+      }
+    },
+    {
+      "name": "under-2-intermediate-basilar-sign",
+      "description": "Intermediate predictors plus other-age high-risk sign: band withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201",
+          "ageGroup": "under-2"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "no",
+          "palpableSkullFracture": "no",
+          "basilarSkullFractureSign": "yes"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "yes",
+          "locFiveSecOrMore": "yes",
+          "severeMechanism": "yes",
+          "notActingNormallyPerParent": "yes",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Not classified: a skull-fracture sign from the other age group is recorded. Do not discharge on this rule — check the age group and the finding, and get senior paediatric emergency review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PECARN-U2-HAEM",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Occipital, parietal, or temporal scalp haematoma (<2y)"
+          },
+          {
+            "id": "R-PECARN-U2-LOC",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Loss of consciousness >= 5 seconds (<2y)"
+          },
+          {
+            "id": "R-PECARN-U2-MECH",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Severe mechanism of injury (<2y)"
+          },
+          {
+            "id": "R-PECARN-U2-BEHAV",
+            "instrument": "pecarn-intermediate",
+            "points": 1,
+            "band": "intermediate-obs-or-ct",
+            "category": "intermediate-risk",
+            "description": "Not acting normally per parent (<2y)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-AGE-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Sign recorded that does not belong to the selected age group: signs of basilar skull fracture (2-and-older rule).",
+            "suggestedAction": "Check the age group and the finding; a skull-fracture sign needs senior review and consideration of head CT."
+          }
+        ]
+      }
+    },
+    {
+      "name": "under-2-high-risk-basilar-sign",
+      "description": "Own high-risk predictor plus other-age sign: stays high risk, both flagged.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201",
+          "ageGroup": "under-2"
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "yes",
+          "palpableSkullFracture": "yes",
+          "basilarSkullFractureSign": "yes"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "no",
+          "locFiveSecOrMore": "no",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "no",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "high-risk-ct-recommended",
+        "recommendedAction": "Head CT recommended (~4.3-4.4% risk of clinically important TBI).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PECARN-HIGH-AMS",
+            "instrument": "pecarn-high-risk",
+            "points": 3,
+            "band": "high-risk-ct-recommended",
+            "category": "high-risk",
+            "description": "GCS < 15 or other signs of altered mental status (~4.3-4.4% ciTBI risk)."
+          },
+          {
+            "id": "R-PECARN-U2-SKULL",
+            "instrument": "pecarn-high-risk",
+            "points": 3,
+            "band": "high-risk-ct-recommended",
+            "category": "high-risk",
+            "description": "Palpable skull fracture in child < 2 years."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-HIGH-001",
+            "category": "paediatric-ct-recommended",
+            "priority": "high",
+            "description": "PECARN high-risk predictor present (~4.3-4.4% risk of clinically important TBI).",
+            "suggestedAction": "Obtain urgent head CT and escalate to senior paediatric emergency / neurosurgery team."
+          },
+          {
+            "id": "F-PECARN-AGE-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Sign recorded that does not belong to the selected age group: signs of basilar skull fracture (2-and-older rule).",
+            "suggestedAction": "Check the age group and the finding; a skull-fracture sign needs senior review and consideration of head CT."
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-age-group-basilar-sign",
+      "description": "No age group, basilar sign: flagged high.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr K. Osei",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T17:00",
+          "careSetting": "paediatric-ed"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9209",
+          "ageGroup": ""
+        },
+        "highRisk": {
+          "gcsUnder15OrAms": "",
+          "palpableSkullFracture": "",
+          "basilarSkullFractureSign": "yes"
+        },
+        "intermediate": {
+          "nonFrontalHaematoma": "no",
+          "locFiveSecOrMore": "no",
+          "severeMechanism": "no",
+          "notActingNormallyPerParent": "no",
+          "anyLoc": "",
+          "historyOfVomiting": "",
+          "severeHeadache": ""
+        },
+        "note": {
+          "clinicalNotes": "14-month-old fell off low sofa, crying briefly, now playful."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Not classified: a skull-fracture sign from the other age group is recorded. Do not discharge on this rule — check the age group and the finding, and get senior paediatric emergency review.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "paediatric age group (<2 vs >=2 years)",
+          "GCS < 15 or altered mental status"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-PECARN-AGE-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Sign recorded that does not belong to the selected age group: signs of basilar skull fracture (2-and-older rule).",
+            "suggestedAction": "Check the age group and the finding; a skull-fracture sign needs senior review and consideration of head CT."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing PECARN item(s): paediatric age group (<2 vs >=2 years), GCS < 15 or altered mental status.",
+            "suggestedAction": "Complete all age-appropriate PECARN predictors before classifying as very low risk."
+          }
+        ]
+      }
     }
   ]
 }

@@ -524,11 +524,11 @@ function renderStep4() {
 
   const vitals = document.createElement('div');
   vitals.className = 'three-col';
-  vitals.appendChild(textInput({ label: 'BP Systolic', section: 'physicalExamination', field: 'bpSystolic', type: 'number', min: 50, max: 260, unit: 'mmHg' }));
-  vitals.appendChild(textInput({ label: 'BP Diastolic', section: 'physicalExamination', field: 'bpDiastolic', type: 'number', min: 30, max: 160, unit: 'mmHg' }));
-  vitals.appendChild(textInput({ label: 'Heart Rate', section: 'physicalExamination', field: 'heartRate', type: 'number', min: 30, max: 220, unit: 'bpm' }));
-  vitals.appendChild(textInput({ label: 'Temperature', section: 'physicalExamination', field: 'temperature', type: 'number', min: 30, max: 45, step: 0.1, unit: '°C' }));
-  vitals.appendChild(textInput({ label: 'Respiratory Rate', section: 'physicalExamination', field: 'respiratoryRate', type: 'number', min: 4, max: 60, unit: '/min' }));
+  vitals.appendChild(textInput({ label: 'BP Systolic', section: 'physicalExamination', field: 'bpSystolic', type: 'number', min: 40, max: 300, unit: 'mmHg' }));
+  vitals.appendChild(textInput({ label: 'BP Diastolic', section: 'physicalExamination', field: 'bpDiastolic', type: 'number', min: 20, max: 200, unit: 'mmHg' }));
+  vitals.appendChild(textInput({ label: 'Heart Rate', section: 'physicalExamination', field: 'heartRate', type: 'number', min: 20, max: 250, unit: 'bpm' }));
+  vitals.appendChild(textInput({ label: 'Temperature', section: 'physicalExamination', field: 'temperature', type: 'number', min: 25, max: 45, step: 0.1, unit: '°C' }));
+  vitals.appendChild(textInput({ label: 'Respiratory Rate', section: 'physicalExamination', field: 'respiratoryRate', type: 'number', min: 1, max: 80, unit: '/min' }));
   vitals.appendChild(textInput({ label: 'SpO2', section: 'physicalExamination', field: 'oxygenSaturation', type: 'number', min: 50, max: 100, unit: '%' }));
   card.appendChild(vitals);
 
@@ -597,7 +597,7 @@ function renderStep5() {
   fbc.className = 'three-col';
   fbc.appendChild(textInput({ label: 'Haemoglobin', section: 'haematologicalAssessment', field: 'haemoglobin', type: 'number', min: 0, max: 25, step: 0.1, unit: 'g/dL' }));
   fbc.appendChild(textInput({ label: 'White Cell Count', section: 'haematologicalAssessment', field: 'whiteCellCount', type: 'number', min: 0, max: 100, step: 0.1, unit: 'x10^9/L' }));
-  fbc.appendChild(textInput({ label: 'Platelet Count', section: 'haematologicalAssessment', field: 'plateletCount', type: 'number', min: 0, max: 1500, unit: 'x10^9/L' }));
+  fbc.appendChild(textInput({ label: 'Platelet Count', section: 'haematologicalAssessment', field: 'plateletCount', type: 'number', min: 0, max: 3000, unit: 'x10^9/L' }));
   fbc.appendChild(textInput({ label: 'Neutrophil Count', section: 'haematologicalAssessment', field: 'neutrophilCount', type: 'number', min: 0, max: 100, step: 0.1, unit: 'x10^9/L' }));
   fbc.appendChild(textInput({ label: 'Lymphocyte Count', section: 'haematologicalAssessment', field: 'lymphocyteCount', type: 'number', min: 0, max: 100, step: 0.1, unit: 'x10^9/L' }));
   fbc.appendChild(textInput({ label: 'Haematocrit', section: 'haematologicalAssessment', field: 'haematocrit', type: 'number', min: 0, max: 1, step: 0.01 }));

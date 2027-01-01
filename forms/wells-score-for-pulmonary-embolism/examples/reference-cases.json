@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "name": "4 is still unlikely",
+      "source": "Wells PS et al. Thromb Haemost 2000;83:416-20",
+      "working": "PE most likely (3) + haemoptysis (0) + pulse 100 is not over 100; immobilisation (1.5) would pass 4",
+      "set": {
+        "haemodynamic.haemodynamicStatus": "stable",
+        "criteria.dvtSigns": "yes",
+        "criteria.peMostLikely": "no",
+        "criteria.immobilisationSurgery": "no",
+        "criteria.previousDvtPe": "no",
+        "criteria.haemoptysis": "no",
+        "criteria.malignancy": "no",
+        "observations.heartRate": 101
+      },
+      "expected": {
+        "wellsScore": 4.5,
+        "twoLevelBand": "likely",
+        "threeLevelBand": "moderate"
+      }
+    },
+    {
+      "name": "over 6 is high",
+      "source": "Wells PS et al. Thromb Haemost 2000;83:416-20",
+      "working": "signs of DVT (3) + PE most likely (3) + pulse 101 (1.5) = 7.5",
+      "set": {
+        "haemodynamic.haemodynamicStatus": "stable",
+        "criteria.dvtSigns": "yes",
+        "criteria.peMostLikely": "yes",
+        "criteria.immobilisationSurgery": "no",
+        "criteria.previousDvtPe": "no",
+        "criteria.haemoptysis": "no",
+        "criteria.malignancy": "no",
+        "observations.heartRate": 101
+      },
+      "expected": {
+        "wellsScore": 7.5,
+        "twoLevelBand": "likely",
+        "threeLevelBand": "high"
+      }
+    },
+    {
+      "name": "a pulse of 100 does not count",
+      "source": "Wells PS et al. Thromb Haemost 2000;83:416-20",
+      "working": "PE most likely only = 3",
+      "set": {
+        "haemodynamic.haemodynamicStatus": "stable",
+        "criteria.dvtSigns": "no",
+        "criteria.peMostLikely": "yes",
+        "criteria.immobilisationSurgery": "no",
+        "criteria.previousDvtPe": "no",
+        "criteria.haemoptysis": "no",
+        "criteria.malignancy": "no",
+        "observations.heartRate": 100
+      },
+      "expected": {
+        "wellsScore": 3,
+        "twoLevelBand": "unlikely",
+        "threeLevelBand": "moderate"
+      }
+    }
+  ]
+}

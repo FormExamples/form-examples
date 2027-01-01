@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `home_blood_pressure_monitoring_average_calculator` 
 
 Excludes Day 1 and averages Days 2–5 seated home BP means: **Normotensive (<135/85)**, **Stage 1 (135/85–149/94)**, **Stage 2 (>=150/95)**, **Severe / same-day review (>=180/120 mean or peak)**.
 
+A reading of 180 systolic or 120 diastolic or more on any entered day gives the severe band and its flag at once, without waiting for the other days.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

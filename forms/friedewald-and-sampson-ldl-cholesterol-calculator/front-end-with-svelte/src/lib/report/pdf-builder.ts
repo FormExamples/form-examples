@@ -7,7 +7,11 @@ export function buildPdfDocument(
   result: GradingResult
 ): TDocumentDefinitions {
   const scoreText =
-    result.score === null || result.score === undefined ? 'Incomplete' : String(result.score);
+    result.score === null || result.score === undefined
+      ? result.complete
+        ? 'Not calculated'
+        : 'Incomplete'
+      : String(result.score);
   const flagItems = (result.flaggedIssues ?? []).map(
     (f) => `[${priorityLabel(f.priority)}] ${f.description} — ${f.suggestedAction}`
   );

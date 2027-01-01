@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "13 is moderate",
+      "source": "Wesson DR, Ling W. J Psychoactive Drugs 2003;35:253-9",
+      "working": "4 + 4 + 5 = 13; moderate is 13 to 24",
+      "set": {
+        "cows.restingPulse": "4",
+        "cows.sweating": "4",
+        "cows.restlessness": "5",
+        "cows.pupilSize": "0",
+        "cows.boneJointAches": "0",
+        "cows.runnyNoseTearing": "0",
+        "cows.giUpset": "0",
+        "cows.tremor": "0",
+        "cows.yawning": "0",
+        "cows.anxietyIrritability": "0",
+        "cows.goosefleshSkin": "0"
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "moderate-withdrawal"
+      }
+    },
+    {
+      "name": "5 is mild",
+      "source": "Wesson DR, Ling W. J Psychoactive Drugs 2003;35:253-9",
+      "working": "4 + 1 = 5; mild is 5 to 12",
+      "set": {
+        "cows.restingPulse": "4",
+        "cows.sweating": "1",
+        "cows.restlessness": "0",
+        "cows.pupilSize": "0",
+        "cows.boneJointAches": "0",
+        "cows.runnyNoseTearing": "0",
+        "cows.giUpset": "0",
+        "cows.tremor": "0",
+        "cows.yawning": "0",
+        "cows.anxietyIrritability": "0",
+        "cows.goosefleshSkin": "0"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "mild-withdrawal"
+      }
+    }
+  ]
+}

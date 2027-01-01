@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "two factors are class III",
+      "source": "Lee TH et al. Circulation 1999;100:1043-9",
+      "working": "2 points",
+      "set": {
+        "rcri.highRiskSurgery": "yes",
+        "rcri.ischaemicHeartDisease": "yes",
+        "rcri.heartFailure": "no",
+        "rcri.cerebrovascularDisease": "no",
+        "rcri.insulinTherapy": "no",
+        "rcri.creatinineOver2": "no"
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "class-iii-elevated-risk"
+      }
+    },
+    {
+      "name": "none is class I",
+      "source": "Lee TH et al. Circulation 1999;100:1043-9",
+      "working": "0 points",
+      "set": {
+        "rcri.highRiskSurgery": "no",
+        "rcri.ischaemicHeartDisease": "no",
+        "rcri.heartFailure": "no",
+        "rcri.cerebrovascularDisease": "no",
+        "rcri.insulinTherapy": "no",
+        "rcri.creatinineOver2": "no"
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "class-i-low-risk"
+      }
+    }
+  ]
+}

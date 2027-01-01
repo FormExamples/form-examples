@@ -6,7 +6,9 @@ set -eu
 # stay, come back after a reload, and reach the report); the Svelte harness
 # builds and previews each app, several at a time, checks its welcome route,
 # then runs the same answer-retention sweep. The HTML checks include
-# both dashboard downloads, wizard import round trips and draft banners.
+# both dashboard downloads, wizard import round trips and draft banners. Both
+# sweeps also type past the limits of every number question and expect a
+# refusal.
 #
 # Usage:
 #   bin/test-e2e [--html] [--svelte] [--all | <slug> ...]
@@ -51,7 +53,7 @@ export FORMS
 
 if [ "$do_html" -eq 1 ]; then
     echo "== HTML front-end E2E sweep (wizard a11y + dashboard export) =="
-    ( cd e2e && pnpm exec playwright test html-smoke dashboard-export html-answers form-export-import restore-banner )
+    ( cd e2e && pnpm exec playwright test html-smoke dashboard-export html-answers form-export-import restore-banner number-range )
 fi
 
 if [ "$do_svelte" -eq 1 ]; then

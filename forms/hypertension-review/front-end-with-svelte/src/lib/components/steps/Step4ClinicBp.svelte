@@ -20,7 +20,7 @@
       id="clinicBp-clinicSystolic"
       aria-describedby="clinicBp-clinicSystolic-desc"
       label="Clinic systolic (mmHg)"
-      min={50}
+      min={40}
       max={300}
       step={1}
       placeholder="e.g. 148"
@@ -37,7 +37,7 @@
       id="clinicBp-clinicDiastolic"
       aria-describedby="clinicBp-clinicDiastolic-desc"
       label="Clinic diastolic (mmHg)"
-      min={30}
+      min={20}
       max={200}
       step={1}
       placeholder="e.g. 92"

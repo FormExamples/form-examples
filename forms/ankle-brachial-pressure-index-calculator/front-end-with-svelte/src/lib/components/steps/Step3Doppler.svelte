@@ -17,8 +17,8 @@
     <NumberInput
       id="doppler-leftBrachialMmHg"
       label="Left brachial systolic BP (mmHg)"
-      min={50}
-      max={260}
+      min={40}
+      max={300}
       step={1}
       bind:value={s.leftBrachialMmHg}
     />
@@ -28,8 +28,8 @@
     <NumberInput
       id="doppler-rightBrachialMmHg"
       label="Right brachial systolic BP (mmHg)"
-      min={50}
-      max={260}
+      min={40}
+      max={300}
       step={1}
       bind:value={s.rightBrachialMmHg}
     />

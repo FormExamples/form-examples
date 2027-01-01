@@ -17,7 +17,7 @@ export const steps: StepInfo[] = [
   },
   {
     number: 3,
-    title: 'Cheshire West acid test & DoLS urgency',
+    title: 'Restrictions & DoLS urgency',
     shortTitle: 'DoLS Form 1'
   },
   {

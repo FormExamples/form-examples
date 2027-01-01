@@ -56,7 +56,7 @@
         },
         "renalFunction": {
           "egfr": 92,
-          "creatinine": 70,
+          "creatinine": 0.8,
           "urineAcr": null,
           "ckdStage": ""
         },
@@ -895,7 +895,7 @@
         },
         "renalFunction": {
           "egfr": 92,
-          "creatinine": 70,
+          "creatinine": 0.8,
           "urineAcr": null,
           "ckdStage": ""
         },

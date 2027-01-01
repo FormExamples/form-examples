@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm S. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T11:30",
           "careSetting": "oncology"
         },
@@ -50,7 +50,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm S. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T11:30",
           "careSetting": "oncology"
         },
@@ -99,7 +99,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm S. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T11:30",
           "careSetting": "oncology"
         },
@@ -117,7 +117,7 @@
       "expected": {
         "score": 200,
         "riskBand": "severe-renal-hold-review",
-        "recommendedAction": "GFR < 20 mL/min (calculated 200 mg) — HOLD carboplatin pending consultant oncologist & oncology pharmacist review.",
+        "recommendedAction": "GFR < 30 mL/min (calculated 200 mg) — HOLD carboplatin pending consultant oncologist & oncology pharmacist review.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -136,7 +136,7 @@
             "id": "F-CALV-REN-001",
             "category": "severe-renal-sact-hold",
             "priority": "high",
-            "description": "Very low GFR (15 < 20 mL/min) — carboplatin is generally contraindicated or requires specialist nuclear-medicine EDTA/Cr-51 GFR and consultant review.",
+            "description": "Severe renal impairment (GFR 15 < 30 mL/min): the UK SmPC contraindicates carboplatin unless the possible benefit outweighs the risk.",
             "suggestedAction": "Hold SACT and escalate immediately to consultant medical oncologist."
           }
         ]
@@ -148,7 +148,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm S. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T11:30",
           "careSetting": "oncology"
         },
@@ -183,6 +183,96 @@
             "suggestedAction": "Provide target AUC and measured/estimated GFR (mL/min)."
           }
         ]
+      }
+    },
+    {
+      "name": "gfr-29-9-holds",
+      "description": "Just below the contraindication.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm S. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ONC-1201"
+        },
+        "chemo": {
+          "targetAuc": 5,
+          "gfrMlMin": 29.9
+        },
+        "note": {
+          "clinicalNotes": "Carboplatin AUC 5 Cycle 1; measured Cr-51 EDTA GFR 80 mL/min."
+        }
+      },
+      "expected": {
+        "score": 275,
+        "riskBand": "severe-renal-hold-review",
+        "recommendedAction": "GFR < 30 mL/min (calculated 275 mg) — HOLD carboplatin pending consultant oncologist & oncology pharmacist review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CALV-DOSE",
+            "instrument": "calvert-carboplatin",
+            "points": 275,
+            "band": "",
+            "category": "chemotherapy-dosing",
+            "description": "Calvert carboplatin dose = 275 mg (AUC 5 × (effective GFR 29.9 + 25); raw GFR 29.9 mL/min; FDA 125 cap applied: no)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CALV-REN-001",
+            "category": "severe-renal-sact-hold",
+            "priority": "high",
+            "description": "Severe renal impairment (GFR 29.9 < 30 mL/min): the UK SmPC contraindicates carboplatin unless the possible benefit outweighs the risk.",
+            "suggestedAction": "Hold SACT and escalate immediately to consultant medical oncologist."
+          }
+        ]
+      }
+    },
+    {
+      "name": "gfr-30-standard",
+      "description": "At 30 mL/min.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm S. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "oncology"
+        },
+        "identification": {
+          "patientIdentifier": "ONC-1201"
+        },
+        "chemo": {
+          "targetAuc": 5,
+          "gfrMlMin": 30
+        },
+        "note": {
+          "clinicalNotes": "Carboplatin AUC 5 Cycle 1; measured Cr-51 EDTA GFR 80 mL/min."
+        }
+      },
+      "expected": {
+        "score": 275,
+        "riskBand": "standard-calvert-dose",
+        "recommendedAction": "Standard Calvert carboplatin dose = 275 mg — verify FBC (ANC/platelets), independent SACT double-check, and antiemetic protocol.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CALV-DOSE",
+            "instrument": "calvert-carboplatin",
+            "points": 275,
+            "band": "",
+            "category": "chemotherapy-dosing",
+            "description": "Calvert carboplatin dose = 275 mg (AUC 5 × (effective GFR 30 + 25); raw GFR 30 mL/min; FDA 125 cap applied: no)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

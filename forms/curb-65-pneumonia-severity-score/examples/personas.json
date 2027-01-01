@@ -444,7 +444,7 @@
           {
             "id": "F-HYPOTENSION-001",
             "category": "hypotension",
-            "priority": "high",
+            "priority": "medium",
             "description": "Hypotension: diastolic 58 mmHg (<= 60) — risk of shock",
             "suggestedAction": "Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring."
           }
@@ -743,6 +743,190 @@
             "priority": "low",
             "description": "Missing criterion input(s): urea (measured?), age — the score may understate risk",
             "suggestedAction": "Record the missing input(s) and re-score."
+          }
+        ]
+      }
+    },
+    {
+      "name": "confused-never-low",
+      "description": "New confusion alone is CURB-65 1, but the form reports intermediate risk rather than advising treatment at home.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "sex": "female"
+        },
+        "confusion": {
+          "confusionPresent": "yes",
+          "amtScore": 10
+        },
+        "urea": {
+          "ureaMeasured": "yes",
+          "ureaMmolL": 5.4
+        },
+        "respiratory": {
+          "respiratoryRate": 18
+        },
+        "bloodPressure": {
+          "systolicBp": 124,
+          "diastolicBp": 78
+        },
+        "age": {
+          "ageYears": 40
+        },
+        "adjuncts": {
+          "oxygenSaturation": 97,
+          "temperatureC": 37.8,
+          "significantComorbidity": "no",
+          "multilobarChanges": "no"
+        },
+        "disposition": {
+          "clinicianOverrideBand": "",
+          "overrideReason": "",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "confusionScore": 1,
+        "ureaScore": 0,
+        "respiratoryRateScore": 0,
+        "bloodPressureScore": 0,
+        "ageScore": 0,
+        "curb65Score": 1,
+        "crb65Score": null,
+        "totalScore": 1,
+        "scoreVariant": "curb-65",
+        "riskBand": "intermediate",
+        "recommendedDisposition": "short-stay-supervised",
+        "recommendedSetting": "Consider short-stay inpatient care or hospital-supervised outpatient treatment.",
+        "complete": true,
+        "criteria": {
+          "confusion": true,
+          "urea": false,
+          "respiratoryRate": false,
+          "bloodPressure": false,
+          "ageOver65": false
+        },
+        "firedCriteria": [
+          {
+            "id": "R-CONFUSION-01",
+            "criterion": "confusion",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "New-onset mental confusion (AMT <= 8, or new disorientation in person, place, or time)"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "CURB-65 score 1 — intermediate risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-NEW-CONFUSION-001",
+            "category": "new-confusion",
+            "priority": "high",
+            "description": "New-onset confusion recorded — possible sepsis or hypoxia",
+            "suggestedAction": "Consider urgent review; assess airway and neurology, check glucose and oxygenation."
+          }
+        ]
+      }
+    },
+    {
+      "name": "low-diastolic-only",
+      "description": "A low diastolic pressure alone scores 1: still low risk, with a medium-priority flag.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "sex": "female"
+        },
+        "confusion": {
+          "confusionPresent": "no",
+          "amtScore": 10
+        },
+        "urea": {
+          "ureaMeasured": "yes",
+          "ureaMmolL": 5.4
+        },
+        "respiratory": {
+          "respiratoryRate": 18
+        },
+        "bloodPressure": {
+          "systolicBp": 124,
+          "diastolicBp": 58
+        },
+        "age": {
+          "ageYears": 40
+        },
+        "adjuncts": {
+          "oxygenSaturation": 97,
+          "temperatureC": 37.8,
+          "significantComorbidity": "no",
+          "multilobarChanges": "no"
+        },
+        "disposition": {
+          "clinicianOverrideBand": "",
+          "overrideReason": "",
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "confusionScore": 0,
+        "ureaScore": 0,
+        "respiratoryRateScore": 0,
+        "bloodPressureScore": 1,
+        "ageScore": 0,
+        "curb65Score": 1,
+        "crb65Score": null,
+        "totalScore": 1,
+        "scoreVariant": "curb-65",
+        "riskBand": "low",
+        "recommendedDisposition": "home-outpatient",
+        "recommendedSetting": "Consider treatment at home / outpatient management.",
+        "complete": true,
+        "criteria": {
+          "confusion": false,
+          "urea": false,
+          "respiratoryRate": false,
+          "bloodPressure": true,
+          "ageOver65": false
+        },
+        "firedCriteria": [
+          {
+            "id": "R-BLOOD-PRESSURE-01",
+            "criterion": "blood-pressure",
+            "points": 1,
+            "category": "curb-65-criterion",
+            "description": "Systolic blood pressure < 90 mmHg, or diastolic <= 60 mmHg"
+          },
+          {
+            "id": "R-BAND-01",
+            "criterion": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "CURB-65 score 1 — low risk band"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HYPOTENSION-001",
+            "category": "hypotension",
+            "priority": "medium",
+            "description": "Hypotension: diastolic 58 mmHg (<= 60) — risk of shock",
+            "suggestedAction": "Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring."
           }
         ]
       }

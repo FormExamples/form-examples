@@ -7,9 +7,10 @@
   const s = assessment.data.dols;
 </script>
 
-<Fieldset legend="Step 3 of 4 — Cheshire West acid test &amp; DoLS urgency">
+<Fieldset legend="Step 3 of 4 — Restrictions &amp; DoLS urgency">
   <p class="hint">
-    Confirm MCA 2005 capacity assessment and both limbs of the Cheshire West acid test.
+    Confirm the MCA 2005 capacity assessment and record the restrictions; no single factor decides
+    (UK Supreme Court, 2 June 2026).
   </p>
 
   <Field
@@ -41,10 +42,8 @@
     </RadioGroup>
   </Field>
 
-  <Field label="Cheshire West Acid Test Part 1 — Subject to continuous supervision and control">
-    <RadioGroup
-      label="Cheshire West Acid Test Part 1 — Subject to continuous supervision and control"
-    >
+  <Field label="Subject to continuous supervision and control">
+    <RadioGroup label="Subject to continuous supervision and control">
       <label>
         <input
           type="radio"
@@ -68,12 +67,8 @@
     </RadioGroup>
   </Field>
 
-  <Field
-    label="Cheshire West Acid Test Part 2 — Not free to leave (would be prevented if attempting to leave)"
-  >
-    <RadioGroup
-      label="Cheshire West Acid Test Part 2 — Not free to leave (would be prevented if attempting to leave)"
-    >
+  <Field label="Not free to leave (would be prevented if attempting to leave)">
+    <RadioGroup label="Not free to leave (would be prevented if attempting to leave)">
       <label>
         <input
           type="radio"

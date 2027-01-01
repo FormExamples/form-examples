@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	highRisk.gcsUnder15At2h	highRisk.openOrDepressedSkullFracture	highRisk.basalSkullFractureSign	highRisk.vomitingTwoOrMore	highRisk.age65OrOlder	mediumRisk.retrogradeAmnesia30Min	mediumRisk.dangerousMechanism	note.clinicalNotes
+Dr S. Patel	doctor	2026-08-22T16:00	emergency-department	ED-9101	no	no	no	no	no	no	no	Minor head injury with brief LOC, GCS 15 throughout, not anticoagulated.

@@ -7,11 +7,11 @@ export function calculateGrade(data) {
   let riskBand = '';
   let recommendedAction = '';
 
-  if (ev.whtr !== null) {
-    if (ev.whtr >= 0.6) {
+  if (ev.whtr !== null && ev.whtrExact !== null) {
+    if (ev.whtrExact >= 0.6) {
       riskBand = 'high-central-adiposity';
       recommendedAction = `High central adiposity (WHtR ${ev.whtr} >= 0.60; NICE NG246) — high risk of type 2 diabetes, hypertension, and CVD; offer structured weight-management and cardiometabolic screening.`;
-    } else if (ev.whtr >= 0.5) {
+    } else if (ev.whtrExact >= 0.5) {
       riskBand = 'increased-central-adiposity';
       recommendedAction = `Increased central adiposity (WHtR ${ev.whtr} 0.50–0.59; NICE NG246) — advise keeping waist circumference below half of height and check BP/lipids/HbA1c.`;
     } else if (complete) {

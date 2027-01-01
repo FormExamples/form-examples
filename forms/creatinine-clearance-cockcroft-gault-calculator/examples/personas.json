@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -52,7 +52,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -95,7 +95,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -146,7 +146,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -197,7 +197,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm R. Patel",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "pharmacy"
         },
@@ -234,6 +234,57 @@
             "priority": "low",
             "description": "Missing Cockcroft-Gault input(s) (4): Age (years), Dosing body weight (kg), Serum creatinine (µmol/L), Biological sex.",
             "suggestedAction": "Provide age, dosing weight (actual/IBW/AdjBW), serum creatinine, and sex."
+          }
+        ]
+      }
+    },
+    {
+      "name": "crcl-just-below-30",
+      "description": "CrCl 29.96.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm R. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "REN-7001"
+        },
+        "params": {
+          "ageYears": 68,
+          "dosingWeightKg": 72,
+          "serumCreatinineUmolL": 212.45,
+          "sex": "male"
+        },
+        "note": {
+          "clinicalNotes": "DOAC initiation dosing check."
+        }
+      },
+      "expected": {
+        "score": 29.96,
+        "riskBand": "severe-impairment",
+        "recommendedAction": "Severe renal impairment (CrCl 15–29 mL/min) — mandatory renal dose adjustments (LMWH, DOACs, antimicrobials, opioids).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-CG-CRCL",
+            "instrument": "cockcroft-gault",
+            "points": 30,
+            "band": "",
+            "category": "creatinine-clearance",
+            "description": "Cockcroft-Gault CrCl = 29.96 mL/min (age 68, weight 72 kg, SCr 212.45 µmol/L = 2.40 mg/dL, sex factor 1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-CG-DOSE-001",
+            "category": "renal-drug-dosing-alert",
+            "priority": "high",
+            "description": "Cockcroft-Gault CrCl 29.96 mL/min (< 30 mL/min) — major renal dose reduction or contraindication for DOACs, metformin, LMWH, aminoglycosides, and gabapentinoids.",
+            "suggestedAction": "Review BNF / Renal Drug Database for every renally cleared medicine before prescribing."
           }
         ]
       }

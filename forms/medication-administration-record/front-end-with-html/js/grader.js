@@ -6,7 +6,11 @@ export function calculateGrade(data) {
   const complete = ev.missingItems.length === 0;
   let riskBand = '';
   let recommendedAction = '';
-  if (complete && ev.totalScore >= 4) {
+  if (data?.mar?.administrationStatus === 'omitted-critical-dose') {
+    riskBand = "critical-medication-safety-stop";
+    recommendedAction = "Critical medicine dose omitted: escalate to the prescriber and ward pharmacist now and agree when it will be given.";
+  }
+  else if (complete && ev.totalScore >= 4) {
     riskBand = "safe-administration-complete";
     recommendedAction = "Medication administration safety checks complete \u2014 sign MAR chart and monitor expected clinical response.";
   }

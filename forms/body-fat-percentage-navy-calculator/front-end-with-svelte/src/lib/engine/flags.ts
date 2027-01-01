@@ -22,7 +22,8 @@ export function detectFlaggedIssues(
       category: 'incomplete-assessment',
       priority: 'low',
       description: `Missing circumference input(s) (${ev.missingItems.length}): ${ev.missingItems.join(', ').slice(0, 420)}.`,
-      suggestedAction: 'Provide sex, height, neck, waist, and hip circumferences (cm).'
+      suggestedAction:
+        'Provide sex, height, neck and waist circumferences (cm), and the hip circumference for women.'
     });
   }
   return flags;

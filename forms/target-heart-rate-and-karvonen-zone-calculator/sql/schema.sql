@@ -228,7 +228,7 @@ CREATE TABLE target_heart_rate_and_karvonen_zone_calculator.karvonen_hr_zone (
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('cardiac-rehab', 'sports-medicine', 'primary-care', '')),
     age_years INTEGER CHECK (age_years IS NULL OR age_years BETWEEN 12 AND 100),
     resting_heart_rate_bpm INTEGER CHECK (resting_heart_rate_bpm IS NULL OR resting_heart_rate_bpm BETWEEN 35 AND 160),
-    target_intensity_pct INTEGER CHECK (target_intensity_pct IS NULL OR target_intensity_pct BETWEEN 40 AND 95),
+    target_intensity_pct INTEGER CHECK (target_intensity_pct IS NULL OR target_intensity_pct BETWEEN 30 AND 95),
     on_beta_blocker VARCHAR(5) NOT NULL DEFAULT '' CHECK (on_beta_blocker IN ('yes', 'no', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );

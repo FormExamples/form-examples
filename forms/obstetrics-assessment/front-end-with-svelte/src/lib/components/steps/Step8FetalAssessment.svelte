@@ -83,8 +83,8 @@
     <NumberInput
       id="fetalHeartRate"
       label="Fetal heart rate"
-      min={80}
-      max={200}
+      min={20}
+      max={250}
       bind:value={f.fetalHeartRate}
     />
   </Field>

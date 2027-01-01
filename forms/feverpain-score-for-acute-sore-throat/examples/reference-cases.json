@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "4 is high likelihood",
+      "source": "Little P et al. BMJ 2013;347:f5806; NICE NG84",
+      "working": "four features",
+      "set": {
+        "fp.feverPast24h": "yes",
+        "fp.purulence": "yes",
+        "fp.attendRapidly": "yes",
+        "fp.inflamedTonsils": "yes",
+        "fp.noCoughOrCoryza": "no"
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "high-likelihood-immediate-or-backup-abx"
+      }
+    },
+    {
+      "name": "1 is low likelihood",
+      "source": "Little P et al. BMJ 2013;347:f5806; NICE NG84",
+      "working": "one feature",
+      "set": {
+        "fp.feverPast24h": "yes",
+        "fp.purulence": "no",
+        "fp.attendRapidly": "no",
+        "fp.inflamedTonsils": "no",
+        "fp.noCoughOrCoryza": "no"
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-likelihood-no-antibiotic"
+      }
+    }
+  ]
+}

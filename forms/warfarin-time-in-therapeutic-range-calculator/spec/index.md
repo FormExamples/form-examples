@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `warfarin_time_in_therapeutic_range_calculator` with
 
 Computes `TTR (%) = (Tests in Range / Total Tests) × 100`: **Adequate control (>=65%, INR <5.0)**, **Poor control (<65% — DOAC review)**, **Critical supratherapeutic INR (>=5.0)**.
 
+More results in range than tests taken is impossible: no percentage is given and it is flagged. A latest INR outside both usual target ranges (2.0–3.0 and 2.5–3.5), that is below 2.0 or above 3.5, withholds the adequate band and is flagged (high below 1.5, otherwise medium; 5.0 and above keeps its own flag). The percentage is the share of tests in range, not Rosendaal time in range. The other NG196 poor-control triggers (two INR results above 5 or one above 8, or two below 1.5, within six months) need a result history the form does not collect.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

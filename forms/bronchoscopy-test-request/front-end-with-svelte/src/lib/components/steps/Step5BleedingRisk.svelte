@@ -70,7 +70,7 @@
       aria-describedby="plateletCount-desc"
       label="Platelet count"
       min={0}
-      max={1000}
+      max={3000}
       step={1}
       bind:value={d.plateletCount}
     />

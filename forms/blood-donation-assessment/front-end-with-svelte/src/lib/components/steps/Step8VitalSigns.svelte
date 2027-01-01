@@ -26,8 +26,8 @@
       <NumberInput
         id="systolicBp"
         label="Systolic BP"
-        min={60}
-        max={250}
+        min={40}
+        max={300}
         bind:value={v.systolicBp}
       />
     </Field>
@@ -35,8 +35,8 @@
       <NumberInput
         id="diastolicBp"
         label="Diastolic BP"
-        min={30}
-        max={150}
+        min={20}
+        max={200}
         bind:value={v.diastolicBp}
       />
     </Field>
@@ -44,14 +44,14 @@
 
   <div class="field-grid">
     <Field label="Pulse (bpm)" inputId="pulseBpm">
-      <NumberInput id="pulseBpm" label="Pulse" min={30} max={200} bind:value={v.pulseBpm} />
+      <NumberInput id="pulseBpm" label="Pulse" min={20} max={250} bind:value={v.pulseBpm} />
     </Field>
     <Field label="Temperature (°C)" inputId="temperatureCelsius">
       <NumberInput
         id="temperatureCelsius"
         label="Temperature"
-        min={33}
-        max={42}
+        min={25}
+        max={45}
         step={0.1}
         bind:value={v.temperatureCelsius}
       />

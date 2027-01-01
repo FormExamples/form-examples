@@ -13,14 +13,14 @@ CREATE TABLE lawton_iadl_scale.lawton_iadl_scale (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('geriatric-clinic', 'primary-care', 'community', 'discharge-planning', '')),
-    telephone VARCHAR(15) NOT NULL DEFAULT '' CHECK (telephone IN ('independent', 'dependent', '')),
+    telephone VARCHAR(15) NOT NULL DEFAULT '' CHECK (telephone IN ('independent', 'assisted', 'dependent', '')),
     shopping VARCHAR(15) NOT NULL DEFAULT '' CHECK (shopping IN ('independent', 'dependent', '')),
     food_preparation VARCHAR(15) NOT NULL DEFAULT '' CHECK (food_preparation IN ('independent', 'dependent', '')),
-    housekeeping VARCHAR(15) NOT NULL DEFAULT '' CHECK (housekeeping IN ('independent', 'dependent', '')),
-    laundry VARCHAR(15) NOT NULL DEFAULT '' CHECK (laundry IN ('independent', 'dependent', '')),
-    transportation VARCHAR(15) NOT NULL DEFAULT '' CHECK (transportation IN ('independent', 'dependent', '')),
+    housekeeping VARCHAR(15) NOT NULL DEFAULT '' CHECK (housekeeping IN ('independent', 'assisted', 'dependent', '')),
+    laundry VARCHAR(15) NOT NULL DEFAULT '' CHECK (laundry IN ('independent', 'assisted', 'dependent', '')),
+    transportation VARCHAR(15) NOT NULL DEFAULT '' CHECK (transportation IN ('independent', 'assisted', 'dependent', '')),
     medications VARCHAR(15) NOT NULL DEFAULT '' CHECK (medications IN ('independent', 'dependent', '')),
-    finances VARCHAR(15) NOT NULL DEFAULT '' CHECK (finances IN ('independent', 'dependent', '')),
+    finances VARCHAR(15) NOT NULL DEFAULT '' CHECK (finances IN ('independent', 'assisted', 'dependent', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );
 

@@ -15,6 +15,7 @@
     inputId="sbar-situation"
   >
     <TextAreaInput
+      autoResize
       id="sbar-situation"
       label="S — Situation (who you are, patient, exact concern/reason for call)"
       placeholder=""
@@ -27,6 +28,7 @@
     inputId="sbar-background"
   >
     <TextAreaInput
+      autoResize
       id="sbar-background"
       label="B — Background (admission diagnosis, key history, baseline status, meds/allergies)"
       placeholder=""
@@ -39,6 +41,7 @@
     inputId="sbar-assessment"
   >
     <TextAreaInput
+      autoResize
       id="sbar-assessment"
       label="A — Assessment (current NEWS2/vitals, clinical impression, what you think is happening)"
       placeholder=""
@@ -51,6 +54,7 @@
     inputId="sbar-recommendation"
   >
     <TextAreaInput
+      autoResize
       id="sbar-recommendation"
       label="R — Recommendation (exact action, investigation, or bedside review timeframe needed)"
       placeholder=""

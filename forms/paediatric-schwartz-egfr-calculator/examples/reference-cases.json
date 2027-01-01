@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "normal function",
+      "source": "Schwartz GJ et al. J Am Soc Nephrol 2009;20:629-37 (bedside equation)",
+      "working": "0.413 x 120 / (40 / 88.4) = 109.5",
+      "set": {
+        "renal.heightCm": 120,
+        "renal.serumCreatinineUmolL": 40
+      },
+      "expected": {
+        "score": 109.5,
+        "riskBand": "kdigo-g1-normal-paediatric"
+      }
+    },
+    {
+      "name": "moderate reduction",
+      "source": "Schwartz GJ et al. J Am Soc Nephrol 2009;20:629-37 (bedside equation)",
+      "working": "0.413 x 100 / 1.0 = 41.3",
+      "set": {
+        "renal.heightCm": 100,
+        "renal.serumCreatinineUmolL": 88.4
+      },
+      "expected": {
+        "score": 41.3,
+        "riskBand": "kdigo-g3-moderate-ckd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,medical.inpatientCare,medical.incapacityPlusTreatment,medical.pregnancyOrPrenatal,medical.chronicCondition,medical.permanentOrMultipleTreatments,work.unableEssentialFunctions,work.leaveScheduleType,work.ginaGeneticInfoExcluded,work.providerSigned,note.clinicalNotes
+Dr M. Alvarez MD,doctor,2026-08-22T10:00,outpatient-clinic,EMP-5101,yes,yes,no,no,no,yes,continuous,yes,yes,Post-surgical recovery requiring 4 weeks continuous leave.

@@ -226,9 +226,9 @@ CREATE TABLE mean_arterial_pressure_and_pulse_pressure_calculator.map_shock_inde
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('emergency', 'icu', 'acute-medicine', 'obstetrics', '')),
-    systolic_bp_mm_hg INTEGER CHECK (systolic_bp_mm_hg IS NULL OR systolic_bp_mm_hg BETWEEN 40 AND 280),
-    diastolic_bp_mm_hg INTEGER CHECK (diastolic_bp_mm_hg IS NULL OR diastolic_bp_mm_hg BETWEEN 20 AND 180),
-    heart_rate_bpm INTEGER CHECK (heart_rate_bpm IS NULL OR heart_rate_bpm BETWEEN 25 AND 240),
+    systolic_bp_mm_hg INTEGER CHECK (systolic_bp_mm_hg IS NULL OR systolic_bp_mm_hg BETWEEN 40 AND 300),
+    diastolic_bp_mm_hg INTEGER CHECK (diastolic_bp_mm_hg IS NULL OR diastolic_bp_mm_hg BETWEEN 20 AND 200),
+    heart_rate_bpm INTEGER CHECK (heart_rate_bpm IS NULL OR heart_rate_bpm BETWEEN 20 AND 250),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );
 

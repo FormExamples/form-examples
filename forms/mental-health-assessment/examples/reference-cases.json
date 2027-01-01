@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "sums of both scales",
+      "source": "Kroenke K, Spitzer RL, Williams JB. J Gen Intern Med 2001;16:606-13; Spitzer RL et al. Arch Intern Med 2006;166:1092-7",
+      "working": "PHQ-9: 2 x 5 = 10; GAD-7: 1 x 7 = 7",
+      "set": {
+        "phqResponses.interest": 2,
+        "phqResponses.depression": 2,
+        "phqResponses.sleep": 2,
+        "phqResponses.energy": 2,
+        "phqResponses.appetite": 2,
+        "phqResponses.selfEsteem": 0,
+        "phqResponses.concentration": 0,
+        "phqResponses.psychomotor": 0,
+        "phqResponses.suicidalThoughts": 0,
+        "gadResponses.nervousness": 1,
+        "gadResponses.uncontrollableWorry": 1,
+        "gadResponses.excessiveWorry": 1,
+        "gadResponses.troubleRelaxing": 1,
+        "gadResponses.restlessness": 1,
+        "gadResponses.irritability": 1,
+        "gadResponses.fearfulness": 1
+      },
+      "expected": {
+        "phq9.score": 10,
+        "gad7.score": 7
+      }
+    },
+    {
+      "name": "thoughts of self-harm are flagged at any score",
+      "source": "Kroenke K, Spitzer RL, Williams JB. J Gen Intern Med 2001;16:606-13; Spitzer RL et al. Arch Intern Med 2006;166:1092-7",
+      "working": "only item 9 = 1",
+      "set": {
+        "phqResponses.interest": 0,
+        "phqResponses.depression": 0,
+        "phqResponses.sleep": 0,
+        "phqResponses.energy": 0,
+        "phqResponses.appetite": 0,
+        "phqResponses.selfEsteem": 0,
+        "phqResponses.concentration": 0,
+        "phqResponses.psychomotor": 0,
+        "phqResponses.suicidalThoughts": 1,
+        "gadResponses.nervousness": 0,
+        "gadResponses.uncontrollableWorry": 0,
+        "gadResponses.excessiveWorry": 0,
+        "gadResponses.troubleRelaxing": 0,
+        "gadResponses.restlessness": 0,
+        "gadResponses.irritability": 0,
+        "gadResponses.fearfulness": 0
+      },
+      "expected": {
+        "phq9.score": 1
+      },
+      "flags": [
+        "FLAG-PHQ9-SI"
+      ]
+    }
+  ]
+}

@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradePsychomotor } from '#lib/engine/psychomotor-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1CandidateExaminerScenario from '#lib/components/steps/Step1CandidateExaminerScenario.svelte';
   import Step2SceneSizeUp from '#lib/components/steps/Step2SceneSizeUp.svelte';
@@ -78,12 +77,15 @@
     Mark each of the six sections; the Pass / Fail outcome, points, and critical-criteria result are
     computed on submit.
   </p>
-  <Progress label="Examination sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Examination sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Examination sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -98,12 +100,24 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Psychomotor examination" onsubmit={submit}>
-    <Step1CandidateExaminerScenario />
-    <Step2SceneSizeUp />
-    <Step3PrimarySurvey />
-    <Step4HistorySecondaryAssessment />
-    <Step5Reassessment />
-    <Step6CriticalCriteriaReview />
+    <div class="contents" data-step="1">
+      <Step1CandidateExaminerScenario />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2SceneSizeUp />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3PrimarySurvey />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4HistorySecondaryAssessment />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Reassessment />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6CriticalCriteriaReview />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute result &amp; view report</Button>

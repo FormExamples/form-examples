@@ -2,18 +2,12 @@ import type { AssessmentData, FlaggedIssue } from './types.js';
 import type { evaluateScore } from './rules.js';
 
 export function detectFlaggedIssues(
-  data: Partial<AssessmentData>,
+  _data: Partial<AssessmentData>,
   ev: ReturnType<typeof evaluateScore>,
   _riskBand: string
 ): FlaggedIssue[] {
-  const d = data || {};
-  const croup = d.croup || ({} as Partial<AssessmentData['croup']>);
   const flags: FlaggedIssue[] = [];
-  if (
-    ev.totalScore >= 6 ||
-    (croup.cyanosis !== '0' && croup.cyanosis !== '') ||
-    croup.consciousness === '5'
-  ) {
+  if (ev.totalScore >= 6 || ev.dangerSign) {
     flags.push({
       id: 'F-WC-AIRWAY-001',
       category: 'critical-upper-airway',

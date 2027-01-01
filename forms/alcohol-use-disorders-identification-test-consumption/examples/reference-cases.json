@@ -1,0 +1,33 @@
+{
+  "cases": [
+    {
+      "name": "5 is increasing risk",
+      "source": "Bush K et al. Arch Intern Med 1998;158:1789-95; UK AUDIT-C risk categories (OHID)",
+      "working": "2 + 2 + 1 = 5; 5 or more is a positive screen",
+      "set": {
+        "items.frequencyOfDrinking": 2,
+        "items.typicalQuantity": 2,
+        "items.heavyEpisodeFrequency": 1
+      },
+      "expected": {
+        "auditcScore": 5,
+        "riskBand": "increasing",
+        "positiveScreen": true
+      }
+    },
+    {
+      "name": "4 is lower risk",
+      "source": "Bush K et al. Arch Intern Med 1998;158:1789-95; UK AUDIT-C risk categories (OHID)",
+      "working": "2 + 1 + 1 = 4; 0 to 4 is lower risk",
+      "set": {
+        "items.frequencyOfDrinking": 2,
+        "items.typicalQuantity": 1,
+        "items.heavyEpisodeFrequency": 1
+      },
+      "expected": {
+        "auditcScore": 4,
+        "riskBand": "lower"
+      }
+    }
+  ]
+}

@@ -10,3 +10,4 @@ mod asthma_annual_review;
 mod asthma_annual_review_grade;
 mod asthma_annual_review_grade_rule;
 mod asthma_annual_review_grade_flag;
+mod live_parent;

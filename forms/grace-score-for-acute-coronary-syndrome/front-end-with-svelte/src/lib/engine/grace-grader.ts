@@ -86,8 +86,17 @@ export function calculateGraceGrade(data: AssessmentData): GradingResult {
     (creatinineMgdl === null ? CREATININE_BANDS[0].points : 0);
 
   const minimumBand = bandForTotal(minimumScore, IN_HOSPITAL_THRESHOLDS);
-  const riskCategory: RiskBand = !complete && minimumBand === 'low' ? '' : minimumBand;
-  const inHospitalMortalityBand: RiskBand = riskCategory;
+  /** The published mortality band for the points */
+  const inHospitalMortalityBand: RiskBand = !complete && minimumBand === 'low' ? '' : minimumBand;
+  // Cardiac arrest, heart failure or shock is never reported as low risk: the management advice
+  // follows the risk category, not the points alone.
+  const systolic = data.haemodynamics.systolicBloodPressure;
+  const unstable =
+    data.highRiskFeatures.cardiacArrestAtAdmission === 'yes' ||
+    ['II', 'III', 'IV'].includes(killipClass) ||
+    (systolic !== null && systolic < 90);
+  const riskCategory: RiskBand =
+    unstable && minimumBand === 'low' ? 'intermediate' : inHospitalMortalityBand;
   const provisional = !complete && riskCategory !== '';
   const gracePoints = complete ? minimumScore : null;
   const invasiveStrategy =
@@ -164,11 +173,14 @@ export function calculateGraceGrade(data: AssessmentData): GradingResult {
   }
 
   // Record the derived risk-category decision as a `band` audit row.
-  const bandDescription = complete
-    ? `GRACE ${gracePoints} — in-hospital mortality risk ${riskCategory}`
-    : provisional
-      ? `GRACE at least ${minimumScore} — in-hospital mortality risk ${riskCategory === 'high' ? 'high' : `at least ${riskCategory}`}`
-      : 'GRACE incomplete — risk category withheld until every variable is recorded';
+  const raised = unstable && minimumBand === 'low';
+  const bandDescription = raised
+    ? `GRACE ${complete ? '' : 'at least '}${minimumScore} — risk category ${complete ? '' : 'at least '}intermediate (cardiac arrest, heart failure or shock)`
+    : complete
+      ? `GRACE ${gracePoints} — in-hospital mortality risk ${riskCategory}`
+      : provisional
+        ? `GRACE at least ${minimumScore} — in-hospital mortality risk ${riskCategory === 'high' ? 'high' : `at least ${riskCategory}`}`
+        : 'GRACE incomplete — risk category withheld until every variable is recorded';
   firedContributors.push({
     id: 'R-BAND-01',
     variable: 'band',

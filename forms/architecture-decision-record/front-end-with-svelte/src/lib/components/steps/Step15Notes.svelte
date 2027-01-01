@@ -19,14 +19,14 @@
     timestamped.
   </p>
 
-  <div class="grid gap-2 mb-4">
-    {#if store.data.notes.length === 0}
-      <p class="text-sm text-base-content/60 italic">
-        No notes yet. Add one as you socialise the decision.
-      </p>
-    {/if}
+  {#if store.data.notes.length === 0}
+    <p class="text-sm text-base-content/60 italic mb-2">
+      No notes yet. Add one as you socialise the decision.
+    </p>
+  {/if}
+  <ul class="grid gap-2 mb-4" data-records>
     {#each store.data.notes as note, i (i)}
-      <div class="border-l-4 border-primary bg-base-200 p-2 rounded">
+      <li class="border-l-4 border-primary bg-base-200 p-2 rounded">
         <div class="text-xs text-base-content/70">{note.notedAt} — {note.notedBy || 'unknown'}</div>
         <div class="text-sm whitespace-pre-wrap">{note.body}</div>
         <button
@@ -36,11 +36,11 @@
         >
           Remove
         </button>
-      </div>
+      </li>
     {/each}
-  </div>
+  </ul>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-3" data-entry>
     <label class="block">
       <span class="text-sm text-base-content">Noted by</span>
       <input type="text" class="w-full border rounded px-2 py-1" bind:value={pendingNotedBy} />

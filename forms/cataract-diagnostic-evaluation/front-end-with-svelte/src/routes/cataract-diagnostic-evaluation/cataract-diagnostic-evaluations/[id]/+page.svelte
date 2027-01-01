@@ -166,7 +166,10 @@
     <Form
       novalidate
       label="Cataract diagnostic evaluation"
-      onsubmit={(e: Event) => e.preventDefault()}
+      onsubmit={(e: Event) => {
+        e.preventDefault();
+        submit();
+      }}
     >
       {#if showErrors && errors.length > 0}
         <ErrorSummary title="Please correct the following">
@@ -195,9 +198,7 @@
       <div id="step-15"><Step15SummarySignOff /></div>
 
       <div class="button-group mt-6 flex gap-2">
-        <Button data-variant="primary" type="button" onclick={submit}>
-          Submit and view report
-        </Button>
+        <Button data-variant="primary" type="submit">Submit and view report</Button>
         <Button data-variant="secondary" type="button" onclick={startOver}>Start over</Button>
       </div>
     </Form>

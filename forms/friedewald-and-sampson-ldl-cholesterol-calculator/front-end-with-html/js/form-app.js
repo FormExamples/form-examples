@@ -377,7 +377,11 @@ function renderReport(result) {
   const el = document.getElementById('report');
   if (!el) return;
   const scoreText =
-    result.score === null || result.score === undefined ? 'Incomplete' : String(result.score);
+    result.score === null || result.score === undefined
+      ? result.complete
+        ? 'Not calculated'
+        : 'Incomplete'
+      : String(result.score);
   const rulesHtml = (result.firedRules || [])
     .map(
       (r) =>

@@ -1,3 +1,10 @@
+// Thresholds are compared on the unrounded value. For display, round to one decimal
+// place, but never across a threshold (19.95 is shown as 19.9, not 20).
+function shownPackYears(x) {
+  const r = Math.round(x * 10) / 10;
+  return (x < 20 && r >= 20) || (x < 10 && r >= 10) ? Math.floor(x * 10) / 10 : r;
+}
+
 export function evaluatePackYears(data) {
   const d = data || {};
   const s = d.smoking || ({});
@@ -16,11 +23,17 @@ export function evaluatePackYears(data) {
   if (quitYrs === null) missingItems.push('Years since quitting (0 if current/never)');
   if (!status) missingItems.push('Current smoking status');
 
+  // "Never smoked" beside any smoking amount is a contradiction: withhold the result.
+  const contradictory = status === 'never' && ((cigs ?? 0) > 0 || (yrs ?? 0) > 0 || (quitYrs ?? 0) > 0);
+
   let packYears = null;
+  let packYearsRaw = null;
   let ldctEligible = false;
-  if (age !== null && cigs !== null && yrs !== null && quitYrs !== null && status) {
-    packYears = Math.round(((cigs / 20) * yrs) * 10) / 10;
-    ldctEligible = age >= 50 && age <= 80 && packYears >= 20 && (status === 'current' || (status === 'former' && quitYrs <= 15));
+  if (!contradictory && age !== null && cigs !== null && yrs !== null && quitYrs !== null && status) {
+    // Multiply first so that exact values such as 20 stay exact.
+    packYearsRaw = (cigs * yrs) / 20;
+    packYears = shownPackYears(packYearsRaw);
+    ldctEligible = age >= 50 && age <= 80 && packYearsRaw >= 20 && (status === 'current' || (status === 'former' && quitYrs <= 15));
     firedRules.push({
       id: 'R-SMK-PY',
       instrument: 'pack-years-ldct',
@@ -30,5 +43,5 @@ export function evaluatePackYears(data) {
       description: `Cumulative tobacco exposure = ${packYears} pack-years (${cigs}/day × ${yrs} years; USPSTF LDCT eligible: ${ldctEligible ? 'yes' : 'no'}).`
     });
   }
-  return { packYears, age, status, yearsSinceQuit: quitYrs, ldctEligible, firedRules, missingItems };
+  return { packYears, packYearsRaw, contradictory, age, status, yearsSinceQuit: quitYrs, ldctEligible, firedRules, missingItems };
 }

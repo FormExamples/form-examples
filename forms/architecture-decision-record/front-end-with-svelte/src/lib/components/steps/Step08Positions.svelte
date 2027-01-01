@@ -63,6 +63,7 @@
           <label class="block md:col-span-2 flex items-center gap-2">
             <input
               type="checkbox"
+              name="chosenPosition"
               checked={position.isChosen}
               onchange={() => store.chooseExclusive(i)}
             />

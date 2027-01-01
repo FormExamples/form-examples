@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	ssi.purulentDrainage	ssi.positiveMicrobiology	ssi.deepOrOrganInvolvement	ssi.prostheticImplantPresent	note.clinicalNotes
+RN M. Bell	nurse-practitioner	2026-08-22T11:00	infection-control	SSI-6201	no	no	none	no	Clean healed laparoscopic incision at Day 30.

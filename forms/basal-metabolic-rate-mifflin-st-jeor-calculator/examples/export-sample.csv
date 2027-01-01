@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,nutrition.ageYears,nutrition.weightKg,nutrition.heightCm,nutrition.sex,nutrition.activityLevel,note.clinicalNotes
+RD H. Patel,other,2026-08-22T11:00,dietetics,NUT-8201,35,70,175,male,moderately-active,Weight maintenance nutrition consult.

@@ -9,12 +9,12 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       suggestedAction: 'Confirm max Calvert dose (e.g. AUC 5 <= 750 mg, AUC 6 <= 900 mg) with oncology pharmacist.'
     });
   }
-  if (ev.rawGfr !== null && ev.rawGfr < 20) {
+  if (ev.rawGfr !== null && ev.rawGfr < 30) {
     flags.push({
       id: 'F-CALV-REN-001',
       category: 'severe-renal-sact-hold',
       priority: 'high',
-      description: `Very low GFR (${ev.rawGfr} < 20 mL/min) — carboplatin is generally contraindicated or requires specialist nuclear-medicine EDTA/Cr-51 GFR and consultant review.`,
+      description: `Severe renal impairment (GFR ${ev.rawGfr} < 30 mL/min): the UK SmPC contraindicates carboplatin unless the possible benefit outweighs the risk.`,
       suggestedAction: 'Hold SACT and escalate immediately to consultant medical oncologist.'
     });
   }

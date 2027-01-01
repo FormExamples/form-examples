@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "65 is high risk",
+      "source": "Morse JM et al. Can J Aging 1989;8:366-77",
+      "working": "25 + 15 + 15 + 0 + 10 + 0 = 65; 45 or more is high",
+      "set": {
+        "mfs.historyOfFalling": "25",
+        "mfs.secondaryDiagnosis": "15",
+        "mfs.ambulatoryAid": "15",
+        "mfs.ivOrHeparinLock": "0",
+        "mfs.gait": "10",
+        "mfs.mentalStatus": "0"
+      },
+      "expected": {
+        "score": 65,
+        "riskBand": "high-fall-risk"
+      }
+    },
+    {
+      "name": "25 is moderate risk",
+      "source": "Morse JM et al. Can J Aging 1989;8:366-77",
+      "working": "history of falling only",
+      "set": {
+        "mfs.historyOfFalling": "25",
+        "mfs.secondaryDiagnosis": "0",
+        "mfs.ambulatoryAid": "0",
+        "mfs.ivOrHeparinLock": "0",
+        "mfs.gait": "0",
+        "mfs.mentalStatus": "0"
+      },
+      "expected": {
+        "score": 25,
+        "riskBand": "moderate-fall-risk"
+      }
+    }
+  ]
+}

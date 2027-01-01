@@ -70,9 +70,9 @@
         }
       },
       "expected": {
-        "score": 59,
+        "score": 58,
         "riskBand": "meets-nhsbt-listing-threshold",
-        "recommendedAction": "UKELD 59 (49–59; meets NHSBT minimal listing threshold >= 49) — refer for formal UK liver transplant evaluation.",
+        "recommendedAction": "UKELD 58 (49–59; meets NHSBT minimal listing threshold >= 49) — refer for formal UK liver transplant evaluation.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -80,10 +80,10 @@
           {
             "id": "R-UKELD-CALC",
             "instrument": "nhsbt-ukeld",
-            "points": 59,
+            "points": 58,
             "band": "",
             "category": "liver-transplant-score",
-            "description": "NHSBT UKELD score = 59 (INR 1.7, Cr 110 µmol/L, Bilirubin 65 µmol/L, Na+ 134 mmol/L; UK listing threshold >= 49)."
+            "description": "NHSBT UKELD score = 58 (INR 1.7, Cr 110 µmol/L, Bilirubin 65 µmol/L, Na+ 134 mmol/L; UK listing threshold >= 49)."
           }
         ],
         "flaggedIssues": [
@@ -91,7 +91,7 @@
             "id": "F-UKELD-LIST-001",
             "category": "transplant-listing-threshold",
             "priority": "high",
-            "description": "UKELD 59 (>= 49) predicts > 9% 1-year mortality without liver transplantation — meets NHSBT minimal listing threshold.",
+            "description": "UKELD 58 (>= 49) predicts > 9% 1-year mortality without liver transplantation — meets NHSBT minimal listing threshold.",
             "suggestedAction": "Refer to regional UK Liver Transplant Centre for multidisciplinary transplant assessment."
           }
         ]
@@ -121,9 +121,9 @@
         }
       },
       "expected": {
-        "score": 72,
+        "score": 71,
         "riskBand": "high-mortality-urgent-transplant",
-        "recommendedAction": "Very high UKELD (72 >= 60; ~50% 1-year mortality) — urgent Liver Transplant Centre liaison and inpatient decompensated-cirrhosis bundle.",
+        "recommendedAction": "Very high UKELD (71 >= 60; ~50% 1-year mortality) — urgent Liver Transplant Centre liaison and inpatient decompensated-cirrhosis bundle.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -131,10 +131,10 @@
           {
             "id": "R-UKELD-CALC",
             "instrument": "nhsbt-ukeld",
-            "points": 72,
+            "points": 71,
             "band": "",
             "category": "liver-transplant-score",
-            "description": "NHSBT UKELD score = 72 (INR 2.6, Cr 220 µmol/L, Bilirubin 250 µmol/L, Na+ 126 mmol/L; UK listing threshold >= 49)."
+            "description": "NHSBT UKELD score = 71 (INR 2.6, Cr 220 µmol/L, Bilirubin 250 µmol/L, Na+ 126 mmol/L; UK listing threshold >= 49)."
           }
         ],
         "flaggedIssues": [
@@ -142,7 +142,7 @@
             "id": "F-UKELD-LIST-001",
             "category": "transplant-listing-threshold",
             "priority": "high",
-            "description": "UKELD 72 (>= 49) predicts > 9% 1-year mortality without liver transplantation — meets NHSBT minimal listing threshold.",
+            "description": "UKELD 71 (>= 49) predicts > 9% 1-year mortality without liver transplantation — meets NHSBT minimal listing threshold.",
             "suggestedAction": "Refer to regional UK Liver Transplant Centre for multidisciplinary transplant assessment."
           }
         ]
@@ -191,6 +191,143 @@
             "priority": "low",
             "description": "Missing UKELD input(s) (4): INR, Serum creatinine (µmol/L), Serum bilirubin (µmol/L), Serum sodium (mmol/L).",
             "suggestedAction": "Provide INR, serum creatinine (µmol/L), bilirubin (µmol/L), and sodium (mmol/L)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "below-listing-48-constant-435",
+      "description": "INR 1.1, Cr 70, bilirubin 17, Na 139: 48.2 with the published constant 435.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "UKL-1401"
+        },
+        "labs": {
+          "inr": 1.1,
+          "creatinineUmolL": 70,
+          "bilirubinUmolL": 17,
+          "sodiumMmolL": 139
+        },
+        "note": {
+          "clinicalNotes": "Compensated cirrhosis outpatient review."
+        }
+      },
+      "expected": {
+        "score": 48,
+        "riskBand": "below-listing-threshold",
+        "recommendedAction": "UKELD 48 (< 49) — below NHSBT chronic-liver-failure listing threshold (note variant syndromes such as HCC or intractable pruritus may still qualify); optimize cirrhosis care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-UKELD-CALC",
+            "instrument": "nhsbt-ukeld",
+            "points": 48,
+            "band": "",
+            "category": "liver-transplant-score",
+            "description": "NHSBT UKELD score = 48 (INR 1.1, Cr 70 µmol/L, Bilirubin 17 µmol/L, Na+ 139 mmol/L; UK listing threshold >= 49)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "below-listing-48-56-not-rounded-up",
+      "description": "Unrounded 48.56 is below 49 and is not rounded into the listing band.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "UKL-1401"
+        },
+        "labs": {
+          "inr": 1.1,
+          "creatinineUmolL": 70,
+          "bilirubinUmolL": 19,
+          "sodiumMmolL": 139
+        },
+        "note": {
+          "clinicalNotes": "Compensated cirrhosis outpatient review."
+        }
+      },
+      "expected": {
+        "score": 48,
+        "riskBand": "below-listing-threshold",
+        "recommendedAction": "UKELD 48 (< 49) — below NHSBT chronic-liver-failure listing threshold (note variant syndromes such as HCC or intractable pruritus may still qualify); optimize cirrhosis care.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-UKELD-CALC",
+            "instrument": "nhsbt-ukeld",
+            "points": 48,
+            "band": "",
+            "category": "liver-transplant-score",
+            "description": "NHSBT UKELD score = 48 (INR 1.1, Cr 70 µmol/L, Bilirubin 19 µmol/L, Na+ 139 mmol/L; UK listing threshold >= 49)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "meets-listing-49-02",
+      "description": "Unrounded 49.02 meets the listing threshold.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "UKL-1401"
+        },
+        "labs": {
+          "inr": 1.1,
+          "creatinineUmolL": 70,
+          "bilirubinUmolL": 22,
+          "sodiumMmolL": 139
+        },
+        "note": {
+          "clinicalNotes": "Compensated cirrhosis outpatient review."
+        }
+      },
+      "expected": {
+        "score": 49,
+        "riskBand": "meets-nhsbt-listing-threshold",
+        "recommendedAction": "UKELD 49 (49–59; meets NHSBT minimal listing threshold >= 49) — refer for formal UK liver transplant evaluation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-UKELD-CALC",
+            "instrument": "nhsbt-ukeld",
+            "points": 49,
+            "band": "",
+            "category": "liver-transplant-score",
+            "description": "NHSBT UKELD score = 49 (INR 1.1, Cr 70 µmol/L, Bilirubin 22 µmol/L, Na+ 139 mmol/L; UK listing threshold >= 49)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-UKELD-LIST-001",
+            "category": "transplant-listing-threshold",
+            "priority": "high",
+            "description": "UKELD 49 (>= 49) predicts > 9% 1-year mortality without liver transplantation — meets NHSBT minimal listing threshold.",
+            "suggestedAction": "Refer to regional UK Liver Transplant Centre for multidisciplinary transplant assessment."
           }
         ]
       }

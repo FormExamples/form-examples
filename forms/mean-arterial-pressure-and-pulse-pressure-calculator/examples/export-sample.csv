@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,vitals.systolicBpMmHg,vitals.diastolicBpMmHg,vitals.heartRateBpm,note.clinicalNotes
+RN K. Patel,nurse-practitioner,2026-08-22T13:00,emergency,HD-7601,120,75,72,Haemodynamically stable.

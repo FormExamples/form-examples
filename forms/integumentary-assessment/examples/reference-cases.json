@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "14 is moderate risk",
+      "source": "Bergstrom N, Braden BJ et al. Nurs Res 1987;36:205-10",
+      "working": "3 + 3 + 2 + 2 + 2 + 2 = 14; 13 to 14 is moderate",
+      "set": {
+        "bradenScale.sensoryPerception": 3,
+        "bradenScale.moisture": 3,
+        "bradenScale.activity": 2,
+        "bradenScale.mobility": 2,
+        "bradenScale.nutrition": 2,
+        "bradenScale.frictionShear": 2
+      },
+      "expected": {
+        "bradenScore": 14,
+        "riskLevel": "moderate-risk"
+      }
+    },
+    {
+      "name": "6 is very high risk",
+      "source": "Bergstrom N, Braden BJ et al. Nurs Res 1987;36:205-10",
+      "working": "the lowest on every scale; 9 or less",
+      "set": {
+        "bradenScale.sensoryPerception": 1,
+        "bradenScale.moisture": 1,
+        "bradenScale.activity": 1,
+        "bradenScale.mobility": 1,
+        "bradenScale.nutrition": 1,
+        "bradenScale.frictionShear": 1
+      },
+      "expected": {
+        "bradenScore": 6,
+        "riskLevel": "very-high-risk"
+      }
+    }
+  ]
+}

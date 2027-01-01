@@ -370,6 +370,8 @@ components:
             - "1"
             - "2"
             - 3-plus
+            - "4"
+            - "5"
             - ""
           description: Count of CVA/dementia/COPD/CTD/PUD comorbidities.
         diabetes_tier:
@@ -502,6 +504,8 @@ components:
             - "1"
             - "2"
             - 3-plus
+            - "4"
+            - "5"
             - ""
           description: Count of CVA/dementia/COPD/CTD/PUD comorbidities.
         diabetes_tier:
@@ -631,6 +635,8 @@ components:
             - "1"
             - "2"
             - 3-plus
+            - "4"
+            - "5"
             - ""
           description: Count of CVA/dementia/COPD/CTD/PUD comorbidities.
         diabetes_tier:

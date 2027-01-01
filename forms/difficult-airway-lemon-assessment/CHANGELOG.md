@@ -27,8 +27,8 @@ file only records changes scoped to the **LEMON & Mallampati Difficult Airway As
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Scored with the weights of Reed 2005; airway obstruction is high risk and severe obesity is never low risk.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

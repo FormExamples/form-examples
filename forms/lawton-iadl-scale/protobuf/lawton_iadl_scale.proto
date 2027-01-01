@@ -24,7 +24,8 @@ enum LawtonIadlScaleCareSettingEnum {
 enum LawtonIadlScaleTelephoneEnum {
   TELEPHONE_UNSPECIFIED = 0;
   TELEPHONE_INDEPENDENT = 1;  // independent
-  TELEPHONE_DEPENDENT = 2;  // dependent
+  TELEPHONE_ASSISTED = 2;  // assisted
+  TELEPHONE_DEPENDENT = 3;  // dependent
 }
 
 enum LawtonIadlScaleShoppingEnum {
@@ -42,19 +43,22 @@ enum LawtonIadlScaleFoodPreparationEnum {
 enum LawtonIadlScaleHousekeepingEnum {
   HOUSEKEEPING_UNSPECIFIED = 0;
   HOUSEKEEPING_INDEPENDENT = 1;  // independent
-  HOUSEKEEPING_DEPENDENT = 2;  // dependent
+  HOUSEKEEPING_ASSISTED = 2;  // assisted
+  HOUSEKEEPING_DEPENDENT = 3;  // dependent
 }
 
 enum LawtonIadlScaleLaundryEnum {
   LAUNDRY_UNSPECIFIED = 0;
   LAUNDRY_INDEPENDENT = 1;  // independent
-  LAUNDRY_DEPENDENT = 2;  // dependent
+  LAUNDRY_ASSISTED = 2;  // assisted
+  LAUNDRY_DEPENDENT = 3;  // dependent
 }
 
 enum LawtonIadlScaleTransportationEnum {
   TRANSPORTATION_UNSPECIFIED = 0;
   TRANSPORTATION_INDEPENDENT = 1;  // independent
-  TRANSPORTATION_DEPENDENT = 2;  // dependent
+  TRANSPORTATION_ASSISTED = 2;  // assisted
+  TRANSPORTATION_DEPENDENT = 3;  // dependent
 }
 
 enum LawtonIadlScaleMedicationsEnum {
@@ -66,7 +70,8 @@ enum LawtonIadlScaleMedicationsEnum {
 enum LawtonIadlScaleFinancesEnum {
   FINANCES_UNSPECIFIED = 0;
   FINANCES_INDEPENDENT = 1;  // independent
-  FINANCES_DEPENDENT = 2;  // dependent
+  FINANCES_ASSISTED = 2;  // assisted
+  FINANCES_DEPENDENT = 3;  // dependent
 }
 
 message LawtonIadlScale {

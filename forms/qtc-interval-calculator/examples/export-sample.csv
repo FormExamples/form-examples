@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,ecg.qtMs,ecg.heartRateBpm,ecg.sex,ecg.qtProlongingMeds,note.clinicalNotes
+Dr S. Kapoor,doctor,2026-08-22T12:00,cardiology,ECG-3801,390,70,male,no,Baseline ECG before starting macrolide.

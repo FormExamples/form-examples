@@ -27,8 +27,8 @@ file only records changes scoped to the **UK Deprivation of Liberty Safeguards (
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- No longer reports a Cheshire West "acid test" as met: the UK Supreme Court dropped that test on 2 June 2026. A person with capacity, or free to leave, is never told a request is required.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeCopdReview } from '#lib/engine/copd-review-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Context from '#lib/components/steps/Step1Context.svelte';
   import Step2Diagnosis from '#lib/components/steps/Step2Diagnosis.svelte';
@@ -101,12 +100,15 @@
     Complete the eleven sections; the GOLD grade, ABE group, and review completeness are computed on
     submit. This is a severity-classification instrument — there is no numeric score.
   </p>
-  <Progress label="Review sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Review sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Review sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -121,17 +123,39 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="COPD review" onsubmit={submit}>
-    <Step1Context />
-    <Step2Diagnosis />
-    <Step3Spirometry />
-    <Step4Symptoms />
-    <Step5Exacerbations />
-    <Step6Smoking />
-    <Step7Inhaler />
-    <Step8Vaccinations />
-    <Step9Rehab />
-    <Step10SelfManagement />
-    <Step11Summary />
+    <div class="contents" data-step="1">
+      <Step1Context />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Diagnosis />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Spirometry />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Symptoms />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Exacerbations />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Smoking />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Inhaler />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Vaccinations />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Rehab />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10SelfManagement />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Grade &amp; view report</Button>

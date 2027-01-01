@@ -18,6 +18,15 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       suggestedAction: 'Exclude arrhythmia, anaemia, infection, dehydration, or hyperthyroidism before clearing for aerobic training.'
     });
   }
+  if (ev.contradiction) {
+    flags.push({
+      id: 'F-KARV-INPUT-001',
+      category: 'other',
+      priority: 'high',
+      description: `${ev.contradiction}: the input is contradictory, so no training zone is calculated.`,
+      suggestedAction: 'Recheck age, resting heart rate and intensity; if correct, seek medical review for tachycardia or arrhythmia before exercise.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

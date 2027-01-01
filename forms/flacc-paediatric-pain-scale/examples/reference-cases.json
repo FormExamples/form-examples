@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "7 is severe pain or discomfort",
+      "source": "Merkel SI et al. Pediatr Nurs 1997;23:293-7",
+      "working": "2 + 2 + 2 + 1 + 0 = 7",
+      "set": {
+        "flacc.face": "2",
+        "flacc.legs": "2",
+        "flacc.activity": "2",
+        "flacc.cry": "1",
+        "flacc.consolability": "0"
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "severe-discomfort"
+      }
+    },
+    {
+      "name": "2 is mild discomfort",
+      "source": "Merkel SI et al. Pediatr Nurs 1997;23:293-7",
+      "working": "1 + 1 = 2",
+      "set": {
+        "flacc.face": "1",
+        "flacc.legs": "1",
+        "flacc.activity": "0",
+        "flacc.cry": "0",
+        "flacc.consolability": "0"
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "mild-discomfort"
+      }
+    }
+  ]
+}

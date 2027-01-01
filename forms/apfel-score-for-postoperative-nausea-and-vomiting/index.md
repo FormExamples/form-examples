@@ -13,7 +13,7 @@ Bedside implementation of the published Simplified Apfel PONV Score (Apfel et al
 
 ## Scoring and grading
 
-Awards +1 point for each of four independent risk factors (0–4): Female sex, Non-smoker, History of PONV/motion sickness, Anticipated postoperative opioids. Predicted PONV incidence: 0 (10%), 1 (21%), 2 (39%), 3 (61%), 4 (79%). **Low (0–1, complete only)**, **Moderate (2)**, **High (3–4)**.
+Awards +1 point for each of four independent risk factors (0–4): Female sex, Non-smoker, History of PONV/motion sickness, Anticipated postoperative opioids. Predicted PONV incidence: 0 (10%), 1 (21%), 2 (39%), 3 (61%), 4 (79%). **Low (0–1, complete only)**, **Moderate (2)**, **High (3–4)**. Antiemetic advice (Gan et al. 2020): 0 risk factors, none routinely; 1–2, two antiemetics; 3–4, three to four.
 
 ## Wizard steps
 

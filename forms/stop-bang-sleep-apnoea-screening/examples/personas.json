@@ -42,8 +42,8 @@
       }
     },
     {
-      "name": "intermediate-chung-high-flag",
-      "description": "STOP-BANG 3 (snoring, tired, male) — intermediate band with Chung high-risk flag.",
+      "name": "two-stop-items-and-male",
+      "description": "STOP-Bang 3 (snoring, tired, male): high risk by the two-step rule.",
       "state": {
         "context": {
           "clinicianName": "Dr R. Lin",
@@ -70,8 +70,8 @@
       },
       "expected": {
         "score": 3,
-        "riskBand": "intermediate-risk-osa",
-        "recommendedAction": "Intermediate risk of OSA (STOP-BANG 3–4) — review STOP >= 2 plus high-risk BANG criteria (BMI > 35, neck > 40 cm, or male sex); consider sleep study.",
+        "riskBand": "high-risk-osa",
+        "recommendedAction": "High risk of moderate-to-severe OSA (STOP-Bang 5 to 8, or 2 or more STOP items with male sex, BMI over 35 or neck over 40 cm) — refer for polysomnography / sleep study and apply perioperative OSA airway & opioid precautions.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -142,7 +142,7 @@
       "expected": {
         "score": 8,
         "riskBand": "high-risk-osa",
-        "recommendedAction": "High risk of moderate-to-severe OSA (STOP-BANG 5–8) — refer for polysomnography / sleep study and apply perioperative OSA airway & opioid precautions.",
+        "recommendedAction": "High risk of moderate-to-severe OSA (STOP-Bang 5 to 8, or 2 or more STOP items with male sex, BMI over 35 or neck over 40 cm) — refer for polysomnography / sleep study and apply perioperative OSA airway & opioid precautions.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -276,6 +276,140 @@
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "two-stop-items-male",
+      "description": "Snoring, tired, male.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Lin",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "OSA-3301"
+        },
+        "sb": {
+          "snoring": "yes",
+          "tired": "yes",
+          "observedApnoea": "no",
+          "bloodPressure": "no",
+          "bmiOver35": "no",
+          "ageOver50": "no",
+          "neckOver40": "no",
+          "maleGender": "yes"
+        },
+        "note": {
+          "clinicalNotes": "No OSA symptoms."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "high-risk-osa",
+        "recommendedAction": "High risk of moderate-to-severe OSA (STOP-Bang 5 to 8, or 2 or more STOP items with male sex, BMI over 35 or neck over 40 cm) — refer for polysomnography / sleep study and apply perioperative OSA airway & opioid precautions.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SB-S",
+            "instrument": "stop-bang",
+            "points": 1,
+            "band": "",
+            "category": "stop",
+            "description": "Loud snoring (+1)."
+          },
+          {
+            "id": "R-SB-T",
+            "instrument": "stop-bang",
+            "points": 1,
+            "band": "",
+            "category": "stop",
+            "description": "Daytime tiredness/sleepiness (+1)."
+          },
+          {
+            "id": "R-SB-G",
+            "instrument": "stop-bang",
+            "points": 1,
+            "band": "",
+            "category": "bang",
+            "description": "Male sex (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-SB-CHUNG-001",
+            "category": "perioperative-osa-precaution",
+            "priority": "high",
+            "description": "Meets Chung high-risk OSA criteria (STOP-BANG >= 5, or >= 2 STOP items plus BMI > 35, neck > 40 cm, or male sex).",
+            "suggestedAction": "Flag for anaesthesiology OSA protocol (continuous postoperative pulse oximetry, opioid-sparing analgesia, CPAP readiness)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "one-stop-item-intermediate",
+      "description": "Snoring, BMI over 35, male.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Lin",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pre-op-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "OSA-3301"
+        },
+        "sb": {
+          "snoring": "yes",
+          "tired": "no",
+          "observedApnoea": "no",
+          "bloodPressure": "no",
+          "bmiOver35": "yes",
+          "ageOver50": "no",
+          "neckOver40": "no",
+          "maleGender": "yes"
+        },
+        "note": {
+          "clinicalNotes": "No OSA symptoms."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "intermediate-risk-osa",
+        "recommendedAction": "Intermediate risk of OSA (STOP-BANG 3–4); consider a sleep study.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-SB-S",
+            "instrument": "stop-bang",
+            "points": 1,
+            "band": "",
+            "category": "stop",
+            "description": "Loud snoring (+1)."
+          },
+          {
+            "id": "R-SB-B",
+            "instrument": "stop-bang",
+            "points": 1,
+            "band": "",
+            "category": "bang",
+            "description": "BMI > 35 kg/m² (+1)."
+          },
+          {
+            "id": "R-SB-G",
+            "instrument": "stop-bang",
+            "points": 1,
+            "band": "",
+            "category": "bang",
+            "description": "Male sex (+1)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

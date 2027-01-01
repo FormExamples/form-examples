@@ -36,13 +36,13 @@
   </Field>
 
   <Field
-    label="Target exercise intensity (% Heart Rate Reserve, 40–95%)"
+    label="Target exercise intensity (% Heart Rate Reserve, 30–95%)"
     inputId="cardio-targetIntensityPct"
   >
     <NumberInput
       id="cardio-targetIntensityPct"
-      label="Target exercise intensity (% Heart Rate Reserve, 40–95%)"
-      min={40}
+      label="Target exercise intensity (% Heart Rate Reserve, 30–95%)"
+      min={30}
       max={95}
       step={5}
       bind:value={s.targetIntensityPct}

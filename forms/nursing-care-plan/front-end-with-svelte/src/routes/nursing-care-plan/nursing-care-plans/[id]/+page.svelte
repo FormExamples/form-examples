@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeCarePlan } from '#lib/engine/nursing-care-plan-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleCarePlans } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Context from '#lib/components/steps/Step1Context.svelte';
   import Step2Patient from '#lib/components/steps/Step2Patient.svelte';
@@ -87,12 +86,15 @@
     Complete the eight sections; the care-plan status, completeness percent, and flagged issues are
     computed on submit.
   </p>
-  <Progress label="Care-plan sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Care-plan sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Care-plan sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -107,14 +109,30 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Nursing care plan" onsubmit={submit}>
-    <Step1Context />
-    <Step2Patient />
-    <Step3RiskAssessments />
-    <Step4Problems />
-    <Step5Goals />
-    <Step6Interventions />
-    <Step7Evaluation />
-    <Step8Summary />
+    <div class="contents" data-step="1">
+      <Step1Context />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Patient />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3RiskAssessments />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Problems />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Goals />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Interventions />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Evaluation />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Grade &amp; view report</Button>

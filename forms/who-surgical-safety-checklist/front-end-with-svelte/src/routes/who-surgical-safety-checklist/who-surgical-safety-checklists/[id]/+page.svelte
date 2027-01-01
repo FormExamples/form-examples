@@ -2,14 +2,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/checklist.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleChecklists } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1CaseDetails from '#lib/components/steps/Step1CaseDetails.svelte';
   import Step2SignIn from '#lib/components/steps/Step2SignIn.svelte';
@@ -74,12 +73,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the five sections; the lifecycle status and safety flags are computed on submit.
   </p>
-  <Progress label="Checklist sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Checklist sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Checklist sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -94,11 +96,21 @@
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="WHO Surgical Safety Checklist" onsubmit={submit}>
-    <Step1CaseDetails />
-    <Step2SignIn />
-    <Step3TimeOut />
-    <Step4SignOut />
-    <Step5Summary />
+    <div class="contents" data-step="1">
+      <Step1CaseDetails />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2SignIn />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3TimeOut />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4SignOut />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute status &amp; view report</Button>

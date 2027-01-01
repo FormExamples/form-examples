@@ -150,6 +150,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'comfortable-0': ['relaxed-comfortable', 0],
+  'mild-2': ['mild-discomfort', 2],
+  'moderate-5': ['moderate-pain', 5],
+  'severe-10': ['severe-discomfort', 10],
+  'incomplete-blank': ['', null]
+};
+
 describe('FLACC Paediatric Pain Scale scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -164,7 +173,7 @@ describe('FLACC Paediatric Pain Scale scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

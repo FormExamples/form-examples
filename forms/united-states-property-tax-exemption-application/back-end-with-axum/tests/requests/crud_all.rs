@@ -5,6 +5,119 @@ use united_states_property_tax_exemption_application::app::App;
 use serde_json::Value;
 use serial_test::serial;
 
+/// Whether a string is a date or a date-time.
+fn is_date(text: &str) -> bool {
+    text.len() >= 10 && text.as_bytes()[4] == b'-' && text[..4].parse::<u16>().is_ok()
+}
+
+/// A different value of the same kind, for a field a test may try to change.
+/// Identifiers and nulls are left alone.
+fn another(value: &Value) -> Option<Value> {
+    match value {
+        Value::Bool(flag) => Some(Value::from(!flag)),
+        Value::Number(number) => number
+            .as_i64()
+            .map(|whole| Value::from(whole + 1))
+            .or_else(|| number.as_f64().map(|real| Value::from(real + 1.0))),
+        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => None,
+        Value::String(text) if is_date(text) => Some(Value::from(if text.contains('T') {
+            "2001-02-03T04:05:06Z"
+        } else {
+            "2001-02-03"
+        })),
+        Value::String(text) => Some(Value::from(format!("{text}x"))),
+        _ => None,
+    }
+}
+
+/// Whether the row read back holds what was sent. The server may write a date or
+/// time in another form, and a number to its column's precision.
+fn stored(sent: &Value, got: &Value) -> bool {
+    match (sent, got) {
+        (Value::Number(a), Value::Number(b)) => a
+            .as_f64()
+            .zip(b.as_f64())
+            .is_some_and(|(a, b)| (a - b).abs() < 1e-6),
+        (Value::String(a), Value::String(b)) if is_date(a) => a[..10] == b[..10],
+        _ => sent == got,
+    }
+}
+
+/// The row at this address.
+async fn read(request: &TestServer, url: &str) -> Value {
+    let response = request.get(url).await;
+    assert_eq!(response.status_code(), 200, "GET {url}: {}", response.text());
+    response.json()
+}
+
+/// Merge-patch one field. Returns the status, which must say the change was
+/// made (200) or refused by a rule of the column (409 or 422).
+async fn change(request: &TestServer, url: &str, field: &str, value: &Value) -> u16 {
+    let response = request
+        .patch(url)
+        .json(&serde_json::json!({ field: value }))
+        .await;
+    let status = response.status_code().as_u16();
+    assert!(
+        [200, 409, 422].contains(&status),
+        "PATCH {url} {field}={value}: {status} {}",
+        response.text()
+    );
+    status
+}
+
+/// Change real values and read them back; then send two changes to different
+/// fields at once, and require that neither undoes the other.
+async fn exercise_writes(request: &TestServer, url: &str, original: &serde_json::Map<String, Value>) {
+    let mut changes: Vec<(String, Value, Value)> = Vec::new();
+    for (field, value) in original {
+        let Some(new) = another(value) else { continue };
+        if change(request, url, field, &new).await != 200 {
+            continue;
+        }
+        let row = read(request, url).await;
+        assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
+        changes.push((field.clone(), value.clone(), new));
+        if changes.len() == 2 {
+            break;
+        }
+    }
+    assert!(!changes.is_empty(), "PATCH {url} could change no field");
+
+    if let Some((field, value, _)) = changes.iter().find(|(_, value, _)| value.is_string()) {
+        let nul = Value::from("a\u{0}b");
+        let status = change(request, url, field, &nul).await;
+        assert_eq!(status, 422, "PATCH {url} {field} with a NUL character (was {value})");
+    }
+
+    if let [(a, a_old, a_new), (b, b_old, b_new)] = changes.as_slice() {
+        for round in 0..10 {
+            let (a_value, b_value) = if round % 2 == 0 { (a_old, b_old) } else { (a_new, b_new) };
+            let (a_status, b_status) =
+                tokio::join!(change(request, url, a, a_value), change(request, url, b, b_value));
+            let row = read(request, url).await;
+            if a_status == 200 {
+                assert!(stored(a_value, &row[a]), "concurrent PATCH {url} lost {a}={a_value}");
+            }
+            if b_status == 200 {
+                assert!(stored(b_value, &row[b]), "concurrent PATCH {url} lost {b}={b_value}");
+            }
+        }
+    }
+
+    // PUT stores what it is sent.
+    let mut wanted = original.clone();
+    for (field, _, new) in &changes {
+        wanted.insert(field.clone(), new.clone());
+    }
+    let response = request.put(url).json(&Value::Object(wanted.clone())).await;
+    assert_eq!(response.status_code(), 200, "PUT {url}: {}", response.text());
+    let row = read(request, url).await;
+    for (field, value) in &wanted {
+        assert!(stored(value, &row[field]), "PUT {url} did not store {field}={value}");
+    }
+}
+
 /// Exercise list, get, merge-patch, replace, soft-delete, and create on one CRUD resource.
 async fn exercise_crud(request: &TestServer, base: &str) {
     let list_res = request.get(base).await;
@@ -38,6 +151,13 @@ async fn exercise_crud(request: &TestServer, base: &str) {
     let put_res = request.put(&format!("{base}/{orig_id}")).json(&payload).await;
     assert_eq!(put_res.status_code(), 200, "PUT {base}/{orig_id}: {}", put_res.text());
 
+    let url = format!("{base}/{orig_id}");
+    let mut original = existing.as_object().expect("row must be an object").clone();
+    for column in ["id", "createdAt", "updatedAt", "deletedAt"] {
+        original.remove(column);
+    }
+    exercise_writes(request, &url, &original).await;
+
     // Soft-delete frees any partial unique index (WHERE deleted_at IS NULL) before POST.
     let del_res = request.delete(&format!("{base}/{orig_id}")).await;
     assert_eq!(del_res.status_code(), 200, "DELETE {base}/{orig_id}: {}", del_res.text());
@@ -48,7 +168,10 @@ async fn exercise_crud(request: &TestServer, base: &str) {
     let created: Value = post_res.json();
     let new_id = created["id"].as_str().expect("created row must carry UUID id").to_owned();
     assert_ne!(new_id, orig_id);
-    assert_eq!(request.get(&format!("{base}/{new_id}")).await.status_code(), 200);
+    let row = read(request, &format!("{base}/{new_id}")).await;
+    for (field, value) in payload.as_object().expect("payload is an object") {
+        assert!(stored(value, &row[field]), "POST {base} did not store {field}={value}");
+    }
     assert_eq!(request.delete(&format!("{base}/{new_id}")).await.status_code(), 200);
     assert_eq!(request.get(&format!("{base}/{new_id}")).await.status_code(), 404);
 }

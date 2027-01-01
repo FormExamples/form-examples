@@ -51,7 +51,7 @@
         bind:value={p.gestationWeeks}
         unit="weeks"
         min={1}
-        max={42}
+        max={45}
       />
     {/if}
   {/if}

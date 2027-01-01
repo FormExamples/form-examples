@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `free_water_deficit_calculator` with relational tabl
 
 Computes `Free Water Deficit (L) = (Weight × TBW_Factor) × ((Na / 140) − 1)`: **No deficit (Na <=145)**, **Mild–moderate hypernatraemia (146–154)**, **Severe hypernatraemia (>=155)**.
 
+Below 135 mmol/L the calculator does not apply: it gives no deficit and no band, and raises a hyponatraemia flag (category `other`; high priority below 125 mmol/L, otherwise medium), even on an incomplete assessment.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

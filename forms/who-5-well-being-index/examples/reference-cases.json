@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "28% screens for depression",
+      "source": "Topp CW et al. Psychother Psychosom 2015;84:167-76",
+      "working": "7 x 4 = 28",
+      "set": {
+        "who5.cheerfulGoodSpirits": "2",
+        "who5.calmRelaxed": "2",
+        "who5.activeVigorous": "1",
+        "who5.wokeFreshRested": "1",
+        "who5.dailyLifeInteresting": "1"
+      },
+      "expected": {
+        "score": 28,
+        "riskBand": "likely-depression-screen"
+      }
+    },
+    {
+      "name": "52% is good wellbeing",
+      "source": "Topp CW et al. Psychother Psychosom 2015;84:167-76",
+      "working": "13 x 4 = 52",
+      "set": {
+        "who5.cheerfulGoodSpirits": "3",
+        "who5.calmRelaxed": "3",
+        "who5.activeVigorous": "3",
+        "who5.wokeFreshRested": "2",
+        "who5.dailyLifeInteresting": "2"
+      },
+      "expected": {
+        "score": 52,
+        "riskBand": "good-wellbeing"
+      }
+    }
+  ]
+}

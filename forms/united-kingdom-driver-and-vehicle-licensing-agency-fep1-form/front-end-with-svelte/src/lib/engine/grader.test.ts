@@ -145,6 +145,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'meets-group1-0': ['meets-group-1-standards', 0],
+  'temporary-asm-withdrawal-3': ['dvla-review-or-temporary-cessation', 3],
+  'first-seizure-6m-bar-4': ['must-not-drive-notify-dvla', 4],
+  'group2-epilepsy-bar-11': ['must-not-drive-notify-dvla', 11],
+  'incomplete-blank': ['', null]
+};
+
 describe('UK DVLA FEP1 Form \u2014 Epilepsy & Seizure Fitness to Drive scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -159,9 +168,55 @@ describe('UK DVLA FEP1 Form \u2014 Epilepsy & Seizure Fitness to Drive scoring e
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'group2-seizure-free-12m',
+      state: {
+        context: {
+          clinicianName: 'Dr P. Hughes',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T15:00',
+          careSetting: 'neurology'
+        },
+        identification: {
+          patientIdentifier: 'DVLA-6601'
+        },
+        fep: {
+          licenceGroup: 'group-2',
+          seizureHistory: 'seizure-free-over-12m',
+          medicationWithdrawalActive: 'no',
+          structuralBrainLesion: 'no'
+        },
+        note: {
+          clinicalNotes: 'Seizure-free 3 years on stable lamotrigine.'
+        }
+      },
+      expect: {
+        riskBand: 'dvla-review-or-temporary-cessation',
+        score: 2
+      },
+      flags: ['F-FEP1-GRP2-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

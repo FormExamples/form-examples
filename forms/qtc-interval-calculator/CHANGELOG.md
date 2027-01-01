@@ -27,8 +27,9 @@ file only records changes scoped to the **QTc Interval Calculator (Fridericia & 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Number limits widened so that extreme but real readings are accepted.
+- A short QTc (360 ms or less) is no longer "normal" and is flagged; a QTc of 460 ms or more is prolonged when sex is blank; thresholds are compared before rounding.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

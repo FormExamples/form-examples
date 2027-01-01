@@ -48,6 +48,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         neurologicalClear: 'yes',
         cardiacBpClear: 'yes',
         sleepApnoeaControlled: 'yes',
+        diabetesStatus: 'none-or-diet',
         psychiatricSubstanceClear: 'yes',
         musculoskeletalClear: 'yes'
       },
@@ -73,6 +74,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         neurologicalClear: 'yes',
         cardiacBpClear: 'yes',
         sleepApnoeaControlled: 'yes',
+        diabetesStatus: 'none-or-diet',
         psychiatricSubstanceClear: 'yes',
         musculoskeletalClear: 'no'
       },
@@ -98,6 +100,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         neurologicalClear: 'no',
         cardiacBpClear: 'no',
         sleepApnoeaControlled: 'no',
+        diabetesStatus: 'none-or-diet',
         psychiatricSubstanceClear: 'no',
         musculoskeletalClear: 'yes'
       },

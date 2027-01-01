@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "a non-smoking man of 50",
+      "source": "NCEP ATP III. Circulation 2002;106:3143-421; 10-year hard CHD equations (Framingham)",
+      "working": "1 - 0.9402^exp(sum of the male terms - 172.300168) = 3.9%",
+      "set": {
+        "demographics.age": 50,
+        "demographics.sex": "male",
+        "smokingHistory.smokingStatus": "never",
+        "bloodPressure.systolicBp": 120,
+        "bloodPressure.onBpTreatment": "no",
+        "cholesterol.totalCholesterol": 200,
+        "cholesterol.hdlCholesterol": 50,
+        "cholesterol.cholesterolUnit": "mgDl"
+      },
+      "expected": {
+        "tenYearRiskPercent": 3.9,
+        "riskCategory": "low"
+      }
+    },
+    {
+      "name": "a treated smoking woman of 60",
+      "source": "NCEP ATP III. Circulation 2002;106:3143-421; 10-year hard CHD equations (Framingham)",
+      "working": "1 - 0.98767^exp(sum of the female terms - 146.5933061) = 13.1%",
+      "set": {
+        "demographics.age": 60,
+        "demographics.sex": "female",
+        "smokingHistory.smokingStatus": "current",
+        "bloodPressure.systolicBp": 145,
+        "bloodPressure.onBpTreatment": "yes",
+        "cholesterol.totalCholesterol": 240,
+        "cholesterol.hdlCholesterol": 45,
+        "cholesterol.cholesterolUnit": "mgDl"
+      },
+      "expected": {
+        "tenYearRiskPercent": 13.1,
+        "riskCategory": "intermediate"
+      }
+    }
+  ]
+}

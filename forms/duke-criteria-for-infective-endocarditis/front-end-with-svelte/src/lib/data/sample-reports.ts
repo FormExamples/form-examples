@@ -51,7 +51,9 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         minorFever: 'no',
         minorVascular: 'no',
         minorImmunologic: 'no',
-        minorMicrobiology: 'no'
+        minorMicrobiology: 'no',
+        minorImaging: 'no',
+        minorPhysicalExam: 'no'
       },
       note: {
         clinicalNotes: 'Negative blood cultures and normal TTE.'
@@ -78,7 +80,9 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         minorFever: 'no',
         minorVascular: 'no',
         minorImmunologic: 'no',
-        minorMicrobiology: 'no'
+        minorMicrobiology: 'no',
+        minorImaging: 'no',
+        minorPhysicalExam: 'no'
       },
       note: {
         clinicalNotes: 'Negative blood cultures and normal TTE.'
@@ -105,7 +109,9 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
         minorFever: 'yes',
         minorVascular: 'yes',
         minorImmunologic: 'yes',
-        minorMicrobiology: 'yes'
+        minorMicrobiology: 'yes',
+        minorImaging: 'no',
+        minorPhysicalExam: 'no'
       },
       note: {
         clinicalNotes: 'Negative blood cultures and normal TTE.'

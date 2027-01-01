@@ -8,7 +8,9 @@ function gradeProgress(s) {
   const p = s.progressPercent;
   const tier = s.stretchTier ?? 1;
   if (p === null) return ['amber', [rule('R-PROGRESS-MISSING', 'progress', 'amber', 'Progress missing.')]];
-  const t = { 1: { green: 70, red: 50 }, 2: { green: 30, red: 10 }, 3: { green: 25, red: -1 } }[tier];
+  const limits = { 1: { green: 70, red: 50 }, 2: { green: 30, red: 10 }, 3: { green: 25, red: -1 } };
+  // A tier the scale does not have is judged as tier 1, the strictest.
+  const t = limits[tier] ?? limits[1];
   const band = p >= t.green ? 'green' : p < t.red ? 'red' : 'amber';
   return [band, [rule(`R-PROGRESS-${band.toUpperCase()}-T${tier}`, 'progress', band, `Progress ${p}% tier ${tier} → ${band}.`)]];
 }
@@ -33,7 +35,9 @@ function gradePace(d) {
   return [band, [rule(`R-PACE-${band.toUpperCase()}`, 'pace', band, `Pace ${d}% → ${band}.`)]];
 }
 function gradeStretch(t) {
-  const name = { 1: 'COMMITTED', 2: 'ASPIRATIONAL', 3: 'MOONSHOT' }[t ?? 1];
+  const names = { 1: 'COMMITTED', 2: 'ASPIRATIONAL', 3: 'MOONSHOT' };
+  // A tier the scale does not have is read as tier 1, as gradeProgress does.
+  const name = names[t ?? 1] ?? names[1];
   return ['green', [rule(`R-STRETCH-${name}`, 'stretch', 'green', `Stretch ${name.toLowerCase()} (informational).`)]];
 }
 function gradeImpact(t) {

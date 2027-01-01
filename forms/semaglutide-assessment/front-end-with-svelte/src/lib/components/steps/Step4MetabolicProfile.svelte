@@ -20,8 +20,8 @@
       <NumberInput
         id="fastingGlucose"
         label="Fasting glucose"
-        min={1}
-        max={30}
+        min={0.5}
+        max={100}
         step={0.1}
         bind:value={mp.fastingGlucose}
       />

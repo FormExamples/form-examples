@@ -11,13 +11,13 @@ export function detectFlaggedIssues(data, ev, _riskBand) {
       suggestedAction: "Document clear verbal and written advice NOT to drive and provide DVLA FEP1 notification instructions."
     });
   }
-  if (fep.licenceGroup === 'group-2' && fep.seizureHistory !== 'seizure-free-over-12m') {
+  if (fep.licenceGroup === 'group-2') {
     flags.push({
       id: "F-FEP1-GRP2-001",
       category: "group-2-ten-year-bar",
       priority: "high",
       description: "Group 2 (lorry/bus) drivers require 5 years seizure-free off ASM (first seizure) or 10 years seizure-free off ASM (epilepsy).",
-      suggestedAction: "Advise immediate cessation of Group 2 driving and submit DVLA FEP1V."
+      suggestedAction: "Advise no Group 2 driving until DVLA confirms the seizure-free period off medication is met; twelve months is not enough. Submit DVLA FEP1V."
     });
   }
   if (ev.missingItems.length > 0) {

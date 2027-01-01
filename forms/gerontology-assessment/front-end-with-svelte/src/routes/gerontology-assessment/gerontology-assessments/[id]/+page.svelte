@@ -2,16 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeAssessment } from '#lib/engine/cfs-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import Button from '#lib/components/ui/Button.svelte';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
@@ -81,12 +79,15 @@
     Complete the nine sections; the Clinical Frailty Scale score and flagged issues are computed on
     submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -101,15 +102,33 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Gerontology assessment" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2FunctionalAssessment />
-    <Step3CognitiveScreen />
-    <Step4MobilityFalls />
-    <Step5Nutrition />
-    <Step6PolypharmacyReview />
-    <Step7Comorbidities />
-    <Step8Psychosocial />
-    <Step9ContinenceSkin />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2FunctionalAssessment />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3CognitiveScreen />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4MobilityFalls />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Nutrition />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6PolypharmacyReview />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Comorbidities />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Psychosocial />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9ContinenceSkin />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute CFS &amp; view report</Button>

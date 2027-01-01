@@ -62,7 +62,9 @@
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
         <option value="low-risk">Low Risk (0–3)</option>
-        <option value="moderate-risk">Moderate Risk (4–6)</option>
+        <option value="moderate-risk">
+          Moderate Risk (4–6, or raised troponin / ST deviation)
+        </option>
         <option value="high-risk">High Risk (7–10)</option>
       </select>
     </label>

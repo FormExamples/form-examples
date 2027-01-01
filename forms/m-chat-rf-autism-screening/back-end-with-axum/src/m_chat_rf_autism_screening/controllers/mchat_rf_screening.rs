@@ -1,6 +1,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -76,9 +77,16 @@ impl Params {
         .await
     }
 
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE mchat_rf_screenings SET status = $2, patient_identifier = $3, assessed_at = $4, care_setting = $5, q01_follows_point = $6, q02_suspected_deaf = $7, q03_pretend_play = $8, q04_climbs_things = $9, q05_unusual_finger_movements = $10, q06_points_to_ask = $11, q07_points_to_show = $12, q08_interest_in_children = $13, q09_shows_objects = $14, q10_responds_to_name = $15, q11_smiles_back = $16, q12_upset_by_noise = $17, q13_walks = $18, q14_eye_contact = $19, q15_copies_actions = $20, q16_looks_where_you_look = $21, q17_seeks_attention = $22, q18_understands_instructions = $23, q19_checks_face_when_new = $24, q20_likes_movement = $25, clinical_notes = $26, patient_id = $27, clinician_id = $28, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE mchat_rf_screenings SET status = $2, patient_identifier = $3, assessed_at = $4, care_setting = $5, q01_follows_point = $6, q02_suspected_deaf = $7, q03_pretend_play = $8, q04_climbs_things = $9, q05_unusual_finger_movements = $10, q06_points_to_ask = $11, q07_points_to_show = $12, q08_interest_in_children = $13, q09_shows_objects = $14, q10_responds_to_name = $15, q11_smiles_back = $16, q12_upset_by_noise = $17, q13_walks = $18, q14_eye_contact = $19, q15_copies_actions = $20, q16_looks_where_you_look = $21, q17_seeks_attention = $22, q18_understands_instructions = $23, q19_checks_face_when_new = $24, q20_likes_movement = $25, clinical_notes = $26, patient_id = $27, clinician_id = $28, updated_at = now() WHERE id = $1 AND deleted_at IS NULL AND ($29::timestamptz IS NULL OR updated_at = $29) RETURNING *",
         )
         .bind(id)
         .bind(&self.status)
@@ -108,6 +116,7 @@ impl Params {
         .bind(&self.clinical_notes)
         .bind(self.patient_id)
         .bind(self.clinician_id)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -234,11 +243,18 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    merged.validate().map_err(|e| unprocessable(&e))?;
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        merged.validate().map_err(|e| unprocessable(&e))?;
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 #[debug_handler]
@@ -248,7 +264,7 @@ pub async fn update(
     Json(params): Json<Params>,
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

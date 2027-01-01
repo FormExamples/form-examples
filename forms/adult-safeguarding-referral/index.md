@@ -15,6 +15,9 @@ Adult safeguarding referral form aligned with England's Care Act 2014 section 42
 
 Evaluates the three statutory Care Act 2014 s.42 enquiry criteria (care and support needs, experiencing or at risk of abuse/neglect, unable to protect self) plus immediate danger, suspected crime, coercion/duress, others at risk, and Making Safeguarding Personal consent.
 
+A suspected crime, others at risk or coercion raises a high-priority flag and
+rules out "no safeguarding action", even when the s.42 criteria are not met.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

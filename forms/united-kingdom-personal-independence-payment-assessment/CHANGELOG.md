@@ -27,8 +27,8 @@ file only records changes scoped to the **United Kingdom Personal Independence P
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Activities offer the statutory descriptor points (SI 2013/377 Schedule 1), rule identifiers are unique, and the Blue Badge advice is corrected.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

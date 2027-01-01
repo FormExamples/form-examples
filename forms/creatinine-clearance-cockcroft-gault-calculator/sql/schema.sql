@@ -276,7 +276,7 @@ CREATE TABLE creatinine_clearance_cockcroft_gault_calculator.cockcroft_gault_gra
 
     cockcroft_gault_id UUID NOT NULL UNIQUE REFERENCES creatinine_clearance_cockcroft_gault_calculator.cockcroft_gault(id) ON DELETE CASCADE,
 
-    score NUMERIC(8,1),
+    score NUMERIC(12,6),
     risk_band VARCHAR(25) NOT NULL DEFAULT '' CHECK (risk_band IN ('normal-or-mild', 'moderate-impairment', 'severe-impairment', 'kidney-failure', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

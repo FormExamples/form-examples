@@ -16,8 +16,8 @@
       <NumberInput
         id="step-3-systolicBP"
         label="Systolic BP"
-        min={70}
-        max={250}
+        min={40}
+        max={300}
         bind:value={d.systolicBP}
       />
     </Field>
@@ -25,8 +25,8 @@
       <NumberInput
         id="step-3-diastolicBP"
         label="Diastolic BP"
-        min={40}
-        max={150}
+        min={20}
+        max={200}
         bind:value={d.diastolicBP}
       />
     </Field>

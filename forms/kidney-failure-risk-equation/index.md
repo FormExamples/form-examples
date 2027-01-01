@@ -15,6 +15,8 @@ Point-of-care calculator implementing the published Tangri 4-variable Kidney Fai
 
 Computes 2-year and 5-year predicted percentage risk of ESRD/KRT from age, sex, eGFR, and urine ACR (mg/mmol converted to mg/g via ×8.84). Primary score is 5-year risk (%): **Low (<3.0%)**, **Moderate (3.0–4.9%)**, **High (>=5.0%, NICE NG203 nephrology referral threshold)**. Also flags 2-year risk >=20% for KRT planning.
 
+Urine ACR >=70 mg/mmol is a NICE NG203 nephrology referral criterion on its own (unless known to be caused by diabetes and already appropriately treated; the form does not record diabetes). It raises a high-priority `nephrology-referral-indicated` flag even when the equation cannot be calculated, and a calculated result below 5% is banded **high-risk** (refer), not low or moderate.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

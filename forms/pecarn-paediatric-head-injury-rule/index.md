@@ -15,6 +15,8 @@ Bedside implementation of the published PECARN Paediatric Head Injury / Trauma A
 
 Branches by age (`under-2` vs `2-and-older`). Any high-risk predictor (GCS <15 / altered mental status, palpable skull fracture [<2y], or basilar skull fracture [>=2y]) recommends CT (~4.3–4.4% ciTBI). Any intermediate-risk predictor recommends ED observation vs CT (~0.9% ciTBI). Zero predictors with complete age-specific fields classifies as `very-low-risk-no-ct` (<0.05% ciTBI).
 
+A skull-fracture sign recorded as present for the other age branch (basilar skull fracture signs with `under-2`, or a palpable skull fracture with `2-and-older`), or either sign recorded with no age group, is flagged high priority. Unless a high-risk predictor of the selected branch is also present, the band is withheld (`''`): the age group or the finding may be wrong, so the child must not be classed as intermediate or very low risk.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

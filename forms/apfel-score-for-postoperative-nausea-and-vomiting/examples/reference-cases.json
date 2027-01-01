@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "three factors are high risk",
+      "source": "Apfel CC et al. Anesthesiology 1999;91:693-700",
+      "working": "female, non-smoker, opioids = 3 (about 61%)",
+      "set": {
+        "apfel.femaleSex": "yes",
+        "apfel.nonSmoker": "yes",
+        "apfel.historyPonvOrMotionSickness": "no",
+        "apfel.postopOpioidsExpected": "yes"
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "high-risk"
+      }
+    },
+    {
+      "name": "one factor is low risk",
+      "source": "Apfel CC et al. Anesthesiology 1999;91:693-700",
+      "working": "female only = 1 (about 21%)",
+      "set": {
+        "apfel.femaleSex": "yes",
+        "apfel.nonSmoker": "no",
+        "apfel.historyPonvOrMotionSickness": "no",
+        "apfel.postopOpioidsExpected": "no"
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-risk"
+      }
+    }
+  ]
+}

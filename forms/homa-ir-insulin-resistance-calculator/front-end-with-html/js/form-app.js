@@ -126,8 +126,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 2.0,
-        "max": 30.0,
+        "min": 0.5,
+        "max": 100,
         "step": 0.1
       },
       {

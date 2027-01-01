@@ -1,13 +1,13 @@
 # WHO-5 Well-Being Index
 
-Public-domain implementation of the WHO-5 Well-Being Index (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.
+Implementation of the WHO-5 Well-Being Index, © World Health Organization, licensed CC BY-NC-SA 3.0 IGO (non-commercial use with attribution) (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.
 
 > **Example only. Not for clinical or official use.** Results have not been validated. Do not use them to make decisions, and do not enter real patient or personal data.
 
 ## Scope and summary
 
 - **Form slug:** `who-5-well-being-index`
-- **Summary:** Public-domain World Health Organization 5-item subjective wellbeing scale (raw 0–25, transformed 0–100%) screening for poor wellbeing and depression.
+- **Summary:** World Health Organization (CC BY-NC-SA 3.0 IGO) 5-item subjective wellbeing scale (raw 0–25, transformed 0–100%) screening for poor wellbeing and depression.
 - **PostgreSQL schema:** `who_5_well_being_index`
 - **Scoring engine:** Deterministic client-side grading in both `front-end-with-html/` and `front-end-with-svelte/` with 100% parity.
 
@@ -28,5 +28,5 @@ Completed in order on a single continuous single-page wizard.
 
 ## References
 
-- World Health Organization Regional Office for Europe. Wellbeing Measures in Primary Health Care / The DepCare Project. Copenhagen: WHO; 1998. (Public domain, free for all uses.)
+- World Health Organization Regional Office for Europe. Wellbeing Measures in Primary Health Care / The DepCare Project. Copenhagen: WHO; 1998. (© World Health Organization; licensed CC BY-NC-SA 3.0 IGO: non-commercial use, with attribution.)
 - Topp CW, Østergaard SD, Søndergaard S, Bech P. The WHO-5 Well-Being Index: A Systematic Review of the Literature. Psychother Psychosom. 2015;84(3):167–176.

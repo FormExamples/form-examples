@@ -27,8 +27,8 @@ file only records changes scoped to the **Lawton-Brody Instrumental Activities o
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Answers that score 1 on the published scale despite some help (telephone, housekeeping, laundry, transport, finances) can be recorded and are scored.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

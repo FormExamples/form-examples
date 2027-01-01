@@ -285,6 +285,48 @@ const STEPS = [
         "min": null,
         "max": null,
         "step": null
+      },
+      {
+        "key": "minorImaging",
+        "label": "Minor 6 — Imaging: abnormal PET/CT within 3 months of prosthetic valve, graft or device lead implantation",
+        "type": "radio",
+        "required": false,
+        "placeholder": "",
+        "hint": "",
+        "options": [
+          [
+            "no",
+            "No"
+          ],
+          [
+            "yes",
+            "Yes (Minor)"
+          ]
+        ],
+        "min": null,
+        "max": null,
+        "step": null
+      },
+      {
+        "key": "minorPhysicalExam",
+        "label": "Minor 7 — Physical examination: new valvular regurgitation on auscultation, echocardiography not available",
+        "type": "radio",
+        "required": false,
+        "placeholder": "",
+        "hint": "",
+        "options": [
+          [
+            "no",
+            "No"
+          ],
+          [
+            "yes",
+            "Yes (Minor)"
+          ]
+        ],
+        "min": null,
+        "max": null,
+        "step": null
       }
     ]
   },

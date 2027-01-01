@@ -12,6 +12,10 @@ file only records changes scoped to the **US Navy Circumference Body Fat Percent
 
 ## [Unreleased]
 
+### Fixed
+
+- Men are no longer required to give a hip circumference, which the male equation does not use.
+
 ### Added
 - _Pending — record new fields, new fired-rule categories, new schema columns,
   new front-end steps, new clinical references, new examples, etc._

@@ -559,12 +559,12 @@ function renderStep3() {
   vitalsGrid.appendChild(textInput({
     label: 'BP — Systolic',
     section: 'physicalFitness', field: 'bloodPressureSystolic',
-    type: 'number', min: 60, max: 250, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   vitalsGrid.appendChild(textInput({
     label: 'BP — Diastolic',
     section: 'physicalFitness', field: 'bloodPressureDiastolic',
-    type: 'number', min: 30, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   card.appendChild(vitalsGrid);
 

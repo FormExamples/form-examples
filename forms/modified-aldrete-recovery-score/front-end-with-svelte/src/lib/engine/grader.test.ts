@@ -29,7 +29,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN H. Patel',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T14:00',
         careSetting: 'pacu'
       },
@@ -54,7 +54,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN H. Patel',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T14:00',
         careSetting: 'pacu'
       },
@@ -79,7 +79,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN H. Patel',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T14:00',
         careSetting: 'pacu'
       },
@@ -104,7 +104,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN H. Patel',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T14:00',
         careSetting: 'pacu'
       },
@@ -125,6 +125,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'ready-score-10': ['ready-for-pacu-discharge', 10],
+  'continue-monitoring-8': ['continue-pacu-monitoring', 8],
+  'urgent-review-zero': ['urgent-anaesthetic-review', 0],
+  'incomplete-blank': ['', null]
+};
+
 describe('Modified Aldrete Post-Anaesthesia Recovery Score scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -139,7 +147,7 @@ describe('Modified Aldrete Post-Anaesthesia Recovery Score scoring engine', () =
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

@@ -71,7 +71,12 @@ export function calculateRockallGrade(data: AssessmentData): GradingResult {
   const minimumScore = endoscopyDone
     ? minimumClinicalScore + diagnosis + stigmata
     : minimumClinicalScore;
-  const minimumBand = riskBand(minimumClinicalScore, endoscopyDone ? minimumScore : null);
+  const scoredBand = riskBand(minimumClinicalScore, endoscopyDone ? minimumScore : null);
+  // A shocked patient, or one with high-risk stigmata, is never reported as low
+  // risk, whatever the total: the low band's advice is early discharge.
+  const danger = shock >= 1 ? 'shock' : endoscopyDone && stigmata > 0 ? 'high-risk stigmata' : '';
+  const raised = scoredBand === 'low' && danger !== '';
+  const minimumBand = raised ? 'intermediate' : scoredBand;
   // A low band is withheld until every item is answered.
   const band = !complete && minimumBand === 'low' ? '' : minimumBand;
   const provisional = !complete && band !== '';
@@ -90,8 +95,8 @@ export function calculateRockallGrade(data: AssessmentData): GradingResult {
       points: null,
       category: 'risk-band',
       description: endoscopyDone
-        ? `Full Rockall score ${atLeast}${minimumScore} of 11 → ${band} risk`
-        : `Clinical Rockall score ${atLeast}${minimumScore} of 7 (pre-endoscopy) → ${band}`
+        ? `Full Rockall score ${atLeast}${minimumScore} of 11 → ${band} risk${raised ? ` (raised from low: ${danger})` : ''}`
+        : `Clinical Rockall score ${atLeast}${minimumScore} of 7 (pre-endoscopy) → ${band}${raised ? ` (raised from low: ${danger})` : ''}`
     });
   }
 

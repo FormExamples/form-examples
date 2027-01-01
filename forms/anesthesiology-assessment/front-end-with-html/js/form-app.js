@@ -966,16 +966,16 @@ function renderStep8() {
 
   const bp = document.createElement('div');
   bp.className = 'three-col';
-  bp.appendChild(textInput({ label: 'Systolic BP', section: 'vitalSigns', field: 'systolicBp', type: 'number', min: 50, max: 300, unit: 'mmHg' }));
-  bp.appendChild(textInput({ label: 'Diastolic BP', section: 'vitalSigns', field: 'diastolicBp', type: 'number', min: 30, max: 200, unit: 'mmHg' }));
+  bp.appendChild(textInput({ label: 'Systolic BP', section: 'vitalSigns', field: 'systolicBp', type: 'number', min: 40, max: 300, unit: 'mmHg' }));
+  bp.appendChild(textInput({ label: 'Diastolic BP', section: 'vitalSigns', field: 'diastolicBp', type: 'number', min: 20, max: 200, unit: 'mmHg' }));
   bp.appendChild(textInput({ label: 'Heart rate', section: 'vitalSigns', field: 'heartRate', type: 'number', min: 20, max: 250, unit: 'bpm' }));
   card.appendChild(bp);
 
   const resp = document.createElement('div');
   resp.className = 'three-col';
-  resp.appendChild(textInput({ label: 'Respiratory rate', section: 'vitalSigns', field: 'respiratoryRate', type: 'number', min: 5, max: 60, unit: '/min' }));
+  resp.appendChild(textInput({ label: 'Respiratory rate', section: 'vitalSigns', field: 'respiratoryRate', type: 'number', min: 1, max: 80, unit: '/min' }));
   resp.appendChild(textInput({ label: 'SpO2', section: 'vitalSigns', field: 'spo2', type: 'number', min: 50, max: 100, unit: '%' }));
-  resp.appendChild(textInput({ label: 'Temperature', section: 'vitalSigns', field: 'temperature', type: 'number', min: 30, max: 45, step: 0.1, unit: '°C' }));
+  resp.appendChild(textInput({ label: 'Temperature', section: 'vitalSigns', field: 'temperature', type: 'number', min: 25, max: 45, step: 0.1, unit: '°C' }));
   card.appendChild(resp);
 
   const anthro = document.createElement('div');

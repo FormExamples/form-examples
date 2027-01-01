@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	bundle.oxygenGiven	bundle.bloodCulturesTaken	bundle.ivAntibioticsGiven	bundle.ivFluidsStarted	bundle.lactateMeasured	bundle.urineOutputMonitored	note.clinicalNotes
+Dr R. Patel	doctor	2026-08-22T14:00	emergency-department	SEP-3501	completed	completed	completed	completed	completed	completed	Red-flag sepsis identified at 13:15; all 6 elements delivered by 13:55.

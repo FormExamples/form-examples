@@ -85,6 +85,35 @@
     </RadioGroup>
   </Field>
 
+  <Field
+    label="In the VAERS Table of Reportable Events (within its time interval), or a package-insert contraindication to further doses?"
+  >
+    <RadioGroup
+      label="In the VAERS Table of Reportable Events (within its time interval), or a package-insert contraindication to further doses?"
+    >
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="vaers-reportableTableEvent"
+          value="no"
+          bind:group={s.reportableTableEvent}
+        />
+        No
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="vaers-reportableTableEvent"
+          value="yes"
+          bind:group={s.reportableTableEvent}
+        />
+        Yes
+      </label>
+    </RadioGroup>
+  </Field>
+
   <Field label="Vaccine manufacturer, brand, lot number, and injection site recorded?">
     <RadioGroup label="Vaccine manufacturer, brand, lot number, and injection site recorded?">
       <label>

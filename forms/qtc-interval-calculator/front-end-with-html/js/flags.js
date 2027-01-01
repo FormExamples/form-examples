@@ -27,6 +27,15 @@ export function detectFlaggedIssues(_data, ev, riskBand) {
       suggestedAction: 'Use Fridericia QTc for clinical decisions at bradycardic or tachycardic heart rates.'
     });
   }
+  if (ev.qtcRaw !== null && ev.qtcRaw <= 360) {
+    flags.push({
+      id: 'F-QTC-SHORT-001',
+      category: 'other',
+      priority: ev.qtcRaw <= 320 ? 'high' : 'medium',
+      description: `Short QTc ${ev.qtcFridericia} ms (<= 360 ms) — consider short QT syndrome (ESC 2022: on QTc alone at <= 320 ms; at <= 360 ms with a pathogenic variant, family history or survived VT/VF).`,
+      suggestedAction: 'Repeat and manually verify the ECG, exclude reversible causes, take a personal and family history, and discuss with cardiology.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

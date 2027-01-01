@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,labs.astUL,labs.astUpperLimitNormalUL,labs.platelets10e9L,note.clinicalNotes
+Dr G. Patel,doctor,2026-08-22T13:30,hepatology,APR-1601,24,40,240,Chronic HBV non-invasive fibrosis monitoring.

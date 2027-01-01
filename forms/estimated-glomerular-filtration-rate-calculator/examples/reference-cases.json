@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "a man with creatinine 1.0 mg/dL",
+      "source": "Inker LA et al. N Engl J Med 2021;385:1737-49 (CKD-EPI creatinine, 2021)",
+      "working": "142 x (1.0/0.9)^-1.2 x 0.9938^50 = 91.7",
+      "set": {
+        "identification.ageYears": 50,
+        "identification.sex": "male",
+        "creatinine.serumCreatinine": 88.4,
+        "creatinine.specimenDate": "2026-06-24",
+        "creatinine.steadyState": "yes"
+      },
+      "expected": {
+        "egfr": 92,
+        "egfrStage": "G1"
+      }
+    },
+    {
+      "name": "a woman with creatinine 2.0 mg/dL",
+      "source": "Inker LA et al. N Engl J Med 2021;385:1737-49 (CKD-EPI creatinine, 2021)",
+      "working": "142 x (2.0/0.7)^-1.2 x 0.9938^70 x 1.012 = 26.4",
+      "set": {
+        "identification.ageYears": 70,
+        "identification.sex": "female",
+        "creatinine.serumCreatinine": 176.8,
+        "creatinine.specimenDate": "2026-06-24",
+        "creatinine.steadyState": "yes"
+      },
+      "expected": {
+        "egfr": 26,
+        "egfrStage": "G4"
+      }
+    }
+  ]
+}

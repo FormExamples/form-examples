@@ -27,8 +27,8 @@ file only records changes scoped to the **Ideal Body Weight (Devine), Adjusted B
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Any weight below ideal body weight now advises dosing on actual weight (was only 15% or more below); heights under 152.4 cm are flagged as an extrapolation; bands are compared before rounding.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

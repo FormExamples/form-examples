@@ -25,7 +25,7 @@ pub struct AuditEntry {
     pub resource_type: String,
     /// Parsed resource UUID, when present in the path.
     pub resource_id: Option<Uuid>,
-    /// HTTP response status code.
+    /// HTTP response status code; 0 marks the attempt, written before the work.
     pub status_code: i32,
 }
 
@@ -43,7 +43,12 @@ pub fn parse_resource_from_path(path: &str) -> (String, Option<Uuid>) {
 }
 
 /// Persist an audit event to `audit_logs` and emit a PHI-free structured trace event.
-pub async fn record_audit_event(pool: &PgPool, entry: &AuditEntry) {
+///
+/// # Errors
+///
+/// Fails, after logging it, when the row cannot be written. A caller that has
+/// not yet done the work must then refuse it.
+pub async fn record_audit_event(pool: &PgPool, entry: &AuditEntry) -> Result<(), sqlx::Error> {
     tracing::info!(
         target: "qrisk3_audit",
         request_id = %entry.request_id,
@@ -57,7 +62,7 @@ pub async fn record_audit_event(pool: &PgPool, entry: &AuditEntry) {
         "api_access"
     );
 
-    if let Err(err) = sqlx::query(
+    sqlx::query(
         "INSERT INTO audit_logs (request_id, actor_subject, actor_role, http_method, \
          route_path, resource_type, resource_id, status_code) \
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
@@ -72,9 +77,10 @@ pub async fn record_audit_event(pool: &PgPool, entry: &AuditEntry) {
     .bind(entry.status_code)
     .execute(pool)
     .await
-    {
-        tracing::warn!(target: "qrisk3_audit", error = %err, "audit_log_insert_failed");
-    }
+    .inspect_err(|err| {
+        tracing::error!(target: "qrisk3_audit", error = %err, "audit_log_insert_failed");
+    })?;
+    Ok(())
 }
 
 #[cfg(test)]

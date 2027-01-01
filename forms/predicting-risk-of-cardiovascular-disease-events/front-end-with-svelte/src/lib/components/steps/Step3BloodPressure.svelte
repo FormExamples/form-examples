@@ -60,7 +60,7 @@
       <NumberInput
         id="step-3-numberOfBpMedications"
         label="Number of BP medications"
-        min={1}
+        min={0}
         max={10}
         bind:value={bp.numberOfBpMedications}
       />

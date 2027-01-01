@@ -132,6 +132,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'normal-g1': ['kdigo-g1-normal-paediatric', 109.5],
+  'mild-g2': ['kdigo-g2-mildly-decreased', 73],
+  'moderate-g3': ['kdigo-g3-moderate-ckd', 43.8],
+  'severe-g4': ['kdigo-g4-g5-severe-ckd', 21.9],
+  'incomplete-blank': ['', null]
+};
+
 describe('Paediatric eGFR Calculator (Bedside Schwartz Equation) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -146,7 +155,7 @@ describe('Paediatric eGFR Calculator (Bedside Schwartz Equation) scoring engine'
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

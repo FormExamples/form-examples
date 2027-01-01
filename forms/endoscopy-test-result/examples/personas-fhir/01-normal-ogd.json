@@ -618,8 +618,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-CLASS-NORMAL-01",
+              "display": "result-classification"
             }
           ]
         },
@@ -658,8 +658,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-COMP-FULL-01",
+              "display": "report-completeness"
             }
           ]
         },

@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "name": "man of 70, eGFR 25, ACR 50",
+      "source": "Tangri N et al. JAMA 2011;305:1553-9; JAMA 2016;315:164-74 (non-North American baseline survival 0.9832 and 0.9365)",
+      "working": "lp from age, sex, eGFR and ACR (x 8.84 to mg/g); 1 - 0.9832^exp(lp) = 9.6%, 1 - 0.9365^exp(lp) = 32.3%",
+      "set": {
+        "labs.ageYears": 70,
+        "labs.sex": "male",
+        "labs.egfrMlMin": 25,
+        "labs.uacrMgMmol": 50
+      },
+      "expected": {
+        "score": 32.3,
+        "twoYearRiskPct": 9.6,
+        "riskBand": "high-risk"
+      }
+    },
+    {
+      "name": "no sex, no estimate",
+      "source": "Tangri N et al. JAMA 2011;305:1553-9; JAMA 2016;315:164-74 (non-North American baseline survival 0.9832 and 0.9365)",
+      "working": "the equation needs all four variables",
+      "set": {
+        "labs.ageYears": 70,
+        "labs.sex": "",
+        "labs.egfrMlMin": 25,
+        "labs.uacrMgMmol": 50
+      },
+      "expected": {
+        "score": null,
+        "twoYearRiskPct": null
+      }
+    }
+  ]
+}

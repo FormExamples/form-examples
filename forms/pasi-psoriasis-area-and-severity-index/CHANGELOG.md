@@ -27,8 +27,8 @@ file only records changes scoped to the **PASI — Psoriasis Area and Severity I
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Severity signs in a region with area 0 are reported as a contradiction instead of scoring 0.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

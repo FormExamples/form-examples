@@ -20,12 +20,30 @@ export function detectFlaggedIssues(data, ev, _riskBand) {
       suggestedAction: "Refer urgently to sleep clinic and advise driver not to drive until specialist confirms symptom control and CPAP compliance."
     });
   }
+  if (d4.diabetesStatus === 'standard-not-met') {
+    flags.push({
+      id: 'F-D4-DIAB-001',
+      category: 'other',
+      priority: 'high',
+      description: 'Diabetes does not meet the Group 2 standard: severe hypoglycaemia in the last 12 months, reduced awareness, or a disqualifying complication.',
+      suggestedAction: 'Advise no Group 2 driving and that the driver must notify DVLA.'
+    });
+  }
+  if (d4.diabetesStatus === 'insulin-or-hypo-risk') {
+    flags.push({
+      id: 'F-D4-DIAB-002',
+      category: 'other',
+      priority: 'medium',
+      description: 'Insulin, sulfonylurea or glinide treatment: Group 2 licensing needs no severe hypoglycaemia in 12 months, full awareness, glucose monitoring and regular review.',
+      suggestedAction: 'Advise the driver to notify DVLA and check the monitoring records.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',
       category: 'incomplete-assessment',
       priority: 'low',
-      description: `Missing scored item(s): ${ev.missingItems.join(', ')}.`,
+      description: `Missing scored item(s): ${ev.missingItems.join(', ').slice(0, 420)}.`,
       suggestedAction: 'Complete all scored items and re-evaluate.'
     });
   }

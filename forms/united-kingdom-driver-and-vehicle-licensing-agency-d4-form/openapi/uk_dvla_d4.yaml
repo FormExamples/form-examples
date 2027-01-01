@@ -371,6 +371,15 @@ components:
             - "no"
             - ""
           description: Sleep apnoea / daytime sleepiness clear.
+        diabetes_status:
+          type: string
+          enum:
+            - none-or-diet
+            - other-medication
+            - insulin-or-hypo-risk
+            - standard-not-met
+            - ""
+          description: Diabetes treatment and whether the Group 2 standard is met.
         psychiatric_substance_clear:
           type: string
           enum:
@@ -399,6 +408,7 @@ components:
         - neurological_clear
         - cardiac_bp_clear
         - sleep_apnoea_controlled
+        - diabetes_status
         - psychiatric_substance_clear
         - musculoskeletal_clear
         - clinical_notes
@@ -468,6 +478,15 @@ components:
             - "no"
             - ""
           description: Sleep apnoea / daytime sleepiness clear.
+        diabetes_status:
+          type: string
+          enum:
+            - none-or-diet
+            - other-medication
+            - insulin-or-hypo-risk
+            - standard-not-met
+            - ""
+          description: Diabetes treatment and whether the Group 2 standard is met.
         psychiatric_substance_clear:
           type: string
           enum:
@@ -494,6 +513,7 @@ components:
         - neurological_clear
         - cardiac_bp_clear
         - sleep_apnoea_controlled
+        - diabetes_status
         - psychiatric_substance_clear
         - musculoskeletal_clear
         - clinical_notes
@@ -562,6 +582,15 @@ components:
             - "no"
             - ""
           description: Sleep apnoea / daytime sleepiness clear.
+        diabetes_status:
+          type: string
+          enum:
+            - none-or-diet
+            - other-medication
+            - insulin-or-hypo-risk
+            - standard-not-met
+            - ""
+          description: Diabetes treatment and whether the Group 2 standard is met.
         psychiatric_substance_clear:
           type: string
           enum:

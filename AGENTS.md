@@ -36,12 +36,15 @@ schema changes. See `spec.md` §10 for the spec-driven workflow.
 - `bin/test-e2e [--html] [--svelte] [--all|<slug>…]` — Playwright smoke + axe-core accessibility sweep over form front-ends; both `--html` and `--svelte` also answer every question of each form and check that the answers stay, come back after a reload, and reach the report
 - `bin/test-tools` — smoke-test every Lily-system tool's `--check` / `--counts` / `--help` modes
 - `bin/test-personas [<slug>…] [--update] [--verbose]` — verify each form's hand-authored `examples/personas.json` (a realistic filled state + the engine's exact expected grade) against its actual scoring engine; `--update` (re)computes `expected`; `--verbose` lists every persona, and the summary counts both forms and personas. Split engines (a separate flag detector that `form-app.js` composes at render time) have their flags pinned too, via `flagsHint` + `flagsArgs` (the detector's exact call contract, copied from `form-app.js` — detectors variously take `(state)`, `(state, grade)`, or specific grade fields, so the contract must be spelled out or the pinned flags would silently differ from the UI). The wall clock is frozen while grading (`clock`, default `2026-09-03T12:00:00Z`) so review-date / expiry / certification flags never rot. Richer regression oracle than the type-defaulted `examples/assessment.json` fixture — several persona sets have found real, verified gaps between a form's documented behavior and what its engine actually does
+- `bin/test-reference-cases [<slug>…]` — grade the hand-worked cases in `examples/reference-cases.json` with both engines; every "Published method" in `docs/instruments.md` must have one unless `etc/reference-cases-missing.tsv` gives a reason (that list may only shrink). Write `expected` from the publication, never from the engine's output
+- `bin/test-unread-answers [--update-baseline]` — every answer is read by an engine file or listed in `etc/unread-answers-baseline.tsv`, which may only shrink
 - `bin/test-engine-parity [--generated N] [--verbose] [--update-baseline] [<slug>…]` — grade every persona, the blank form and generated answers with both the HTML and the Svelte engine and fail if scores, bands, rules or flags differ; exceptions in `etc/engine-parity-baseline.tsv` may only shrink; per [`spec/scoring-engine-parity/`](spec/scoring-engine-parity/)
 - `bin/test-engine-coverage [--files] [--missed] [--check-baseline|--update-baseline] [<slug>…]` — line coverage of both engines' scoring logic by the personas; no form may fall below `etc/engine-coverage-baseline.tsv`, and a new form starts at 99%; `--missed` lists the lines to cover; per [`spec/test-coverage/`](spec/test-coverage/)
 - `bin/given-family-names [--check] --all|<slug>…` — call the two parts of a name `given_name` and `family_name` in every layer, with a crate migration; per [`spec/person-names/`](spec/person-names/)
 - `bin/test-blank-assessment [--verbose] [<slug>…]` — check blank forms and clear each required field in `etc/single-cleared-answers.json` in turn on both engines. Reject reassuring results with a required answer missing. Wholly blank forms have reasoned exceptions in `etc/blank-assessment-allowed.tsv`; per [`spec/incomplete-assessment/`](spec/incomplete-assessment/)
 - `bin/test-flag-priority [--fix] [<slug>…]` — check that every flag priority the engines and personas use is in the form's SQL `CHECK`; per [`spec/flag-priority/`](spec/flag-priority/)
 - `bin/test-engine-sql-values [--generated N] [--unmatched] [<slug>…]` — grade every persona, the blank form and generated answers with both engines, and fail if the form's SQL refuses a result: null in a `NOT NULL` column, a word outside its `CHECK`, or text over its length; field names that differ from their column are paired in `etc/engine-sql-values-names.tsv`, exceptions are in `etc/engine-sql-values-allowed.tsv`; per [`spec/incomplete-assessment/`](spec/incomplete-assessment/)
+- `bin/form-number-range-guard [--check] --all|<slug>…` — stop both front ends grading a number outside its input's `min`/`max` (installs `js/range-check.js` and `RangeGuard.svelte` from `etc/number-range-guard/`); `--check` is the CI drift detector
 - `bin/clinical-use-notice [--check] --all|<slug>…` — put the "example only, not for clinical use" notice on every HTML and Svelte page and every PDF; per [`spec/clinical-use-notice/`](spec/clinical-use-notice/)
 - `bin/test-engines [<slug>…] [--verbose] [--skip-summary] [--probe <slug>]` — headless smoke gate for every HTML front-end's scoring engine: loads it (real ES-module `import()`, or a `vm` sandbox for any classic-script straggler), runs its grader over the default state, and asserts a structured result. Catches an engine that throws on load or returns malformed output, with no browser. Discovery is by *probing* (`bin/lib/engine-loader.js`): the factory is the zero-arg export building the largest state object, and the grader is the plausibly-named export whose result over that state looks most like a composite (rule + flag arrays, a status-like key) — names only break ties. The earlier name-only heuristic mis-picked sub-axis graders on six verified forms and left 76 forms SKIPped; probing leaves 15 (all genuinely engine-less or factory-less). `--skip-summary` groups the SKIPs by reason class; `--probe` shows every candidate's score for one form
 - `bin/test-axum-routes` — assert every Axum crate exposes its domain HTTP API: a crate whose `app.rs` `routes()` wires only `auth::routes()` compiles and has a full data layer but exposes no domain entities over HTTP; fails any crate wiring fewer than two routes
@@ -261,6 +264,7 @@ bin/svelte-lily-picker-bar-0-13 --check --all # Svelte PickerBar takes messages=
 bin/svelte-lily-components --check --all # no local copy of a component svelte-headless exports; every Lily TextAreaInput grows with its text
 bin/svelte-lily-record-editor --check --all # lists of records use RecordList and Lily's record editor
 bin/svelte-semantic-text-contrast --check --all # Svelte errors, successes and hints in colours that can be read
+bin/svelte-form-progress --check --all # Svelte progress bar and step list show what is answered, never hard-coded full
 bin/svelte-typescript-7 --check --all # Svelte front-ends type-check with TypeScript 7.1, per spec/typescript-7/
 bin/browser-color-scheme-refactor --check --all # HTML + Svelte theme follows the browser's light/dark setting when none is saved (spec.md §5)
 bin/html-helpers-picker-rename --check        # HTML text-size-chooser/share-chooser -> *-picker rename drift detector (supersedes html-helpers-chooser-rename / html-text-size-select-refactor / html-share-button-refactor, below)
@@ -315,6 +319,7 @@ bin/sql-grade-provisional-columns --check --all # provisional + missing_items on
 bin/axum-patch-merge --check --all   # RFC 7396 JSON Merge Patch across all Axum controllers
 bin/axum-crud-tests --check --all    # generated seeded CRUD request tests across 376 crates
 bin/axum-soft-delete --check --all # DELETE marks and cascades; reads and updates skip deleted rows
+bin/axum-safe-writes --check --all # PATCH cannot undo a concurrent write, NUL is 422, no new records on deleted parents
 bin/axum-tests-main --check --all    # one integration-test binary per crate: tests/main.rs, autotests = false
 bin/axum-msrv-set --msrv 1.99 --check --all # Rust MSRV (rust-version) drift detector, per spec/rust-msrv-n-minus-2/
 bin/axum-mutants-profile --check --all # every crate has the [profile.mutants] cargo-mutants builds with, and the lighter [profile.dev]
@@ -332,6 +337,9 @@ bin/test-clinical-promotion --check   # per-form clinical promotion metadata and
 bin/svelte-demo-in-memory --check --all # public-demo Svelte stores stay in memory only
 bin/test-vendored-uniformity          # vendored theme catalogues byte-identical fleet-wide
 bin/test-personas                     # personas.json vs each form's actual scoring engine
+bin/test-persona-options              # personas answer only what the Svelte form offers (etc/persona-options-baseline.tsv may only shrink)
+bin/test-reference-cases              # both engines match hand-worked cases from each published method
+bin/test-unread-answers               # every answer is read by an engine, or listed as not scored
 bin/test-engine-parity                # HTML and Svelte engines give the same results
 bin/test-engine-properties            # property-based invariants across all 380 scored forms
 bin/test-engine-coverage --check-baseline # no engine's persona coverage falls (380/380 at >=99%)
@@ -340,6 +348,7 @@ bin/test-blank-assessment             # a blank form gives no reassuring result
 bin/test-flag-priority                # every flag priority is one the form's SQL accepts
 bin/test-engine-sql-values            # the form's SQL can store every result the engines return
 bin/clinical-use-notice --check --all # every page and PDF says it is not for clinical use
+bin/form-number-range-guard --check --all # both front ends refuse a number outside its min/max
 bin/test-e2e --html                   # Playwright smoke + axe-core a11y sweep (HTML)
 ```
 

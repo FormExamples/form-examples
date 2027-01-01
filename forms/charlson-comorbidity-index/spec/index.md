@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `charlson_comorbidity_index` with relational tables 
 
 Sums age points (0–4) and weighted chronic conditions (1, 2, 3, or 6 points each): **No comorbidity (0)**, **Mild (1–2)**, **Moderate–high (3–4)**, **Very high (>=5, estimated 10-year survival <=21%)**.
 
+The systemic comorbidity count goes up to all five conditions; the stored value `3-plus` means three.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

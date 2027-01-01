@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,fep.licenceGroup,fep.seizureHistory,fep.medicationWithdrawalActive,fep.structuralBrainLesion,note.clinicalNotes
+Dr P. Hughes,doctor,2026-08-22T15:00,neurology,DVLA-6601,group-1,seizure-free-over-12m,no,no,Seizure-free 3 years on stable lamotrigine.

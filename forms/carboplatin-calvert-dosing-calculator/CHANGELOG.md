@@ -27,8 +27,8 @@ file only records changes scoped to the **Carboplatin Calvert Formula AUC Dosing
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- The dose is held for review below a GFR of 30 mL/min (UK SmPC contraindication), not 20.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -10,3 +10,4 @@ mod cows_withdrawal_scale;
 mod cows_withdrawal_scale_grade;
 mod cows_withdrawal_scale_grade_rule;
 mod cows_withdrawal_scale_grade_flag;
+mod live_parent;

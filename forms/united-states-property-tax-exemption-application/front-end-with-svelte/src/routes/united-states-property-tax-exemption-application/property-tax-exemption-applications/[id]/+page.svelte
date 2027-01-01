@@ -2,16 +2,15 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeApplication } from '#lib/engine/grader.js';
   import { detectFlaggedIssues } from '#lib/engine/flags.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleApplications } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Applicant from '#lib/components/steps/Step1Applicant.svelte';
   import Step2Property from '#lib/components/steps/Step2Property.svelte';
@@ -96,12 +95,15 @@
     are computed on submit. This is documentation support, not legal or tax advice; the county
     assessor decides.
   </p>
-  <Progress label="Application sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Application sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Application sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -116,14 +118,30 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="United States Property Tax Exemption Application" onsubmit={submit}>
-    <Step1Applicant />
-    <Step2Property />
-    <Step3Exemptions />
-    <Step4Income />
-    <Step5Documents />
-    <Step6Filing />
-    <Step7Appeal />
-    <Step8Declaration />
+    <div class="contents" data-step="1">
+      <Step1Applicant />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Property />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Exemptions />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Income />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Documents />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Filing />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Appeal />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Declaration />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check &amp; view report</Button>

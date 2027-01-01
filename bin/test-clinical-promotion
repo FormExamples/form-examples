@@ -8,6 +8,9 @@ against `spec/clinical-promotion/index.md` (Phase 15 P1-08):
     (`TBD`, `TODO`, `FIXME`, or angle-bracket template placeholders).
   - `Release commit` must include an immutable 40-character hexadecimal SHA.
 
+No form need have a record; a form without one is not promoted. Every run also
+checks that a complete record is accepted and that each fault is rejected.
+
 Usage:
   bin/test-clinical-promotion [--check] [--file <path>] [<slug>...]
   bin/test-clinical-promotion --help
@@ -54,7 +57,10 @@ def parse_sections(text: str) -> dict[str, str]:
 def validate_record(path: Path) -> list[str]:
     if not path.is_file():
         return [f"{path}: file not found"]
-    text = path.read_text(encoding="utf-8")
+    return validate_text(path, path.read_text(encoding="utf-8"))
+
+
+def validate_text(path: Path, text: str) -> list[str]:
     sections = parse_sections(text)
     errors: list[str] = []
 
@@ -73,6 +79,26 @@ def validate_record(path: Path) -> list[str]:
                 f"{path}: section '## Release commit' must contain a 40-character hexadecimal Git SHA"
             )
     return errors
+
+
+def self_test() -> list[str]:
+    """Show that the check can fail: with no records in the repo, nothing else does."""
+    body = {heading: "Recorded." for heading in REQUIRED_SECTIONS}
+    body["Release commit"] = "a" * 40
+    cases = [("a complete record", body, 0)]
+    for heading in REQUIRED_SECTIONS:
+        without = {k: v for k, v in body.items() if k != heading}
+        cases.append((f"no '{heading}' section", without, 1))
+        cases.append((f"'{heading}' left as TBD", {**body, heading: "TBD"}, 1))
+        cases.append((f"'{heading}' empty", {**body, heading: ""}, 1))
+    cases.append(("a short release commit", {**body, "Release commit": "abc123"}, 1))
+    wrong = []
+    for name, sections, expected in cases:
+        text = "".join(f"## {heading}\n\n{value}\n\n" for heading, value in sections.items())
+        found = validate_text(Path("self-test"), text)
+        if bool(found) != bool(expected):
+            wrong.append(f"self-test: {name} was {'rejected' if found else 'accepted'}")
+    return wrong
 
 
 def main() -> int:
@@ -96,7 +122,7 @@ def main() -> int:
             if candidate.exists():
                 targets.append(candidate)
 
-    all_errors: list[str] = []
+    all_errors: list[str] = self_test()
     for path in targets:
         all_errors.extend(validate_record(path))
 
@@ -105,7 +131,10 @@ def main() -> int:
             print(f"FAIL {err}", file=sys.stderr)
         return 1
 
-    print(f"test-clinical-promotion: {len(targets)} promotion record(s) validated, 0 error(s)")
+    if targets:
+        print(f"test-clinical-promotion: {len(targets)} promotion record(s) validated, 0 error(s)")
+    else:
+        print("test-clinical-promotion: no form has a promotion record, so none is promoted for clinical use")
     return 0
 
 

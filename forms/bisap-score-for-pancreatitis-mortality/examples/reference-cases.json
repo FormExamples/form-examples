@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "all five are high risk",
+      "source": "Wu BU et al. Gut 2008;57:1698-703",
+      "working": "1 point each = 5; 3 or more is high mortality",
+      "set": {
+        "bisap.bunElevated": "yes",
+        "bisap.impairedMentalStatus": "yes",
+        "bisap.sirsCriteriaMet": "yes",
+        "bisap.ageOver60": "yes",
+        "bisap.pleuralEffusion": "yes"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "high-mortality-risk"
+      }
+    },
+    {
+      "name": "one point is low risk",
+      "source": "Wu BU et al. Gut 2008;57:1698-703",
+      "working": "raised urea only = 1",
+      "set": {
+        "bisap.bunElevated": "yes",
+        "bisap.impairedMentalStatus": "no",
+        "bisap.sirsCriteriaMet": "no",
+        "bisap.ageOver60": "no",
+        "bisap.pleuralEffusion": "no"
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-mortality-risk"
+      }
+    }
+  ]
+}

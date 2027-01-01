@@ -12,6 +12,10 @@ file only records changes scoped to the **Kidney Failure Risk Equation (KFRE 4-V
 
 ## [Unreleased]
 
+### Fixed
+
+- Urine ACR 70 mg/mmol or more now raises a nephrology referral flag and is banded high risk (refer) even when the 5-year KFRE risk is below 5% (NICE NG203).
+
 ### Added
 - _Pending — record new fields, new fired-rule categories, new schema columns,
   new front-end steps, new clinical references, new examples, etc._

@@ -16,6 +16,15 @@ export function hasMinorFinding(r) {
   return Boolean(r.inflammationFound === true);
 }
 
+// Why a study with no recorded finding still cannot be called normal.
+export function inadequacy(r) {
+  const reasons = [];
+  if (r.preparationQuality === 'poor') reasons.push('poor preparation');
+  if (r.extentReached === 'incomplete') reasons.push('intended extent not reached');
+  if (r.reportStatus === 'cancelled') reasons.push('report cancelled');
+  return reasons;
+}
+
 export function missingRequired(r) {
   const missing = [];
   if (!ALLOWED_PRIMARY.includes(String(r.procedure || ''))) missing.push('procedure');
@@ -51,7 +60,7 @@ export function classifyResult(r) {
     });
     return { resultClassification: 'abnormal', firedRules };
   }
-  if (r.preparationQuality === 'poor') {
+  if (inadequacy(r).length > 0) {
     firedRules.push({
       id: 'R-CLASS-INCONCLUSIVE-01',
       instrument: 'result-classification',
@@ -62,7 +71,8 @@ export function classifyResult(r) {
     });
     return { resultClassification: 'inconclusive', firedRules };
   }
-  if (missing.length > 0) {
+  // An unspecified complication is neither normal nor a gradable finding.
+  if (missing.length > 0 || r.complication === 'other') {
     return { resultClassification: '', firedRules };
   }
   firedRules.push({

@@ -2,16 +2,15 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeFMS } from '#lib/engine/fms-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2ReferralInformation from '#lib/components/steps/Step2ReferralInformation.svelte';
@@ -84,12 +83,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the composite FMS score and category are computed on submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -104,16 +106,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Kinesiology assessment" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2ReferralInformation />
-    <Step3MovementHistory />
-    <Step4DeepSquat />
-    <Step5HurdleStep />
-    <Step6InLineLunge />
-    <Step7ShoulderMobility />
-    <Step8ActiveStraightLegRaise />
-    <Step9TrunkStabilityPushUp />
-    <Step10RotaryStability />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ReferralInformation />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3MovementHistory />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4DeepSquat />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5HurdleStep />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6InLineLunge />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7ShoulderMobility />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8ActiveStraightLegRaise />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9TrunkStabilityPushUp />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10RotaryStability />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute score &amp; view report</Button>

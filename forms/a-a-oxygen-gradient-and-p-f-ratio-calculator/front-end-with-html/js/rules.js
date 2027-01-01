@@ -44,5 +44,5 @@ export function evaluateGasExchange(data) {
       });
     }
   }
-  return { pfRatio, aaGradient, expectedAa, firedRules, missingItems };
+  return { pfRatio, aaGradient, expectedAa, pao2, paco2, firedRules, missingItems };
 }

@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `audit_alcohol_use_disorders_identification_test` wi
 
 Sums Items 1–8 (0–4) and Items 9–10 (0, 2, 4) for total 0–40: **Low risk (0–7)**, **Increasing risk / hazardous (8–15)**, **Higher risk / harmful (16–19)**, **Possible dependence (20–40)**.
 
+WHO AUDIT manual (Babor et al. 2001, Box 6 note): the next highest level of intervention is given to a patient who scores 2 or more on items 4–6 (summed), or 4 on item 9 or item 10, so the band is one level above the total-score band (rule `R-AUD-STEPUP`; the score is unchanged). The high-priority dependence flag is raised when the total is 20 or more, items 4–6 sum to 4 or more, or any of items 4–6 is answered weekly or daily (the manual: weekly or daily dependence symptoms imply the presence or incipience of dependence).
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

@@ -26,6 +26,8 @@ enum LemonAirwayLookExternallyEnum {
   LOOKEXTERNALLY_NONE = 1;  // none
   LOOKEXTERNALLY_ONE_FEATURE = 2;  // one-feature
   LOOKEXTERNALLY_MULTIPLE_OR_TRAUMA = 3;  // multiple-or-trauma
+  LOOKEXTERNALLY_THREE_FEATURES = 4;  // three-features
+  LOOKEXTERNALLY_FOUR_FEATURES = 5;  // four-features
 }
 
 enum LemonAirwayEvaluate332Enum {

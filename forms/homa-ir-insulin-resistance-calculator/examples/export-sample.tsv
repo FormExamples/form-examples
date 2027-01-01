@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	metabolic.fastingGlucoseMmolL	metabolic.fastingInsulinMuL	metabolic.fastingConfirmed	note.clinicalNotes
+Dr M. Reid	doctor	2026-08-22T12:30	endocrinology	HOM-8501	4.8	6	yes	Normal fasting metabolic profile.

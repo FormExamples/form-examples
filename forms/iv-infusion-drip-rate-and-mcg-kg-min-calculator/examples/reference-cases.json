@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "noradrenaline",
+      "source": "Standard weight-based infusion arithmetic: rate (mL/h) = dose x weight x 60 / concentration (mcg/mL)",
+      "working": "4 mg in 50 mL = 80 mcg/mL; 0.1 x 70 x 60 / 80 = 5.25 mL/h",
+      "set": {
+        "infusion.weightKg": 70,
+        "infusion.targetMcgKgMin": 0.1,
+        "infusion.drugAmountMg": 4,
+        "infusion.diluentVolumeMl": 50,
+        "infusion.isVasopressorOrHighAlert": "yes"
+      },
+      "expected": {
+        "score": 5.25
+      }
+    },
+    {
+      "name": "a concentration that does not divide evenly",
+      "source": "Standard weight-based infusion arithmetic: rate (mL/h) = dose x weight x 60 / concentration (mcg/mL)",
+      "working": "50 mg in 300 mL = 166.67 mcg/mL; 5 x 80 x 60 / 166.67 = 144 mL/h",
+      "set": {
+        "infusion.weightKg": 80,
+        "infusion.targetMcgKgMin": 5,
+        "infusion.drugAmountMg": 50,
+        "infusion.diluentVolumeMl": 300,
+        "infusion.isVasopressorOrHighAlert": "yes"
+      },
+      "expected": {
+        "score": 144
+      }
+    }
+  ]
+}

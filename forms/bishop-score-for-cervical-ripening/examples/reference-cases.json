@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "a favourable cervix",
+      "source": "Bishop EH. Obstet Gynecol 1964;24:266-8",
+      "working": "3 + 3 + 3 + 2 + 2 = 13; 8 or more is favourable",
+      "set": {
+        "bishop.dilation": "3",
+        "bishop.effacement": "3",
+        "bishop.station": "3",
+        "bishop.consistency": "2",
+        "bishop.position": "2"
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "favourable-for-induction"
+      }
+    },
+    {
+      "name": "an unfavourable cervix",
+      "source": "Bishop EH. Obstet Gynecol 1964;24:266-8",
+      "working": "1 each = 5; 6 or less needs ripening",
+      "set": {
+        "bishop.dilation": "1",
+        "bishop.effacement": "1",
+        "bishop.station": "1",
+        "bishop.consistency": "1",
+        "bishop.position": "1"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "unfavourable-ripening-needed"
+      }
+    }
+  ]
+}

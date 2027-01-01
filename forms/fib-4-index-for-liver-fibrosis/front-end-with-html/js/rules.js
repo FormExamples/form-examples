@@ -1,6 +1,15 @@
 // FIB-4 Index for Liver Fibrosis (Sterling et al., Hepatology 2006)
 // Formula: FIB-4 = (Age [years] * AST [U/L]) / (Platelets [10^9/L] * sqrt(ALT [U/L]))
 // Age-adjusted low-risk cutoff: < 1.30 (age < 65) or < 2.00 (age >= 65); high-risk > 2.67 (MASLD) / > 3.25 (viral).
+// Thresholds are compared on the unrounded value: the shown value gains decimals
+// until it falls on the same side of each one.
+function showFib4(exact, lowCutoff) {
+  const sides = (x) => [x > 2.67, x >= lowCutoff].join();
+  let scale = 100;
+  while (scale < 1e6 && sides(Math.round(exact * scale) / scale) !== sides(exact)) scale *= 10;
+  return Math.round(exact * scale) / scale;
+}
+
 export function evaluateFib4(data) {
   const d = data || {};
   const labs = d.labs || {};
@@ -22,8 +31,8 @@ export function evaluateFib4(data) {
   }
 
   const raw = (Number(age) * Number(ast)) / (Number(plt) * Math.sqrt(Number(alt)));
-  const fib4 = Math.round(raw * 100) / 100;
   const lowCutoff = Number(age) >= 65 ? 2.0 : 1.3;
+  const fib4 = showFib4(Number(raw.toFixed(9)), lowCutoff);
 
   if (fib4 > 2.67) {
     firedRules.push({ id: 'R-FIB4-HIGH-01', instrument: 'fib-4', points: 3, band: 'high-risk-fibrosis', category: 'fibrosis', description: `FIB-4 = ${fib4} (> 2.67) — high probability of advanced liver fibrosis (F3–F4).` });

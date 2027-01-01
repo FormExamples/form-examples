@@ -1,4 +1,4 @@
-<!ELEMENT uk_dvla_d4 (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,vision_standard_met,neurological_clear,cardiac_bp_clear,sleep_apnoea_controlled,psychiatric_substance_clear,musculoskeletal_clear,clinical_notes)>
+<!ELEMENT uk_dvla_d4 (id,created_at,updated_at,deleted_at?,patient_id,clinician_id,status,patient_identifier,assessed_at,care_setting,vision_standard_met,neurological_clear,cardiac_bp_clear,sleep_apnoea_controlled,diabetes_status,psychiatric_substance_clear,musculoskeletal_clear,clinical_notes)>
 <!ATTLIST uk_dvla_d4 xmlns CDATA #FIXED "https://formexamples.github.io/united-kingdom-driver-and-vehicle-licensing-agency-d4-form/xml">
 <!ELEMENT id (#PCDATA)>
 <!ELEMENT created_at (#PCDATA)>
@@ -14,6 +14,7 @@
 <!ELEMENT neurological_clear (#PCDATA)>
 <!ELEMENT cardiac_bp_clear (#PCDATA)>
 <!ELEMENT sleep_apnoea_controlled (#PCDATA)>
+<!ELEMENT diabetes_status (#PCDATA)>
 <!ELEMENT psychiatric_substance_clear (#PCDATA)>
 <!ELEMENT musculoskeletal_clear (#PCDATA)>
 <!ELEMENT clinical_notes (#PCDATA)>

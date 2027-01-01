@@ -333,6 +333,19 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'under-2-very-low-risk': ['very-low-risk-no-ct', 0],
+  'under-2-intermediate': ['intermediate-obs-or-ct', 4],
+  'under-2-high-risk': ['high-risk-ct-recommended', 6],
+  'two-plus-very-low-risk': ['very-low-risk-no-ct', 0],
+  'two-plus-intermediate': ['intermediate-obs-or-ct', 4],
+  'two-plus-high-risk': ['high-risk-ct-recommended', 6],
+  'incomplete-missing-u2': ['', null],
+  'incomplete-missing-g2': ['', null],
+  'incomplete-no-age-group': ['', null]
+};
+
 describe('PECARN Paediatric Head Injury Rule scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -347,9 +360,56 @@ describe('PECARN Paediatric Head Injury Rule scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('skull-fracture signs from the other age group', () => {
+  const grade = (ageGroup: string, highRisk: Record<string, string>) =>
+    calculateGrade({
+      ...blankState,
+      identification: { patientIdentifier: 'ED-1', ageGroup },
+      highRisk: {
+        gcsUnder15OrAms: 'no',
+        palpableSkullFracture: 'no',
+        basilarSkullFractureSign: 'no',
+        ...highRisk
+      },
+      intermediate: {
+        nonFrontalHaematoma: 'no',
+        locFiveSecOrMore: 'no',
+        severeMechanism: 'no',
+        notActingNormallyPerParent: 'no',
+        anyLoc: 'no',
+        historyOfVomiting: 'no',
+        severeHeadache: 'no'
+      }
+    } as never);
+  const flagIds = (r: ReturnType<typeof calculateGrade>) =>
+    (r.flaggedIssues ?? []).map((f) => f.id);
+
+  it('withholds the band for basilar signs under 2', () => {
+    const result = grade('under-2', { basilarSkullFractureSign: 'yes' });
+    expect(result.riskBand).toBe('');
+    expect(result.score).toBeNull();
+    expect(flagIds(result)).toEqual(['F-PECARN-AGE-001']);
+  });
+
+  it('withholds the band for a palpable fracture at 2 and older', () => {
+    const result = grade('2-and-older', { palpableSkullFracture: 'yes' });
+    expect(result.riskBand).toBe('');
+    expect(flagIds(result)).toEqual(['F-PECARN-AGE-001']);
+  });
+
+  it('keeps high risk when a predictor of the selected group is present', () => {
+    const result = grade('under-2', {
+      gcsUnder15OrAms: 'yes',
+      basilarSkullFractureSign: 'yes'
+    });
+    expect(result.riskBand).toBe('high-risk-ct-recommended');
+    expect(flagIds(result)).toEqual(['F-PECARN-HIGH-001', 'F-PECARN-AGE-001']);
+  });
 });

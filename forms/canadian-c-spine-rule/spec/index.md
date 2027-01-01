@@ -16,6 +16,8 @@ An unanswered scored item is never treated as normal or reassuring. When any req
 
 ## 4. Safety Flags
 
+**Exclusion criteria are not asked by this form.** The rule does not apply to: age under 16; GCS below 15; grossly abnormal vital signs; injury more than 48 hours ago; penetrating trauma; acute paralysis; known vertebral disease; previous cervical spine surgery or injury; return visit for the same injury; pregnancy. Every `no-imaging-indicated` result therefore raises a `medium` priority flag (`F-CCR-EXCL-001`, category `other`), and the high-risk step lists the criteria.
+
 Allowed flag categories: `neurological-deficit`, `cervical-imaging-required`, `incomplete-assessment`, `other`.
 
 ## 5. References

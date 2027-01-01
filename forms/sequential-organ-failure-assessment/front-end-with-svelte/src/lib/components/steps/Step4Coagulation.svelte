@@ -21,7 +21,7 @@
       id="coagulation-platelets"
       label="Platelet count (x10^9/L)"
       min={0}
-      max={1500}
+      max={3000}
       step={1}
       bind:value={c.platelets}
     />

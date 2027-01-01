@@ -306,6 +306,271 @@
           }
         ]
       }
+    },
+    {
+      "name": "troponin-over-3x-low-total",
+      "description": "Troponin >3x limit with total 2: not low risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "slightly-suspicious",
+          "ecg": "normal",
+          "ageBand": "under-45",
+          "riskFactors": "none",
+          "troponin": "over-three-x-uln"
+        },
+        "note": {
+          "clinicalNotes": "Troponin >3x limit with total 2: not low risk."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Raised troponin or significant ST-segment deviation — not eligible for early discharge despite a HEART total of 2: admit/observe for serial troponins, telemetry, and urgent senior review for acute coronary syndrome.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HEART-T",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "troponin",
+            "description": "Troponin >3x normal limit (+2)."
+          },
+          {
+            "id": "R-HEART-OVERRIDE",
+            "instrument": "heart-score",
+            "points": 0,
+            "band": "moderate-risk",
+            "category": "low-risk-excluded",
+            "description": "Raised troponin or significant ST-segment deviation excludes the low-risk band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HEART-TROP-001",
+            "category": "elevated-troponin",
+            "priority": "high",
+            "description": "Elevated cardiac troponin detected.",
+            "suggestedAction": "Repeat high-sensitivity troponin per local delta protocol and treat as suspected NSTEMI/myocardial injury."
+          }
+        ]
+      }
+    },
+    {
+      "name": "st-deviation-low-total",
+      "description": "Significant ST deviation with total 2: not low risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "slightly-suspicious",
+          "ecg": "significant-st-deviation",
+          "ageBand": "under-45",
+          "riskFactors": "none",
+          "troponin": "normal"
+        },
+        "note": {
+          "clinicalNotes": "Significant ST deviation with total 2: not low risk."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Raised troponin or significant ST-segment deviation — not eligible for early discharge despite a HEART total of 2: admit/observe for serial troponins, telemetry, and urgent senior review for acute coronary syndrome.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HEART-E",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "ecg",
+            "description": "Significant ST-segment deviation (+2)."
+          },
+          {
+            "id": "R-HEART-OVERRIDE",
+            "instrument": "heart-score",
+            "points": 0,
+            "band": "moderate-risk",
+            "category": "low-risk-excluded",
+            "description": "Raised troponin or significant ST-segment deviation excludes the low-risk band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HEART-ST-001",
+            "category": "significant-st-deviation",
+            "priority": "high",
+            "description": "Significant ST-segment deviation on ECG — rule out STEMI/NSTEMI immediately.",
+            "suggestedAction": "Obtain immediate senior cardiology review and activate ACS / primary PCI pathway if STEMI criteria met."
+          }
+        ]
+      }
+    },
+    {
+      "name": "mild-troponin-total-3",
+      "description": "Troponin 1-3x limit with total 3: not low risk.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "moderately-suspicious",
+          "ecg": "normal",
+          "ageBand": "45-to-64",
+          "riskFactors": "none",
+          "troponin": "one-to-three-x-uln"
+        },
+        "note": {
+          "clinicalNotes": "Troponin 1-3x limit with total 3: not low risk."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Raised troponin or significant ST-segment deviation — not eligible for early discharge despite a HEART total of 3: admit/observe for serial troponins, telemetry, and urgent senior review for acute coronary syndrome.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HEART-H",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "history",
+            "description": "Moderately suspicious history (+1)."
+          },
+          {
+            "id": "R-HEART-A",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "age",
+            "description": "Age 45–64 years (+1)."
+          },
+          {
+            "id": "R-HEART-T",
+            "instrument": "heart-score",
+            "points": 1,
+            "band": "",
+            "category": "troponin",
+            "description": "Troponin 1–3x normal limit (+1)."
+          },
+          {
+            "id": "R-HEART-OVERRIDE",
+            "instrument": "heart-score",
+            "points": 0,
+            "band": "moderate-risk",
+            "category": "low-risk-excluded",
+            "description": "Raised troponin or significant ST-segment deviation excludes the low-risk band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HEART-TROP-001",
+            "category": "elevated-troponin",
+            "priority": "high",
+            "description": "Elevated cardiac troponin detected.",
+            "suggestedAction": "Repeat high-sensitivity troponin per local delta protocol and treat as suspected NSTEMI/myocardial injury."
+          }
+        ]
+      }
+    },
+    {
+      "name": "st-deviation-troponin-pending",
+      "description": "Significant ST deviation, troponin not yet back.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "emergency-department"
+        },
+        "identification": {
+          "patientIdentifier": "ED-8101"
+        },
+        "heart": {
+          "history": "slightly-suspicious",
+          "ecg": "significant-st-deviation",
+          "ageBand": "under-45",
+          "riskFactors": "none",
+          "troponin": ""
+        },
+        "note": {
+          "clinicalNotes": "Significant ST deviation, troponin not yet back."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "moderate-risk",
+        "recommendedAction": "Raised troponin or significant ST-segment deviation — not eligible for early discharge despite a HEART total of 2: admit/observe for serial troponins, telemetry, and urgent senior review for acute coronary syndrome.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Initial troponin"
+        ],
+        "firedRules": [
+          {
+            "id": "R-HEART-E",
+            "instrument": "heart-score",
+            "points": 2,
+            "band": "",
+            "category": "ecg",
+            "description": "Significant ST-segment deviation (+2)."
+          },
+          {
+            "id": "R-HEART-OVERRIDE",
+            "instrument": "heart-score",
+            "points": 0,
+            "band": "moderate-risk",
+            "category": "low-risk-excluded",
+            "description": "Raised troponin or significant ST-segment deviation excludes the low-risk band."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HEART-ST-001",
+            "category": "significant-st-deviation",
+            "priority": "high",
+            "description": "Significant ST-segment deviation on ECG — rule out STEMI/NSTEMI immediately.",
+            "suggestedAction": "Obtain immediate senior cardiology review and activate ACS / primary PCI pathway if STEMI criteria met."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s): Initial troponin.",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
     }
   ]
 }

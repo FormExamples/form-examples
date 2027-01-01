@@ -216,6 +216,17 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'prerenal-fena-low': ['pre-renal-azotaemia', 0.15],
+  'indeterminate-fena': ['indeterminate-aki', 1.54],
+  'intrinsic-fena-atn': ['intrinsic-renal-atn', 4.5],
+  'diuretics-feurea-prerenal': ['pre-renal-azotaemia', 23.1],
+  'diuretics-feurea-indeterminate': ['indeterminate-aki', 42.9],
+  'diuretics-feurea-atn': ['intrinsic-renal-atn', 64.3],
+  'incomplete-blank': ['', null]
+};
+
 describe('Fractional Excretion of Sodium (FENa) & Urea (FEUrea) Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -230,7 +241,7 @@ describe('Fractional Excretion of Sodium (FENa) & Urea (FEUrea) Calculator scori
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { grade } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1PracticeConfiguration from '#lib/components/steps/Step1PracticeConfiguration.svelte';
   import Step2PrivacyNotice from '#lib/components/steps/Step2PrivacyNotice.svelte';
@@ -92,12 +91,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the three sections; the completeness status is computed on submit.
   </p>
-  <Progress label="Notice sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Notice sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Notice sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -112,9 +114,15 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Care privacy notice" onsubmit={submit}>
-    <Step1PracticeConfiguration />
-    <Step2PrivacyNotice />
-    <Step3AcknowledgmentSignature />
+    <div class="contents" data-step="1">
+      <Step1PracticeConfiguration />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2PrivacyNotice />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3AcknowledgmentSignature />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view summary</Button>

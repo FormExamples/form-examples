@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	heart.history	heart.ecg	heart.ageBand	heart.riskFactors	heart.troponin	note.clinicalNotes
+Dr J. Patel	doctor	2026-08-22T12:00	emergency-department	ED-8101	slightly-suspicious	normal	under-45	none	normal	Atypical pleuritic chest discomfort.

@@ -10,3 +10,4 @@ mod ssi_surveillance;
 mod ssi_surveillance_grade;
 mod ssi_surveillance_grade_rule;
 mod ssi_surveillance_grade_flag;
+mod live_parent;

@@ -27,8 +27,8 @@ file only records changes scoped to the **Maintenance IV Fluids Calculator (Holl
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- The two-thirds restriction is applied after the 100 mL/h ceiling, not before it.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

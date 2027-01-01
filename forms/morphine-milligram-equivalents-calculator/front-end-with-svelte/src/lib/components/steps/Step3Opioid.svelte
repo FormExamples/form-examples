@@ -20,8 +20,8 @@
       <option value="">— Select —</option>
       <option value="morphine-oral">Oral morphine (mg/day; ×1.0)</option>
       <option value="oxycodone-oral">Oral oxycodone (mg/day; ×1.5)</option>
-      <option value="hydromorphone-oral">Oral hydromorphone (mg/day; ×4.0)</option>
-      <option value="tramadol-oral">Oral tramadol (mg/day; ×0.1)</option>
+      <option value="hydromorphone-oral">Oral hydromorphone (mg/day; ×5.0)</option>
+      <option value="tramadol-oral">Oral tramadol (mg/day; ×0.2)</option>
       <option value="codeine-oral">Oral codeine (mg/day; ×0.15)</option>
       <option value="fentanyl-patch-mcg-hr">Transdermal fentanyl patch (mcg/hr; ×2.4)</option>
     </Select>

@@ -15,8 +15,8 @@ export const sampleAssessments = [
     "patientName": "Emily Hart",
     "assessedDate": "2026-08-22",
     "score": 6,
-    "riskBand": "intermediate",
-    "flagCount": 0
+    "riskBand": "unfavourable-ripening-needed",
+    "flagCount": 1
   },
   {
     "id": "BSH-2026-0003",

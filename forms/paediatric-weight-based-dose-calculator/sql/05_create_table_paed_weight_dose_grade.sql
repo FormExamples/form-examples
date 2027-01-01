@@ -8,7 +8,7 @@ CREATE TABLE paediatric_weight_based_dose_calculator.paed_weight_dose_grade (
 
     paed_weight_dose_id UUID NOT NULL UNIQUE REFERENCES paediatric_weight_based_dose_calculator.paed_weight_dose(id) ON DELETE CASCADE,
 
-    score NUMERIC(8,1),
+    score NUMERIC(8,3),
     risk_band VARCHAR(30) NOT NULL DEFAULT '' CHECK (risk_band IN ('weight-based-dose-ready', 'capped-at-adult-maximum', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

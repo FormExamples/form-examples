@@ -2,16 +2,15 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateGrade } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
   import { selectedTests } from '#lib/engine/tests.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Donor from '#lib/components/steps/Step1Donor.svelte';
   import Step2Recipient from '#lib/components/steps/Step2Recipient.svelte';
@@ -87,12 +86,15 @@
     Complete the seven sections; the four-axis grade, recommendation, and safety flags are computed
     on submit.
   </p>
-  <Progress label="Request sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Request sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Request sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -107,13 +109,27 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Renal transplant recipient request" onsubmit={submit}>
-    <Step1Donor />
-    <Step2Recipient />
-    <Step3PathwayAbo />
-    <Step4Tests />
-    <Step5Requester />
-    <Step6Sample />
-    <Step7Laboratory />
+    <div class="contents" data-step="1">
+      <Step1Donor />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Recipient />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3PathwayAbo />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Tests />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Requester />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Sample />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Laboratory />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view report</Button>

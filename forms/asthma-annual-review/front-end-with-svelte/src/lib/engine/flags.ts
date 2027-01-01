@@ -31,6 +31,16 @@ export function detectFlaggedIssues(
         'Arrange urgent senior/specialist severe-asthma assessment and review triggers and comorbidities.'
     });
   }
+  if (risk.oralSteroidCourses === 'one' && risk.edOrHospitalAdmission !== 'yes') {
+    flags.push({
+      id: 'F-ASTHMA-EXAC-002',
+      category: 'other',
+      priority: 'medium',
+      description:
+        'One course of oral corticosteroids in the past 12 months: asthma is uncontrolled by NICE NG245.',
+      suggestedAction: 'Review triggers, adherence and treatment step.'
+    });
+  }
   if (care.actionPlanCurrent === 'no' || care.inhalerTechniqueSatisfactory === 'no') {
     flags.push({
       id: 'F-ASTHMA-PAAP-001',

@@ -17,7 +17,7 @@
     <NumberInput
       id="homeBp-homeSystolic"
       label="Home/ambulatory systolic (mmHg)"
-      min={50}
+      min={40}
       max={300}
       step={1}
       placeholder="e.g. 138"
@@ -29,7 +29,7 @@
     <NumberInput
       id="homeBp-homeDiastolic"
       label="Home/ambulatory diastolic (mmHg)"
-      min={30}
+      min={20}
       max={200}
       step={1}
       placeholder="e.g. 84"

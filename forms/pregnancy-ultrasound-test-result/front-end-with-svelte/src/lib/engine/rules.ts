@@ -35,6 +35,16 @@ export function hasMinorFinding(r: Partial<AssessmentData>): boolean {
   return Boolean(r.breechPresentation === true);
 }
 
+// Why a scan with no recorded finding still cannot be called normal.
+export function inadequacy(r: AssessmentData | Partial<AssessmentData>) {
+  const reasons: string[] = [];
+  if (r.scanAdequacy === 'limited') reasons.push('limited views');
+  if (r.scanAdequacy === 'non-diagnostic') reasons.push('non-diagnostic');
+  if (r.reportStatus === 'cancelled') reasons.push('report cancelled');
+  if (r.fetalCount === 0) reasons.push('no fetus recorded');
+  return reasons;
+}
+
 export function missingRequired(r: Partial<AssessmentData>): string[] {
   const missing: string[] = [];
   if (!ALLOWED_PRIMARY.includes(String(r.scanType || ''))) missing.push('scanType');
@@ -71,7 +81,7 @@ export function classifyResult(r: Partial<AssessmentData>) {
     });
     return { resultClassification: 'abnormal', firedRules };
   }
-  if (r.scanAdequacy === 'non-diagnostic') {
+  if (inadequacy(r).length > 0) {
     firedRules.push({
       id: 'R-CLASS-INCONCLUSIVE-01',
       instrument: 'result-classification',
@@ -209,6 +219,24 @@ export function gradeFollowUp(
       targetTimeframe: 'Immediate (within 1 hour)',
       recommendedAction:
         'Communicate critical finding immediately to the responsible clinical team and document closed-loop receipt.',
+      firedRules
+    };
+  }
+  // NICE NG126: a pregnancy of unknown location is followed up within 48 hours, not weeks.
+  if (r.fetalCount === 0 && severity !== 'major') {
+    firedRules.push({
+      id: 'R-FU-NOFETUS-01',
+      instrument: 'follow-up-urgency',
+      points: 2,
+      band: 'urgent',
+      category: 'follow-up',
+      description: 'No fetus recorded: exclude ectopic pregnancy or pregnancy loss.'
+    });
+    return {
+      followUpUrgency: 'urgent',
+      targetTimeframe: 'Within 48 hours',
+      recommendedAction:
+        'Arrange early-pregnancy assessment with serum hCG, and give advice on what to do if pain or bleeding starts.',
       firedRules
     };
   }

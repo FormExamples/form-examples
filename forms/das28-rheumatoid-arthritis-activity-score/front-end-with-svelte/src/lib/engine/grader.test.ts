@@ -145,6 +145,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  remission: ['remission', 1.75],
+  'low-activity': ['low-disease-activity', 2.97],
+  'moderate-activity': ['moderate-disease-activity', 4.46],
+  'high-activity-biologic': ['high-disease-activity', 6.49],
+  'incomplete-blank': ['', null]
+};
+
 describe('DAS28-ESR Rheumatoid Arthritis Disease Activity Score scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -159,9 +168,54 @@ describe('DAS28-ESR Rheumatoid Arthritis Disease Activity Score scoring engine',
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'das28-just-above-5-1',
+      state: {
+        context: {
+          clinicianName: 'Dr A. Singh',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T10:00',
+          careSetting: 'rheumatology'
+        },
+        identification: {
+          patientIdentifier: 'RHE-5301'
+        },
+        ra: {
+          tenderJointCount28: 0,
+          swollenJointCount28: 3,
+          esrMmHr: 99,
+          patientGlobalVasMm: 100
+        },
+        note: {
+          clinicalNotes: 'Sustained remission on methotrexate.'
+        }
+      },
+      expect: {
+        riskBand: 'high-disease-activity'
+      },
+      flags: [],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

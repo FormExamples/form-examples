@@ -566,7 +566,7 @@ function renderStep5() {
     description: 'Natriuretic peptide, U&E and renal function, iron status, and glycaemic control.'
   });
   card.appendChild(textInput({ label: 'NT-proBNP', section: 'investigations', field: 'ntProBnp', type: 'number', min: 0, max: 100000, step: 1, unit: 'ng/L' }));
-  card.appendChild(textInput({ label: 'Sodium', section: 'investigations', field: 'sodium', type: 'number', min: 100, max: 180, step: 0.1, unit: 'mmol/L' }));
+  card.appendChild(textInput({ label: 'Sodium', section: 'investigations', field: 'sodium', type: 'number', min: 90, max: 200, step: 0.1, unit: 'mmol/L' }));
   card.appendChild(textInput({ label: 'Potassium', section: 'investigations', field: 'potassium', type: 'number', min: 1, max: 9, step: 0.1, unit: 'mmol/L', hint: 'RAAS-inhibitor / MRA monitoring. Flags at > 5.5 (high) and < 3.5 (low).' }));
   card.appendChild(textInput({ label: 'Urea', section: 'investigations', field: 'urea', type: 'number', min: 0, max: 60, step: 0.1, unit: 'mmol/L' }));
   card.appendChild(textInput({ label: 'Creatinine', section: 'investigations', field: 'creatinine', type: 'number', min: 0, max: 2000, step: 1, unit: 'µmol/L' }));

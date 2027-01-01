@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "4 is moderate risk",
+      "source": "Johnston SC et al. Lancet 2007;369:283-92",
+      "working": "age 60+ (1) + BP (1) + speech only (1) + 10 to 59 minutes (1) = 4; moderate is 4 to 5",
+      "set": {
+        "abcd2.age60OrOlder": "yes",
+        "abcd2.bpElevated": "yes",
+        "abcd2.clinicalFeatures": "speech-without-weakness",
+        "abcd2.symptomDuration": "10-to-59-min",
+        "abcd2.diabetesPresent": "no"
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "moderate-risk"
+      }
+    },
+    {
+      "name": "every item scores 7",
+      "source": "Johnston SC et al. Lancet 2007;369:283-92",
+      "working": "1 + 1 + unilateral weakness (2) + 60 minutes or more (2) + diabetes (1) = 7; high is 6 to 7",
+      "set": {
+        "abcd2.age60OrOlder": "yes",
+        "abcd2.bpElevated": "yes",
+        "abcd2.clinicalFeatures": "unilateral-weakness",
+        "abcd2.symptomDuration": "60-min-or-more",
+        "abcd2.diabetesPresent": "yes"
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "high-risk"
+      }
+    }
+  ]
+}

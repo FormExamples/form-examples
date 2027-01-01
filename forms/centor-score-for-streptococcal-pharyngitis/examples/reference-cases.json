@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "name": "a child scores one more",
+      "source": "Centor RM et al. Med Decis Making 1981;1:239-46; McIsaac WJ et al. CMAJ 1998;158:75-83",
+      "working": "4 criteria; age 3 to 14 adds 1: McIsaac 5",
+      "set": {
+        "identification.ageYears": 10,
+        "identification.sex": "female",
+        "exudate.tonsillarExudate": "yes",
+        "nodes.tenderAnteriorCervicalNodes": "yes",
+        "fever.feverOver38": "yes",
+        "cough.absenceOfCough": "yes",
+        "redFlags.stridorOrBreathingDifficulty": "no",
+        "redFlags.droolingOrCannotSwallow": "no",
+        "redFlags.trismus": "no",
+        "redFlags.muffledVoice": "no",
+        "redFlags.unilateralNeckSwelling": "no"
+      },
+      "expected": {
+        "centorScore": 4,
+        "ageModifier": 1,
+        "mcIsaacScore": 5
+      }
+    },
+    {
+      "name": "45 or older scores one less",
+      "source": "Centor RM et al. Med Decis Making 1981;1:239-46; McIsaac WJ et al. CMAJ 1998;158:75-83",
+      "working": "2 criteria - 1 = 1",
+      "set": {
+        "identification.ageYears": 50,
+        "identification.sex": "female",
+        "exudate.tonsillarExudate": "yes",
+        "nodes.tenderAnteriorCervicalNodes": "yes",
+        "fever.feverOver38": "no",
+        "cough.absenceOfCough": "no",
+        "redFlags.stridorOrBreathingDifficulty": "no",
+        "redFlags.droolingOrCannotSwallow": "no",
+        "redFlags.trismus": "no",
+        "redFlags.muffledVoice": "no",
+        "redFlags.unilateralNeckSwelling": "no"
+      },
+      "expected": {
+        "centorScore": 2,
+        "ageModifier": -1,
+        "mcIsaacScore": 1
+      }
+    }
+  ]
+}

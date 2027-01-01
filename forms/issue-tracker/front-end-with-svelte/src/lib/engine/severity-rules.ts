@@ -12,7 +12,7 @@ const SEVERITY_LABELS: Record<number, string> = {
 
 export function gradeSeverity(scores: RawScores): { band: Band; firedRules: FiredRule[] } {
   const sev = scores.scoreBySeverityOfImpact;
-  if (sev === null) return { band: 'low', firedRules: [] };
+  if (sev === null || !(sev in SEVERITY_LABELS)) return { band: 'low', firedRules: [] };
 
   let band: Band;
   if (sev >= 5) band = 'critical';

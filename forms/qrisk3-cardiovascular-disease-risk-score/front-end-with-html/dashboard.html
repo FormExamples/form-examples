@@ -120,6 +120,8 @@
       <div id="dashboard-error-banner" role="alert" class="dashboard-banner" hidden>
         <p id="dashboard-error-message">Could not load live assessments from the dashboard service.</p>
         <div class="dashboard-banner-actions">
+          <label for="dashboard-api-token">API token (if the service requires one)</label>
+          <input type="password" id="dashboard-api-token" class="password-input" autocomplete="off">
           <button type="button" id="dashboard-retry-btn" class="button">Retry</button>
           <button type="button" id="dashboard-demo-btn" data-dashboard-demo-btn class="button" data-variant="secondary">Load sample data (demo mode)</button>
         </div>

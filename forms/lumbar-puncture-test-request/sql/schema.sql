@@ -269,7 +269,7 @@ CREATE TABLE lumbar_puncture_test_request.lumbar_puncture_test_request (
     inr NUMERIC(4,1)
         CHECK (inr IS NULL OR inr BETWEEN 0.5 AND 20.0),
     platelet_count NUMERIC(6,1)
-        CHECK (platelet_count IS NULL OR platelet_count BETWEEN 0 AND 2000),
+        CHECK (platelet_count IS NULL OR platelet_count BETWEEN 0 AND 3000),
     bleeding_disorder BOOLEAN NOT NULL DEFAULT FALSE,
     local_skin_infection BOOLEAN NOT NULL DEFAULT FALSE,
     screen_complete BOOLEAN NOT NULL DEFAULT FALSE,

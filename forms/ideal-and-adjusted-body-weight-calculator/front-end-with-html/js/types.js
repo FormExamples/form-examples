@@ -2,7 +2,7 @@
 
 export const BAND_LABELS = {
   "aligned-with-ibw": "Aligned with IBW",
-  "use-actual-body-weight-underweight": "Underweight \u2014 Dose on Actual BW",
+  "use-actual-body-weight-underweight": "Below IBW — Dose on Actual BW",
   "use-adjusted-body-weight": "Obesity \u2014 Dose on Adjusted BW"
 };
 

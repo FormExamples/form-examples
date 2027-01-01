@@ -477,7 +477,7 @@ function renderStep5() {
     label: 'Antiplatelet agent', section: 'bleeding', field: 'antiplateletAgent',
     placeholder: 'e.g. clopidogrel, aspirin'
   })));
-  card.appendChild(textInput({ label: 'Platelet count', section: 'bleeding', field: 'plateletCount', type: 'number', min: 0, max: 1000, step: 1, unit: '×10⁹/L' }));
+  card.appendChild(textInput({ label: 'Platelet count', section: 'bleeding', field: 'plateletCount', type: 'number', min: 0, max: 3000, step: 1, unit: '×10⁹/L' }));
   return card;
 }
 

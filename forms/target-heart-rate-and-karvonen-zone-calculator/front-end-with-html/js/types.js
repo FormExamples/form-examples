@@ -1,9 +1,9 @@
 // Types, defaults, and display labels for Target Heart Rate & Karvonen Training Zone Calculator.
 
 export const BAND_LABELS = {
-  "light-recovery-rehab-zone": "Light / Rehab (<60% HRR)",
-  "moderate-aerobic-zone": "Moderate Aerobic (60\u201379% HRR)",
-  "vigorous-anaerobic-zone": "Vigorous / Threshold (>=80% HRR)"
+  "light-recovery-rehab-zone": "Light / Rehab (<40% HRR)",
+  "moderate-aerobic-zone": "Moderate Aerobic (40\u201359% HRR)",
+  "vigorous-anaerobic-zone": "Vigorous / Threshold (>=60% HRR)"
 };
 
 export const BAND_SEVERITIES = {
@@ -36,7 +36,7 @@ export function emptyAssessment() {
 }
 
 export function bandLabel(band, complete = true) {
-  if (!band) return 'Incomplete';
+  if (!band) return complete ? 'Not classified' : 'Incomplete';
   const label = BAND_LABELS[band] || band;
   return complete ? label : `${label} (provisional)`;
 }

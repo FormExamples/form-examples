@@ -199,6 +199,16 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'low-risk-0': ['low-risk', 0],
+  'slightly-elevated-9': ['slightly-elevated', 9],
+  'moderate-12': ['moderate-risk', 12],
+  'high-16': ['high-risk', 16],
+  'very-high-26': ['very-high-risk', 26],
+  'incomplete-blank': ['', null]
+};
+
 describe('FINDRISC Type 2 Diabetes Risk Score scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -213,7 +223,7 @@ describe('FINDRISC Type 2 Diabetes Risk Score scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

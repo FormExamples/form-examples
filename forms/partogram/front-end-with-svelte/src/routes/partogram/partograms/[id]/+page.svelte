@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateGrade } from '#lib/engine/partogram-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1LabourContext from '#lib/components/steps/Step1LabourContext.svelte';
   import Step2PatientIdentification from '#lib/components/steps/Step2PatientIdentification.svelte';
@@ -84,12 +83,15 @@
     Complete the five sections; the labour-progress classification and flagged issues are computed
     on submit.
   </p>
-  <Progress label="Record sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Record sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Record sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -104,11 +106,21 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Partogram" onsubmit={submit}>
-    <Step1LabourContext />
-    <Step2PatientIdentification />
-    <Step3AdmissionFindings />
-    <Step4ObservationSeries />
-    <Step5SummaryAndProgress />
+    <div class="contents" data-step="1">
+      <Step1LabourContext />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2PatientIdentification />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3AdmissionFindings />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ObservationSeries />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5SummaryAndProgress />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Submit &amp; view report</Button>

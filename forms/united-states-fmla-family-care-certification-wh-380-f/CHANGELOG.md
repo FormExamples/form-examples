@@ -27,8 +27,8 @@ file only records changes scoped to the **US FMLA Medical Certification — Fami
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- A "no" to the qualifying family relationship, serious health condition or care need now grades "Does Not Meet FMLA Criteria" instead of "Clarification Needed".
+- "Clarification Needed" now applies when all criteria are met but no leave is needed, with wording to match.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

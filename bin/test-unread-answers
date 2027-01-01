@@ -1,0 +1,124 @@
+#!/usr/bin/env -S node --no-warnings
+/*
+ * bin/test-unread-answers — every answer a form collects is read by an engine,
+ * or listed as not scored.
+ *
+ * An answer nobody reads can look as if it counts: the 2026-12-31 audit found a
+ * reaction's seriousness and an examination's extent collected and never graded.
+ *
+ * The answers of a form are the leaf names of its filled and blank states. One
+ * is read when its name appears in an engine source file of either front end.
+ * Names, contact details, identifiers and free-text notes are never scored and
+ * are not listed. Every other unread answer is a line "<slug> <tab> <field>" in
+ * etc/unread-answers-baseline.tsv, which may only shrink.
+ *
+ * This is a search for the name, not proof of use: an engine that reads a whole
+ * section without naming its fields lists them here, and a name mentioned only
+ * in a message counts as read.
+ *
+ * Usage:
+ *   bin/test-unread-answers [--update-baseline] [<slug>…]
+ *   bin/test-unread-answers --help
+ */
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+const { prepareComparison } = require('./test-engine-parity');
+
+const ROOT = path.resolve(__dirname, '..');
+const BASELINE = path.join(ROOT, 'etc/unread-answers-baseline.tsv');
+// Files of an HTML front end that show or move answers and grade nothing.
+const NOT_ENGINE =
+  /^(form-app|dashboard-app|dashboard-types|data|types|date-time-picker|form-export|form-import|locale-select|range-check|restore-banner|share-picker|table-export|text-size-picker|theme-select|api)\.js$/;
+const NEVER_SCORED =
+  /^(given|family|patient|clinician|assessor|reportingClinician)Name$|[Nn]otes?$|Identifier$|^(clinicianRole|careSetting|assessedAt|nhsNumber|email|phone|telephone|address|postcode|signed|reportStatus|reportedTo|reportedDate|registrationNumber)$/;
+
+function leaves(state, names) {
+  for (const [key, value] of Object.entries(state || {})) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) leaves(value, names);
+    else names.add(key);
+  }
+  return names;
+}
+
+function read(dir, wanted) {
+  if (!fs.existsSync(dir)) return '';
+  return fs
+    .readdirSync(dir)
+    .filter(wanted)
+    .map((file) => fs.readFileSync(path.join(dir, file), 'utf8'))
+    .join('\n');
+}
+
+/** The answers of a form that no engine file names. */
+async function unread(slug) {
+  const prep = await prepareComparison(slug, 0);
+  if (!prep.bases) return { skip: prep.why };
+  const answers = new Set();
+  for (const base of prep.bases) leaves(base.state ?? base, answers);
+  const form = path.join(ROOT, 'forms', slug);
+  const source =
+    read(path.join(form, 'front-end-with-html/js'), (f) => f.endsWith('.js') && !NOT_ENGINE.test(f)) +
+    read(path.join(form, 'front-end-with-svelte/src/lib/engine'), (f) =>
+      f.endsWith('.ts') && f !== 'types.ts' && !f.endsWith('.test.ts'));
+  const words = new Set(source.match(/[A-Za-z_$][\w$]*/g));
+  return { fields: [...answers].filter((a) => !words.has(a) && !NEVER_SCORED.test(a)).sort() };
+}
+
+function baseline() {
+  if (!fs.existsSync(BASELINE)) return null;
+  return new Set(fs.readFileSync(BASELINE, 'utf8').split('\n').filter(Boolean));
+}
+
+async function main() {
+  const argv = process.argv.slice(2);
+  if (argv.includes('--help') || argv.includes('-h')) {
+    console.log(fs.readFileSync(__filename, 'utf8').match(/\/\*([\s\S]*?)\*\//)[1].trim());
+    return 0;
+  }
+  const update = argv.includes('--update-baseline');
+  const named = argv.filter((a) => !a.startsWith('-'));
+  const slugs = named.length
+    ? named
+    : fs.readdirSync(path.join(ROOT, 'forms'))
+        .filter((s) => fs.existsSync(path.join(ROOT, 'forms', s, 'index.md')))
+        .sort();
+  const known = baseline();
+  const found = new Set();
+  const graded = new Set();
+  for (const slug of slugs) {
+    if (!fs.existsSync(path.join(ROOT, 'forms', slug, 'index.md'))) {
+      console.error(`error: unknown form slug: ${slug}`);
+      return 2;
+    }
+    const r = await unread(slug);
+    if (r.skip) continue;
+    graded.add(slug);
+    for (const field of r.fields) found.add(`${slug}\t${field}`);
+  }
+  if (!graded.size) {
+    console.error('error: no form with an engine was checked');
+    return 1;
+  }
+  const inScope = (line) => graded.has(line.split('\t')[0]);
+  const fresh = [...found].filter((line) => !known?.has(line));
+  const stale = [...(known ?? [])].filter((line) => inScope(line) && !found.has(line));
+  if (update) {
+    // The first run records what there is; after that the list only shrinks.
+    const kept = known ? [...known].filter((line) => !stale.includes(line)) : [...found];
+    fs.writeFileSync(BASELINE, kept.sort().join('\n') + '\n');
+    console.log(`test-unread-answers: wrote ${kept.length} line(s)`);
+    return known && fresh.length ? 1 : 0;
+  }
+  for (const line of fresh) console.log(`FAIL ${line.replace('\t', ': ')} is collected and no engine reads it`);
+  for (const line of stale) console.log(`STALE ${line.replace('\t', ': ')} is read now; run --update-baseline`);
+  console.log(
+    `test-unread-answers: ${graded.size} form(s), ${fresh.length} new unread answer(s), ${found.size - fresh.length} listed as not scored, ${stale.length} stale`,
+  );
+  return fresh.length || stale.length ? 1 : 0;
+}
+
+main().then((code) => {
+  process.exitCode = code;
+});

@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `qtc_interval_calculator` with relational tables `pa
 
 Computes primary **Fridericia QTc (ms)** (`QT / cbrt(60 / HR)`) and reports Bazett QTc (`QT / sqrt(60 / HR)`): **Normal** (<450 ms male / <460 ms female), **Prolonged** (450/460–499 ms), **Critical TdP risk** (>=500 ms).
 
+Thresholds are compared on the unrounded Fridericia QTc; the displayed value never crosses one. With no sex recorded, 460 ms or more is prolonged, being above the limit for either sex. A QTc of 360 ms or less is never "normal": no band is given and a short-QT flag is raised (`F-QTC-SHORT-001`, category `other`; `high` at 320 ms or less, otherwise `medium`), after the 2022 ESC ventricular arrhythmia guideline.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

@@ -459,7 +459,7 @@ function renderStep4() {
   }));
   card.appendChild(grid('two-col', [
     textInput({ label: 'Current haemoglobin', section: 'indication', field: 'currentHaemoglobin', type: 'number', min: 10, max: 250, unit: 'g/L' }),
-    textInput({ label: 'Current platelet count', section: 'indication', field: 'currentPlatelets', type: 'number', min: 0, max: 1000, unit: '×10⁹/L' })
+    textInput({ label: 'Current platelet count', section: 'indication', field: 'currentPlatelets', type: 'number', min: 0, max: 3000, unit: '×10⁹/L' })
   ]));
   card.appendChild(boolField({ label: 'Acute coronary syndrome (NICE NG24 80 g/L threshold applies)', section: 'indication', field: 'acuteCoronarySyndrome' }));
   return card;

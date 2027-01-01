@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `nhs_vte_risk_assessment` with relational tables `pa
 
 Balances mobility/surgical/patient VTE risk factors against active/procedural bleeding risks: **Low VTE risk** (early mobilization), **Pharmacological prophylaxis indicated** (VTE risk + no bleeding risk), **Mechanical prophylaxis only** (VTE risk + bleeding contraindication).
 
+As in the Department of Health VTE risk assessment tool, a medical patient not expected to have significantly reduced mobility needs no further assessment: with no significantly reduced mobility and no qualifying surgery or trauma, in the `acute-admission` care setting (or none recorded), the result is **Low VTE risk** even if patient-related factors are present (flagged medium, because a surgical patient must still be assessed). This does not apply in the `orthopaedics` or `maternity` care settings.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

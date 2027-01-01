@@ -166,7 +166,10 @@ impl App {
             support::RATE_LIMIT_WINDOW_SECONDS,
         );
         let limit = axum::middleware::from_fn_with_state(limiter, axa::ratelimit::by_client);
-        let routes = Self::routes(ctx).into_router(ctx.clone()).layer(limit);
+        let routes = Self::routes(ctx)
+            .into_router(ctx.clone())
+            .layer(axum::middleware::from_fn(support::nul::refuse_nul))
+            .layer(limit);
         axa::middleware::apply(routes, &ctx.config.http)
     }
 

@@ -1,13 +1,11 @@
-export function detectFlaggedIssues(data, ev, _riskBand) {
-  const d = data || {};
-  const aud = d.aud || {};
+export function detectFlaggedIssues(_data, ev, _riskBand) {
   const flags = [];
-  if (ev.totalScore >= 20 || (Number(aud.q4ImpairedControl || 0) + Number(aud.q5FailedExpectations || 0) + Number(aud.q6MorningDrink || 0)) >= 4) {
+  if (ev.dependenceIndicated) {
     flags.push({
       id: "F-AUD-DEP-001",
       category: "withdrawal-safety-warning",
       priority: "high",
-      description: "Dependence indicators present (AUDIT >= 20 or Items 4\u20136 sum >= 4) \u2014 high risk of alcohol withdrawal syndrome.",
+      description: "Dependence indicators present (AUDIT >= 20, items 4–6 sum >= 4, or a weekly or daily answer on items 4–6) — high risk of alcohol withdrawal syndrome.",
       suggestedAction: "Advise against abrupt unsupervised alcohol cessation; arrange medically assisted detoxification and thiamine supplementation."
     });
   }

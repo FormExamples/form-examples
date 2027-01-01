@@ -228,7 +228,7 @@ CREATE TABLE charlson_comorbidity_index.charlson_cci (
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('inpatient', 'oncology', 'geriatrics', 'pre-op-clinic', '')),
     age_band VARCHAR(15) NOT NULL DEFAULT '' CHECK (age_band IN ('under-50', '50-59', '60-69', '70-79', '80-plus', '')),
     mi_or_chf_or_pvd VARCHAR(5) NOT NULL DEFAULT '' CHECK (mi_or_chf_or_pvd IN ('0', '1', '2', '3', '')),
-    cva_dementia_copd VARCHAR(10) NOT NULL DEFAULT '' CHECK (cva_dementia_copd IN ('0', '1', '2', '3-plus', '')),
+    cva_dementia_copd VARCHAR(10) NOT NULL DEFAULT '' CHECK (cva_dementia_copd IN ('0', '1', '2', '3-plus', '4', '5', '')),
     diabetes_tier VARCHAR(20) NOT NULL DEFAULT '' CHECK (diabetes_tier IN ('none', 'uncomplicated', 'end-organ-damage', '')),
     liver_tier VARCHAR(20) NOT NULL DEFAULT '' CHECK (liver_tier IN ('none', 'mild', 'moderate-severe', '')),
     renal_disease VARCHAR(5) NOT NULL DEFAULT '' CHECK (renal_disease IN ('yes', 'no', '')),

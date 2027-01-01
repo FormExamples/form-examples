@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "no high-risk factor, low-risk factors and rotation",
+      "source": "Stiell IG et al. JAMA 2001;286:1841-8",
+      "working": "no imaging: a low-risk factor allows assessment and the neck rotates 45 degrees",
+      "set": {
+        "highRisk.age65OrOlder": "no",
+        "highRisk.dangerousMechanism": "no",
+        "highRisk.paraesthesiasInExtremities": "no",
+        "lowRisk.simpleRearEndMvc": "yes",
+        "lowRisk.sittingPositionInEd": "yes",
+        "lowRisk.ambulatoryAtAnyTime": "yes",
+        "lowRisk.delayedOnsetNeckPain": "yes",
+        "lowRisk.absenceMidlineTenderness": "yes",
+        "rotation.canRotate45Degrees": "yes"
+      },
+      "expected": {
+        "riskBand": "no-imaging-indicated"
+      }
+    },
+    {
+      "name": "age 65 or older needs imaging",
+      "source": "Stiell IG et al. JAMA 2001;286:1841-8",
+      "working": "any high-risk factor means radiography",
+      "set": {
+        "highRisk.age65OrOlder": "yes",
+        "highRisk.dangerousMechanism": "no",
+        "highRisk.paraesthesiasInExtremities": "no",
+        "lowRisk.simpleRearEndMvc": "yes",
+        "lowRisk.sittingPositionInEd": "yes",
+        "lowRisk.ambulatoryAtAnyTime": "yes",
+        "lowRisk.delayedOnsetNeckPain": "yes",
+        "lowRisk.absenceMidlineTenderness": "yes",
+        "rotation.canRotate45Degrees": "yes"
+      },
+      "expected": {
+        "riskBand": "imaging-indicated"
+      }
+    },
+    {
+      "name": "no low-risk factor needs imaging",
+      "source": "Stiell IG et al. JAMA 2001;286:1841-8",
+      "working": "without a low-risk factor, movement is not assessed",
+      "set": {
+        "highRisk.age65OrOlder": "no",
+        "highRisk.dangerousMechanism": "no",
+        "highRisk.paraesthesiasInExtremities": "no",
+        "lowRisk.simpleRearEndMvc": "no",
+        "lowRisk.sittingPositionInEd": "no",
+        "lowRisk.ambulatoryAtAnyTime": "no",
+        "lowRisk.delayedOnsetNeckPain": "no",
+        "lowRisk.absenceMidlineTenderness": "no"
+      },
+      "expected": {
+        "riskBand": "imaging-indicated"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,dvla.licenceGroup,dvla.insulinOrSulphonylurea,dvla.severeHypoPast12Months,dvla.impairedHypoAwareness,dvla.glucoseMonitoringCompliant,dvla.visualOrNeuropathyComplication,note.clinicalNotes
+Dr A. Patel,doctor,2026-08-22T11:00,primary-care,DVLA-6201,group-1,diet-or-non-hypo,none,no,yes,no,"Diet/metformin-controlled T2DM, full hypo awareness."

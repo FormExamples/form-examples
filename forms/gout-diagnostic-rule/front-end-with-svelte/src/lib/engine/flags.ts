@@ -2,12 +2,13 @@ import type { AssessmentData, FlaggedIssue } from './types.js';
 import type { evaluateScore } from './rules.js';
 
 export function detectFlaggedIssues(
-  _data: Partial<AssessmentData>,
+  data: Partial<AssessmentData>,
   ev: ReturnType<typeof evaluateScore>,
   _riskBand: string
 ): FlaggedIssue[] {
   const flags: FlaggedIssue[] = [];
-  if (ev.totalScore >= 4.5) {
+  // A red joint may be septic whatever the gout probability (NICE NG219 1.1.3).
+  if (ev.totalScore >= 4.5 || data?.gout?.jointRedness === 'yes') {
     flags.push({
       id: 'F-GOUT-SEP-001',
       category: 'septic-arthritis-caveat',

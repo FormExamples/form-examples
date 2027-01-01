@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "an adult",
+      "source": "Ganzoni AM. Schweiz Med Wochenschr 1970;100:301-3",
+      "working": "70 x (15 - 9) x 2.4 + 500 = 1508 mg",
+      "set": {
+        "iron.weightKg": 70,
+        "iron.targetHbGDl": 15,
+        "iron.actualHbGDl": 9
+      },
+      "expected": {
+        "score": 1508
+      }
+    },
+    {
+      "name": "under 35 kg",
+      "source": "Ganzoni AM. Schweiz Med Wochenschr 1970;100:301-3",
+      "working": "stores are 15 mg/kg: 25 x 3 x 2.4 + 375 = 555 mg",
+      "set": {
+        "iron.weightKg": 25,
+        "iron.targetHbGDl": 13,
+        "iron.actualHbGDl": 10
+      },
+      "expected": {
+        "score": 555
+      }
+    }
+  ]
+}

@@ -27,8 +27,8 @@ file only records changes scoped to the **Endoscopy Test Result** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- An incomplete or cancelled examination is inconclusive, not normal; "other" complications are not normal; procedural bleeding is flagged.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

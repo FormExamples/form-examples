@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `lawton_iadl_scale` with relational tables `patient`
 
 Awards 1 point per independent domain across 8 instrumental ADLs (total 0–8, higher is more independent; requires complete assessment): **Low function / dependent (0–3)**, **Moderate impairment (4–6)**, **High function / independent (7–8)**.
 
+Scoring follows Lawton and Brody (1969): telephone, housekeeping, laundry, transportation and finances give 1 point for some answers that still involve help (`assisted`).
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

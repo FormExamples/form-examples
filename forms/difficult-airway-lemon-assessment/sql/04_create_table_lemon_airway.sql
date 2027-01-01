@@ -13,7 +13,7 @@ CREATE TABLE difficult_airway_lemon_assessment.lemon_airway (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('emergency', 'anaesthetics', 'icu', 'pre-hospital', '')),
-    look_externally VARCHAR(25) NOT NULL DEFAULT '' CHECK (look_externally IN ('none', 'one-feature', 'multiple-or-trauma', '')),
+    look_externally VARCHAR(25) NOT NULL DEFAULT '' CHECK (look_externally IN ('none', 'one-feature', 'multiple-or-trauma', 'three-features', 'four-features', '')),
     evaluate_332 VARCHAR(25) NOT NULL DEFAULT '' CHECK (evaluate_332 IN ('all-normal', 'one-abnormal', 'two-abnormal', 'all-three-abnormal', '')),
     mallampati_class VARCHAR(15) NOT NULL DEFAULT '' CHECK (mallampati_class IN ('class-1', 'class-2', 'class-3', 'class-4', '')),
     obstruction_obesity VARCHAR(25) NOT NULL DEFAULT '' CHECK (obstruction_obesity IN ('none', 'obesity-only', 'airway-obstruction', '')),

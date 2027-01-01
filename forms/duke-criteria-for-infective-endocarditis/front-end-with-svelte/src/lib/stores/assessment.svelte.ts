@@ -26,7 +26,9 @@ export function createDefaultAssessment(): AssessmentData {
       minorFever: '',
       minorVascular: '',
       minorImmunologic: '',
-      minorMicrobiology: ''
+      minorMicrobiology: '',
+      minorImaging: '',
+      minorPhysicalExam: ''
     },
     note: {
       clinicalNotes: ''

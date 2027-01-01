@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateASA } from '#lib/engine/asa-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
@@ -9,9 +10,7 @@
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2Cardiovascular from '#lib/components/steps/Step2Cardiovascular.svelte';
@@ -38,7 +37,6 @@
 
   // The pregnancy step is conditional; only render it when applicable.
   const showPregnancy = $derived(getVisibleSteps(assessment.data).some((s) => s.number === 16));
-  const visibleStepCount = $derived(getVisibleSteps(assessment.data).length);
 
   // Hydrate the wizard whenever the route id changes: a saved draft for that id
   // wins, otherwise seed from the matching sample assessment (existing id) or a
@@ -98,14 +96,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete each section; the ASA Physical Status grade and safety flags are computed on submit.
   </p>
-  <Progress label="Assessment sections" value={visibleStepCount} max={visibleStepCount} />
-  <StepList label="Assessment sections" current={visibleStepCount}>
-    {#each steps as step (step.number)}
-      {#if step.number !== 16 || showPregnancy}
-        <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-      {/if}
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -120,25 +119,59 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Pre-operative assessment" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2Cardiovascular />
-    <Step3Respiratory />
-    <Step4Renal />
-    <Step5Hepatic />
-    <Step6Endocrine />
-    <Step7Neurological />
-    <Step8Haematological />
-    <Step9MusculoskeletalAirway />
-    <Step10Gastrointestinal />
-    <Step11Medications />
-    <Step12Allergies />
-    <Step13PreviousAnaesthesia />
-    <Step14SocialHistory />
-    <Step15FunctionalCapacity />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Cardiovascular />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Respiratory />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Renal />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Hepatic />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Endocrine />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Neurological />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Haematological />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9MusculoskeletalAirway />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10Gastrointestinal />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11Medications />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12Allergies />
+    </div>
+    <div class="contents" data-step="13">
+      <Step13PreviousAnaesthesia />
+    </div>
+    <div class="contents" data-step="14">
+      <Step14SocialHistory />
+    </div>
+    <div class="contents" data-step="15">
+      <Step15FunctionalCapacity />
+    </div>
     {#if showPregnancy}
-      <Step16Pregnancy />
+      <div class="contents" data-step="16">
+        <Step16Pregnancy />
+      </div>
     {/if}
-    <Step17CognitiveMentalHealth />
+    <div class="contents" data-step="17">
+      <Step17CognitiveMentalHealth />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute ASA grade &amp; view report</Button>

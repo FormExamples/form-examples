@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "on the thresholds",
+      "source": "Lim WS et al. Thorax 2003;58:377-82",
+      "working": "age 65 (1) + respiratory rate 30 (1) + diastolic 60 (1) = 3; urea 7.0 is not over 7",
+      "set": {
+        "confusion.confusionPresent": "no",
+        "urea.ureaMeasured": "yes",
+        "urea.ureaMmolL": 7,
+        "respiratory.respiratoryRate": 30,
+        "bloodPressure.systolicBp": 90,
+        "bloodPressure.diastolicBp": 60,
+        "age.ageYears": 65
+      },
+      "expected": {
+        "curb65Score": 3,
+        "riskBand": "high"
+      }
+    },
+    {
+      "name": "just inside them",
+      "source": "Lim WS et al. Thorax 2003;58:377-82",
+      "working": "urea 7.1 (1) only: age 64, rate 29, 90/61",
+      "set": {
+        "confusion.confusionPresent": "no",
+        "urea.ureaMeasured": "yes",
+        "urea.ureaMmolL": 7.1,
+        "respiratory.respiratoryRate": 29,
+        "bloodPressure.systolicBp": 90,
+        "bloodPressure.diastolicBp": 61,
+        "age.ageYears": 64
+      },
+      "expected": {
+        "curb65Score": 1,
+        "riskBand": "low"
+      }
+    }
+  ]
+}

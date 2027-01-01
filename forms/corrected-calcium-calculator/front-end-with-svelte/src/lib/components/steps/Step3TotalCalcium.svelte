@@ -23,7 +23,7 @@
       aria-describedby="calcium-totalCalcium-desc"
       label="Measured total calcium"
       min={0}
-      max={5}
+      max={6}
       step={0.01}
       bind:value={c.totalCalcium}
     />

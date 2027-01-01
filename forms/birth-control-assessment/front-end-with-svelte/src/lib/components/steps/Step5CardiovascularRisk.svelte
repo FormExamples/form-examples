@@ -28,16 +28,16 @@
       label="Systolic BP"
       unit="mmHg"
       name="systolicBP"
-      min={70}
-      max={260}
+      min={40}
+      max={300}
       bind:value={cv.systolicBP}
     />
     <NumberInput
       label="Diastolic BP"
       unit="mmHg"
       name="diastolicBP"
-      min={40}
-      max={160}
+      min={20}
+      max={200}
       bind:value={cv.diastolicBP}
     />
   </div>

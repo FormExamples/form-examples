@@ -41,9 +41,45 @@ export function evaluateSafeguarding(data: Partial<AssessmentData>) {
         'Adult is in immediate physical danger or requires urgent police/emergency protection.'
     });
   }
+  const riskFactors: [keyof AssessmentData['risk'], string, string, string][] = [
+    [
+      'suspectedCrime',
+      'R-SG-CRIME-01',
+      'suspected criminal offence check',
+      'A criminal offence is suspected.'
+    ],
+    [
+      'othersAtRisk',
+      'R-SG-OTHERS-01',
+      'others at risk check',
+      'Other adults or children are at risk of harm.'
+    ],
+    [
+      'coercionOrDuress',
+      'R-SG-COERCION-01',
+      'coercion or duress check',
+      'Coercion, undue influence or duress is suspected.'
+    ]
+  ];
+  let riskFactorCount = 0;
+  for (const [k, id, lbl, description] of riskFactors) {
+    if (!risk[k]) missingItems.push(lbl);
+    else if (risk[k] === 'yes') {
+      riskFactorCount += 1;
+      firedRules.push({
+        id,
+        instrument: 'risk-escalation',
+        points: 0,
+        band: 'early-help-and-support',
+        category: 'risk-factor',
+        description
+      });
+    }
+  }
   if (!msp.adultConsentGiven) missingItems.push('adult consent / Making Safeguarding Personal');
   return {
     criteriaMet,
+    riskFactorCount,
     immediateDanger: risk.immediateDanger,
     suspectedCrime: risk.suspectedCrime,
     othersAtRisk: risk.othersAtRisk,

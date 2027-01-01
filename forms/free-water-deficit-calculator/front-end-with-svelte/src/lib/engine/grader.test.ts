@@ -115,6 +115,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'normal-sodium': ['no-free-water-deficit', 0.6],
+  'moderate-elderly-female': ['mild-moderate-hypernatraemia', 2.31],
+  'severe-hypernatraemia-162': ['severe-hypernatraemia', 5.11],
+  'incomplete-blank': ['', null]
+};
+
 describe('Free Water Deficit Calculator in Hypernatraemia scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -129,9 +137,57 @@ describe('Free Water Deficit Calculator in Hypernatraemia scoring engine', () =>
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('published cut-offs', () => {
+  it('sodium 120 is not classed as no deficit', () => {
+    const result = calculateGrade({
+      ...blankState,
+      fluid: {
+        ...blankState.fluid,
+        weightKg: 70,
+        serumSodiumMmolL: 120,
+        tbwGroup: 'adult-male'
+      }
+    } as never);
+    expect(result.score).toBe(null);
+    expect(result.riskBand).toBe('');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual(['F-FWD-HYPONA-001']);
+  });
+
+  it('sodium 135 has no deficit and no flag', () => {
+    const result = calculateGrade({
+      ...blankState,
+      fluid: {
+        ...blankState.fluid,
+        weightKg: 70,
+        serumSodiumMmolL: 135,
+        tbwGroup: 'adult-male'
+      }
+    } as never);
+    expect(result.score).toBe(0);
+    expect(result.riskBand).toBe('no-free-water-deficit');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([]);
+  });
+
+  it('sodium 120 alone is flagged on an incomplete assessment', () => {
+    const result = calculateGrade({
+      ...blankState,
+      fluid: {
+        ...blankState.fluid,
+        serumSodiumMmolL: 120
+      }
+    } as never);
+    expect(result.score).toBe(null);
+    expect(result.riskBand).toBe('');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([
+      'F-FWD-HYPONA-001',
+      'F-INCOMPLETE-001'
+    ]);
+  });
 });

@@ -1,13 +1,12 @@
-export function detectFlaggedIssues(data, ev, _riskBand) {
-  const d = data || {};
-  const mascc = d.mascc || {};
+export function detectFlaggedIssues(_data, ev, _riskBand) {
   const flags = [];
-  if (ev.totalScore < 21 || mascc.noHypotension === 'no') {
+  // Only once a low score is certain: a blank form says nothing about risk.
+  if (ev.maxScore < 21 || ev.hypotension || ev.severe) {
     flags.push({
       id: "F-MASCC-HIGH-001",
       category: "inpatient-iv-sepsis-mandatory",
       priority: "high",
-      description: "MASCC < 21 or hypotension \u2014 high risk of serious medical complications or mortality.",
+      description: 'MASCC below 21, hypotension, or severe or moribund illness — high risk of serious medical complications or death.',
       suggestedAction: "Admit immediately for empirical IV antipseudomonal therapy; do NOT discharge on oral antibiotics."
     });
   }

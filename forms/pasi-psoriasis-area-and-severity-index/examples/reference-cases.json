@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "name": "a total of 21.2",
+      "source": "Fredriksson T, Pettersson U. Dermatologica 1978;157:238-44 (10 or more is severe, NICE CG153)",
+      "working": "0.1 x 2 x 6 + 0.2 x 3 x 6 + 0.3 x 2 x 6 + 0.4 x 4 x 8 = 21.2",
+      "set": {
+        "pasi.headArea": 2,
+        "pasi.headSeveritySum": 6,
+        "pasi.upperArea": 3,
+        "pasi.upperSeveritySum": 6,
+        "pasi.trunkArea": 2,
+        "pasi.trunkSeveritySum": 6,
+        "pasi.lowerArea": 4,
+        "pasi.lowerSeveritySum": 8
+      },
+      "expected": {
+        "score": 21.2
+      }
+    },
+    {
+      "name": "a total of 3.0 is mild",
+      "source": "Fredriksson T, Pettersson U. Dermatologica 1978;157:238-44 (10 or more is severe, NICE CG153)",
+      "working": "(0.1 + 0.2 + 0.3 + 0.4) x 1 x 3 = 3.0",
+      "set": {
+        "pasi.headArea": 1,
+        "pasi.headSeveritySum": 3,
+        "pasi.upperArea": 1,
+        "pasi.upperSeveritySum": 3,
+        "pasi.trunkArea": 1,
+        "pasi.trunkSeveritySum": 3,
+        "pasi.lowerArea": 1,
+        "pasi.lowerSeveritySum": 3
+      },
+      "expected": {
+        "score": 3
+      }
+    },
+    {
+      "name": "the maximum is 72",
+      "source": "Fredriksson T, Pettersson U. Dermatologica 1978;157:238-44 (10 or more is severe, NICE CG153)",
+      "working": "every area 6, every severity sum 12",
+      "set": {
+        "pasi.headArea": 6,
+        "pasi.headSeveritySum": 12,
+        "pasi.upperArea": 6,
+        "pasi.upperSeveritySum": 12,
+        "pasi.trunkArea": 6,
+        "pasi.trunkSeveritySum": 12,
+        "pasi.lowerArea": 6,
+        "pasi.lowerSeveritySum": 12
+      },
+      "expected": {
+        "score": 72
+      }
+    }
+  ]
+}

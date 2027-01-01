@@ -11,12 +11,12 @@ export function detectFlaggedIssues(data, ev, _riskBand) {
       suggestedAction: "Escalate urgently to senior doctor, give symptom-triggered benzodiazepines and IV thiamine, and monitor airway/vitals."
     });
   }
-  if (ciwa.tactileDisturbances === '7' || ciwa.auditoryDisturbances === '7' || ciwa.visualDisturbances === '7') {
+  if (Number(ciwa.tactileDisturbances) >= 4 || Number(ciwa.auditoryDisturbances) >= 4 || Number(ciwa.visualDisturbances) >= 4) {
     flags.push({
       id: "F-CIWA-HALLUC-001",
       category: "perceptual-disturbance",
       priority: "medium",
-      description: "Severe tactile, auditory, or visual hallucinations recorded.",
+      description: "Tactile, auditory or visual hallucinations recorded (rated 4 or more).",
       suggestedAction: "Ensure safe low-stimulation environment, nurse observation, and prompt pharmacotherapy."
     });
   }

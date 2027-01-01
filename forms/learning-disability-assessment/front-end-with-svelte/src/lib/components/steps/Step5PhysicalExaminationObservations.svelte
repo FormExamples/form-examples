@@ -43,8 +43,8 @@
       <NumberInput
         id="bloodPressureSystolic"
         label="Systolic BP"
-        min={50}
-        max={260}
+        min={40}
+        max={300}
         bind:value={p.bloodPressureSystolic}
       />
     </Field>
@@ -52,13 +52,13 @@
       <NumberInput
         id="bloodPressureDiastolic"
         label="Diastolic BP"
-        min={30}
-        max={180}
+        min={20}
+        max={200}
         bind:value={p.bloodPressureDiastolic}
       />
     </Field>
     <Field label="Pulse (bpm)" inputId="pulse">
-      <NumberInput id="pulse" label="Pulse" min={30} max={220} bind:value={p.pulse} />
+      <NumberInput id="pulse" label="Pulse" min={20} max={250} bind:value={p.pulse} />
     </Field>
   </div>
 

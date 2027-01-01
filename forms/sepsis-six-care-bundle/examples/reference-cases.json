@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "all six delivered",
+      "source": "Daniels R et al. Emerg Med J 2011;28:507-12",
+      "working": "6 of 6",
+      "set": {
+        "bundle.oxygenGiven": "completed",
+        "bundle.bloodCulturesTaken": "completed",
+        "bundle.ivAntibioticsGiven": "completed",
+        "bundle.ivFluidsStarted": "completed",
+        "bundle.lactateMeasured": "completed",
+        "bundle.urineOutputMonitored": "completed"
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "bundle-complete"
+      }
+    },
+    {
+      "name": "missed antibiotics are flagged",
+      "source": "Daniels R et al. Emerg Med J 2011;28:507-12",
+      "working": "5 of 6",
+      "set": {
+        "bundle.oxygenGiven": "completed",
+        "bundle.bloodCulturesTaken": "completed",
+        "bundle.ivAntibioticsGiven": "pending-or-missed",
+        "bundle.ivFluidsStarted": "completed",
+        "bundle.lactateMeasured": "completed",
+        "bundle.urineOutputMonitored": "completed"
+      },
+      "expected": {
+        "score": 5
+      },
+      "flags": [
+        "F-SEP6-ABX-001"
+      ]
+    }
+  ]
+}

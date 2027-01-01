@@ -31,7 +31,9 @@ export function emptyAssessment() {
     "minorFever": "",
     "minorVascular": "",
     "minorImmunologic": "",
-    "minorMicrobiology": ""
+    "minorMicrobiology": "",
+    "minorImaging": "",
+    "minorPhysicalExam": ""
   },
   "note": {
     "clinicalNotes": ""

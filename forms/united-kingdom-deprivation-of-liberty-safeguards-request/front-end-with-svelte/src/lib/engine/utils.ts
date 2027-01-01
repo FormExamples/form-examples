@@ -1,7 +1,7 @@
 export const BAND_LABELS: Record<string, string> = {
   'dols-not-triggered-review-restrictions': 'DoLS Not Triggered',
-  'standard-dols-request-required': 'Submit Standard DoLS Form 1',
-  'urgent-and-standard-dols-required': 'Grant 7-Day Urgent + Standard DoLS'
+  'standard-dols-request-required': 'Consider Standard DoLS Form 1',
+  'urgent-and-standard-dols-required': 'Consider Urgent + Standard DoLS'
 };
 
 export const BAND_COLORS: Record<string, string> = {

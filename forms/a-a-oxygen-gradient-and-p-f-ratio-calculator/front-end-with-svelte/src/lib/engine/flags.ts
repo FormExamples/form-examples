@@ -6,6 +6,8 @@ export function detectFlaggedIssues(
     pfRatio: number | null;
     aaGradient: number | null;
     expectedAa: number | null;
+    pao2: number | null;
+    paco2: number | null;
     firedRules: FiredRule[];
     missingItems: string[];
   },
@@ -30,6 +32,36 @@ export function detectFlaggedIssues(
       description: `A-a gradient (${ev.aaGradient} mmHg) exceeds age-expected upper limit (${ev.expectedAa} mmHg) — indicates V/Q mismatch, shunt, or diffusion impairment.`,
       suggestedAction:
         'Investigate intrinsic pulmonary/vascular cause (PE, pneumonia, pulmonary oedema, ARDS) rather than pure hypoventilation.'
+    });
+  }
+  if (ev.pao2 !== null && ev.pao2 < 80) {
+    flags.push({
+      id: 'F-GAS-HYPOX-001',
+      category: 'other',
+      priority: ev.pao2 < 60 ? 'high' : 'medium',
+      description: `Hypoxaemia: PaO2 ${ev.pao2} mmHg is below 80 mmHg.`,
+      suggestedAction:
+        'Assess airway and breathing, give titrated oxygen to the target saturation, and find the cause.'
+    });
+  }
+  if (ev.paco2 !== null && ev.paco2 > 45) {
+    flags.push({
+      id: 'F-GAS-HYPERCAP-001',
+      category: 'other',
+      priority: 'high',
+      description: `Hypercapnia: PaCO2 ${ev.paco2} mmHg is above 45 mmHg.`,
+      suggestedAction:
+        'Check pH, assess for hypoventilation, use controlled oxygen, and get senior review.'
+    });
+  }
+  if (ev.paco2 !== null && ev.paco2 < 35) {
+    flags.push({
+      id: 'F-GAS-HYPOCAP-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Hypocapnia: PaCO2 ${ev.paco2} mmHg is below 35 mmHg.`,
+      suggestedAction:
+        'Check pH and assess for hyperventilation and its cause, including compensation for metabolic acidosis.'
     });
   }
   if (ev.missingItems.length > 0) {

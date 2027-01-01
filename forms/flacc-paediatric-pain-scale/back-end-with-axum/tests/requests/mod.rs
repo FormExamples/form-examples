@@ -10,3 +10,4 @@ mod flacc_pain_scale;
 mod flacc_pain_scale_grade;
 mod flacc_pain_scale_grade_rule;
 mod flacc_pain_scale_grade_flag;
+mod live_parent;

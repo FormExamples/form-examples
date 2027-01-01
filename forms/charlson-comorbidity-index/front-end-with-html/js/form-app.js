@@ -206,7 +206,15 @@ const STEPS = [
           ],
           [
             "3-plus",
-            "3 or more conditions (+3)"
+            "3 conditions (+3)"
+          ],
+          [
+            "4",
+            "4 conditions (+4)"
+          ],
+          [
+            "5",
+            "All 5 conditions (+5)"
           ]
         ],
         "min": null,

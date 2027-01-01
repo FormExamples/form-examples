@@ -1039,7 +1039,7 @@ function renderStep7() {
   cbc.className = 'two-col';
   cbc.appendChild(textInput({ label: 'WBC', section: 'laboratoryResults', field: 'wbc', type: 'number', min: 0, max: 100, step: 0.1, unit: 'x10^9/L' }));
   cbc.appendChild(textInput({ label: 'Haemoglobin', section: 'laboratoryResults', field: 'haemoglobin', type: 'number', min: 0, max: 250, step: 1, unit: 'g/L' }));
-  cbc.appendChild(textInput({ label: 'Platelets', section: 'laboratoryResults', field: 'platelets', type: 'number', min: 0, max: 1000, step: 1, unit: 'x10^9/L' }));
+  cbc.appendChild(textInput({ label: 'Platelets', section: 'laboratoryResults', field: 'platelets', type: 'number', min: 0, max: 3000, step: 1, unit: 'x10^9/L' }));
   cbc.appendChild(textInput({ label: 'Neutrophils (ANC)', section: 'laboratoryResults', field: 'neutrophils', type: 'number', min: 0, max: 50, step: 0.1, unit: 'x10^9/L' }));
   card.appendChild(cbc);
 
@@ -1055,7 +1055,7 @@ function renderStep7() {
   met.appendChild(textInput({ label: 'AST', section: 'laboratoryResults', field: 'ast', type: 'number', min: 0, max: 5000, step: 1, unit: 'U/L' }));
   met.appendChild(textInput({ label: 'Bilirubin', section: 'laboratoryResults', field: 'bilirubin', type: 'number', min: 0, max: 500, step: 1, unit: 'umol/L' }));
   met.appendChild(textInput({ label: 'Albumin', section: 'laboratoryResults', field: 'albumin', type: 'number', min: 0, max: 60, step: 1, unit: 'g/L' }));
-  met.appendChild(textInput({ label: 'Calcium', section: 'laboratoryResults', field: 'calcium', type: 'number', min: 0, max: 5, step: 0.01, unit: 'mmol/L' }));
+  met.appendChild(textInput({ label: 'Calcium', section: 'laboratoryResults', field: 'calcium', type: 'number', min: 0, max: 6, step: 0.01, unit: 'mmol/L' }));
   card.appendChild(met);
 
   const otherHeader = document.createElement('h3');
@@ -1066,7 +1066,7 @@ function renderStep7() {
   const other = document.createElement('div');
   other.className = 'two-col';
   other.appendChild(textInput({ label: 'LDH', section: 'laboratoryResults', field: 'ldh', type: 'number', min: 0, max: 5000, step: 1, unit: 'U/L' }));
-  other.appendChild(textInput({ label: 'INR', section: 'laboratoryResults', field: 'inr', type: 'number', min: 0, max: 10, step: 0.1 }));
+  other.appendChild(textInput({ label: 'INR', section: 'laboratoryResults', field: 'inr', type: 'number', min: 0, max: 20, step: 0.1 }));
   card.appendChild(other);
 
   const tmHeader = document.createElement('h3');

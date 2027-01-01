@@ -14,6 +14,16 @@ Evaluates the three statutory Care Act 2014 s.42 enquiry criteria (care and supp
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
+### Wider risk factors
+
+Suspected crime, others at risk and coercion are required answers: a blank one
+leaves the referral incomplete. When any of them is `yes` and the s.42
+threshold is not met (and there is no immediate danger), the band is at least
+`early-help-and-support`, never `no-safeguarding-action`. A suspected crime
+(`F-SG-CRIME-001`), others at risk (`F-SG-OTHERS-001`) and coercion
+(`F-SG-COERCION-001`) each raise a high-priority flag, whether or not the
+assessment is complete.
+
 ## 4. Safety Flags
 
 Allowed flag categories: `immediate-danger`, `suspected-criminal-offence`, `public-interest-override`, `consent-discussion-needed`, `incomplete-assessment`, `other`.

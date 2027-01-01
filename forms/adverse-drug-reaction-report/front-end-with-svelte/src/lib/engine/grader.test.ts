@@ -195,6 +195,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'doubtful-minus-4': ['doubtful-adr', -4],
+  'possible-3': ['possible-adr', 3],
+  'probable-7': ['probable-adr', 7],
+  'definite-13': ['definite-adr', 13],
+  'incomplete-blank': ['', null]
+};
+
 describe('Adverse Drug Reaction (ADR) Report & Naranjo Scale scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -209,9 +218,51 @@ describe('Adverse Drug Reaction (ADR) Report & Naranjo Scale scoring engine', ()
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('seriousness is flagged apart from causality', () => {
+  const answers = Object.fromEntries(
+    Object.keys(blankState.naranjo).map((key) => [key, 'unknown'])
+  ) as Record<string, string>;
+  answers.appearedAfterDrug = 'yes';
+  const grade = (seriousness: string, naranjo: Record<string, string> = answers) =>
+    calculateGrade({
+      ...blankState,
+      identification: { ...blankState.identification, seriousness },
+      naranjo
+    } as never);
+  const ids = (seriousness: string, naranjo?: Record<string, string>) =>
+    (grade(seriousness, naranjo).flaggedIssues ?? []).map((f) => f.id);
+
+  it('raises a high flag and Yellow Card advice for a fatal, possible reaction', () => {
+    const result = grade('fatal');
+    expect(result.riskBand).toBe('possible-adr');
+    expect(result.score).toBe(2);
+    expect(result.recommendedAction.startsWith('SERIOUS reaction (fatal)')).toBe(true);
+    expect((result.flaggedIssues ?? []).map((f) => [f.id, f.priority])).toEqual([
+      ['F-ADR-SERIOUS-OUTCOME-001', 'high']
+    ]);
+  });
+
+  it('flags every serious criterion, even while incomplete', () => {
+    for (const s of [
+      'hospitalisation',
+      'life-threatening',
+      'fatal',
+      'disability',
+      'congenital-anomaly'
+    ]) {
+      expect(ids(s, blankState.naranjo)).toEqual(['F-ADR-SERIOUS-OUTCOME-001', 'F-INCOMPLETE-001']);
+    }
+  });
+
+  it('raises no serious flag for a non-serious reaction, and notes a blank seriousness', () => {
+    expect(ids('non-serious')).toEqual([]);
+    expect(ids('')).toEqual(['F-ADR-SERIOUSNESS-001']);
+  });
 });

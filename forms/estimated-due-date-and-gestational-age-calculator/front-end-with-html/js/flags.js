@@ -9,6 +9,15 @@ export function detectFlaggedIssues(_data, ev, riskBand) {
       suggestedAction: 'Offer membrane sweeping and discuss induction of labour (41+0 to 42+0 weeks) with fetal surveillance.'
     });
   }
+  if (ev.missingItems.some((item) => item.startsWith('LMP '))) {
+    flags.push({
+      id: 'F-EDD-DATES-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'The LMP and assessment dates cannot describe a current pregnancy, so no gestational age or due date is given.',
+      suggestedAction: 'Check both dates, and date the pregnancy by ultrasound if the LMP is uncertain.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

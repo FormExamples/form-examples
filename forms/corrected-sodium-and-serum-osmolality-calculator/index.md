@@ -13,7 +13,7 @@ Open inpatient electrolyte calculator implementing Katz (NEJM 1973) hyperglycaem
 
 ## Scoring and grading
 
-Computes **Katz Corrected Na⁺** (`Na + 0.288 × max(0, Glucose_mmol − 5.55)`), **Calculated Osmolality** (`2×Na + Glucose + Urea` in mmol/L), and **Osmolar Gap** (`Measured − Calculated`). Flags osmolar gap >10 mOsm/kg (toxic alcohols), severe dysnatraemia (<125 or >155 mmol/L), and HHS hyperosmolality (>320 mOsm/kg).
+Computes **Katz Corrected Na⁺** (`Na + 0.288 × max(0, Glucose_mmol − 5.55)`), **Calculated Osmolality** (`2×Na + Glucose + Urea` in mmol/L), and **Osmolar Gap** (`Measured − Calculated`). Flags osmolar gap >10 mOsm/kg (toxic alcohols), severe dysnatraemia (<125 or >155 mmol/L), and HHS hyperosmolality (calculated >=320 mOsm/kg, JBDS-IP 2022). Glucose below 4.0 mmol/L raises a high-priority hypoglycaemia flag (category `other`, JBDS-IP hypoglycaemia guideline), even on an incomplete assessment, and the normal band is withheld. Thresholds are compared on unrounded values.
 
 ## Wizard steps
 

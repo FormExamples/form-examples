@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `difficult_airway_lemon_assessment` with relational 
 
 Scores five LEMON anatomical domains (0–10): **Low risk (0–1)**, **Moderate risk (2–4)**, **High risk (>=5)**, with immediate CICO alert on upper airway obstruction.
 
+Points follow Reed 2005: external features 0–4, abnormal 3-3-2 distances 0–3, Mallampati III or IV 1, obstruction 1, restricted neck 1. Airway obstruction is `high-difficult-airway-risk` whatever the total; severe obesity is not scored but is flagged and never gives the low band. The band cut-offs are this form's own.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

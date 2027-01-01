@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,labs.patientPtSec,labs.controlPtSec,labs.bilirubinUmolL,labs.infectionScreened,note.clinicalNotes
+Dr G. Patel,doctor,2026-08-22T14:00,hepatology,HEP-4301,14,12,85.5,yes,"Mild alcoholic hepatitis, nutrition and alcohol team involved."

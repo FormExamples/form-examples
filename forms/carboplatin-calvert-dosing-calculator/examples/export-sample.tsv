@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	chemo.targetAuc	chemo.gfrMlMin	note.clinicalNotes
+Pharm S. Patel	other	2026-08-22T11:30	oncology	ONC-1201	5	80	Carboplatin AUC 5 Cycle 1; measured Cr-51 EDTA GFR 80 mL/min.

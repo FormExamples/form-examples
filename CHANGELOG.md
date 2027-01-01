@@ -16,6 +16,8 @@ for them.
 
 ## [Unreleased]
 
+## [3.2.0] - 2027-01-01
+
 ### Added
 
 - Add **36 public-domain clinical health calculators** (Wave 3, bringing the
@@ -141,6 +143,29 @@ for them.
   [`forms/AGENTS.md`](forms/AGENTS.md), ratchet
   `etc/engine-coverage-baseline.tsv`, and regenerate `formexamples.github.io`
   form/example/search data for all 422 forms.
+
+### Changed
+
+- **A low band is no longer reported beside a danger sign** in four scores: Rockall
+  (shock or high-risk stigmata), MEWS (reduced consciousness or low blood
+  pressure), CURB-65 (systolic pressure below 90, or new confusion) and GRACE
+  (cardiac arrest, Killip class II to IV, or systolic pressure below 90) report at
+  least the middle band. The published points are unchanged. A clinician still has
+  to confirm these rules: see [`docs/clinical-review.md`](docs/clinical-review.md).
+- `docs/instruments.md` no longer calls the paediatric early warning score or the
+  warfarin time-in-range calculator a published method.
+
+### Fixed
+
+- The findings of the [2026-12-31 audit](docs/audits/2026-12-31.md): wrong and
+  falsely reassuring results, number limits that were shown but not enforced, the
+  QRISK3 audit trail, lost concurrent updates, progress bars that were always full,
+  hollow gates and claims the code did not bear out. Details per form are in each
+  form's changelog.
+- Gates that compare the engines with something other than themselves:
+  `bin/test-reference-cases` (cases worked by hand from each published method, not
+  checked by a clinician), `bin/test-unread-answers`, `bin/test-persona-options`,
+  a browser test of every number limit, and new property checks.
 
 ## [3.1.0] - 2026-12-30
 

@@ -1,6 +1,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -50,14 +51,21 @@ impl Params {
     }
 
     /// Update the row with this id, if there is one.
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE grades SET assessment_id = $2, physical_fitness_level = $3, \
             clinical_skills_level = $4, equipment_vehicle_level = $5, \
             communication_level = $6, psychological_level = $7, overall_competency = $8, \
             overall_fitness = $9, graded_at = $10, provisional = COALESCE($11, \
             provisional), missing_items = COALESCE($12, missing_items), updated_at = \
-            now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            now() WHERE id = $1 AND deleted_at IS NULL AND ($13::timestamptz IS NULL OR updated_at = $13) RETURNING *",
         )
         .bind(id)
         .bind(self.assessment_id)
@@ -71,6 +79,7 @@ impl Params {
         .bind(self.graded_at)
         .bind(self.provisional)
         .bind(&self.missing_items)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -148,10 +157,17 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 #[debug_handler]
@@ -160,7 +176,7 @@ pub async fn update(
     State(ctx): State<AppContext>,
     Json(params): Json<Params>,
 ) -> Result<Response> {
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

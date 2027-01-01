@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { grade } from '#lib/engine/audio-vestibular-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2PresentingSymptoms from '#lib/components/steps/Step2PresentingSymptoms.svelte';
@@ -79,12 +78,15 @@
     Complete the nine sections; the WHO hearing-loss grade and DHI handicap level are computed on
     submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -99,15 +101,33 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Audio-vestibular assessment" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2PresentingSymptoms />
-    <Step3OtoscopicExamination />
-    <Step4PureToneAudiometry />
-    <Step5SpeechAudiometry />
-    <Step6TympanometryAcousticReflexes />
-    <Step7VestibularScreening />
-    <Step8DizzinessHandicapInventory />
-    <Step9ClinicalImpressionReferral />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2PresentingSymptoms />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3OtoscopicExamination />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4PureToneAudiometry />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5SpeechAudiometry />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6TympanometryAcousticReflexes />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7VestibularScreening />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8DizzinessHandicapInventory />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9ClinicalImpressionReferral />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view report</Button>

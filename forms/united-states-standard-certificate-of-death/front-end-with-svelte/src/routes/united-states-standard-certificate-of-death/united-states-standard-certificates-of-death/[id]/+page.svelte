@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateCertificate } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleCertificates } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1StateAndDecedent from '#lib/components/steps/Step1StateAndDecedent.svelte';
   import Step2Death from '#lib/components/steps/Step2Death.svelte';
@@ -91,12 +90,15 @@
     are computed on submit. This is a documentation instrument: there is no numeric score, it does
     not diagnose, and it is not legal advice.
   </p>
-  <Progress label="Certificate sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Certificate sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Certificate sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -111,17 +113,39 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="US Standard Certificate of Death" onsubmit={submit}>
-    <Step1StateAndDecedent />
-    <Step2Death />
-    <Step3Certifier />
-    <Step4PartI />
-    <Step5PartII />
-    <Step6Manner />
-    <Step7Injury />
-    <Step8Referral />
-    <Step9Funeral />
-    <Step10Copies />
-    <Step11Summary />
+    <div class="contents" data-step="1">
+      <Step1StateAndDecedent />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Death />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Certifier />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4PartI />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5PartII />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Manner />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Injury />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Referral />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Funeral />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10Copies />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view report</Button>

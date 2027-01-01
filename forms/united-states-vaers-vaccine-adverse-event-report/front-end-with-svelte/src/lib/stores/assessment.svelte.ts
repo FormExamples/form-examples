@@ -22,6 +22,7 @@ export function createDefaultAssessment(): AssessmentData {
       lifeThreateningOrDeath: '',
       hospitalizationOrDisability: '',
       erOrDoctorVisit: '',
+      reportableTableEvent: '',
       vaccineLotRecorded: ''
     },
     note: {

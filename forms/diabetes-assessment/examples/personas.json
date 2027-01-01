@@ -509,8 +509,8 @@
         },
         "psychologicalWellbeing": {
           "diabetesDistress": 5,
-          "depressionScreening": 14,
-          "anxietyScreening": 12,
+          "depressionScreening": 6,
+          "anxietyScreening": 6,
           "eatingDisorder": "no",
           "fearOfHypoglycaemia": 5,
           "copingAbility": 1,

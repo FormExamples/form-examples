@@ -126,6 +126,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'low-risk-0': ['low-mortality-risk', 0],
+  'moderate-risk-2': ['moderate-risk', 2],
+  'high-risk-5': ['high-mortality-risk', 5],
+  'incomplete-blank': ['', null]
+};
+
 describe('BISAP Score for Acute Pancreatitis Mortality scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -140,7 +148,7 @@ describe('BISAP Score for Acute Pancreatitis Mortality scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

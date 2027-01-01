@@ -474,7 +474,7 @@ function renderStep3() {
   numMeds.appendChild(textInput({
     label: 'Number of BP medications',
     section: 'bloodPressure', field: 'numberOfBpMedications',
-    type: 'number', min: 1, max: 10
+    type: 'number', min: 0, max: 10
   }));
   card.appendChild(numMeds);
 

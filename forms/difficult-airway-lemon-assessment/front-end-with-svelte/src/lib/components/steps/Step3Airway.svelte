@@ -16,7 +16,9 @@
       <option value="">— Select —</option>
       <option value="none">Normal external anatomy (0)</option>
       <option value="one-feature">One adverse feature e.g. beard/micrognathia (+1)</option>
-      <option value="multiple-or-trauma">Multiple features or facial trauma (+2)</option>
+      <option value="multiple-or-trauma">2 features (+2)</option>
+      <option value="three-features">3 features (+3)</option>
+      <option value="four-features">4 features (+4)</option>
     </Select>
   </Field>
 
@@ -40,7 +42,7 @@
       <option value="class-1">Class I — soft palate, uvula, fauces, pillars (0)</option>
       <option value="class-2">Class II — soft palate, major uvula, fauces (0)</option>
       <option value="class-3">Class III — soft palate &amp; base of uvula (+1)</option>
-      <option value="class-4">Class IV — hard palate only (+2)</option>
+      <option value="class-4">Class IV — hard palate only (+1)</option>
     </Select>
   </Field>
 
@@ -52,9 +54,9 @@
     >
       <option value="">— Select —</option>
       <option value="none">None (0)</option>
-      <option value="obesity-only">Severe obesity BMI &gt;40 (+1)</option>
+      <option value="obesity-only">Severe obesity BMI &gt;40 (not scored; never low risk)</option>
       <option value="airway-obstruction">
-        Active airway obstruction / stridor / haematoma (+2)
+        Active airway obstruction / stridor / haematoma (+1, high risk)
       </option>
     </Select>
   </Field>

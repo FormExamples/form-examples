@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,rcri.highRiskSurgery,rcri.ischaemicHeartDisease,rcri.heartFailure,rcri.cerebrovascularDisease,rcri.insulinTherapy,rcri.creatinineOver2,note.clinicalNotes
+Dr P. Hughes,doctor,2026-08-22T10:00,pre-op-clinic,PRE-3201,no,no,no,no,no,no,Elective inguinal hernia repair.

@@ -49,6 +49,7 @@ WIZARD_ENTRIES = ["form-app.js", "wizard.js", "app.js"]
 DASH_ENTRIES = ["dashboard-app.js", "dashboard.js"]
 # Standalone utilities: no import graph, loaded as their own module tag.
 STANDALONE = {
+    "range-check.js",
     "table-export.js",
     "theme-select.js",
     "locale-select.js",
@@ -630,10 +631,13 @@ def rewrite_html(html: str, entries: list[str]) -> str:
     first = LOCAL_SCRIPT_RE.search(html)
     indent = re.match(r"[ \t]*", first.group(0)).group(0) if first else "  "
 
+    # range-check.js (bin/form-number-range-guard) stays ahead of the entry.
+    leading = [f for f in keep_standalone if f == "range-check.js"]
     replacement_lines = [
-        f'{indent}<script type="module" src="js/{entry}"></script>']
+        f'{indent}<script type="module" src="js/{f}"></script>'
+        for f in leading + [entry]]
     for f in keep_standalone:
-        if f != entry:
+        if f != entry and f not in leading:
             replacement_lines.append(
                 f'{indent}<script type="module" src="js/{f}"></script>')
     replacement = "\n".join(replacement_lines) + "\n"

@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	glycaemia.hba1cBand	glycaemia.severeHypoglycaemia	cardiorenal.bpControlled	cardiorenal.albuminuriaPresent	screening.footRiskStatus	screening.retinalScreeningCurrent	screening.lipidsAndStatinReviewed	note.clinicalNotes
+Dr K. Mensah	doctor	2026-08-22T11:00	primary-care	NHS-7201	at-target	no	yes	no	low	yes	yes	All 8 care processes completed.

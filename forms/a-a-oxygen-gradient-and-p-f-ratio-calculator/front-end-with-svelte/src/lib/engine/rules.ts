@@ -58,5 +58,5 @@ export function evaluateGasExchange(data: Partial<AssessmentData>) {
       });
     }
   }
-  return { pfRatio, aaGradient, expectedAa, firedRules, missingItems };
+  return { pfRatio, aaGradient, expectedAa, pao2, paco2, firedRules, missingItems };
 }

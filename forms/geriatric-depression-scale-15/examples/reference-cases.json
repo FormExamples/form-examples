@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "name": "every depressive answer scores 15",
+      "source": "Sheikh JI, Yesavage JA. Clin Gerontol 1986;5:165-73",
+      "working": "no on questions 1, 5, 7, 11 and 13; yes on the rest",
+      "set": {
+        "gds.q1Satisfied": "no",
+        "gds.q2DroppedActivities": "yes",
+        "gds.q3LifeEmpty": "yes",
+        "gds.q4OftenBored": "yes",
+        "gds.q5GoodSpirits": "no",
+        "gds.q6AfraidBad": "yes",
+        "gds.q7FeelHappy": "no",
+        "gds.q8FeelHelpless": "yes",
+        "gds.q9StayHome": "yes",
+        "gds.q10MemoryProblems": "yes",
+        "gds.q11WonderfulAlive": "no",
+        "gds.q12FeelWorthless": "yes",
+        "gds.q13FullOfEnergy": "no",
+        "gds.q14Hopeless": "yes",
+        "gds.q15OthersBetterOff": "yes"
+      },
+      "expected": {
+        "score": 15
+      }
+    },
+    {
+      "name": "five is mild",
+      "source": "Sheikh JI, Yesavage JA. Clin Gerontol 1986;5:165-73",
+      "working": "depressive answers to the first five questions only",
+      "set": {
+        "gds.q1Satisfied": "no",
+        "gds.q2DroppedActivities": "yes",
+        "gds.q3LifeEmpty": "yes",
+        "gds.q4OftenBored": "yes",
+        "gds.q5GoodSpirits": "no",
+        "gds.q6AfraidBad": "no",
+        "gds.q7FeelHappy": "yes",
+        "gds.q8FeelHelpless": "no",
+        "gds.q9StayHome": "no",
+        "gds.q10MemoryProblems": "no",
+        "gds.q11WonderfulAlive": "yes",
+        "gds.q12FeelWorthless": "no",
+        "gds.q13FullOfEnergy": "yes",
+        "gds.q14Hopeless": "no",
+        "gds.q15OthersBetterOff": "no"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "mild-depression-likely"
+      }
+    }
+  ]
+}

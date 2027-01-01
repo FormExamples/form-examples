@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/card.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateWaitingTimeStatus } from '#lib/engine/composite-grader.js';
-  import { STEPS, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { STEPS } from '#lib/config/steps.js';
   import { sampleCards } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Practitioner from '#lib/components/steps/Step1Practitioner.svelte';
   import Step2Patient from '#lib/components/steps/Step2Patient.svelte';
@@ -84,12 +83,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the seven sections; the Waiting Time Status and flagged issues are computed on submit.
   </p>
-  <Progress label="Card sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Card sections" current={TOTAL_STEPS}>
-    {#each STEPS as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Card sections"
+    steps={STEPS.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -104,13 +106,27 @@
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Waiting list card" onsubmit={submit}>
-    <Step1Practitioner />
-    <Step2Patient />
-    <Step3Referral />
-    <Step4WaitingList />
-    <Step5Appointment />
-    <Step6Communication />
-    <Step7Signoff />
+    <div class="contents" data-step="1">
+      <Step1Practitioner />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Patient />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Referral />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4WaitingList />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Appointment />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Communication />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Signoff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute status &amp; view report</Button>

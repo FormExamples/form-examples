@@ -132,19 +132,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -161,19 +177,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -190,19 +222,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -219,19 +267,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -248,19 +312,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -277,19 +357,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -306,19 +402,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -335,19 +447,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,
@@ -364,19 +492,35 @@ const STEPS = [
         "options": [
           [
             "0",
-            "0 \u2014 None"
+            "0 — None"
+          ],
+          [
+            "1",
+            "1 — Very mild"
           ],
           [
             "2",
-            "2 \u2014 Mild"
+            "2 — Mild"
+          ],
+          [
+            "3",
+            "3 — Mild to moderate"
           ],
           [
             "4",
-            "4 \u2014 Moderate"
+            "4 — Moderate"
+          ],
+          [
+            "5",
+            "5 — Moderately severe"
+          ],
+          [
+            "6",
+            "6 — Severe"
           ],
           [
             "7",
-            "7 \u2014 Severe / constant"
+            "7 — Severe / constant"
           ]
         ],
         "min": null,

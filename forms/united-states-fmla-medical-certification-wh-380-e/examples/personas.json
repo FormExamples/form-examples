@@ -240,6 +240,72 @@
           }
         ]
       }
+    },
+    {
+      "name": "no-leave-needed",
+      "description": "A qualifying condition but no leave certified.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Alvarez MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "outpatient-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "EMP-5101"
+        },
+        "medical": {
+          "inpatientCare": "yes",
+          "incapacityPlusTreatment": "yes",
+          "pregnancyOrPrenatal": "no",
+          "chronicCondition": "no",
+          "permanentOrMultipleTreatments": "no"
+        },
+        "work": {
+          "unableEssentialFunctions": "yes",
+          "leaveScheduleType": "none",
+          "providerSigned": "yes",
+          "ginaGeneticInfoExcluded": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Post-surgical recovery requiring 4 weeks continuous leave."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "not-qualifying-condition",
+        "recommendedAction": "No leave is certified as needed, so this certification does not support FMLA leave. If leave is needed, ask the provider to clarify the schedule, frequency and duration (29 CFR 825.307).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FMLA-INPAT",
+            "instrument": "fmla-wh380e",
+            "points": 2,
+            "band": "certified-serious-condition",
+            "category": "qualifying-category",
+            "description": "Qualifying serious health condition: Inpatient care (29 CFR 825.114)."
+          },
+          {
+            "id": "R-FMLA-INCAP",
+            "instrument": "fmla-wh380e",
+            "points": 2,
+            "band": "certified-serious-condition",
+            "category": "qualifying-category",
+            "description": "Qualifying serious health condition: Incapacity >3 consecutive days + continuing treatment."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FMLA-NOLEAVE-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "A qualifying category is recorded but no leave is certified as needed.",
+            "suggestedAction": "Confirm with the healthcare provider whether continuous, intermittent or reduced-schedule leave is medically necessary."
+          }
+        ]
+      }
     }
   ]
 }

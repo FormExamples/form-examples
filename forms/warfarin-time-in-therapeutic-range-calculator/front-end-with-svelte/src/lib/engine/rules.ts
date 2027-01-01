@@ -23,18 +23,24 @@ export function evaluateTtr(data: Partial<AssessmentData>) {
   if (inRange === null) missingItems.push('Number of INR tests in target range');
   if (latestInr === null) missingItems.push('Most recent INR reading');
 
+  // More results in range than tests taken is impossible: no percentage.
+  const impossible = totalTests !== null && inRange !== null && inRange > totalTests;
+  // Outside both usual target ranges (2.0-3.0 and 2.5-3.5).
+  const inrOutside = latestInr !== null && (latestInr < 2.0 || latestInr > 3.5);
   let ttrPct: number | null = null;
-  if (totalTests !== null && inRange !== null) {
-    const bounded = Math.min(inRange, totalTests);
-    ttrPct = Math.round((bounded / totalTests) * 1000) / 10;
+  let ttrExact: number | null = null;
+  if (totalTests !== null && inRange !== null && !impossible) {
+    ttrExact = (inRange * 100) / totalTests;
+    ttrPct = Math.round(ttrExact * 10) / 10;
+    if (ttrExact < 65 && ttrPct >= 65) ttrPct = 64.9;
     firedRules.push({
       id: 'R-WARF-TTR',
       instrument: 'warfarin-ttr',
       points: Math.round(ttrPct),
       band: '',
       category: 'anticoagulation-quality',
-      description: `Time in Therapeutic Range (TTR) = ${ttrPct}% (${bounded} of ${totalTests} INR tests in range; NICE NG196 target >= 65%).`
+      description: `Time in Therapeutic Range (TTR) = ${ttrPct}% (${inRange} of ${totalTests} INR tests in range; NICE NG196 target >= 65%).`
     });
   }
-  return { ttrPct, latestInr, firedRules, missingItems };
+  return { ttrPct, ttrExact, latestInr, impossible, inrOutside, firedRules, missingItems };
 }

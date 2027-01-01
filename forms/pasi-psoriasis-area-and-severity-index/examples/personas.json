@@ -270,6 +270,86 @@
           }
         ]
       }
+    },
+    {
+      "name": "severity-without-area",
+      "description": "Trunk severity with no area.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr J. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "dermatology"
+        },
+        "identification": {
+          "patientIdentifier": "DRM-5601"
+        },
+        "pasi": {
+          "headArea": 1,
+          "headSeveritySum": 3,
+          "upperArea": 1,
+          "upperSeveritySum": 3,
+          "trunkArea": 0,
+          "trunkSeveritySum": 12,
+          "lowerArea": 1,
+          "lowerSeveritySum": 3
+        },
+        "note": {
+          "clinicalNotes": "Mild localized plaque psoriasis."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Trunk area above 0, or severity 0 (they contradict)"
+        ],
+        "firedRules": [
+          {
+            "id": "R-PASI-HEA",
+            "instrument": "pasi",
+            "points": 3,
+            "band": "",
+            "category": "region-score",
+            "description": "Head: 0.1 × area(1) × E+I+D(3) = 0.3."
+          },
+          {
+            "id": "R-PASI-UPP",
+            "instrument": "pasi",
+            "points": 6,
+            "band": "",
+            "category": "region-score",
+            "description": "Upper limbs: 0.2 × area(1) × E+I+D(3) = 0.6."
+          },
+          {
+            "id": "R-PASI-LOW",
+            "instrument": "pasi",
+            "points": 12,
+            "band": "",
+            "category": "region-score",
+            "description": "Lower limbs: 0.4 × area(1) × E+I+D(3) = 1.2."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PASI-CHECK-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "A region has severity signs but no affected area, so no PASI total is given.",
+            "suggestedAction": "Re-examine the region and record both its area and severity."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing PASI input(s) (1): Trunk area above 0, or severity 0 (they contradict).",
+            "suggestedAction": "Provide area (0–6) and erythema+induration+desquamation sum (0–12) for all 4 body regions."
+          }
+        ]
+      }
     }
   ]
 }

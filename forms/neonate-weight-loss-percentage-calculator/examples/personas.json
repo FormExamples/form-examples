@@ -273,6 +273,99 @@
           }
         ]
       }
+    },
+    {
+      "name": "day-28-below-birth-weight",
+      "description": "5.7% below birth weight at day 28.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": 3500,
+          "currentWeightGrams": 3300,
+          "postnatalAgeDays": 28
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": 5.7,
+        "riskBand": "",
+        "recommendedAction": "Birth weight not regained after 3 weeks (5.7% below) — not classified as expected: assess feeding and the baby, and re-weigh (NICE NG75).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NEO-WTL",
+            "instrument": "nice-ng75-wt-loss",
+            "points": 57,
+            "band": "",
+            "category": "weight-loss",
+            "description": "Postnatal weight change = -5.7% (200 g from birth weight 3500 g)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-NEO-REGAIN-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Weight is still 5.7% below birth weight after 3 weeks of age.",
+            "suggestedAction": "Arrange a feeding assessment and clinical review, and re-weigh."
+          }
+        ]
+      }
+    },
+    {
+      "name": "birth-weight-in-kilograms",
+      "description": "3.4 typed as grams.",
+      "state": {
+        "context": {
+          "clinicianName": "MW C. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "postnatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NEO-9901"
+        },
+        "neonate": {
+          "birthWeightGrams": 3.4,
+          "currentWeightGrams": 3250,
+          "postnatalAgeDays": 4
+        },
+        "note": {
+          "clinicalNotes": "Day 4 routine postnatal weigh; feeding well."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Birth weight (grams)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing neonatal weight input(s) (1): Birth weight (grams).",
+            "suggestedAction": "Provide birth weight (g), current weight (g), and postnatal age (days)."
+          }
+        ]
+      }
     }
   ]
 }

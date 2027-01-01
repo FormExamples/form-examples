@@ -26,8 +26,20 @@ export function evaluateApri(data: Partial<AssessmentData>) {
   if (plt === null) missingItems.push('Platelet count (×10^9/L)');
 
   let apri: number | null = null;
+  // The unrounded APRI, which the cut-offs are compared with.
+  let apriExact: number | null = null;
   if (ast !== null && uln !== null && plt !== null) {
-    apri = Math.round((ast / uln / plt) * 100 * 100) / 100;
+    // Removes floating-point noise only, so an exact cut-off stays exact.
+    apriExact = Number(((ast / uln / plt) * 100).toFixed(9));
+    // Two decimals for display, more only if two would cross a cut-off.
+    let scale = 100;
+    while (
+      scale < 1e6 &&
+      [0.5, 1].some((c) => Math.round(apriExact! * scale) / scale > c !== apriExact! > c)
+    ) {
+      scale *= 10;
+    }
+    apri = Math.round(apriExact * scale) / scale;
     firedRules.push({
       id: 'R-APRI-CALC',
       instrument: 'who-apri',
@@ -37,5 +49,5 @@ export function evaluateApri(data: Partial<AssessmentData>) {
       description: `APRI = ${apri} ((AST ${ast} / ULN ${uln}) ÷ Platelets ${plt} × 100).`
     });
   }
-  return { apri, firedRules, missingItems };
+  return { apri, apriExact, firedRules, missingItems };
 }

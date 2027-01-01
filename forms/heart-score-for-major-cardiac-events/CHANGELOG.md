@@ -12,6 +12,10 @@ file only records changes scoped to the **HEART Score for Major Cardiac Events**
 
 ## [Unreleased]
 
+### Fixed
+
+- A raised troponin or significant ST-segment deviation can no longer be graded low risk: a total of 0–3 with either finding is now moderate risk (`R-HEART-OVERRIDE`), in both engines.
+
 ### Added
 - _Pending — record new fields, new fired-rule categories, new schema columns,
   new front-end steps, new clinical references, new examples, etc._

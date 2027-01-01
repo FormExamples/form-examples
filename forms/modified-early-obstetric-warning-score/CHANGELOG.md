@@ -27,8 +27,9 @@ file only records changes scoped to the **Modified Early Obstetric Warning Score
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Number limits widened so that extreme but real readings are accepted.
+- Systolic 90–100 mmHg is a yellow trigger, and unanswered lochia or appearance no longer counts as normal.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

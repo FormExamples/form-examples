@@ -162,6 +162,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'unlikely-0': ['unlikely-adult-adhd', 0],
+  'borderline-3': ['borderline-adhd-screen', 3],
+  'positive-often-6': ['highly-consistent-with-adhd', 6],
+  'positive-very-often-6': ['highly-consistent-with-adhd', 6],
+  'incomplete-blank': ['', null]
+};
+
 describe('WHO Adult ADHD Self-Report Scale (ASRS v1.1) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -176,7 +185,7 @@ describe('WHO Adult ADHD Self-Report Scale (ASRS v1.1) scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

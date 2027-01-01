@@ -162,6 +162,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'minimal-0': ['minimal-anxiety', 0],
+  'mild-7': ['mild-anxiety', 7],
+  'moderate-14': ['moderate-anxiety', 14],
+  'severe-21': ['severe-anxiety', 21],
+  'incomplete-blank': ['', null]
+};
+
 describe('GAD-7 Generalized Anxiety Disorder Scale scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -176,7 +185,7 @@ describe('GAD-7 Generalized Anxiety Disorder Scale scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

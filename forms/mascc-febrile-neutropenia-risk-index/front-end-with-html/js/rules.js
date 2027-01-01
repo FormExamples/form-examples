@@ -66,5 +66,11 @@ export function evaluateScore(data) {
   }
   }
   const totalScore = rawScore;
-  return { rawScore, totalScore, firedRules, missingItems };
+  // Hypotension, or severe or moribund illness, excludes outpatient care whatever the total.
+  const hypotension = mascc.noHypotension === 'no';
+  const severe = mascc.burdenOfIllness === 'severe-or-moribund';
+  // The highest total still possible once the unanswered items are answered.
+  const weights = [['burdenOfIllness', 5], ['noHypotension', 5], ['noCopd', 4], ['solidTumourOrNoFungal', 4], ['noDehydrationIv', 3], ['outpatientStatus', 3], ['ageUnder60', 2]];
+  const maxScore = weights.reduce((sum, [key, points]) => (mascc[key] ? sum : sum + points), totalScore);
+  return { rawScore, totalScore, maxScore, hypotension, severe, firedRules, missingItems };
 }

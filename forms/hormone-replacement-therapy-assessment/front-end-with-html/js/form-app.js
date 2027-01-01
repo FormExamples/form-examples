@@ -803,12 +803,12 @@ function renderStep6() {
   bpGrid.appendChild(textInput({
     label: 'Systolic Blood Pressure',
     section: 'cardiovascularRisk', field: 'systolicBP',
-    type: 'number', min: 60, max: 250, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   bpGrid.appendChild(textInput({
     label: 'Diastolic Blood Pressure',
     section: 'cardiovascularRisk', field: 'diastolicBP',
-    type: 'number', min: 30, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   card.appendChild(bpGrid);
 

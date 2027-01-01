@@ -160,8 +160,13 @@ function substance({ result, flags }) {
         for (const e of v) {
           if (!isObject(e)) continue;
           const id = e.id || e.flagId || e.ruleId || e.code;
-          if (FLAG_KEY.test(key)) out.flags[id] = String(e.priority ?? e.severity ?? '');
-          else out.rules[id] = String(e.points ?? e.score ?? e.grade ?? e.weight ?? '');
+          // Number repeats, so that a second entry with the same id is not lost.
+          const into = FLAG_KEY.test(key) ? out.flags : out.rules;
+          let name = id;
+          for (let n = 2; name in into; n += 1) name = `${id}#${n}`;
+          into[name] = FLAG_KEY.test(key)
+            ? String(e.priority ?? e.severity ?? '')
+            : String(e.points ?? e.score ?? e.grade ?? e.weight ?? '');
         }
       } else if (v.every((e) => e === null || typeof e !== 'object')) {
         if (!TEXT_KEY.test(key)) out.values[at] = JSON.stringify(v);
@@ -362,5 +367,5 @@ async function main() {
 }
 
 // bin/test-engine-sql-values reuses these to grade the same answers.
-module.exports = { prepareComparison, differences, substance, ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry };
+module.exports = { prepareComparison, differences, substance, ROOT, FLAG_KEY, clone, isObject, random, typeValues, generator, grade, svelteEntry, withFrozenClock };
 if (require.main === module) main().then((code) => process.exit(code));

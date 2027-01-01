@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `iv_infusion_drip_rate_and_mcg_kg_min_calculator` wi
 
 Computes `Pump Rate (mL/hr) = (Dose_mcg/kg/min × Weight_kg × 60) / ((Drug_mg × 1000) / Diluent_mL)` with mandatory high-alert two-clinician smart-pump verification.
 
+The pump rate is computed from the unrounded concentration; only the displayed values are rounded.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

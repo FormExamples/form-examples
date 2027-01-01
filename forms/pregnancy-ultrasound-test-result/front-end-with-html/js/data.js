@@ -55,7 +55,7 @@ const sampleReports = [
     abnormalitySeverity: 'major',
     followUpUrgency: 'urgent',
     reportCompletenessPercent: 100,
-    flagCount: 1
+    flagCount: 2
   },
   {
     id: 'OBU-2026-0005',
@@ -103,6 +103,30 @@ const sampleReports = [
     abnormalitySeverity: '',
     followUpUrgency: '',
     reportCompletenessPercent: 60,
+    flagCount: 1
+  },
+  {
+    id: 'OBU-2026-0009',
+    patientName: 'Ingrid Larsen',
+    scanType: 'viability',
+    reportStatus: 'cancelled',
+    reportedDate: '2026-08-22',
+    resultClassification: 'inconclusive',
+    abnormalitySeverity: 'none',
+    followUpUrgency: 'urgent',
+    reportCompletenessPercent: 100,
+    flagCount: 2
+  },
+  {
+    id: 'OBU-2026-0010',
+    patientName: 'Jamal Osei',
+    scanType: 'anomaly',
+    reportStatus: 'final',
+    reportedDate: '2026-08-22',
+    resultClassification: 'abnormal',
+    abnormalitySeverity: 'major',
+    followUpUrgency: 'urgent',
+    reportCompletenessPercent: 100,
     flagCount: 1
   }
 ];

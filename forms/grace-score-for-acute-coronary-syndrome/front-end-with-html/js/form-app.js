@@ -476,7 +476,7 @@ function renderStep4() {
   card.appendChild(textInput({
     label: 'Serum creatinine',
     section: 'renal', field: 'serumCreatinine',
-    type: 'number', min: 0, max: 30, step: 0.01,
+    type: 'number', min: 0, max: 2000, step: 0.01,
     hint: 'Variable 4 — a higher creatinine adds more points.'
   }));
   card.appendChild(selectInput({

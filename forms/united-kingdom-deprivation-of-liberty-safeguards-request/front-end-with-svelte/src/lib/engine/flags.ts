@@ -9,7 +9,12 @@ export function detectFlaggedIssues(
   const d = data || {};
   const dols = d.dols || ({} as Partial<AssessmentData['dols']>);
   const flags: FlaggedIssue[] = [];
-  if (ev.totalScore >= 8) {
+  if (
+    dols.lacksCapacityForCare === 'yes' &&
+    dols.continuousSupervision === 'yes' &&
+    dols.notFreeToLeave === 'yes' &&
+    dols.alreadyDeprivedUrgent === 'yes'
+  ) {
     flags.push({
       id: 'F-DOLS-7DAY-001',
       category: 'seven-day-statutory-clock',

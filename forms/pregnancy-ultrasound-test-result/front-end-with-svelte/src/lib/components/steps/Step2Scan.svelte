@@ -60,6 +60,7 @@
 
   <Field label="Clinical history &amp; indication" inputId="scan-clinicalHistory">
     <TextAreaInput
+      autoResize
       id="scan-clinicalHistory"
       label="Clinical history &amp; indication"
       placeholder=""

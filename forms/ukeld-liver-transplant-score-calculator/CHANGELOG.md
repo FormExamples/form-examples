@@ -27,8 +27,8 @@ file only records changes scoped to the **UKELD — UK Model for End-Stage Liver
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- UKELD constant is 435 as published (was 435.8), which lowers every score by 0.8.
+- Bands compare the unrounded value; the displayed whole number never crosses a threshold.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

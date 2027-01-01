@@ -27,8 +27,9 @@ file only records changes scoped to the **UK DVLA DIAB1 Form — Diabetes Medica
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- A Group 2 driver with one severe hypoglycaemia episode is now "must not drive" whatever the total score.
+- Not testing glucose no longer scores for diet or metformin, or for Group 1 on a sulphonylurea/glinide, where DVLA does not require it (Group 1 on a sulphonylurea/glinide gets a low-priority advisory flag).
+- Recommended-action text no longer tells every driver in the review band to stop driving.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

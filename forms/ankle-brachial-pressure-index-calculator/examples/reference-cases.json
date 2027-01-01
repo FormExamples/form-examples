@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "0.496 is severe, although it rounds to 0.5",
+      "source": "Aboyans V et al. Circulation 2012;126:2890-909; NICE CG147",
+      "working": "highest ankle 57 / highest brachial 115 = 0.496; below 0.5 is severe",
+      "set": {
+        "doppler.leftBrachialMmHg": 115,
+        "doppler.rightBrachialMmHg": 110,
+        "doppler.highestAnkleMmHg": 57
+      },
+      "expected": {
+        "riskBand": "severe-pad-cli"
+      },
+      "flags": [
+        "F-ABPI-CLI-001"
+      ]
+    },
+    {
+      "name": "1.5 suggests non-compressible vessels",
+      "source": "Aboyans V et al. Circulation 2012;126:2890-909; NICE CG147",
+      "working": "150 / 100 = 1.5; above 1.4 the arteries do not compress",
+      "set": {
+        "doppler.leftBrachialMmHg": 100,
+        "doppler.rightBrachialMmHg": 98,
+        "doppler.highestAnkleMmHg": 150
+      },
+      "expected": {},
+      "flags": [
+        "F-ABPI-CALC-001"
+      ]
+    }
+  ]
+}

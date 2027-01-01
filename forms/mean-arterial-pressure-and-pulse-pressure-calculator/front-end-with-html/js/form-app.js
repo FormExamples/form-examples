@@ -131,7 +131,7 @@ const STEPS = [
         "hint": "",
         "options": [],
         "min": 40,
-        "max": 280,
+        "max": 300,
         "step": 1
       },
       {
@@ -143,7 +143,7 @@ const STEPS = [
         "hint": "",
         "options": [],
         "min": 20,
-        "max": 180,
+        "max": 200,
         "step": 1
       },
       {
@@ -154,8 +154,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 25,
-        "max": 240,
+        "min": 20,
+        "max": 250,
         "step": 1
       }
     ]

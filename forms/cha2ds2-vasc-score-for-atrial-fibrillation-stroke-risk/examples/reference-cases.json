@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "every factor scores 9",
+      "source": "Lip GYH et al. Chest 2010;137:263-72; Lip GYH et al. Stroke 2010;41:2731-8 (adjusted rates)",
+      "working": "1 + 1 + 2 (age 75 or more) + 1 + 2 + 1 + 1 (female) = 9",
+      "set": {
+        "identification.ageYears": 80,
+        "identification.sex": "female",
+        "cardiac.congestiveHeartFailure": "yes",
+        "cardiac.hypertension": "yes",
+        "cardiac.vascularDisease": "yes",
+        "metabolic.diabetes": "yes",
+        "metabolic.priorStrokeTiaThromboembolism": "yes"
+      },
+      "expected": {
+        "cha2ds2VascScore": 9,
+        "annualStrokeRatePercent": 15.2
+      }
+    },
+    {
+      "name": "a man of 70 with hypertension",
+      "source": "Lip GYH et al. Chest 2010;137:263-72; Lip GYH et al. Stroke 2010;41:2731-8 (adjusted rates)",
+      "working": "1 (age 65 to 74) + 1 = 2",
+      "set": {
+        "identification.ageYears": 70,
+        "identification.sex": "male",
+        "cardiac.congestiveHeartFailure": "no",
+        "cardiac.hypertension": "yes",
+        "cardiac.vascularDisease": "no",
+        "metabolic.diabetes": "no",
+        "metabolic.priorStrokeTiaThromboembolism": "no"
+      },
+      "expected": {
+        "cha2ds2VascScore": 2
+      }
+    },
+    {
+      "name": "no factor scores 0",
+      "source": "Lip GYH et al. Chest 2010;137:263-72; Lip GYH et al. Stroke 2010;41:2731-8 (adjusted rates)",
+      "working": "a man of 55 with none",
+      "set": {
+        "identification.ageYears": 55,
+        "identification.sex": "male",
+        "cardiac.congestiveHeartFailure": "no",
+        "cardiac.hypertension": "no",
+        "cardiac.vascularDisease": "no",
+        "metabolic.diabetes": "no",
+        "metabolic.priorStrokeTiaThromboembolism": "no"
+      },
+      "expected": {
+        "cha2ds2VascScore": 0
+      }
+    }
+  ]
+}

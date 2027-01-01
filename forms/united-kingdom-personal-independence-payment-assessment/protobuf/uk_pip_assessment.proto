@@ -34,23 +34,28 @@ enum UkPipAssessmentTakingNutritionEnum {
   TAKINGNUTRITION_V_0 = 1;  // 0
   TAKINGNUTRITION_V_2 = 2;  // 2
   TAKINGNUTRITION_V_4 = 3;  // 4
-  TAKINGNUTRITION_V_8 = 4;  // 8
+  TAKINGNUTRITION_V_6 = 4;  // 6
+  TAKINGNUTRITION_V_8 = 5;  // 8
+  TAKINGNUTRITION_V_10 = 6;  // 10
 }
 
 enum UkPipAssessmentManagingTherapyEnum {
   MANAGINGTHERAPY_UNSPECIFIED = 0;
   MANAGINGTHERAPY_V_0 = 1;  // 0
-  MANAGINGTHERAPY_V_2 = 2;  // 2
-  MANAGINGTHERAPY_V_4 = 3;  // 4
-  MANAGINGTHERAPY_V_8 = 4;  // 8
+  MANAGINGTHERAPY_V_1 = 2;  // 1
+  MANAGINGTHERAPY_V_2 = 3;  // 2
+  MANAGINGTHERAPY_V_4 = 4;  // 4
+  MANAGINGTHERAPY_V_6 = 5;  // 6
+  MANAGINGTHERAPY_V_8 = 6;  // 8
 }
 
 enum UkPipAssessmentWashingBathingEnum {
   WASHINGBATHING_UNSPECIFIED = 0;
   WASHINGBATHING_V_0 = 1;  // 0
   WASHINGBATHING_V_2 = 2;  // 2
-  WASHINGBATHING_V_4 = 3;  // 4
-  WASHINGBATHING_V_8 = 4;  // 8
+  WASHINGBATHING_V_3 = 3;  // 3
+  WASHINGBATHING_V_4 = 4;  // 4
+  WASHINGBATHING_V_8 = 5;  // 8
 }
 
 enum UkPipAssessmentManagingToiletEnum {
@@ -58,7 +63,8 @@ enum UkPipAssessmentManagingToiletEnum {
   MANAGINGTOILET_V_0 = 1;  // 0
   MANAGINGTOILET_V_2 = 2;  // 2
   MANAGINGTOILET_V_4 = 3;  // 4
-  MANAGINGTOILET_V_8 = 4;  // 8
+  MANAGINGTOILET_V_6 = 4;  // 6
+  MANAGINGTOILET_V_8 = 5;  // 8
 }
 
 enum UkPipAssessmentDressingUndressingEnum {
@@ -75,6 +81,7 @@ enum UkPipAssessmentCommunicatingVerballyEnum {
   COMMUNICATINGVERBALLY_V_2 = 2;  // 2
   COMMUNICATINGVERBALLY_V_4 = 3;  // 4
   COMMUNICATINGVERBALLY_V_8 = 4;  // 8
+  COMMUNICATINGVERBALLY_V_12 = 5;  // 12
 }
 
 enum UkPipAssessmentReadingUnderstandingEnum {
@@ -98,7 +105,8 @@ enum UkPipAssessmentBudgetingDecisionsEnum {
   BUDGETINGDECISIONS_V_0 = 1;  // 0
   BUDGETINGDECISIONS_V_2 = 2;  // 2
   BUDGETINGDECISIONS_V_4 = 3;  // 4
-  BUDGETINGDECISIONS_V_8 = 4;  // 8
+  BUDGETINGDECISIONS_V_6 = 4;  // 6
+  BUDGETINGDECISIONS_V_8 = 5;  // 8
 }
 
 enum UkPipAssessmentPlanningFollowingJourneysEnum {

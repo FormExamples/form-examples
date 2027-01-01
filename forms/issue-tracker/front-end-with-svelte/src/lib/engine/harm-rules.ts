@@ -12,7 +12,7 @@ const HARM_LABELS: Record<number, string> = {
 
 export function gradeHarm(scores: RawScores): { band: Band; firedRules: FiredRule[] } {
   const harm = scores.scoreByHarmGrade;
-  if (harm === null) return { band: 'low', firedRules: [] };
+  if (harm === null || !(harm in HARM_LABELS)) return { band: 'low', firedRules: [] };
 
   let band: Band;
   if (harm >= 3) band = 'critical';

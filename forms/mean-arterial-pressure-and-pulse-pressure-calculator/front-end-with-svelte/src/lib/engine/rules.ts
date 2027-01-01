@@ -27,12 +27,19 @@ export function evaluateHaemodynamics(data: Partial<AssessmentData>) {
   if (dbp === null) missingItems.push('Diastolic BP (mmHg)');
   if (hr === null) missingItems.push('Heart rate (bpm)');
 
+  // Diastolic at or above systolic is impossible: nothing is derived from the pair.
+  const impossible = sbp !== null && dbp !== null && dbp >= sbp;
+  let mapExact: number | null = null;
   let mapMmHg: number | null = null;
   let pulsePressure: number | null = null;
   let shockIndex: number | null = null;
 
-  if (sbp !== null && dbp !== null) {
-    mapMmHg = Math.round((sbp + 2 * dbp) / 3);
+  if (sbp !== null && dbp !== null && !impossible) {
+    // Thresholds are compared on mapExact; mapMmHg is for display and never crosses one.
+    mapExact = (sbp + 2 * dbp) / 3;
+    mapMmHg = Math.round(mapExact);
+    if (mapExact < 65 && mapMmHg >= 65) mapMmHg = 64;
+    if (mapExact > 110 && mapMmHg <= 110) mapMmHg = 111;
     pulsePressure = Math.round(sbp - dbp);
     firedRules.push({
       id: 'R-HD-MAP',
@@ -54,5 +61,21 @@ export function evaluateHaemodynamics(data: Partial<AssessmentData>) {
       description: `Shock Index (HR / SBP) = ${shockIndex} (normal 0.5–0.7; elevated >= 0.9).`
     });
   }
-  return { mapMmHg, pulsePressure, shockIndex, firedRules, missingItems };
+  const hypotension = sbp !== null && sbp < 90;
+  const severeHypertension = (sbp !== null && sbp >= 180) || (dbp !== null && dbp >= 120);
+  const narrowPulse = pulsePressure !== null && sbp !== null && pulsePressure < 0.25 * sbp;
+  return {
+    mapExact,
+    mapMmHg,
+    pulsePressure,
+    shockIndex,
+    impossible,
+    hypotension,
+    severeHypertension,
+    narrowPulse,
+    sbp,
+    dbp,
+    firedRules,
+    missingItems
+  };
 }

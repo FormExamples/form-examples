@@ -136,6 +136,11 @@
     </RadioGroup>
   </Field>
 
+  <p class="hint">
+    Required for insulin, and for Group 2 drivers on a sulphonylurea or glinide. Advisory for Group
+    1 on a sulphonylurea or glinide; not required for diet or metformin.
+  </p>
+
   <Field
     label="Adheres to blood-glucose testing &lt;=2h before driving and every 2h while driving?"
   >

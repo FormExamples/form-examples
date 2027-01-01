@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	cpot.facialExpression	cpot.bodyMovements	cpot.muscleTension	cpot.ventilatorOrVocalization	note.clinicalNotes
+ICU Nurse M. Cruz	nurse-practitioner	2026-08-22T11:30	icu	ICU-1401	0	0	0	0	Synchronized with ventilator on fentanyl infusion.

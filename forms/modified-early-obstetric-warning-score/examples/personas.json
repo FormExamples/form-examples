@@ -183,7 +183,7 @@
             "points": 1,
             "band": "yellow",
             "category": "blood-pressure",
-            "description": "Systolic BP 154 mmHg in YELLOW zone (150-159)."
+            "description": "Systolic BP 154 mmHg in YELLOW zone (90-100 or 150-159)."
           },
           {
             "id": "R-MEOWS-DBP-YEL",
@@ -489,7 +489,9 @@
           "diastolic BP",
           "neurological response",
           "proteinuria",
-          "pain score"
+          "pain score",
+          "abnormal lochia",
+          "looks unwell"
         ],
         "firedRules": [],
         "flaggedIssues": [
@@ -497,7 +499,130 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing core MEOWS observation(s): respiratory rate, oxygen saturation, temperature, heart rate, systolic BP, diastolic BP, neurological response, proteinuria, pain score.",
+            "description": "Missing core MEOWS observation(s): respiratory rate, oxygen saturation, temperature, heart rate, systolic BP, diastolic BP, neurological response, proteinuria, pain score, abnormal lochia, looks unwell.",
+            "suggestedAction": "Record all core physiological observations to confirm maternal stability."
+          }
+        ]
+      }
+    },
+    {
+      "name": "systolic-92",
+      "description": "BP 92/50.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": 16,
+          "oxygenSaturation": 99,
+          "temperatureC": 36.7,
+          "heartRate": 82,
+          "systolicBp": 92,
+          "diastolicBp": 50
+        },
+        "neuro": {
+          "neuroResponse": "alert"
+        },
+        "obstetric": {
+          "proteinuria": "none-or-trace",
+          "painScore": "0-1-mild",
+          "lochiaAbnormal": "no",
+          "looksUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "redTriggers": 0,
+        "yellowTriggers": 1,
+        "riskBand": "repeat-observations",
+        "recommendedAction": "Inform midwife-in-charge and repeat full MEOWS observations within 30 minutes.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MEOWS-SBP-YEL",
+            "instrument": "meows-parameter",
+            "points": 1,
+            "band": "yellow",
+            "category": "blood-pressure",
+            "description": "Systolic BP 92 mmHg in YELLOW zone (90-100 or 150-159)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MEOWS-YELLOW-001",
+            "category": "single-yellow-trigger",
+            "priority": "medium",
+            "description": "Single YELLOW MEOWS trigger recorded.",
+            "suggestedAction": "Repeat full maternal observations within 30 minutes and inform midwife-in-charge."
+          }
+        ]
+      }
+    },
+    {
+      "name": "lochia-unanswered",
+      "description": "Lochia not answered.",
+      "state": {
+        "context": {
+          "clinicianName": "Midwife A. Patel",
+          "clinicianRole": "midwife",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "antenatal-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-4401",
+          "gestationPhase": "antenatal"
+        },
+        "obs": {
+          "respiratoryRate": 16,
+          "oxygenSaturation": 99,
+          "temperatureC": 36.7,
+          "heartRate": 82,
+          "systolicBp": 118,
+          "diastolicBp": 74
+        },
+        "neuro": {
+          "neuroResponse": "alert"
+        },
+        "obstetric": {
+          "proteinuria": "none-or-trace",
+          "painScore": "0-1-mild",
+          "lochiaAbnormal": "",
+          "looksUnwell": "no"
+        },
+        "note": {
+          "clinicalNotes": "Comfortable and normotensive."
+        }
+      },
+      "expected": {
+        "score": null,
+        "redTriggers": 0,
+        "yellowTriggers": 0,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "abnormal lochia"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing core MEOWS observation(s): abnormal lochia.",
             "suggestedAction": "Record all core physiological observations to confirm maternal stability."
           }
         ]

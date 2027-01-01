@@ -1,5 +1,5 @@
 import type { AssessmentData, TestResultFlag } from './types.js';
-import { hasCriticalFinding, missingRequired } from './rules.js';
+import { hasCriticalFinding, inadequacy, missingRequired } from './rules.js';
 
 export function detectFlags(r: Partial<AssessmentData>): TestResultFlag[] {
   const flags: TestResultFlag[] = [];
@@ -48,12 +48,33 @@ export function detectFlags(r: Partial<AssessmentData>): TestResultFlag[] {
     });
   }
 
-  if (r.preparationQuality === 'poor') {
+  if (r.complication === 'bleeding') {
+    flags.push({
+      flagId: 'F-COMPLICATION-001',
+      category: 'abnormal-requiring-action',
+      priority: 'high',
+      description: 'Procedural bleeding recorded.',
+      suggestedAction:
+        'Review haemodynamic state and haemostasis, and arrange post-procedure observation.'
+    });
+  }
+  if (r.complication === 'other') {
+    flags.push({
+      flagId: 'F-COMPLICATION-002',
+      category: 'abnormal-requiring-action',
+      priority: 'medium',
+      description:
+        'A procedural complication was recorded as "other": the result is not classified as normal.',
+      suggestedAction: 'Describe the complication in the report and arrange any follow-up it needs.'
+    });
+  }
+
+  if (inadequacy(r).length > 0) {
     flags.push({
       flagId: 'F-ADEQUACY-001',
       category: 'inadequate-technique',
       priority: 'medium',
-      description: 'Examination adequacy is limited or non-diagnostic.',
+      description: `Examination adequacy is limited or non-diagnostic (${inadequacy(r).join('; ')}).`,
       suggestedAction: 'Consider a repeat or alternative examination to obtain diagnostic views.'
     });
   }

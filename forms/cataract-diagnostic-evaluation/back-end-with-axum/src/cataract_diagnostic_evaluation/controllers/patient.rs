@@ -1,6 +1,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -51,13 +52,20 @@ impl Params {
     }
 
     /// Update the row with this id, if there is one.
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE patients SET given_name = $2, family_name = $3, birth_date = $4, sex \
             = $5, email = $6, phone = $7, postal_address_as_full_text = $8, \
             country_as_iso_3166_1_alpha_2 = $9, postcode = $10, \
             united_kingdom_nhs_number = $11, updated_at = now() WHERE id = $1 AND \
-            deleted_at IS NULL RETURNING *",
+            deleted_at IS NULL AND ($12::timestamptz IS NULL OR updated_at = $12) RETURNING *",
         )
         .bind(id)
         .bind(&self.given_name)
@@ -70,6 +78,7 @@ impl Params {
         .bind(&self.country_as_iso_3166_1_alpha_2)
         .bind(&self.postcode)
         .bind(&self.united_kingdom_nhs_number)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -145,11 +154,18 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    merged.validate().map_err(|e| unprocessable(&e))?;
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        merged.validate().map_err(|e| unprocessable(&e))?;
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 #[debug_handler]
@@ -159,7 +175,7 @@ pub async fn update(
     Json(params): Json<Params>,
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

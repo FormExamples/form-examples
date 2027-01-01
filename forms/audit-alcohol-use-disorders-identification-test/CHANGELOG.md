@@ -27,6 +27,10 @@ file only records changes scoped to the **WHO AUDIT — Alcohol Use Disorders Id
 - _Pending._
 
 ### Fixed
+- Scoring: the WHO AUDIT manual rule now raises the band one level for 2 or
+  more on items 4–6, or 4 on item 9 or 10 (rule R-AUD-STEPUP), and a weekly or
+  daily answer on items 4–6 raises the high-priority dependence flag. Weekly
+  morning drinking is no longer graded low risk.
 - _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 

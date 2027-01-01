@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	tdm.measuredPhenytoinMgL	tdm.serumAlbuminGL	tdm.crclUnder10	note.clinicalNotes
+Pharm R. Patel	other	2026-08-22T12:30	pharmacy	TDM-9501	10	28	no	Hypoalbuminaemic ICU trough phenytoin check.

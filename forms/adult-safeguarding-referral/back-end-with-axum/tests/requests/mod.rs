@@ -10,3 +10,4 @@ mod adult_safeguarding_referral;
 mod adult_safeguarding_referral_grade;
 mod adult_safeguarding_referral_grade_rule;
 mod adult_safeguarding_referral_grade_flag;
+mod live_parent;

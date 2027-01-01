@@ -698,12 +698,12 @@ function renderStep6() {
   vitals.appendChild(textInput({
     label: 'Resting systolic BP',
     section: 'cardiovascularScreening', field: 'restingSystolic',
-    type: 'number', min: 60, max: 250, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   vitals.appendChild(textInput({
     label: 'Resting diastolic BP',
     section: 'cardiovascularScreening', field: 'restingDiastolic',
-    type: 'number', min: 30, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   vitals.appendChild(textInput({
     label: 'Resting heart rate',

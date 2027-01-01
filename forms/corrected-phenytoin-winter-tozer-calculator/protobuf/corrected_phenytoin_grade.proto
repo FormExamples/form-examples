@@ -18,7 +18,7 @@ message CorrectedPhenytoinGrade {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string corrected_phenytoin_id = 5;  // UUID — uuid
-  double score = 6;  // NUMERIC(7,1) — numeric(7,1)
+  double score = 6;  // NUMERIC(11,6) — numeric(11,6)
   CorrectedPhenytoinGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
   string recommended_action = 8;  // TEXT
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601

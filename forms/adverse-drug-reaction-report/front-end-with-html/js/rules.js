@@ -1,3 +1,12 @@
+// ICH E2A seriousness criteria that make a suspected reaction "serious".
+export const SERIOUS_REACTIONS = {
+  hospitalisation: 'caused or prolonged hospitalization',
+  'life-threatening': 'life-threatening',
+  fatal: 'fatal',
+  disability: 'persistent or significant disability',
+  'congenital-anomaly': 'congenital anomaly'
+};
+
 export function evaluateScore(data) {
   const d = data || {};
   const naranjo = d.naranjo || {};

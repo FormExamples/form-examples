@@ -27,7 +27,7 @@ export function evaluatePip(data) {
       const pts = Number(v);
       dailyLivingPoints += pts;
       if (pts > 0) {
-        firedRules.push({ id: `R-PIP-DL-${k.toUpperCase().slice(0, 6)}`, instrument: 'pip-daily-living', points: pts, band: '', category: 'daily-living', description: `${lbl}: +${pts} PIP descriptor point(s).` });
+        firedRules.push({ id: `R-PIP-DL-${k}`, instrument: 'pip-daily-living', points: pts, band: '', category: 'daily-living', description: `${lbl}: +${pts} PIP descriptor point(s).` });
       }
     }
   }
@@ -44,7 +44,7 @@ export function evaluatePip(data) {
       const pts = Number(v);
       mobilityPoints += pts;
       if (pts > 0) {
-        firedRules.push({ id: `R-PIP-MOB-${k.toUpperCase().slice(0, 6)}`, instrument: 'pip-mobility', points: pts, band: '', category: 'mobility', description: `${lbl}: +${pts} PIP descriptor point(s).` });
+        firedRules.push({ id: `R-PIP-MOB-${k}`, instrument: 'pip-mobility', points: pts, band: '', category: 'mobility', description: `${lbl}: +${pts} PIP descriptor point(s).` });
       }
     }
   }

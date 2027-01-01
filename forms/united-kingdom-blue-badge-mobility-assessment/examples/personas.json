@@ -152,6 +152,13 @@
             "priority": "low",
             "description": "Non-visible (hidden) disability pathway invoked (2019 DfT guidance expansion).",
             "suggestedAction": "Ensure supporting clinical/specialist evidence focuses on journey-specific overwhelming distress or risk of serious harm rather than diagnosis label alone."
+          },
+          {
+            "id": "F-BB-END-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Condition reported as not enduring: routes other than automatic eligibility require an enduring and substantial disability, so this is not graded eligible.",
+            "suggestedAction": "Confirm the prognosis. If the applicant has a life-limiting illness with an SR1 form, refer to the local authority; this form does not capture that route."
           }
         ]
       }
@@ -229,7 +236,7 @@
         "complete": false,
         "provisional": true,
         "missingItems": [
-          "Automatic statutory eligibility (PIP >=8 Moving Around, PIP 10/12 Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired)",
+          "Automatic statutory eligibility (PIP 8+ points Moving Around, PIP 10 points descriptor E Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired, War Pensioners Mobility Supplement, AFCS tariff 1-8)",
           "Enduring (>=3 yr) physical walking impairment (unable to walk, considerable difficulty, or serious health risk from effort)",
           "Non-visible (hidden) disability causing overwhelming psychological distress or serious safety risk in traffic during a journey",
           "Condition is enduring and substantial (expected to last at least 3 years)"
@@ -240,8 +247,59 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing scored item(s) (4): Automatic statutory eligibility (PIP >=8 Moving Around, PIP 10/12 Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired), Enduring (>=3 yr) physical walking impairment (unable to walk, considerable difficulty, or serious health risk from effort), Non-visible (hidden) disability causing overwhelming psychological distress or serious safety risk in traffic during a journey, Condition is enduring and subs.",
+            "description": "Missing scored item(s) (4): Automatic statutory eligibility (PIP 8+ points Moving Around, PIP 10 points descriptor E Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired, War Pensioners Mobility Supplement, AFCS tariff 1-8), Enduring (>=3 yr) physical walking impairment (unable to walk, considerable difficulty, or serious health risk from effort), Non-visible (hidden) disability causing overwhelming psychological distress or ser.",
             "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "not-enduring-walking",
+      "description": "Considerable walking difficulty reported as not enduring.",
+      "state": {
+        "context": {
+          "clinicianName": "OT R. Bennett",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T16:00",
+          "careSetting": "local-authority"
+        },
+        "identification": {
+          "patientIdentifier": "BB-6801"
+        },
+        "bb": {
+          "automaticEligibility": "no",
+          "walkingDifficulty": "considerable-difficulty-or-unable",
+          "nonVisibleDisability": "no",
+          "enduringThreeYears": "no"
+        },
+        "note": {
+          "clinicalNotes": "Awarded 10 points PIP Moving Around — automatic eligibility."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "expert-mobility-assessment-needed",
+        "recommendedAction": "Borderline or short-term (<3 year) condition — arrange Independent Mobility Assessment (IMA) by OT/physiotherapist and verify enduring clinical prognosis.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-BB-WALK",
+            "instrument": "uk-dft-blue-badge",
+            "points": 5,
+            "band": "",
+            "category": "physical-mobility",
+            "description": "Unable to walk or experiences very considerable difficulty walking (+5)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-BB-END-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Condition reported as not enduring: routes other than automatic eligibility require an enduring and substantial disability, so this is not graded eligible.",
+            "suggestedAction": "Confirm the prognosis. If the applicant has a life-limiting illness with an SR1 form, refer to the local authority; this form does not capture that route."
           }
         ]
       }

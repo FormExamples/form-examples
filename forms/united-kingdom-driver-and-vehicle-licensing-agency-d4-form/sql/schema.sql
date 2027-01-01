@@ -230,6 +230,7 @@ CREATE TABLE united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_
     neurological_clear VARCHAR(5) NOT NULL DEFAULT '' CHECK (neurological_clear IN ('yes', 'no', '')),
     cardiac_bp_clear VARCHAR(5) NOT NULL DEFAULT '' CHECK (cardiac_bp_clear IN ('yes', 'no', '')),
     sleep_apnoea_controlled VARCHAR(5) NOT NULL DEFAULT '' CHECK (sleep_apnoea_controlled IN ('yes', 'no', '')),
+    diabetes_status VARCHAR(30) NOT NULL DEFAULT '' CHECK (diabetes_status IN ('none-or-diet', 'other-medication', 'insulin-or-hypo-risk', 'standard-not-met', '')),
     psychiatric_substance_clear VARCHAR(5) NOT NULL DEFAULT '' CHECK (psychiatric_substance_clear IN ('yes', 'no', '')),
     musculoskeletal_clear VARCHAR(5) NOT NULL DEFAULT '' CHECK (musculoskeletal_clear IN ('yes', 'no', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''
@@ -258,6 +259,7 @@ COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_
 COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_d4.neurological_clear IS 'Neurological section clear.';
 COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_d4.cardiac_bp_clear IS 'Cardiac & BP <180/100 clear.';
 COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_d4.sleep_apnoea_controlled IS 'Sleep apnoea / daytime sleepiness clear.';
+COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_d4.diabetes_status IS 'Diabetes treatment and whether the Group 2 standard is met.';
 COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_d4.psychiatric_substance_clear IS 'Psychiatric & substance history clear.';
 COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_d4.musculoskeletal_clear IS 'Musculoskeletal function adequate.';
 COMMENT ON COLUMN united_kingdom_driver_and_vehicle_licensing_agency_d4_form.uk_dvla_d4.clinical_notes IS 'Examiner findings.';

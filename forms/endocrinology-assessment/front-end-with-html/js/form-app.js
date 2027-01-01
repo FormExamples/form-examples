@@ -834,7 +834,7 @@ function renderStep8() {
   }));
   lab.appendChild(textInput({
     label: 'Corrected calcium', section: 'boneCalcium', field: 'calciumCorrected',
-    type: 'number', min: 0, max: 5, step: 0.01, unit: 'mmol/L'
+    type: 'number', min: 0, max: 6, step: 0.01, unit: 'mmol/L'
   }));
   lab.appendChild(textInput({
     label: 'Phosphate', section: 'boneCalcium', field: 'phosphate',

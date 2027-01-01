@@ -12,6 +12,10 @@ Stored in PostgreSQL schema `morphine_milligram_equivalents_calculator` with rel
 
 Converts 24-hour opioid dose to oral MME/day: **Lower burden (<50 MME/day)**, **Elevated risk (50–89 MME/day — naloxone review)**, **High overdose risk (>=90 MME/day)**.
 
+Conversion factors (CDC 2022, conversion-factor table): morphine 1.0, oxycodone 1.5, hydromorphone 5.0, tramadol 0.2, codeine 0.15, transdermal fentanyl (mcg/hr) 2.4.
+
+Thresholds are compared with the unrounded MME/day; rounding (one decimal place) is for display only and never shows a value on the other side of a threshold. When a benzodiazepine or other CNS depressant is co-prescribed, the high-priority flag is raised even if other items are missing, and no lower-burden band is given (the band is withheld).
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

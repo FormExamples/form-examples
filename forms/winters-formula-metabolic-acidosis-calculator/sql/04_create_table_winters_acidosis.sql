@@ -13,7 +13,7 @@ CREATE TABLE winters_formula_metabolic_acidosis_calculator.winters_acidosis (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('icu', 'emergency', 'acute-medicine', '')),
-    bicarbonate_mmol_l NUMERIC(4,1) CHECK (bicarbonate_mmol_l IS NULL OR bicarbonate_mmol_l BETWEEN 2 AND 30),
+    bicarbonate_mmol_l NUMERIC(4,1) CHECK (bicarbonate_mmol_l IS NULL OR bicarbonate_mmol_l BETWEEN 1 AND 60),
     actual_paco2_mm_hg NUMERIC(5,1) CHECK (actual_paco2_mm_hg IS NULL OR actual_paco2_mm_hg BETWEEN 8 AND 120),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );

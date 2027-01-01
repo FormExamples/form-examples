@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "emergency"
         },
@@ -59,7 +59,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "emergency"
         },
@@ -78,7 +78,7 @@
       "expected": {
         "score": 130,
         "riskBand": "hypertensive-elevation",
-        "recommendedAction": "Elevated MAP (130 mmHg > 110) — screen for end-organ hypertensive emergency symptoms (chest pain, neurology, AKI, papilloedema).",
+        "recommendedAction": "Raised blood pressure (180/105 mmHg, MAP 130 mmHg) — screen for end-organ hypertensive emergency symptoms (chest pain, neurology, AKI, papilloedema).",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -100,7 +100,15 @@
             "description": "Shock Index (HR / SBP) = 0.43 (normal 0.5–0.7; elevated >= 0.9)."
           }
         ],
-        "flaggedIssues": []
+        "flaggedIssues": [
+          {
+            "id": "F-HD-HYPERTENSION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Severe hypertension: 180/105 mmHg (systolic 180 or more, or diastolic 120 or more).",
+            "suggestedAction": "Repeat the reading and assess for hypertensive emergency (NICE NG136)."
+          }
+        ]
       }
     },
     {
@@ -109,7 +117,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "emergency"
         },
@@ -128,7 +136,7 @@
       "expected": {
         "score": 57,
         "riskBand": "haemodynamic-instability-shock",
-        "recommendedAction": "Haemodynamic instability (MAP < 65 mmHg or Shock Index >= 0.90) — immediate senior escalation, fluid/blood resuscitation, and vasopressor readiness.",
+        "recommendedAction": "Haemodynamic instability (systolic BP < 90 mmHg, MAP < 65 mmHg or Shock Index >= 0.90) — immediate senior escalation, fluid/blood resuscitation, and vasopressor readiness.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -152,6 +160,13 @@
         ],
         "flaggedIssues": [
           {
+            "id": "F-HD-HYPOTENSION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Hypotension: systolic BP 84 mmHg is below 90 mmHg.",
+            "suggestedAction": "Assess immediately, repeat observations and escalate."
+          },
+          {
             "id": "F-HD-MAP-001",
             "category": "hypoperfusion-map-low",
             "priority": "high",
@@ -174,7 +189,7 @@
       "state": {
         "context": {
           "clinicianName": "RN K. Patel",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T13:00",
           "careSetting": "emergency"
         },
@@ -209,6 +224,352 @@
             "priority": "low",
             "description": "Missing haemodynamic input(s) (3): Systolic BP (mmHg), Diastolic BP (mmHg), Heart rate (bpm).",
             "suggestedAction": "Provide systolic BP, diastolic BP, and heart rate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hypotension-80-60",
+      "description": "Systolic 80.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 80,
+          "diastolicBpMmHg": 60,
+          "heartRateBpm": 60
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": 67,
+        "riskBand": "haemodynamic-instability-shock",
+        "recommendedAction": "Haemodynamic instability (systolic BP < 90 mmHg, MAP < 65 mmHg or Shock Index >= 0.90) — immediate senior escalation, fluid/blood resuscitation, and vasopressor readiness.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-MAP",
+            "instrument": "map-shock-index",
+            "points": 67,
+            "band": "",
+            "category": "perfusion",
+            "description": "Mean Arterial Pressure (MAP) = 67 mmHg; Pulse Pressure = 20 mmHg."
+          },
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 75,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.75 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HD-HYPOTENSION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Hypotension: systolic BP 80 mmHg is below 90 mmHg.",
+            "suggestedAction": "Assess immediately, repeat observations and escalate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "severe-hypertension-210-60",
+      "description": "Systolic 210.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 210,
+          "diastolicBpMmHg": 60,
+          "heartRateBpm": 72
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": 110,
+        "riskBand": "hypertensive-elevation",
+        "recommendedAction": "Raised blood pressure (210/60 mmHg, MAP 110 mmHg) — screen for end-organ hypertensive emergency symptoms (chest pain, neurology, AKI, papilloedema).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-MAP",
+            "instrument": "map-shock-index",
+            "points": 110,
+            "band": "",
+            "category": "perfusion",
+            "description": "Mean Arterial Pressure (MAP) = 110 mmHg; Pulse Pressure = 150 mmHg."
+          },
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 34,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.34 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HD-HYPERTENSION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Severe hypertension: 210/60 mmHg (systolic 180 or more, or diastolic 120 or more).",
+            "suggestedAction": "Repeat the reading and assess for hypertensive emergency (NICE NG136)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "narrow-pulse-95-85",
+      "description": "Pulse pressure 10.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 95,
+          "diastolicBpMmHg": 85,
+          "heartRateBpm": 60
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": 88,
+        "riskBand": "",
+        "recommendedAction": "Narrow pulse pressure (10 mmHg, below a quarter of systolic) — not classified as normal; assess for low-output states and recheck.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-MAP",
+            "instrument": "map-shock-index",
+            "points": 88,
+            "band": "",
+            "category": "perfusion",
+            "description": "Mean Arterial Pressure (MAP) = 88 mmHg; Pulse Pressure = 10 mmHg."
+          },
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 63,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.63 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HD-PP-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Narrow pulse pressure 10 mmHg (below a quarter of systolic).",
+            "suggestedAction": "Consider hypovolaemia, tamponade, aortic stenosis or measurement error."
+          }
+        ]
+      }
+    },
+    {
+      "name": "swapped-60-120",
+      "description": "Diastolic above systolic.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 60,
+          "diastolicBpMmHg": 120,
+          "heartRateBpm": 50
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Diastolic 120 mmHg is not below systolic 60 mmHg, which is impossible — repeat the measurement and check the entries.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 83,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.83 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HD-INPUT-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Diastolic 120 mmHg is not below systolic 60 mmHg: the readings are impossible or swapped.",
+            "suggestedAction": "Repeat the blood pressure and correct the entries before any decision."
+          },
+          {
+            "id": "F-HD-HYPOTENSION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Hypotension: systolic BP 60 mmHg is below 90 mmHg.",
+            "suggestedAction": "Assess immediately, repeat observations and escalate."
+          },
+          {
+            "id": "F-HD-HYPERTENSION-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Severe hypertension: 60/120 mmHg (systolic 180 or more, or diastolic 120 or more).",
+            "suggestedAction": "Repeat the reading and assess for hypertensive emergency (NICE NG136)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "swapped-95-140",
+      "description": "Impossible pair with no shock features.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 95,
+          "diastolicBpMmHg": 100,
+          "heartRateBpm": 60
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "Diastolic 100 mmHg is not below systolic 95 mmHg, which is impossible — repeat the measurement and check the entries.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 63,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.63 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HD-INPUT-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Diastolic 100 mmHg is not below systolic 95 mmHg: the readings are impossible or swapped.",
+            "suggestedAction": "Repeat the blood pressure and correct the entries before any decision."
+          }
+        ]
+      }
+    },
+    {
+      "name": "map-just-below-65",
+      "description": "MAP 64.7 is not shown as 65.",
+      "state": {
+        "context": {
+          "clinicianName": "RN K. Patel",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T13:00",
+          "careSetting": "emergency"
+        },
+        "identification": {
+          "patientIdentifier": "HD-7601"
+        },
+        "vitals": {
+          "systolicBpMmHg": 90,
+          "diastolicBpMmHg": 52,
+          "heartRateBpm": 60
+        },
+        "note": {
+          "clinicalNotes": "Haemodynamically stable."
+        }
+      },
+      "expected": {
+        "score": 64,
+        "riskBand": "haemodynamic-instability-shock",
+        "recommendedAction": "Haemodynamic instability (systolic BP < 90 mmHg, MAP < 65 mmHg or Shock Index >= 0.90) — immediate senior escalation, fluid/blood resuscitation, and vasopressor readiness.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-HD-MAP",
+            "instrument": "map-shock-index",
+            "points": 64,
+            "band": "",
+            "category": "perfusion",
+            "description": "Mean Arterial Pressure (MAP) = 64 mmHg; Pulse Pressure = 38 mmHg."
+          },
+          {
+            "id": "R-HD-SI",
+            "instrument": "map-shock-index",
+            "points": 67,
+            "band": "",
+            "category": "shock-index",
+            "description": "Shock Index (HR / SBP) = 0.67 (normal 0.5–0.7; elevated >= 0.9)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-HD-MAP-001",
+            "category": "hypoperfusion-map-low",
+            "priority": "high",
+            "description": "MAP 64 mmHg (< 65 mmHg) — inadequate organ perfusion pressure (Surviving Sepsis Campaign vasopressor threshold).",
+            "suggestedAction": "Initiate immediate resuscitation (balanced crystalloid bolus / haemorrhage control), check lactate, and prepare noradrenaline if fluid-refractory."
           }
         ]
       }

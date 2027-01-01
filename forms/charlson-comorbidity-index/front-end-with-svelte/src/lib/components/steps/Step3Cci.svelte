@@ -52,7 +52,9 @@
       <option value="0">None (0)</option>
       <option value="1">1 condition (+1)</option>
       <option value="2">2 conditions (+2)</option>
-      <option value="3-plus">3 or more conditions (+3)</option>
+      <option value="3-plus">3 conditions (+3)</option>
+      <option value="4">4 conditions (+4)</option>
+      <option value="5">All 5 conditions (+5)</option>
     </Select>
   </Field>
 

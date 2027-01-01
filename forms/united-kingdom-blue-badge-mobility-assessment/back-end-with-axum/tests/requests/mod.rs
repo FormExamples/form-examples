@@ -10,3 +10,4 @@ mod uk_blue_badge;
 mod uk_blue_badge_grade;
 mod uk_blue_badge_grade_rule;
 mod uk_blue_badge_grade_flag;
+mod live_parent;

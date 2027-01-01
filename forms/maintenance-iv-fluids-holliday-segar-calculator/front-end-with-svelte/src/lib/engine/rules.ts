@@ -20,8 +20,10 @@ export function evaluateHollidaySegar(data: Partial<AssessmentData>) {
   if (wt !== null && restriction) {
     const baseHr = wt <= 10 ? wt * 4 : wt <= 20 ? 40 + (wt - 10) * 2 : 60 + (wt - 20);
     const factor = restriction === 'two-thirds' ? 2 / 3 : 1.0;
-    mlPerHr = Math.min(100, Math.round(baseHr * factor * 10) / 10);
-    mlPerDay = Math.round(mlPerHr * 24);
+    // The 100 mL/h ceiling applies to full maintenance, before any restriction.
+    const exactHr = Math.min(100, baseHr) * factor;
+    mlPerHr = Math.round(exactHr * 10) / 10;
+    mlPerDay = Math.round(exactHr * 24);
     firedRules.push({
       id: 'R-HS-421',
       instrument: 'holliday-segar',

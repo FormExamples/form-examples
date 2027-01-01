@@ -15,6 +15,8 @@ Bedside implementation of the published HEART Score (Six et al., 2008; Backus et
 
 Sums five domains each scored 0, 1, or 2 (total 0–10): **Low risk (0–3):** 0.9–1.7% 6-week MACE (complete assessment required). **Moderate risk (4–6):** 12–17% MACE. **High risk (7–10):** 50–65% MACE.
 
+A raised troponin (either category) or significant ST-segment deviation excludes the low-risk band whatever the total (HEART Pathway): a total of 0–3 with either finding is graded **moderate-risk** (admit/observe for serial troponins), with rule `R-HEART-OVERRIDE`, also when the assessment is incomplete.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

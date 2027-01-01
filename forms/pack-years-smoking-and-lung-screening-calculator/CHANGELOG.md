@@ -27,8 +27,8 @@ file only records changes scoped to the **Smoking Pack-Years & Lung Cancer Scree
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Pack-years are compared with 10 and 20 before rounding; "never smoked" with smoking amounts is flagged and not classified; the flag no longer claims NHS screening eligibility.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

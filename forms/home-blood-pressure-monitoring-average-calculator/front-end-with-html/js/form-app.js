@@ -126,8 +126,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 70,
-        "max": 260,
+        "min": 40,
+        "max": 300,
         "step": 1
       },
       {
@@ -138,8 +138,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 40,
-        "max": 160,
+        "min": 20,
+        "max": 200,
         "step": 1
       },
       {
@@ -150,8 +150,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 70,
-        "max": 260,
+        "min": 40,
+        "max": 300,
         "step": 1
       },
       {
@@ -162,8 +162,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 40,
-        "max": 160,
+        "min": 20,
+        "max": 200,
         "step": 1
       },
       {
@@ -174,8 +174,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 70,
-        "max": 260,
+        "min": 40,
+        "max": 300,
         "step": 1
       },
       {
@@ -186,8 +186,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 40,
-        "max": 160,
+        "min": 20,
+        "max": 200,
         "step": 1
       },
       {
@@ -198,8 +198,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 70,
-        "max": 260,
+        "min": 40,
+        "max": 300,
         "step": 1
       },
       {
@@ -210,8 +210,8 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 40,
-        "max": 160,
+        "min": 20,
+        "max": 200,
         "step": 1
       }
     ]

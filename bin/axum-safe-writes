@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""bin/axum-safe-writes — keep concurrent PATCHes, refuse NUL, and keep records off deleted parents.
+
+bin/axum-safe-writes [--check] --all|<slug>...
+
+Three faults of the generated Axum crates, fixed the same way in each:
+
+- Lost updates. A PATCH read the row, merged in memory and wrote every column, so
+  of two concurrent PATCHes to different fields one was undone, and both answered
+  200. The write now applies only to the row as it was read (`updated_at`
+  unchanged); otherwise the row is read again and the patch reapplied.
+- NUL. PostgreSQL cannot store U+0000 in text, so a string holding one answered
+  500. A middleware (`support/nul.rs`) answers 422 instead.
+- Deleted parents. A record could be attached to a soft-deleted row, because the
+  foreign key still held. A migration adds a trigger to every foreign key, which
+  answers as for a parent that does not exist (409), and
+  `tests/requests/live_parent.rs` checks it.
+
+--check lists every file that is out of date and exits 1.
+"""
+
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+BIN = Path(__file__).resolve().parent
+ROOT = BIN.parent
+sys.path.insert(0, str(BIN / "lib"))
+import axum_crate as ac  # noqa: E402
+
+TEMPLATES = ROOT / "etc" / "axum-safe-writes"
+MIGRATION = "20270101000000_live_parent"
+
+UPDATE_SIGNATURE = "async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {"
+NEW_SIGNATURE = """/// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {"""
+# The statement is wrapped with backslashes wherever a line grew too long.
+GAP = r"(?:\s|\\\n)+"
+WHERE_RE = re.compile(
+    "(" + GAP.join(["WHERE", "id", "=", r"\$1", "AND", "deleted_at", "IS", "NULL"]) + ")"
+    "(" + GAP + "RETURNING" + GAP + r"\*\")"
+)
+PATCH_RE = re.compile(
+    r"""    let existing = load_item\(&ctx, id\)\.await\?;
+    let merged = patch\.apply_to\(existing\);
+(?P<validate>    merged\.validate\(\)[^\n]*\n)?    let item = merged\.update\(&db\(&ctx\), id\)\.await\?\.ok_or\(Error::NotFound\)\?;
+    format::json\(item\)
+"""
+)
+
+
+def controller(text: str, path: Path) -> str:
+    """The controller with a PATCH that cannot undo a concurrent write."""
+    if "async fn merge_patch" not in text or "unchanged_since" in text:
+        return text
+    if text.count(UPDATE_SIGNATURE) != 1:
+        raise ValueError(f"{path}: unexpected update()")
+    head, tail = text.split(UPDATE_SIGNATURE)
+    body, sep, rest = tail.partition("\n    }\n")
+    param = max(int(n) for n in re.findall(r"\$(\d+)", body)) + 1
+    body, count = WHERE_RE.subn(
+        lambda m: f"{m[1]} AND (${param}::timestamptz IS NULL OR updated_at = ${param}){m[2]}", body
+    )
+    if count != 1:
+        raise ValueError(f"{path}: unexpected UPDATE statement")
+    body, count = re.subn(
+        r"\n([ \t]*)\.fetch_optional\(db\)",
+        lambda m: f"\n{m[1]}.bind(unchanged_since)\n{m[1]}.fetch_optional(db)",
+        body,
+    )
+    if count != 1:
+        raise ValueError(f"{path}: unexpected fetch")
+    text = head + NEW_SIGNATURE + body + sep + rest
+
+    def patched(m: re.Match) -> str:
+        validate = f"    {m['validate']}" if m["validate"] else ""
+        return (
+            "    // Write only over the row that was read. If another write got there first,\n"
+            "    // read again and reapply, so that concurrent patches do not undo each other.\n"
+            "    for _ in 0..PATCH_ATTEMPTS {\n"
+            "        let existing = load_item(&ctx, id).await?;\n"
+            "        let read_at = existing.updated_at;\n"
+            "        let merged = patch.clone().apply_to(existing);\n"
+            f"{validate}"
+            "        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {\n"
+            "            return format::json(item);\n"
+            "        }\n"
+            "    }\n"
+            "    Err(concurrent_write())\n"
+        )
+
+    text, count = PATCH_RE.subn(patched, text)
+    if count != 1:
+        raise ValueError(f"{path}: unexpected merge_patch")
+    # PUT replaces the row whatever it held.
+    text, count = re.subn(r"params\.update\(&db\(&ctx\), id\)", "params.update(&db(&ctx), id, None)", text)
+    if count != 1:
+        raise ValueError(f"{path}: unexpected update handler")
+    line = "use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};\n"
+    anchor = "use crate::support::prelude::*;\n"
+    if anchor not in text:
+        raise ValueError(f"{path}: no prelude import")
+    return text.replace(anchor, line + anchor, 1)
+
+
+def patch_support(text: str) -> str:
+    if "PATCH_ATTEMPTS" in text:
+        return text
+    addition = (TEMPLATES / "patch_attempts.rs").read_text()
+    head, sep, tail = text.partition("#[cfg(test)]")
+    imports = "use serde::{Deserialize, Deserializer};\n"
+    if imports not in head:
+        raise ValueError("support/patch.rs: unexpected imports")
+    head = head.replace(imports, "use axa::{Error, error::ErrorDetail};\nuse axum::http::StatusCode;\n" + imports, 1)
+    return head + addition + "\n" + sep + tail
+
+
+def app(text: str, path: Path) -> str:
+    if "support::nul::refuse_nul" in text:
+        return text
+    old = "let routes = Self::routes(ctx).into_router(ctx.clone()).layer(limit);"
+    layer = ".layer(axum::middleware::from_fn(support::nul::refuse_nul))"
+    # A router() with more layers: the refusal goes innermost, after the others.
+    split, count = re.subn(
+        r"\n([ \t]+)\.into_router\(ctx\.clone\(\)\)\n", lambda m: f"{m[0]}{m[1]}{layer}\n", text
+    )
+    if text.count(old) == 0 and count == 1:
+        return split
+    if text.count(old) != 1:
+        raise ValueError(f"{path}: unexpected router()")
+    return text.replace(
+        old,
+        "let routes = Self::routes(ctx)\n"
+        "            .into_router(ctx.clone())\n"
+        "            .layer(axum::middleware::from_fn(support::nul::refuse_nul))\n"
+        "            .layer(limit);",
+    )
+
+
+def support_mod(text: str) -> str:
+    if re.search(r"^pub mod nul;", text, re.M):
+        return text
+    new, count = re.subn(r"^((?:pub )?mod patch;)$", r"pub mod nul;\n\1", text, count=1, flags=re.M)
+    if count != 1:
+        new, count = re.subn(r"^((?:pub )?mod \w+;)$", r"pub mod nul;\n\1", text, count=1, flags=re.M)
+    if count != 1:
+        raise ValueError("support/mod.rs: no module list")
+    return new
+
+
+def live_parent_test(crate: Path) -> str | None:
+    """A test that a child of a soft-deleted parent is refused, from soft_delete.rs."""
+    source = crate / "tests/requests/soft_delete.rs"
+    if not source.is_file():
+        return None
+    text = source.read_text()
+    first = re.search(r'let row0: Uuid = sqlx::query_scalar\(("INSERT INTO (\w+).*?RETURNING id")\)', text, re.S)
+    second = re.search(
+        r'let row1: Uuid = sqlx::query_scalar\(("INSERT INTO (\w+).*?RETURNING id")\)\s*\.bind\(row0\)', text, re.S
+    )
+    ident = re.search(r"^use (\w+)::app::App;", text, re.M)
+    if not first or not second or not ident:
+        return None
+    body = (TEMPLATES / "live_parent.rs").read_text()
+    return (
+        body.replace("__CRATE__", ident[1])
+        .replace("__PARENT_TABLE__", first[2])
+        .replace("__INSERT_PARENT__", first[1])
+        .replace("__INSERT_CHILD__", second[1])
+    )
+
+
+def wanted(crate: Path) -> dict[Path, str]:
+    src = ac.source_dir(crate)
+    files: dict[Path, str] = {}
+
+    def change(path: Path, new: str) -> None:
+        if not path.is_file() or path.read_text() != new:
+            files[path] = new
+
+    controllers = sorted((src / "controllers").glob("*.rs"))
+    if any("async fn merge_patch" in c.read_text() for c in controllers):
+        for c in controllers:
+            change(c, controller(c.read_text(), c))
+        patch = src / "support/patch.rs"
+        change(patch, patch_support(patch.read_text()))
+    change(src / "support/nul.rs", (TEMPLATES / "nul.rs").read_text())
+    mod = src / "support/mod.rs"
+    change(mod, support_mod(mod.read_text()))
+    application = src / "app.rs"
+    change(application, app(application.read_text(), application))
+    for direction in ("up", "down"):
+        change(
+            crate / "migrations" / f"{MIGRATION}.{direction}.sql",
+            (TEMPLATES / f"live_parent.{direction}.sql").read_text(),
+        )
+    test = live_parent_test(crate)
+    if test:
+        change(crate / "tests/requests/live_parent.rs", test)
+        requests = crate / "tests/requests/mod.rs"
+        text = requests.read_text()
+        if not re.search(r"^mod live_parent;", text, re.M):
+            change(requests, text.rstrip("\n") + "\nmod live_parent;\n")
+    return files
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("slugs", nargs="*")
+    args = parser.parse_args()
+    if not args.all and not args.slugs:
+        parser.error("name forms, or pass --all")
+    stale, failed, crates = [], [], 0
+    for path in ac.crates(ROOT, args.slugs, args.all):
+        crate = path if path.name == "back-end-with-axum" else path / "back-end-with-axum"
+        if not (crate / "Cargo.toml").is_file():
+            continue
+        crates += 1
+        try:
+            files = wanted(crate)
+        except (ValueError, OSError) as error:
+            failed.append(str(error))
+            continue
+        for file, text in files.items():
+            stale.append(str(file.relative_to(ROOT)))
+            if not args.check:
+                file.write_text(text)
+    for line in failed[:30]:
+        print(f"FAIL {line}", file=sys.stderr)
+    if args.check:
+        for line in stale[:20]:
+            print(f"  out of date: {line}")
+    verb = "out of date" if args.check else "written"
+    print(f"axum-safe-writes: {crates} crate(s), {len(stale)} file(s) {verb}, {len(failed)} not handled")
+    return 1 if failed or (args.check and stale) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

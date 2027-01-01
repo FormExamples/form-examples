@@ -23,6 +23,11 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
     score = ev.failedFunctional;
     recommendedAction =
       'Person lacks capacity for this specific decision; proceed under MCA s.4 best-interests framework (and verify any valid ADRT/LPA).';
+  } else if (complete && ev.failedFunctional > 0) {
+    // Not the MCA's lack of capacity, but not an informed choice either.
+    score = ev.failedFunctional;
+    recommendedAction =
+      'The person could not do all four parts of the functional test, but this is not attributed to an impairment of the mind or brain, so the Mental Capacity Act does not treat them as lacking capacity. Do not take this as an informed choice: check the diagnostic assessment, look for coercion or undue influence, and seek safeguarding or legal advice.';
   } else if (complete) {
     riskBand = 'has-capacity';
     score = 0;

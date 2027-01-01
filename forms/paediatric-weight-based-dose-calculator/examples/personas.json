@@ -147,6 +147,102 @@
           }
         ]
       }
+    },
+    {
+      "name": "tiny-dose",
+      "description": "2 kg at 0.1 mg/kg/day in 6 doses.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201"
+        },
+        "dose": {
+          "weightKg": 2,
+          "mgPerKgPerDay": 0.1,
+          "dosesPerDay": 6,
+          "adultMaxSingleDoseMg": 500,
+          "suspensionMgPer5Ml": 250
+        },
+        "note": {
+          "clinicalNotes": "Amoxicillin 250 mg/5 mL oral suspension."
+        }
+      },
+      "expected": {
+        "score": 0.000667,
+        "riskBand": "",
+        "recommendedAction": "Dose 0.0333 mg is 0.000667 mL, below 0.1 mL, which cannot be measured accurately — do not prescribe from this result; choose a weaker preparation and check the inputs.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PED-DOSE",
+            "instrument": "paed-weight-dose",
+            "points": 0,
+            "band": "",
+            "category": "paediatric-dosing",
+            "description": "Single dose = 0.0333 mg (0.000667 mL of 250 mg/5 mL suspension, 6×/day; capped at adult max: no)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PED-VOL-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Calculated volume 0.000667 mL (0.0333 mg) is below 0.1 mL and cannot be measured accurately.",
+            "suggestedAction": "Use a more dilute preparation, and check weight, dose per kilogram and units with a second practitioner."
+          }
+        ]
+      }
+    },
+    {
+      "name": "neonate-0-15-mg",
+      "description": "3 kg at 0.3 mg/kg/day in 6 doses, 1 mg per 5 mL: 0.75 mL.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "paediatrics"
+        },
+        "identification": {
+          "patientIdentifier": "PED-9201"
+        },
+        "dose": {
+          "weightKg": 3,
+          "mgPerKgPerDay": 0.3,
+          "dosesPerDay": 6,
+          "adultMaxSingleDoseMg": 500,
+          "suspensionMgPer5Ml": 1
+        },
+        "note": {
+          "clinicalNotes": "Amoxicillin 250 mg/5 mL oral suspension."
+        }
+      },
+      "expected": {
+        "score": 0.75,
+        "riskBand": "weight-based-dose-ready",
+        "recommendedAction": "Prescribe 0.15 mg (0.75 mL per dose) — state both mg and mL on the prescription and supply an oral syringe.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PED-DOSE",
+            "instrument": "paed-weight-dose",
+            "points": 0,
+            "band": "",
+            "category": "paediatric-dosing",
+            "description": "Single dose = 0.15 mg (0.75 mL of 1 mg/5 mL suspension, 6×/day; capped at adult max: no)."
+          }
+        ],
+        "flaggedIssues": []
+      }
     }
   ]
 }

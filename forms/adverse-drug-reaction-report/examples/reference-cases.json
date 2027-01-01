@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "10 is a definite reaction",
+      "source": "Naranjo CA et al. Clin Pharmacol Ther 1981;30:239-45",
+      "working": "reports (+1) + after the drug (+2) + improved (+1) + rechallenge (+2) + no other cause (+2) + no placebo reaction (+1) + objective evidence (+1) = 10; definite is 9 or more",
+      "set": {
+        "naranjo.priorConclusiveReports": "yes",
+        "naranjo.appearedAfterDrug": "yes",
+        "naranjo.improvedOnDiscontinuation": "yes",
+        "naranjo.reappearedOnRechallenge": "yes",
+        "naranjo.alternativeCausesPresent": "no",
+        "naranjo.reappearedWithPlacebo": "no",
+        "naranjo.toxicDrugConcentration": "unknown",
+        "naranjo.doseResponseRelationship": "unknown",
+        "naranjo.similarPriorReaction": "unknown",
+        "naranjo.confirmedByObjectiveEvidence": "yes"
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "definite-adr"
+      }
+    },
+    {
+      "name": "1 is a possible reaction",
+      "source": "Naranjo CA et al. Clin Pharmacol Ther 1981;30:239-45",
+      "working": "after the drug (+2) + another cause (-1) = 1; possible is 1 to 4",
+      "set": {
+        "naranjo.priorConclusiveReports": "unknown",
+        "naranjo.appearedAfterDrug": "yes",
+        "naranjo.improvedOnDiscontinuation": "unknown",
+        "naranjo.reappearedOnRechallenge": "unknown",
+        "naranjo.alternativeCausesPresent": "yes",
+        "naranjo.reappearedWithPlacebo": "unknown",
+        "naranjo.toxicDrugConcentration": "unknown",
+        "naranjo.doseResponseRelationship": "unknown",
+        "naranjo.similarPriorReaction": "unknown",
+        "naranjo.confirmedByObjectiveEvidence": "unknown"
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "possible-adr"
+      }
+    }
+  ]
+}

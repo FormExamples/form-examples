@@ -121,6 +121,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'moderate-aerobic': ['vigorous-anaerobic-zone', 135],
+  'light-rehab-beta-blocker': ['moderate-aerobic-zone', 109],
+  'vigorous-tachycardic': ['vigorous-anaerobic-zone', 172],
+  'incomplete-blank': ['', null]
+};
+
 describe('Target Heart Rate & Karvonen Training Zone Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -135,9 +143,123 @@ describe('Target Heart Rate & Karvonen Training Zone Calculator scoring engine',
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('published cut-offs', () => {
+  it('39% HRR is light', () => {
+    const result = calculateGrade({
+      ...blankState,
+      cardio: {
+        ...blankState.cardio,
+        ageYears: 50,
+        restingHeartRateBpm: 65,
+        targetIntensityPct: 39,
+        onBetaBlocker: 'no'
+      }
+    } as never);
+    expect(result.score).toBe(107);
+    expect(result.riskBand).toBe('light-recovery-rehab-zone');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([]);
+  });
+
+  it('40% HRR is moderate', () => {
+    const result = calculateGrade({
+      ...blankState,
+      cardio: {
+        ...blankState.cardio,
+        ageYears: 50,
+        restingHeartRateBpm: 65,
+        targetIntensityPct: 40,
+        onBetaBlocker: 'no'
+      }
+    } as never);
+    expect(result.score).toBe(108);
+    expect(result.riskBand).toBe('moderate-aerobic-zone');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([]);
+  });
+
+  it('60% HRR is vigorous', () => {
+    const result = calculateGrade({
+      ...blankState,
+      cardio: {
+        ...blankState.cardio,
+        ageYears: 50,
+        restingHeartRateBpm: 65,
+        targetIntensityPct: 60,
+        onBetaBlocker: 'no'
+      }
+    } as never);
+    expect(result.score).toBe(130);
+    expect(result.riskBand).toBe('vigorous-anaerobic-zone');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([]);
+  });
+
+  it('gives no target when resting rate exceeds the predicted maximum', () => {
+    const result = calculateGrade({
+      ...blankState,
+      cardio: {
+        ...blankState.cardio,
+        ageYears: 80,
+        restingHeartRateBpm: 155,
+        targetIntensityPct: 60,
+        onBetaBlocker: 'no'
+      }
+    } as never);
+    expect(result.score).toBe(null);
+    expect(result.riskBand).toBe('');
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual([
+      'F-KARV-TACH-001',
+      'F-KARV-INPUT-001'
+    ]);
+  });
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'intensity-over-100',
+      state: {
+        context: {
+          clinicianName: 'PT M. Davies',
+          clinicianRole: 'other',
+          assessedAt: '2026-08-22T09:00',
+          careSetting: 'cardiac-rehab'
+        },
+        identification: {
+          patientIdentifier: 'HRZ-7901'
+        },
+        cardio: {
+          ageYears: 50,
+          restingHeartRateBpm: 65,
+          targetIntensityPct: 110,
+          onBetaBlocker: 'no'
+        },
+        note: {
+          clinicalNotes: 'Phase III aerobic endurance prescription.'
+        }
+      },
+      expect: {
+        riskBand: ''
+      },
+      flags: ['F-KARV-INPUT-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

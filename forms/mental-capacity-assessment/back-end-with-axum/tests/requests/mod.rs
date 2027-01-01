@@ -10,3 +10,4 @@ mod mental_capacity_assessment;
 mod mental_capacity_assessment_grade;
 mod mental_capacity_assessment_grade_rule;
 mod mental_capacity_assessment_grade_flag;
+mod live_parent;

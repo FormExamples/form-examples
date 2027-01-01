@@ -10,3 +10,4 @@ mod hbpm_average;
 mod hbpm_average_grade;
 mod hbpm_average_grade_rule;
 mod hbpm_average_grade_flag;
+mod live_parent;

@@ -2,18 +2,16 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateDass21 } from '#lib/engine/dass21-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import Button from '#lib/components/ui/Button.svelte';
   import Alert from '@lilydesignsystem/svelte-headless/Alert';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
@@ -91,12 +89,15 @@
     Complete the eight sections; the DASS-21 subscale severities and safety flags are computed on
     submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   <Alert type="info">
     This single-page questionnaire collects your demographics, the DASS-21 (a validated screen of
@@ -117,14 +118,30 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Psychology assessment" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2ReasonForAssessment />
-    <Step3DassDepression />
-    <Step4DassAnxiety />
-    <Step5DassStress />
-    <Step6FunctionalImpact />
-    <Step7RiskScreen />
-    <Step8SupportAndHistory />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ReasonForAssessment />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3DassDepression />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4DassAnxiety />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5DassStress />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6FunctionalImpact />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7RiskScreen />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8SupportAndHistory />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute scores &amp; view report</Button>

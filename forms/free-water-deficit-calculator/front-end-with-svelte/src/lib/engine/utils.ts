@@ -11,7 +11,7 @@ export const BAND_COLORS: Record<string, string> = {
 };
 
 export function bandLabel(band: string, complete = true): string {
-  if (!band) return 'Incomplete';
+  if (!band) return complete ? 'Not classified' : 'Incomplete';
   const label = BAND_LABELS[band] ?? band;
   return complete ? label : `${label} (provisional)`;
 }

@@ -726,11 +726,11 @@ function renderStep6() {
   row1.className = 'two-col';
   row1.appendChild(textInput({
     label: 'Systolic BP', section: 'cardiovascularRisk', field: 'systolicBp',
-    type: 'number', min: 60, max: 300, unit: 'mmHg', placeholder: 'e.g. 130'
+    type: 'number', min: 40, max: 300, unit: 'mmHg', placeholder: 'e.g. 130'
   }));
   row1.appendChild(textInput({
     label: 'Diastolic BP', section: 'cardiovascularRisk', field: 'diastolicBp',
-    type: 'number', min: 30, max: 200, unit: 'mmHg', placeholder: 'e.g. 80'
+    type: 'number', min: 20, max: 200, unit: 'mmHg', placeholder: 'e.g. 80'
   }));
   card.appendChild(row1);
 

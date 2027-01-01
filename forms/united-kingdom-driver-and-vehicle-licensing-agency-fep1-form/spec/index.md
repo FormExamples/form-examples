@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `united_kingdom_driver_and_vehicle_licensing_agency_
 
 Evaluates licence group, seizure recency, ASM withdrawal, and structural brain lesion risk: **Meets Group 1 standards (0–1)**, **DVLA review / temporary cessation (2–3)**, **MUST NOT DRIVE — notify DVLA (>=4)**.
 
+Every Group 2 driver on this form gets the Group 2 flag: twelve months seizure-free does not show the 5 or 10 years free of seizures and medication that Group 2 needs.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

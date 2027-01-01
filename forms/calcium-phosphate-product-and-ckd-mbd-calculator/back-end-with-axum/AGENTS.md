@@ -22,8 +22,7 @@ Alpine.js, no CSS, no Lily Design System.**
 A RESTful JSON resource is served per domain table under `/api/calcium-phosphate-product-and-ckd-mbd-calculator/…`, each
 supporting list (`GET`), create (`POST`), and `GET` / `PUT` / `PATCH` /
 `DELETE` by id. All bodies are `application/json` with camelCase keys via
-`serde(rename_all = "camelCase")`. Prometheus metrics are exposed at
-`/metrics`. The registered domain controllers are:
+`serde(rename_all = "camelCase")`. The registered domain controllers are:
 
   - `ca_po4_ckd_mbd`
   - `ca_po4_ckd_mbd_grade`

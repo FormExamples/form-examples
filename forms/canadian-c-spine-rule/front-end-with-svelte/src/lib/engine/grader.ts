@@ -28,7 +28,7 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
     riskBand = 'no-imaging-indicated';
     score = 0;
     recommendedAction =
-      'Canadian C-Spine Rule negative — cervical spine may be clinically cleared without imaging (alert, stable GCS 15 patient).';
+      'Canadian C-Spine Rule negative — cervical spine may be clinically cleared without imaging (alert, stable GCS 15 patient), provided no exclusion criterion applies.';
   }
 
   const flaggedIssues = detectFlaggedIssues(data, ev, riskBand);

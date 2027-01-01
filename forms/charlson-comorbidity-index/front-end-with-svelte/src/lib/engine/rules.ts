@@ -116,6 +116,26 @@ export function evaluateScore(data: Partial<AssessmentData>) {
         category: 'systemic',
         description: 'Two 1-point systemic comorbidities (+2).'
       });
+    } else if (val === '4') {
+      rawScore += 4;
+      firedRules.push({
+        id: 'R-CCI-GEN',
+        instrument: 'charlson-cci',
+        points: 4,
+        band: '',
+        category: 'systemic',
+        description: '4 1-point systemic comorbidities (+4).'
+      });
+    } else if (val === '5') {
+      rawScore += 5;
+      firedRules.push({
+        id: 'R-CCI-GEN',
+        instrument: 'charlson-cci',
+        points: 5,
+        band: '',
+        category: 'systemic',
+        description: '5 1-point systemic comorbidities (+5).'
+      });
     } else if (val === '3-plus') {
       rawScore += 3;
       firedRules.push({
@@ -124,7 +144,7 @@ export function evaluateScore(data: Partial<AssessmentData>) {
         points: 3,
         band: '',
         category: 'systemic',
-        description: 'Three or more 1-point systemic comorbidities (+3).'
+        description: 'Three 1-point systemic comorbidities (+3).'
       });
     }
   }

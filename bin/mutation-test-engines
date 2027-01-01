@@ -31,8 +31,9 @@ Usage:
   bin/mutation-test-engines --list-operators
 
 The baseline is a ratchet: scores may rise (re-record them) but not fall, so a change
-that weakens the personas, or adds engine logic they do not cover, is caught. A form
-absent from the baseline is not checked. A 1-point tolerance absorbs a mutant-count shift.
+that weakens the personas, or adds engine logic they do not cover, is caught. With
+--all, a form that has personas and is absent from the baseline also fails.
+A 1-point tolerance absorbs a mutant-count shift.
 
 Exit status: 1 if a form with personas scores under --min (default 0: report only).
 """
@@ -52,7 +53,7 @@ BASELINE = f"{REPO}/etc/mutation-baseline.tsv"
 # Everything in js/ is engine code except the UI, export/import and vendored-helper modules.
 NOT_ENGINE = {"api", "dashboard", "dashboard-app", "dashboard-types", "data", "date-time-picker",
               "draw-sections", "form-app", "form-export", "wizard",
-              "form-import", "locale-select", "restore-banner", "share-picker", "table-export",
+              "form-import", "locale-select", "range-check", "restore-banner", "share-picker", "table-export",
               "text-size-picker", "theme-select", "types"}
 # Strings, template literals, comments are copied through untouched.
 SKIP = re.compile(r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|//[^\n]*|/\*.*?\*/""", re.S)
@@ -179,6 +180,8 @@ def main() -> int:
             total_all += total
             results[slug] = (killed, total)
             print(f"{slug}: {killed}/{total} killed ({pct:.0f}%)")
+            if args.check_baseline and args.all and slug not in baseline:
+                regressed.append(f"{slug}: has personas but no baseline; record it with --update-baseline {slug}")
             if args.check_baseline and slug in baseline:
                 bk, bt = baseline[slug]
                 # A form recorded with no mutants (0/0) has no score to fall from.

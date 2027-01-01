@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "AUC 5 with GFR 80",
+      "source": "Calvert AH et al. J Clin Oncol 1989;7:1748-56; FDA GFR cap of 125 mL/min, 2010",
+      "working": "5 x (80 + 25) = 525 mg",
+      "set": {
+        "chemo.targetAuc": 5,
+        "chemo.gfrMlMin": 80
+      },
+      "expected": {
+        "score": 525
+      }
+    },
+    {
+      "name": "GFR is capped at 125",
+      "source": "Calvert AH et al. J Clin Oncol 1989;7:1748-56; FDA GFR cap of 125 mL/min, 2010",
+      "working": "6 x (125 + 25) = 900 mg, not 6 x 175 = 1050",
+      "set": {
+        "chemo.targetAuc": 6,
+        "chemo.gfrMlMin": 150
+      },
+      "expected": {
+        "score": 900
+      },
+      "flags": [
+        "F-CALV-CAP-001"
+      ]
+    }
+  ]
+}

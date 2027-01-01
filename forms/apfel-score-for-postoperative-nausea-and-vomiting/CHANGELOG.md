@@ -27,6 +27,9 @@ file only records changes scoped to the **Apfel Score for Postoperative Nausea a
 - _Pending._
 
 ### Fixed
+- Scoring: one risk factor now advises two antiemetics (multimodal
+  prophylaxis, Gan et al. 2020) instead of "0–1 or wait-and-see"; the band
+  stays low-risk.
 - _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 

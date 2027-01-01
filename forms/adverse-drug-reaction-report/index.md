@@ -15,6 +15,10 @@ Structured adverse drug reaction reporting form pairing ICH E2A seriousness clas
 
 Scores the 10-item Naranjo ADR Probability Scale (range −4 to +13; complete assessment required): **Doubtful (<=0)**, **Possible (1–4)**, **Probable (5–8)**, **Definite (>=9)**.
 
+A serious reaction (hospitalization, life-threatening, fatal, disability or
+congenital anomaly) raises a high-priority flag with advice to submit a Yellow
+Card report, whatever the Naranjo score.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

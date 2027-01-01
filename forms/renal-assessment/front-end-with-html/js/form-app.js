@@ -618,11 +618,11 @@ function renderStep4() {
   bpRow.className = 'three-col';
   bpRow.appendChild(textInput({
     label: 'Systolic BP', section: 'physicalExamination', field: 'systolicBp',
-    type: 'number', min: 50, max: 280, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   bpRow.appendChild(textInput({
     label: 'Diastolic BP', section: 'physicalExamination', field: 'diastolicBp',
-    type: 'number', min: 30, max: 180, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   bpRow.appendChild(textInput({
     label: 'Heart rate', section: 'physicalExamination', field: 'heartRate',
@@ -683,20 +683,20 @@ function renderStep5() {
   const chemRow1 = document.createElement('div');
   chemRow1.className = 'three-col';
   chemRow1.appendChild(textInput({ label: 'BUN / urea', section: 'bloodTests', field: 'bun', type: 'number', min: 0, max: 200, step: 0.1, unit: 'mg/dL' }));
-  chemRow1.appendChild(textInput({ label: 'Sodium', section: 'bloodTests', field: 'sodium', type: 'number', min: 100, max: 180, step: 0.1, unit: 'mmol/L' }));
+  chemRow1.appendChild(textInput({ label: 'Sodium', section: 'bloodTests', field: 'sodium', type: 'number', min: 90, max: 200, step: 0.1, unit: 'mmol/L' }));
   chemRow1.appendChild(textInput({ label: 'Potassium', section: 'bloodTests', field: 'potassium', type: 'number', min: 1, max: 10, step: 0.1, unit: 'mmol/L' }));
   card.appendChild(chemRow1);
 
   const chemRow2 = document.createElement('div');
   chemRow2.className = 'three-col';
   chemRow2.appendChild(textInput({ label: 'Chloride', section: 'bloodTests', field: 'chloride', type: 'number', min: 60, max: 140, step: 0.1, unit: 'mmol/L' }));
-  chemRow2.appendChild(textInput({ label: 'Bicarbonate', section: 'bloodTests', field: 'bicarbonate', type: 'number', min: 5, max: 50, step: 0.1, unit: 'mmol/L' }));
+  chemRow2.appendChild(textInput({ label: 'Bicarbonate', section: 'bloodTests', field: 'bicarbonate', type: 'number', min: 1, max: 60, step: 0.1, unit: 'mmol/L' }));
   chemRow2.appendChild(textInput({ label: 'Albumin', section: 'bloodTests', field: 'albumin', type: 'number', min: 0, max: 60, step: 0.1, unit: 'g/L' }));
   card.appendChild(chemRow2);
 
   const mineralRow = document.createElement('div');
   mineralRow.className = 'three-col';
-  mineralRow.appendChild(textInput({ label: 'Calcium', section: 'bloodTests', field: 'calcium', type: 'number', min: 1, max: 4, step: 0.01, unit: 'mmol/L' }));
+  mineralRow.appendChild(textInput({ label: 'Calcium', section: 'bloodTests', field: 'calcium', type: 'number', min: 0.5, max: 6, step: 0.01, unit: 'mmol/L' }));
   mineralRow.appendChild(textInput({ label: 'Phosphate', section: 'bloodTests', field: 'phosphate', type: 'number', min: 0, max: 5, step: 0.01, unit: 'mmol/L' }));
   mineralRow.appendChild(textInput({ label: 'Magnesium', section: 'bloodTests', field: 'magnesium', type: 'number', min: 0, max: 5, step: 0.01, unit: 'mmol/L' }));
   card.appendChild(mineralRow);

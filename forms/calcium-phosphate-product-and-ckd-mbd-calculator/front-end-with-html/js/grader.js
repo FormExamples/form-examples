@@ -11,7 +11,7 @@ export function calculateGrade(data) {
     if (ev.productMmol2 > 4.4) {
       riskBand = 'high-vascular-calcification-risk';
       recommendedAction = `Elevated Ca × PO4 product (${ev.productMmol2} > 4.4 mmol²/L²; ${ev.productMg2} mg²/dL²) — prioritize phosphate lowering with non-calcium binders and review PTH/vitamin D therapy per KDIGO CKD-MBD.`;
-    } else if (ev.po4Mmol > 1.5 || ev.caMmol > 2.6 || ev.caMmol < 2.1) {
+    } else if (ev.po4Mmol > 1.5 || ev.po4Mmol < 0.8 || ev.caMmol > 2.6 || ev.caMmol < 2.1) {
       riskBand = 'individual-mineral-abnormality';
       recommendedAction = `Ca × PO4 product (${ev.productMmol2} mmol²/L²) is <= 4.4, but individual calcium (${ev.caMmol}) or phosphate (${ev.po4Mmol}) is outside target — adjust CKD-MBD regimen per KDIGO 2017 trends.`;
     } else if (complete) {

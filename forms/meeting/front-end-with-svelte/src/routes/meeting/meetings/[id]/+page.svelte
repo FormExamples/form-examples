@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { meeting } from '#lib/stores/meeting.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateMeeting } from '#lib/engine/meeting-validator.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleMeetings } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Organizer from '#lib/components/steps/Step1Organizer.svelte';
   import Step2TitlePurpose from '#lib/components/steps/Step2TitlePurpose.svelte';
@@ -76,12 +75,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the validation report and overall health are computed on submit.
   </p>
-  <Progress label="Meeting sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Meeting sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Meeting sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={meeting.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -96,16 +98,36 @@
   <RestoreBanner show={meeting.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Meeting record" onsubmit={submit}>
-    <Step1Organizer />
-    <Step2TitlePurpose />
-    <Step3Invitation />
-    <Step4Agenda />
-    <Step5Participants />
-    <Step6Resources />
-    <Step7Recurrence />
-    <Step8Summary />
-    <Step9Results />
-    <Step10SignOff />
+    <div class="contents" data-step="1">
+      <Step1Organizer />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2TitlePurpose />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Invitation />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Agenda />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Participants />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Resources />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Recurrence />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Summary />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Results />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10SignOff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view report</Button>

@@ -10,7 +10,9 @@ export const MEOWS_ITEMS = [
   ['obs', 'diastolicBp', 'diastolic blood pressure'],
   ['neuro', 'neuroResponse', 'neurological response (AVPU)'],
   ['obstetric', 'proteinuria', 'urine proteinuria'],
-  ['obstetric', 'painScore', 'pain score']
+  ['obstetric', 'painScore', 'pain score'],
+  ['obstetric', 'lochiaAbnormal', 'abnormal lochia'],
+  ['obstetric', 'looksUnwell', 'looks unwell']
 ];
 
 export function evaluateMeows(data: Partial<AssessmentData>) {
@@ -104,12 +106,12 @@ export function evaluateMeows(data: Partial<AssessmentData>) {
       'blood-pressure',
       `Systolic BP ${obs.systolicBp} mmHg in RED zone (<90 or >=160).`
     );
-  else if (obs.systolicBp >= 150)
+  else if (obs.systolicBp <= 100 || obs.systolicBp >= 150)
     addTrigger(
       'R-MEOWS-SBP-YEL',
       'yellow',
       'blood-pressure',
-      `Systolic BP ${obs.systolicBp} mmHg in YELLOW zone (150-159).`
+      `Systolic BP ${obs.systolicBp} mmHg in YELLOW zone (90-100 or 150-159).`
     );
 
   if (obs.diastolicBp === null || obs.diastolicBp === undefined) missingItems.push('diastolic BP');
@@ -162,14 +164,16 @@ export function evaluateMeows(data: Partial<AssessmentData>) {
       'Moderate-to-severe pain (2-3) in YELLOW zone.'
     );
 
-  if (ob.lochiaAbnormal === 'yes')
+  if (!ob.lochiaAbnormal) missingItems.push('abnormal lochia');
+  else if (ob.lochiaAbnormal === 'yes')
     addTrigger(
       'R-MEOWS-LOCHIA-YEL',
       'yellow',
       'maternal-symptom',
       'Abnormal or offensive lochia / heavy bleeding in YELLOW zone.'
     );
-  if (ob.looksUnwell === 'yes')
+  if (!ob.looksUnwell) missingItems.push('looks unwell');
+  else if (ob.looksUnwell === 'yes')
     addTrigger(
       'R-MEOWS-UNWELL-YEL',
       'yellow',

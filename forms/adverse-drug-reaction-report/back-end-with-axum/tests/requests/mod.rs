@@ -10,3 +10,4 @@ mod adverse_drug_reaction;
 mod adverse_drug_reaction_grade;
 mod adverse_drug_reaction_grade_rule;
 mod adverse_drug_reaction_grade_flag;
+mod live_parent;

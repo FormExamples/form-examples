@@ -24,6 +24,7 @@ export function evaluateAda(data) {
   }
   return {
     readiness,
+    affectsEssentialFunctions: req.affectsEssentialFunctions,
     interactiveDialogueHeld: rev.interactiveDialogueHeld,
     undueHardshipClaimed: rev.undueHardshipClaimed,
     confidentialFileSeparated: rev.confidentialFileSeparated,

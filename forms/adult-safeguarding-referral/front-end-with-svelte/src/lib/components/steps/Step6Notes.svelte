@@ -12,6 +12,7 @@
 
   <Field label="Factual summary of concern" inputId="note-clinicalNotes">
     <TextAreaInput
+      autoResize
       id="note-clinicalNotes"
       label="Factual summary of concern"
       placeholder=""

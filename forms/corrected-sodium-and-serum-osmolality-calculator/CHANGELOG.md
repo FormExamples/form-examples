@@ -27,8 +27,7 @@ file only records changes scoped to the **Corrected Sodium & Serum Osmolality Ca
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- Calculated osmolality of exactly 320 mOsm/kg now raises the HHS flag; glucose below 4.0 mmol/L raises a high-priority hypoglycaemia flag and withholds the normal band; thresholds are compared on unrounded values.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

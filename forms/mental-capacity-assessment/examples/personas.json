@@ -416,6 +416,94 @@
           }
         ]
       }
+    },
+    {
+      "name": "all-abilities-no-without-impairment",
+      "description": "Fails the functional test, no impairment.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr M. Okafor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "acute-ward"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-5501"
+        },
+        "decision": {
+          "specificDecision": "Consent to elective hip arthroplasty",
+          "practicableStepsTaken": "yes"
+        },
+        "functional": {
+          "canUnderstand": "no",
+          "canRetain": "no",
+          "canUseOrWeigh": "no",
+          "canCommunicate": "no"
+        },
+        "diagnostic": {
+          "impairmentPresent": "no",
+          "causativeNexus": ""
+        },
+        "bestInterests": {
+          "bestInterestsConsidered": "no",
+          "validLpaOrAdrt": "no",
+          "imcaRequired": "no"
+        },
+        "note": {
+          "clinicalNotes": "Patient clearly explained risks, benefits, and alternatives."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "",
+        "recommendedAction": "The person could not do all four parts of the functional test, but this is not attributed to an impairment of the mind or brain, so the Mental Capacity Act does not treat them as lacking capacity. Do not take this as an informed choice: check the diagnostic assessment, look for coercion or undue influence, and seek safeguarding or legal advice.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-MCA-FUNC-CANUNDERSTAND",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to understand relevant information despite practicable support."
+          },
+          {
+            "id": "R-MCA-FUNC-CANRETAIN",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to retain information despite practicable support."
+          },
+          {
+            "id": "R-MCA-FUNC-CANUSEORWEIGH",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to use or weigh information despite practicable support."
+          },
+          {
+            "id": "R-MCA-FUNC-CANCOMMUNICATE",
+            "instrument": "functional-test",
+            "points": 1,
+            "band": "lacks-capacity",
+            "category": "functional-inability",
+            "description": "Unable to demonstrate ability to communicate decision despite practicable support."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-MCA-NEXUS-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Unable to decide on the functional test, without an established link to an impairment of the mind or brain.",
+            "suggestedAction": "Review the diagnostic stage, consider coercion or undue influence, and seek safeguarding or legal advice before acting on the decision."
+          }
+        ]
+      }
     }
   ]
 }

@@ -6,10 +6,10 @@ CREATE TABLE heart_health_check.blood_pressure (
     assessment_id UUID NOT NULL UNIQUE
         REFERENCES heart_health_check.assessment(id) ON DELETE CASCADE,
     systolic_bp SMALLINT
-        CHECK (systolic_bp IS NULL OR (systolic_bp >= 50 AND systolic_bp <= 300)),
+        CHECK (systolic_bp IS NULL OR (systolic_bp >= 40 AND systolic_bp <= 300)),
     systolic_bp_sd NUMERIC(5, 2),
     diastolic_bp SMALLINT
-        CHECK (diastolic_bp IS NULL OR (diastolic_bp >= 30 AND diastolic_bp <= 200)),
+        CHECK (diastolic_bp IS NULL OR (diastolic_bp >= 20 AND diastolic_bp <= 200)),
     on_bp_treatment VARCHAR(5) NOT NULL DEFAULT ''
         CHECK (on_bp_treatment IN ('yes', 'no', '')),
     number_of_bp_medications SMALLINT

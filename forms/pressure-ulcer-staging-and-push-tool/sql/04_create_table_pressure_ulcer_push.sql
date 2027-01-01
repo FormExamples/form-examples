@@ -14,7 +14,7 @@ CREATE TABLE pressure_ulcer_staging_and_push_tool.pressure_ulcer_push (
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('tissue-viability', 'inpatient-ward', 'community-nursing', '')),
     npiap_stage VARCHAR(20) NOT NULL DEFAULT '' CHECK (npiap_stage IN ('category-1', 'category-2', 'category-3', 'category-4', 'unstageable', 'dtpi', '')),
-    length_x_width VARCHAR(5) NOT NULL DEFAULT '' CHECK (length_x_width IN ('0', '1', '3', '6', '8', '10', '')),
+    length_x_width VARCHAR(5) NOT NULL DEFAULT '' CHECK (length_x_width IN ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '')),
     exudate_amount VARCHAR(5) NOT NULL DEFAULT '' CHECK (exudate_amount IN ('0', '1', '2', '3', '')),
     tissue_type VARCHAR(5) NOT NULL DEFAULT '' CHECK (tissue_type IN ('0', '1', '2', '3', '4', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''

@@ -618,8 +618,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-CLASS-INCONCLUSIVE-01",
+              "display": "result-classification"
             }
           ]
         },
@@ -658,8 +658,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-COMP-FULL-01",
+              "display": "report-completeness"
             }
           ]
         },
@@ -698,8 +698,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-FU-RECOMMENDED-01",
+              "display": "follow-up-urgency"
             }
           ]
         },
@@ -748,7 +748,7 @@
           "reference": "urn:uuid:b2998e7d-d6ac-55a1-8d4d-e6c4cb3bc437"
         },
         "identifiedDateTime": "2026-04-09T10:00:00+00:00",
-        "detail": "Examination adequacy is limited or non-diagnostic.",
+        "detail": "Examination adequacy is limited or non-diagnostic (poor preparation; intended extent not reached).",
         "mitigation": [
           {
             "action": {

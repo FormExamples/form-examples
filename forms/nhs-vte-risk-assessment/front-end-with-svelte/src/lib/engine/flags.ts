@@ -6,6 +6,8 @@ export function detectFlaggedIssues(
     vteRiskCount: number;
     bleedRiskCount: number;
     reducedMobility: string;
+    medicalNotReducedMobility: boolean;
+    patientRiskFactors: boolean;
     firedRules: FiredRule[];
     missingItems: string[];
   },
@@ -32,6 +34,17 @@ export function detectFlaggedIssues(
         'Hospital-acquired thrombosis risk outweighs bleeding risk (NICE NG89) — prescribe VTE prophylaxis within 14 hours of admission.',
       suggestedAction:
         'Prescribe weight- and renal-adjusted LMWH (or fondaparinux/DOAC per specialty protocol) and reassess at 24 hours.'
+    });
+  }
+  if (ev.medicalNotReducedMobility && ev.patientRiskFactors) {
+    flags.push({
+      id: 'F-VTE-PAT-001',
+      category: 'other',
+      priority: 'medium',
+      description:
+        'Patient-related thrombosis risk factor(s) recorded without significantly reduced mobility or qualifying surgery/trauma: no prophylaxis is indicated for a medical patient.',
+      suggestedAction:
+        'If this is a surgical admission, assess thrombosis and bleeding risk; reassess if mobility or condition changes.'
     });
   }
   if (ev.missingItems.length > 0) {

@@ -10,6 +10,7 @@ export function detectFlaggedIssues(
     betaBlocker: string;
     intensityPct: number | null;
     firedRules: FiredRule[];
+    contradiction: string;
     missingItems: string[];
   },
   _riskBand: string
@@ -34,6 +35,16 @@ export function detectFlaggedIssues(
       description: `Resting tachycardia (${ev.restingHr} bpm >= 100 bpm) — medical evaluation needed before vigorous exercise prescription.`,
       suggestedAction:
         'Exclude arrhythmia, anaemia, infection, dehydration, or hyperthyroidism before clearing for aerobic training.'
+    });
+  }
+  if (ev.contradiction) {
+    flags.push({
+      id: 'F-KARV-INPUT-001',
+      category: 'other',
+      priority: 'high',
+      description: `${ev.contradiction}: the input is contradictory, so no training zone is calculated.`,
+      suggestedAction:
+        'Recheck age, resting heart rate and intensity; if correct, seek medical review for tachycardia or arrhythmia before exercise.'
     });
   }
   if (ev.missingItems.length > 0) {

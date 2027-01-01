@@ -3,13 +3,12 @@
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculateErrorGrade } from '#lib/engine/error-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
-  import { Button, ErrorSummary, Form, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary, Form } from '@lilydesignsystem/svelte-headless';
 
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2IncidentDetails from '#lib/components/steps/Step2IncidentDetails.svelte';
   import Step3PatientInvolvement from '#lib/components/steps/Step3PatientInvolvement.svelte';
@@ -90,12 +89,15 @@
     Complete the ten sections; the WHO severity, NCC MERP category, and overall risk are computed on
     submit.
   </p>
-  <Progress label="Report sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Report sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Report sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -108,16 +110,36 @@
   {/if}
 
   <Form label="Medical error report" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2IncidentDetails />
-    <Step3PatientInvolvement />
-    <Step4ErrorClassification />
-    <Step5ContributingFactors />
-    <Step6ImmediateActions />
-    <Step7PatientOutcome />
-    <Step8RootCauseAnalysis />
-    <Step9CorrectiveActions />
-    <Step10ReportingFollowup />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2IncidentDetails />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3PatientInvolvement />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ErrorClassification />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5ContributingFactors />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6ImmediateActions />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7PatientOutcome />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8RootCauseAnalysis />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9CorrectiveActions />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10ReportingFollowup />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Classify &amp; view report</Button>

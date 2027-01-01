@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeDischarge } from '#lib/engine/discharge-validator.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1PatientDetails from '#lib/components/steps/Step1PatientDetails.svelte';
   import Step2AdmissionSummary from '#lib/components/steps/Step2AdmissionSummary.svelte';
@@ -83,12 +82,15 @@
     Complete the ten sections; the NICE NG27 completeness level and safety flags are computed on
     submit.
   </p>
-  <Progress label="Discharge sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Discharge sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Discharge sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -103,16 +105,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Hospital discharge summary" onsubmit={submit}>
-    <Step1PatientDetails />
-    <Step2AdmissionSummary />
-    <Step3Diagnoses />
-    <Step4ProceduresPerformed />
-    <Step5DischargeMedications />
-    <Step6FollowupArrangements />
-    <Step7CommunityCareInstructions />
-    <Step8WarningSigns />
-    <Step9ClinicianSignoff />
-    <Step10PatientAcknowledgement />
+    <div class="contents" data-step="1">
+      <Step1PatientDetails />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2AdmissionSummary />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Diagnoses />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4ProceduresPerformed />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5DischargeMedications />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6FollowupArrangements />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7CommunityCareInstructions />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8WarningSigns />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9ClinicianSignoff />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10PatientAcknowledgement />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check completeness &amp; view report</Button>

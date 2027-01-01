@@ -276,7 +276,7 @@ CREATE TABLE absolute_neutrophil_count_calculator.anc_neutrophil_grade (
 
     anc_neutrophil_id UUID NOT NULL UNIQUE REFERENCES absolute_neutrophil_count_calculator.anc_neutrophil(id) ON DELETE CASCADE,
 
-    score NUMERIC(6,2),
+    score NUMERIC(10,6),
     risk_band VARCHAR(25) NOT NULL DEFAULT '' CHECK (risk_band IN ('normal-anc', 'mild-neutropenia', 'moderate-neutropenia', 'severe-neutropenia', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

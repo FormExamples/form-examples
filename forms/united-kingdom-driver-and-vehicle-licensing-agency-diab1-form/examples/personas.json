@@ -31,7 +31,7 @@
       "expected": {
         "score": 0,
         "riskBand": "meets-dvla-standards",
-        "recommendedAction": "Reported diabetes control and monitoring align with DVLA medical standards; ensure timely DVLA notification for insulin/Group 2 licence renewal.",
+        "recommendedAction": "Reported diabetes control and monitoring align with DVLA medical standards. Notify DVLA if insulin-treated; Group 2 drivers on any diabetes medication (including metformin) must also notify, those on diet alone need not.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -67,7 +67,7 @@
       "expected": {
         "score": 3,
         "riskBand": "notify-dvla-medical-review",
-        "recommendedAction": "Notify DVLA (DIAB1) and arrange medical/visual review — temporary cessation of driving (especially Group 2) applies until DVLA medical fitness is confirmed.",
+        "recommendedAction": "Notify DVLA (DIAB1) where its diabetes guidance requires it and arrange diabetes or visual review. Do not drive while a required licensing criterion, such as glucose testing, is not met.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -120,7 +120,7 @@
       "expected": {
         "score": 4,
         "riskBand": "must-not-drive-notify-dvla",
-        "recommendedAction": "MUST NOT DRIVE — statutory DVLA disqualification criterion triggered (impaired hypo awareness or recurrent severe hypoglycaemia). Notify DVLA immediately via DIAB1 and arrange urgent diabetes review.",
+        "recommendedAction": "MUST NOT DRIVE — a DVLA disqualification criterion is met (impaired hypoglycaemia awareness, recurrent severe hypoglycaemia, any severe hypoglycaemia for Group 2, or several unmet criteria together). Notify DVLA (DIAB1) and arrange urgent diabetes review.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -189,7 +189,7 @@
       "expected": {
         "score": 13,
         "riskBand": "must-not-drive-notify-dvla",
-        "recommendedAction": "MUST NOT DRIVE — statutory DVLA disqualification criterion triggered (impaired hypo awareness or recurrent severe hypoglycaemia). Notify DVLA immediately via DIAB1 and arrange urgent diabetes review.",
+        "recommendedAction": "MUST NOT DRIVE — a DVLA disqualification criterion is met (impaired hypoglycaemia awareness, recurrent severe hypoglycaemia, any severe hypoglycaemia for Group 2, or several unmet criteria together). Notify DVLA (DIAB1) and arrange urgent diabetes review.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -293,6 +293,95 @@
             "priority": "low",
             "description": "Missing scored item(s): Driving licence group, Treated with insulin or sulphonylurea/glinide, Severe hypoglycaemia episodes requiring assistance in past 12 months, Impaired awareness of hypoglycaemia, Checks glucose <=2h before driving and every 2h while driving (or CGM with confirmatory finger-prick), Diabetic retinopathy/visual-field loss or peripheral neuropathy affecting pedal control.",
             "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "diet-or-metformin-not-testing",
+      "description": "Testing is not required for diet or metformin.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6201"
+        },
+        "dvla": {
+          "licenceGroup": "group-1",
+          "insulinOrSulphonylurea": "diet-or-non-hypo",
+          "severeHypoPast12Months": "none",
+          "impairedHypoAwareness": "no",
+          "glucoseMonitoringCompliant": "no",
+          "visualOrNeuropathyComplication": "no"
+        },
+        "note": {
+          "clinicalNotes": "Diet/metformin-controlled T2DM, full hypo awareness."
+        }
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "meets-dvla-standards",
+        "recommendedAction": "Reported diabetes control and monitoring align with DVLA medical standards. Notify DVLA if insulin-treated; Group 2 drivers on any diabetes medication (including metformin) must also notify, those on diet alone need not.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "group1-sulphonylurea-not-testing",
+      "description": "Advisory only for Group 1 on a sulphonylurea.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6201"
+        },
+        "dvla": {
+          "licenceGroup": "group-1",
+          "insulinOrSulphonylurea": "sulphonylurea",
+          "severeHypoPast12Months": "none",
+          "impairedHypoAwareness": "no",
+          "glucoseMonitoringCompliant": "no",
+          "visualOrNeuropathyComplication": "no"
+        },
+        "note": {
+          "clinicalNotes": "Diet/metformin-controlled T2DM, full hypo awareness."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "meets-dvla-standards",
+        "recommendedAction": "Reported diabetes control and monitoring align with DVLA medical standards. Notify DVLA if insulin-treated; Group 2 drivers on any diabetes medication (including metformin) must also notify, those on diet alone need not.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DIAB1-TX",
+            "instrument": "dvla-diab1",
+            "points": 1,
+            "band": "",
+            "category": "treatment",
+            "description": "Sulphonylurea/glinide therapy — hypoglycaemia monitoring required (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DIAB1-MON-001",
+            "category": "other",
+            "priority": "low",
+            "description": "Group 1 driver on a sulphonylurea or glinide is not testing glucose around driving (advisable, not a DVLA requirement).",
+            "suggestedAction": "Advise glucose monitoring at times relevant to driving."
           }
         ]
       }

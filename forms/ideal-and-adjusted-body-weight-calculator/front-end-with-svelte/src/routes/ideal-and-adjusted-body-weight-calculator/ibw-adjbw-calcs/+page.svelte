@@ -64,7 +64,7 @@
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
         <option value="aligned-with-ibw">Aligned with IBW</option>
-        <option value="use-actual-body-weight-underweight">Underweight — Dose on Actual BW</option>
+        <option value="use-actual-body-weight-underweight">Below IBW — Dose on Actual BW</option>
         <option value="use-adjusted-body-weight">Obesity — Dose on Adjusted BW</option>
       </select>
     </label>

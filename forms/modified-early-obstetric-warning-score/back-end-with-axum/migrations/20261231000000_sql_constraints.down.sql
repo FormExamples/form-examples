@@ -1,0 +1,10 @@
+ALTER TABLE "meows_assessments" DROP CONSTRAINT IF EXISTS "meows_assessments_diastolic_bp_check";
+ALTER TABLE "meows_assessments" DROP CONSTRAINT IF EXISTS "meows_assessments_systolic_bp_check";
+ALTER TABLE "meows_assessments" DROP CONSTRAINT IF EXISTS "meows_assessments_heart_rate_check";
+ALTER TABLE "meows_assessments" DROP CONSTRAINT IF EXISTS "meows_assessments_temperature_c_check";
+ALTER TABLE "meows_assessments" DROP CONSTRAINT IF EXISTS "meows_assessments_respiratory_rate_check";
+ALTER TABLE "meows_assessments" ADD CONSTRAINT "meows_assessments_respiratory_rate_check" CHECK (respiratory_rate IS NULL OR respiratory_rate BETWEEN 4 AND 60) NOT VALID;
+ALTER TABLE "meows_assessments" ADD CONSTRAINT "meows_assessments_temperature_c_check" CHECK (temperature_c IS NULL OR temperature_c BETWEEN 32.0 AND 43.0) NOT VALID;
+ALTER TABLE "meows_assessments" ADD CONSTRAINT "meows_assessments_heart_rate_check" CHECK (heart_rate IS NULL OR heart_rate BETWEEN 25 AND 220) NOT VALID;
+ALTER TABLE "meows_assessments" ADD CONSTRAINT "meows_assessments_systolic_bp_check" CHECK (systolic_bp IS NULL OR systolic_bp BETWEEN 50 AND 260) NOT VALID;
+ALTER TABLE "meows_assessments" ADD CONSTRAINT "meows_assessments_diastolic_bp_check" CHECK (diastolic_bp IS NULL OR diastolic_bp BETWEEN 30 AND 160) NOT VALID;

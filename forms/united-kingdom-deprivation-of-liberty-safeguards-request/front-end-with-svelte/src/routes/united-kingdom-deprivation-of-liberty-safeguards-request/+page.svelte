@@ -13,8 +13,8 @@
     >
       <h2 class="text-lg font-semibold">Start a new assessment</h2>
       <p class="mt-2 text-sm text-primary-content/80">
-        England &amp; Wales Mental Capacity Act 2005 (Schedule A1) Cheshire West acid-test screen
-        and Urgent (7-day) / Standard DoLS Authorization request.
+        England &amp; Wales Mental Capacity Act 2005 (Schedule A1) deprivation of liberty screen and
+        Urgent (7-day) / Standard DoLS Authorization request.
       </p>
       <span class="mt-4 inline-block text-sm font-semibold">Open the form &rarr;</span>
     </a>

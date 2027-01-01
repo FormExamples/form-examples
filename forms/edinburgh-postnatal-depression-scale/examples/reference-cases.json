@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "name": "13 is likely depression",
+      "source": "Cox JL, Holden JM, Sagovsky R. Br J Psychiatry 1987;150:782-6; NICE CG192",
+      "working": "the form holds the printed option position 0 to 3; items 3 and 5 to 10 score 3 minus it. Position 2 everywhere: 2 x 3 (items 1, 2, 4) + 1 x 7 = 13; item 10 scores 1, so self-harm is flagged",
+      "set": {
+        "items.item1": 2,
+        "items.item2": 2,
+        "items.item3": 2,
+        "items.item4": 2,
+        "items.item5": 2,
+        "items.item6": 2,
+        "items.item7": 2,
+        "items.item8": 2,
+        "items.item9": 2,
+        "items.item10": 2
+      },
+      "expected": {
+        "totalScore": 13,
+        "band": "likely",
+        "selfHarmFlag": true
+      },
+      "flags": [
+        "F-SELF-HARM-URGENT-001"
+      ]
+    },
+    {
+      "name": "9 is lower",
+      "source": "Cox JL, Holden JM, Sagovsky R. Br J Psychiatry 1987;150:782-6; NICE CG192",
+      "working": "items 1, 2, 4 score 1 (3); items 3 and 5 to 9 score 1 (6); item 10 position 3 scores 0: total 9",
+      "set": {
+        "items.item1": 1,
+        "items.item2": 1,
+        "items.item3": 2,
+        "items.item4": 1,
+        "items.item5": 2,
+        "items.item6": 2,
+        "items.item7": 2,
+        "items.item8": 2,
+        "items.item9": 2,
+        "items.item10": 3
+      },
+      "expected": {
+        "totalScore": 9,
+        "band": "lower",
+        "selfHarmFlag": false
+      },
+      "notFlags": [
+        "F-SELF-HARM-URGENT-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,glycaemia.hba1cIfccMmolMol,glycaemia.alteredRbcTurnover,note.clinicalNotes
+Dr S. Patel,doctor,2026-08-22T13:00,primary-care,A1C-8601,36,no,Normal annual HbA1c.

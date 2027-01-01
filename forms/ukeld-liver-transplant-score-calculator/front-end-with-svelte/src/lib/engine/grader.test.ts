@@ -120,6 +120,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'below-listing-48': ['below-listing-threshold', 48],
+  'meets-listing-55': ['meets-nhsbt-listing-threshold', 58],
+  'high-mortality-66': ['high-mortality-urgent-transplant', 71],
+  'incomplete-blank': ['', null]
+};
+
 describe('UKELD \u2014 UK Model for End-Stage Liver Disease Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -134,9 +142,28 @@ describe('UKELD \u2014 UK Model for End-Stage Liver Disease Calculator scoring e
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('UKELD constant and thresholds', () => {
+  const grade = (bilirubinUmolL: number) =>
+    calculateGrade({
+      ...blankState,
+      labs: { inr: 1.1, creatinineUmolL: 70, bilirubinUmolL, sodiumMmolL: 139 }
+    } as never);
+
+  it.each([
+    [17, 48, 'below-listing-threshold', []],
+    [19, 48, 'below-listing-threshold', []],
+    [22, 49, 'meets-nhsbt-listing-threshold', ['F-UKELD-LIST-001']]
+  ])('bilirubin %d gives %d, %s', (bilirubin, score, band, flags) => {
+    const result = grade(bilirubin);
+    expect(result.score).toBe(score);
+    expect(result.riskBand).toBe(band);
+    expect((result.flaggedIssues ?? []).map((f) => f.id)).toEqual(flags);
+  });
 });

@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "8% at day 4",
+      "source": "NICE NG194 postnatal care; NG75 faltering growth (more than 10% loss)",
+      "working": "(3500 - 3220) / 3500 = 8.0%",
+      "set": {
+        "neonate.birthWeightGrams": 3500,
+        "neonate.currentWeightGrams": 3220,
+        "neonate.postnatalAgeDays": 4
+      },
+      "expected": {
+        "score": 8
+      }
+    },
+    {
+      "name": "over 10%",
+      "source": "NICE NG194 postnatal care; NG75 faltering growth (more than 10% loss)",
+      "working": "(3500 - 3100) / 3500 = 11.4%",
+      "set": {
+        "neonate.birthWeightGrams": 3500,
+        "neonate.currentWeightGrams": 3100,
+        "neonate.postnatalAgeDays": 4
+      },
+      "expected": {
+        "score": 11.4
+      }
+    }
+  ]
+}

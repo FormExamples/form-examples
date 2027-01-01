@@ -22,8 +22,7 @@ Alpine.js, no CSS, no Lily Design System.**
 A RESTful JSON resource is served per domain table under `/api/canadian-ct-head-rule/…`, each
 supporting list (`GET`), create (`POST`), and `GET` / `PUT` / `PATCH` /
 `DELETE` by id. All bodies are `application/json` with camelCase keys via
-`serde(rename_all = "camelCase")`. Prometheus metrics are exposed at
-`/metrics`. The registered domain controllers are:
+`serde(rename_all = "camelCase")`. The registered domain controllers are:
 
   - `canadian_ct_head_rule`
   - `canadian_ct_head_rule_grade`

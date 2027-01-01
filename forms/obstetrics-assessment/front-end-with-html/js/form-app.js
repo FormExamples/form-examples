@@ -792,11 +792,11 @@ function renderStep6() {
   gttGrid.className = 'two-col';
   gttGrid.appendChild(textInput({
     label: 'GTT fasting glucose', section: 'screeningResults',
-    field: 'gttFasting', type: 'number', min: 0, max: 30, step: 0.1, unit: 'mmol/L'
+    field: 'gttFasting', type: 'number', min: 0, max: 100, step: 0.1, unit: 'mmol/L'
   }));
   gttGrid.appendChild(textInput({
     label: 'GTT 2-hour glucose', section: 'screeningResults',
-    field: 'gttTwoHour', type: 'number', min: 0, max: 30, step: 0.1, unit: 'mmol/L'
+    field: 'gttTwoHour', type: 'number', min: 0, max: 100, step: 0.1, unit: 'mmol/L'
   }));
   card.appendChild(gttGrid);
 
@@ -960,7 +960,7 @@ function renderStep8() {
   }));
   card.appendChild(textInput({
     label: 'Fetal heart rate', section: 'fetalAssessment',
-    field: 'fetalHeartRate', type: 'number', min: 80, max: 200, unit: 'bpm'
+    field: 'fetalHeartRate', type: 'number', min: 20, max: 250, unit: 'bpm'
   }));
 
   card.appendChild(radioGroup({

@@ -34,9 +34,14 @@
       <option value="">— Select —</option>
       <option value="0">0 — Closed / 0 cm²</option>
       <option value="1">1 — &lt; 0.3 cm²</option>
+      <option value="2">2 — 0.3–0.6 cm²</option>
       <option value="3">3 — 0.7–1.0 cm²</option>
+      <option value="4">4 — 1.1–2.0 cm²</option>
+      <option value="5">5 — 2.1–3.0 cm²</option>
       <option value="6">6 — 3.1–4.0 cm²</option>
+      <option value="7">7 — 4.1–8.0 cm²</option>
       <option value="8">8 — 8.1–12.0 cm²</option>
+      <option value="9">9 — 12.1–24.0 cm²</option>
       <option value="10">10 — &gt; 24.0 cm²</option>
     </Select>
   </Field>

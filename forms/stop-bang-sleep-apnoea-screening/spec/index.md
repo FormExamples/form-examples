@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Public-domain implementation of the STOP-BANG questionnaire (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
+Implementation of the STOP-Bang questionnaire, © University Health Network, all rights reserved (permission is needed to use it); (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
 
 ## 2. Data Model
 
@@ -10,7 +10,7 @@ Stored in PostgreSQL schema `stop_bang_sleep_apnoea_screening` with relational t
 
 ## 3. Scoring and Incomplete-Assessment Policy
 
-Sums 8 binary STOP-BANG items (0–8): **Low risk (0–2)**, **Intermediate risk (3–4)**, **High risk (5–8)**, with Chung two-step high-risk flag when >=2 STOP items combine with BMI >35, neck >40 cm, or male sex.
+Sums 8 binary STOP-BANG items (0–8): **Low risk (0–2)**, **Intermediate risk (3–4)**, **High risk (5–8, or 2 or more of the 4 STOP items with male sex, BMI >35 or neck >40 cm)**, the published two-step rule, which also raises the perioperative flag.
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 

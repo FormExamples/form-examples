@@ -23,6 +23,21 @@ export function calculateGrade(data) {
     }
   }
 
+  // HbA1c cannot classify a patient with altered red-cell turnover (NICE/WHO):
+  // never clear them as normal, and do not diagnose from a high value either.
+  if (ev.rbcTurnover === 'yes' && ev.ifccMmolMol !== null) {
+    const value = `HbA1c ${ev.ifccMmolMol} mmol/mol`;
+    const confirm = 'confirm with fasting plasma glucose, OGTT or CGM';
+    if (ev.ifccMmolMol >= 75) {
+      recommendedAction = `${value} is markedly raised but unreliable here — check capillary glucose and ketones now, and ${confirm}. Do not titrate from HbA1c.`;
+    } else if (ev.ifccMmolMol >= 48) {
+      recommendedAction = `${value} is in the diabetes range but is unreliable here — do not diagnose or titrate from it; ${confirm}.`;
+    } else {
+      riskBand = '';
+      recommendedAction = `${value} cannot be classified because HbA1c is unreliable here — do not treat it as normal; ${confirm}.`;
+    }
+  }
+
   const flaggedIssues = detectFlaggedIssues(data, ev, riskBand);
   return {
     score: ev.eagMmolL,

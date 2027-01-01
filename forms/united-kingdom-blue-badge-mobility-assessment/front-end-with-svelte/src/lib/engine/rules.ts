@@ -11,7 +11,7 @@ export function evaluateScore(data: Partial<AssessmentData>) {
     const val = String(bb.automaticEligibility ?? '');
     if (!val)
       missingItems.push(
-        'Automatic statutory eligibility (PIP >=8 Moving Around, PIP 10/12 Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired)'
+        'Automatic statutory eligibility (PIP 8+ points Moving Around, PIP 10 points descriptor E Planning Journeys, Higher Rate DLA Mobility, Severely Sight Impaired, War Pensioners Mobility Supplement, AFCS tariff 1-8)'
       );
     else if (val === 'yes') {
       rawScore += 6;

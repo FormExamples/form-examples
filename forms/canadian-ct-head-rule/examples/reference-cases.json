@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "name": "vomiting twice is high risk",
+      "source": "Stiell IG et al. Lancet 2001;357:1391-6",
+      "working": "a high-risk factor",
+      "set": {
+        "highRisk.gcsUnder15At2h": "no",
+        "highRisk.openOrDepressedSkullFracture": "no",
+        "highRisk.basalSkullFractureSign": "no",
+        "highRisk.vomitingTwoOrMore": "yes",
+        "highRisk.age65OrOlder": "no",
+        "mediumRisk.retrogradeAmnesia30Min": "no",
+        "mediumRisk.dangerousMechanism": "no"
+      },
+      "expected": {
+        "riskBand": "high-risk-ct-urgent"
+      }
+    },
+    {
+      "name": "a dangerous mechanism alone is medium risk",
+      "source": "Stiell IG et al. Lancet 2001;357:1391-6",
+      "working": "a medium-risk factor",
+      "set": {
+        "highRisk.gcsUnder15At2h": "no",
+        "highRisk.openOrDepressedSkullFracture": "no",
+        "highRisk.basalSkullFractureSign": "no",
+        "highRisk.vomitingTwoOrMore": "no",
+        "highRisk.age65OrOlder": "no",
+        "mediumRisk.retrogradeAmnesia30Min": "no",
+        "mediumRisk.dangerousMechanism": "yes"
+      },
+      "expected": {
+        "riskBand": "medium-risk-ct-indicated"
+      }
+    },
+    {
+      "name": "no factor needs no CT",
+      "source": "Stiell IG et al. Lancet 2001;357:1391-6",
+      "working": "none of the seven",
+      "set": {
+        "highRisk.gcsUnder15At2h": "no",
+        "highRisk.openOrDepressedSkullFracture": "no",
+        "highRisk.basalSkullFractureSign": "no",
+        "highRisk.vomitingTwoOrMore": "no",
+        "highRisk.age65OrOlder": "no",
+        "mediumRisk.retrogradeAmnesia30Min": "no",
+        "mediumRisk.dangerousMechanism": "no"
+      },
+      "expected": {
+        "riskBand": "no-ct-indicated"
+      }
+    }
+  ]
+}

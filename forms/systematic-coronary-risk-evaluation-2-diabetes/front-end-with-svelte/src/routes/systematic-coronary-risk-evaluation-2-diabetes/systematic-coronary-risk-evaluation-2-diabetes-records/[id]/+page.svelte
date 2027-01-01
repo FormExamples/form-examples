@@ -2,14 +2,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1 from '#lib/components/steps/Step1PatientDemographics.svelte';
   import Step2 from '#lib/components/steps/Step2DiabetesHistory.svelte';
@@ -79,12 +78,15 @@
     Complete the ten sections; the 10-year cardiovascular risk category and clinical flags are
     computed on submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.title}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.title,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errorEntries.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -100,7 +102,9 @@
 
   <Form novalidate label="SCORE2-Diabetes assessment" onsubmit={submit}>
     {#each stepComponents as StepComponent, i (i)}
-      <StepComponent />
+      <div class="contents" data-step={i + 1}>
+        <StepComponent />
+      </div>
     {/each}
 
     <div class="button-group">

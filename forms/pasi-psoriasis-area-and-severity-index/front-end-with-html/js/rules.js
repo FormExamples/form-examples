@@ -18,6 +18,11 @@ export function evaluatePasi(data) {
     const s = typeof reg.sev === 'number' && Number.isFinite(reg.sev) ? reg.sev : null;
     if (a === null) { missingItems.push(`${reg.name} area (0–6)`); allPresent = false; }
     if (s === null) { missingItems.push(`${reg.name} severity sum E+I+D (0–12)`); allPresent = false; }
+    if (a === 0 && s !== null && s > 0) {
+      // Signs in a region with no affected area contradict each other.
+      missingItems.push(`${reg.name} area above 0, or severity 0 (they contradict)`);
+      allPresent = false;
+    }
     if (a !== null && s !== null) {
       const contrib = reg.w * a * s;
       total += contrib;

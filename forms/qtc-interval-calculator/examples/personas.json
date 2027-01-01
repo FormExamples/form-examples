@@ -208,6 +208,161 @@
           }
         ]
       }
+    },
+    {
+      "name": "short-qt-300",
+      "description": "QT 300 ms at 60 bpm: QTc 300 ms.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kapoor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "ECG-3801"
+        },
+        "ecg": {
+          "qtMs": 300,
+          "heartRateBpm": 60,
+          "sex": "male",
+          "qtProlongingMeds": "no"
+        },
+        "note": {
+          "clinicalNotes": "Baseline ECG before starting macrolide."
+        }
+      },
+      "expected": {
+        "score": 300,
+        "riskBand": "",
+        "recommendedAction": "Short QTc (300 ms, <= 360 ms) — this is not a normal result; verify the QT measurement and assess for short QT syndrome.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-QTC-FRID",
+            "instrument": "qtc-calculator",
+            "points": 300,
+            "band": "",
+            "category": "qtc-fridericia",
+            "description": "Fridericia QTc = 300 ms (Bazett QTc = 300 ms; RR = 1.00 s)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-QTC-SHORT-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Short QTc 300 ms (<= 360 ms) — consider short QT syndrome (ESC 2022: on QTc alone at <= 320 ms; at <= 360 ms with a pathogenic variant, family history or survived VT/VF).",
+            "suggestedAction": "Repeat and manually verify the ECG, exclude reversible causes, take a personal and family history, and discuss with cardiology."
+          }
+        ]
+      }
+    },
+    {
+      "name": "short-qt-350",
+      "description": "QTc 350 ms.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kapoor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "ECG-3801"
+        },
+        "ecg": {
+          "qtMs": 350,
+          "heartRateBpm": 60,
+          "sex": "male",
+          "qtProlongingMeds": "no"
+        },
+        "note": {
+          "clinicalNotes": "Baseline ECG before starting macrolide."
+        }
+      },
+      "expected": {
+        "score": 350,
+        "riskBand": "",
+        "recommendedAction": "Short QTc (350 ms, <= 360 ms) — this is not a normal result; verify the QT measurement and assess for short QT syndrome.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-QTC-FRID",
+            "instrument": "qtc-calculator",
+            "points": 350,
+            "band": "",
+            "category": "qtc-fridericia",
+            "description": "Fridericia QTc = 350 ms (Bazett QTc = 350 ms; RR = 1.00 s)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-QTC-SHORT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Short QTc 350 ms (<= 360 ms) — consider short QT syndrome (ESC 2022: on QTc alone at <= 320 ms; at <= 360 ms with a pathogenic variant, family history or survived VT/VF).",
+            "suggestedAction": "Repeat and manually verify the ECG, exclude reversible causes, take a personal and family history, and discuss with cardiology."
+          }
+        ]
+      }
+    },
+    {
+      "name": "no-sex-490",
+      "description": "QTc 490 ms with sex not recorded.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kapoor",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "cardiology"
+        },
+        "identification": {
+          "patientIdentifier": "ECG-3801"
+        },
+        "ecg": {
+          "qtMs": 490,
+          "heartRateBpm": 60,
+          "sex": "",
+          "qtProlongingMeds": "no"
+        },
+        "note": {
+          "clinicalNotes": "Baseline ECG before starting macrolide."
+        }
+      },
+      "expected": {
+        "score": 490,
+        "riskBand": "prolonged-qtc",
+        "recommendedAction": "Prolonged QTc (>= 460 ms, above the limit for either sex) — review QT-prolonging medications, check K+/Mg2+/Ca2+, and repeat ECG.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Patient sex (for QTc threshold)"
+        ],
+        "firedRules": [
+          {
+            "id": "R-QTC-FRID",
+            "instrument": "qtc-calculator",
+            "points": 490,
+            "band": "",
+            "category": "qtc-fridericia",
+            "description": "Fridericia QTc = 490 ms (Bazett QTc = 490 ms; RR = 1.00 s)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing QTc input(s) (1): Patient sex (for QTc threshold).",
+            "suggestedAction": "Provide QT interval, heart rate, sex, and QT-drug status."
+          }
+        ]
+      }
     }
   ]
 }

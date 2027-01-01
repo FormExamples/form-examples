@@ -130,7 +130,7 @@ function gradePriority(rank) {
 }
 
 function gradeSeverity(sev) {
-  if (sev === null) return { band: 'low', firedRules: [] };
+  if (sev === null || !(sev in SEVERITY_LABELS)) return { band: 'low', firedRules: [] };
   let band;
   if (sev >= 5) band = 'critical';
   else if (sev === 4) band = 'high';
@@ -164,7 +164,7 @@ function gradeMagnitude(mag) {
 }
 
 function gradeHarm(harm) {
-  if (harm === null) return { band: 'low', firedRules: [] };
+  if (harm === null || !(harm in HARM_LABELS)) return { band: 'low', firedRules: [] };
   let band;
   if (harm >= 3) band = 'critical';
   else if (harm === 2) band = 'high';
@@ -194,7 +194,7 @@ function gradeFailure(cond) {
 }
 
 function gradeMoscow(m) {
-  if (m === null) return { band: 'low', firedRules: [] };
+  if (m === null || !(m in MOSCOW_LABELS)) return { band: 'low', firedRules: [] };
   let band;
   if (m === 1) band = 'high';
   else if (m === 2) band = 'moderate';

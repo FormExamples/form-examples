@@ -1,6 +1,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -24,12 +25,19 @@ pub struct Params {
     pub clinical_notes: String,
     pub patient_id: Uuid,
     pub clinician_id: Option<Uuid>,
+    #[serde(default)]
+    pub diabetes_status: Option<String>,
 }
 
 impl Params {
     async fn insert(&self, db: &PgPool) -> sqlx::Result<Model> {
         sqlx::query_as(
-            "INSERT INTO uk_dvla_d4s (status, patient_identifier, assessed_at, care_setting, vision_standard_met, neurological_clear, cardiac_bp_clear, sleep_apnoea_controlled, psychiatric_substance_clear, musculoskeletal_clear, clinical_notes, patient_id, clinician_id) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) RETURNING *",
+            "INSERT INTO uk_dvla_d4s (status, patient_identifier, assessed_at, \
+            care_setting, vision_standard_met, neurological_clear, cardiac_bp_clear, \
+            sleep_apnoea_controlled, psychiatric_substance_clear, musculoskeletal_clear, \
+            clinical_notes, patient_id, clinician_id, diabetes_status) VALUES ($1, $2, \
+            $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, COALESCE($14, '')) RETURNING \
+            *",
         )
         .bind(&self.status)
         .bind(&self.patient_identifier)
@@ -44,13 +52,27 @@ impl Params {
         .bind(&self.clinical_notes)
         .bind(self.patient_id)
         .bind(self.clinician_id)
+        .bind(&self.diabetes_status)
         .fetch_one(db)
         .await
     }
 
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
-            "UPDATE uk_dvla_d4s SET status = $2, patient_identifier = $3, assessed_at = $4, care_setting = $5, vision_standard_met = $6, neurological_clear = $7, cardiac_bp_clear = $8, sleep_apnoea_controlled = $9, psychiatric_substance_clear = $10, musculoskeletal_clear = $11, clinical_notes = $12, patient_id = $13, clinician_id = $14, updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            "UPDATE uk_dvla_d4s SET status = $2, patient_identifier = $3, assessed_at = \
+            $4, care_setting = $5, vision_standard_met = $6, neurological_clear = $7, \
+            cardiac_bp_clear = $8, sleep_apnoea_controlled = $9, \
+            psychiatric_substance_clear = $10, musculoskeletal_clear = $11, \
+            clinical_notes = $12, patient_id = $13, clinician_id = $14, diabetes_status \
+            = COALESCE($15, diabetes_status), updated_at = now() WHERE id = $1 AND \
+            deleted_at IS NULL AND ($16::timestamptz IS NULL OR updated_at = $16) RETURNING *",
         )
         .bind(id)
         .bind(&self.status)
@@ -66,6 +88,8 @@ impl Params {
         .bind(&self.clinical_notes)
         .bind(self.patient_id)
         .bind(self.clinician_id)
+        .bind(&self.diabetes_status)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -117,6 +141,8 @@ pub struct PatchParams {
     #[serde(default)]
     pub musculoskeletal_clear: PatchValue<String>,
     #[serde(default)]
+    pub diabetes_status: PatchValue<String>,
+    #[serde(default)]
     pub clinical_notes: PatchValue<String>,
     #[serde(default)]
     pub patient_id: PatchValue<Uuid>,
@@ -137,6 +163,7 @@ impl PatchParams {
             sleep_apnoea_controlled: self.sleep_apnoea_controlled.apply(current.sleep_apnoea_controlled),
             psychiatric_substance_clear: self.psychiatric_substance_clear.apply(current.psychiatric_substance_clear),
             musculoskeletal_clear: self.musculoskeletal_clear.apply(current.musculoskeletal_clear),
+            diabetes_status: Some(self.diabetes_status.apply(current.diabetes_status)),
             clinical_notes: self.clinical_notes.apply(current.clinical_notes),
             patient_id: self.patient_id.apply(current.patient_id),
             clinician_id: self.clinician_id.apply(current.clinician_id),
@@ -150,11 +177,18 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    merged.validate().map_err(|e| unprocessable(&e))?;
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        merged.validate().map_err(|e| unprocessable(&e))?;
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 #[debug_handler]
@@ -164,7 +198,7 @@ pub async fn update(
     Json(params): Json<Params>,
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

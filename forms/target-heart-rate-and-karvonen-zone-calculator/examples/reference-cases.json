@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "name": "70% of reserve",
+      "source": "Tanaka H et al. J Am Coll Cardiol 2001;37:153-6; Karvonen MJ et al. 1957",
+      "working": "(208 - 0.7 x 40 = 180; 180 - 60) x 0.7 + 60 = 144",
+      "set": {
+        "cardio.ageYears": 40,
+        "cardio.restingHeartRateBpm": 60,
+        "cardio.targetIntensityPct": 70,
+        "cardio.onBetaBlocker": "no"
+      },
+      "expected": {
+        "score": 144
+      }
+    }
+  ]
+}

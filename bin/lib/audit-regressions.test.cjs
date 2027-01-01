@@ -419,3 +419,37 @@ test('property-based engine hygiene check rejects NaN, corrupt strings, out-of-r
   assert.match(checkHygiene({ completenessPercent: 120 }), /out of \[0, 100\]/);
   assert.match(checkHygiene({ flags: [{ priority: 'bogus' }] }), /unknown priority/);
 });
+
+test('the jiff gate does not read a chronological_age column as the chrono crate', (t) => {
+  const dir = fixture(t, ['bin/axum-chrono-to-jiff']);
+  const crate = path.join(dir, 'forms/probe/back-end-with-axum');
+  fs.mkdirSync(path.join(crate, 'src'), { recursive: true });
+  fs.writeFileSync(path.join(crate, 'Cargo.toml'),
+    'jiff = { version = "1.1", features = ["serde"] }\njiff-sqlx = { version = "1.0.0", features = ["postgres", "serde"] }\n');
+  fs.writeFileSync(path.join(crate, 'Cargo.lock'), 'name = "jiff-sqlx"\n');
+  const check = (source) => {
+    fs.writeFileSync(path.join(crate, 'src/lib.rs'), source);
+    return spawnSync('python3', ['bin/axum-chrono-to-jiff', '--check', '--all'], { cwd: dir, encoding: 'utf8' });
+  };
+  assert.equal(check('pub chronological_age_weeks: Option<i32>,\n').status, 0);
+  assert.equal(check('use chrono::Utc;\n').status, 1);
+});
+
+test('the properties gate rejects an engine that changes its input', () => {
+  const { mutates } = require('../test-engine-properties');
+  const tc = { state: { answers: { a: 1 } }, options: {} };
+  const engine = (grader) => ({ ns: { grade: grader }, entry: 'grade' });
+  assert.equal(mutates(engine((s) => s.answers.a), null, tc), false);
+  assert.equal(mutates(engine((s) => { s.answers.a = 2; }), null, tc), true);
+  assert.equal(tc.state.answers.a, 1);
+});
+
+test('the properties gate rejects a low-risk band beside a high-priority flag', () => {
+  const { lowBandBesideHighFlag } = require('../test-engine-properties');
+  const high = [{ id: 'F-1', priority: 'high' }];
+  assert.match(lowBandBesideHighFlag({ result: { riskBand: 'low-risk' }, flags: high }), /F-1/);
+  assert.match(lowBandBesideHighFlag({ result: { band: 'low', flaggedIssues: high } }), /F-1/);
+  assert.equal(lowBandBesideHighFlag({ result: { riskBand: 'high-risk' }, flags: high }), null);
+  assert.equal(lowBandBesideHighFlag({ result: { riskBand: 'low-function-dependent' }, flags: high }), null);
+  assert.equal(lowBandBesideHighFlag({ result: { riskBand: 'low' }, flags: [{ priority: 'low' }] }), null);
+});

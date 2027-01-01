@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `pasi_psoriasis_area_and_severity_index` with relati
 
 Computes `PASI = 0.1*Ah*Sh + 0.2*Au*Su + 0.3*At*St + 0.4*Al*Sl` (each Area 0–6; each Severity sum Erythema+Induration+Desquamation 0–12; total 0.0–72.0): **Mild (<5.0)**, **Moderate (5.0–9.9)**, **Severe / systemic-biologic threshold (>=10.0)**.
 
+A region with severity signs and area 0 is a contradiction: no total is given.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

@@ -27,8 +27,8 @@ file only records changes scoped to the **Absolute Neutrophil Count (ANC) & Neut
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- A count of exactly 0.5 is severe neutropenia (NICE CG151 "0.5 or lower"), thresholds are compared before rounding, and fever with no count raises the high-priority sepsis flag.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

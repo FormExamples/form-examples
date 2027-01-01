@@ -15,6 +15,8 @@ Public-domain anthropometry calculator implementing the US Navy / Hodgdon-Becket
 
 Computes body fat % from sex-specific log10 circumference equations: **Below essential-fat floor (<5% men / <13% women)**, **Healthy / fitness range (5–24.9% men / 13–31.9% women)**, **Elevated / obesity range (>=25% men / >=32% women)**.
 
+The male equation uses neck, waist and height; the female equation also uses the hip. The hip circumference is required only for women.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.
@@ -23,7 +25,7 @@ Completed in order on a single continuous single-page wizard.
 | --- | --- | --- |
 | 1 | Assessment context | Clinician name, Clinician role, Date and time, Care setting |
 | 2 | Patient identification | Patient identifier |
-| 3 | Tape-measure circumferences (cm) | Biological sex, Height (cm), Neck circumference (cm), Waist circumference (cm), Hip circumference (cm) |
+| 3 | Tape-measure circumferences (cm) | Biological sex, Height (cm), Neck circumference (cm), Waist circumference (cm), Hip circumference (cm; women only) |
 | 4 | Clinical notes | Clinical notes |
 
 ## References

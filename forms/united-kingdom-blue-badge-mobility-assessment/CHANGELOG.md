@@ -27,8 +27,8 @@ file only records changes scoped to the **UK Blue Badge Mobility & Hidden-Disabi
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- An applicant who is not automatically eligible and whose condition is reported as not enduring is no longer graded eligible (capped at "Independent Mobility Assessment Needed", with a flag).
+- Automatic eligibility wording no longer lists PIP 12 points for planning and following journeys; only 10 points under descriptor E is automatic.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

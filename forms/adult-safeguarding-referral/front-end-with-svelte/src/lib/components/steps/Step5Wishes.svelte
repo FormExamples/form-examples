@@ -47,6 +47,7 @@
 
   <Field label="Adult's wishes and desired outcomes" inputId="msp-desiredOutcome">
     <TextAreaInput
+      autoResize
       id="msp-desiredOutcome"
       label="Adult's wishes and desired outcomes"
       placeholder=""

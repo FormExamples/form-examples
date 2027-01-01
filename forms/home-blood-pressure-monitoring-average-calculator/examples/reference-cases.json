@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "150/90 is stage 2 on the systolic",
+      "source": "NICE NG136: average of home readings without day 1; 135/85 stage 1, 150/95 stage 2",
+      "working": "systolic average 150 reaches 150",
+      "set": {
+        "bp.day2Sbp": 150,
+        "bp.day2Dbp": 90,
+        "bp.day3Sbp": 150,
+        "bp.day3Dbp": 90,
+        "bp.day4Sbp": 150,
+        "bp.day4Dbp": 90,
+        "bp.day5Sbp": 150,
+        "bp.day5Dbp": 90
+      },
+      "expected": {
+        "score": 150,
+        "riskBand": "stage-2-hypertension"
+      }
+    },
+    {
+      "name": "134/84 is normal",
+      "source": "NICE NG136: average of home readings without day 1; 135/85 stage 1, 150/95 stage 2",
+      "working": "under 135 and under 85",
+      "set": {
+        "bp.day2Sbp": 134,
+        "bp.day2Dbp": 84,
+        "bp.day3Sbp": 134,
+        "bp.day3Dbp": 84,
+        "bp.day4Sbp": 134,
+        "bp.day4Dbp": 84,
+        "bp.day5Sbp": 134,
+        "bp.day5Dbp": 84
+      },
+      "expected": {
+        "score": 134,
+        "riskBand": "normotensive-hbpm"
+      }
+    },
+    {
+      "name": "134/85 is stage 1 on the diastolic",
+      "source": "NICE NG136: average of home readings without day 1; 135/85 stage 1, 150/95 stage 2",
+      "working": "diastolic average 85 reaches 85",
+      "set": {
+        "bp.day2Sbp": 134,
+        "bp.day2Dbp": 85,
+        "bp.day3Sbp": 134,
+        "bp.day3Dbp": 85,
+        "bp.day4Sbp": 134,
+        "bp.day4Dbp": 85,
+        "bp.day5Sbp": 134,
+        "bp.day5Dbp": 85
+      },
+      "expected": {
+        "riskBand": "stage-1-hypertension"
+      }
+    }
+  ]
+}

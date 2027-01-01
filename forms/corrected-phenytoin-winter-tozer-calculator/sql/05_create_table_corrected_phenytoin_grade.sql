@@ -8,7 +8,7 @@ CREATE TABLE corrected_phenytoin_winter_tozer_calculator.corrected_phenytoin_gra
 
     corrected_phenytoin_id UUID NOT NULL UNIQUE REFERENCES corrected_phenytoin_winter_tozer_calculator.corrected_phenytoin(id) ON DELETE CASCADE,
 
-    score NUMERIC(7,1),
+    score NUMERIC(11,6),
     risk_band VARCHAR(30) NOT NULL DEFAULT '' CHECK (risk_band IN ('subtherapeutic-phenytoin', 'therapeutic-phenytoin', 'toxic-phenytoin', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

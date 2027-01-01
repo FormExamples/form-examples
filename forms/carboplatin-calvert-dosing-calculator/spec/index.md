@@ -10,7 +10,9 @@ Stored in PostgreSQL schema `carboplatin_calvert_dosing_calculator` with relatio
 
 ## 3. Scoring and Incomplete-Assessment Policy
 
-Computes `Dose (mg) = Target AUC × (min(GFR, 125) + 25)`: **Standard Calvert dose**, **Capped at GFR 125 limit**, or **Severe renal hold review (GFR < 20)**.
+Computes `Dose (mg) = Target AUC × (min(GFR, 125) + 25)`: **Standard Calvert dose**, **Capped at GFR 125 limit**, or **Severe renal hold review (GFR < 30)**.
+
+A GFR below 30 mL/min holds the dose for review (UK SmPC contraindication).
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 

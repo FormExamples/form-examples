@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { authorization } from '#lib/stores/authorization.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateAuthorization } from '#lib/engine/validate-authorization.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAuthorizations } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Patient from '#lib/components/steps/Step1Patient.svelte';
   import Step2Signer from '#lib/components/steps/Step2Signer.svelte';
@@ -110,12 +109,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the nine sections; the validity check runs on submit per 45 CFR § 164.508.
   </p>
-  <Progress label="Authorization sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Authorization sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Authorization sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={authorization.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -130,15 +132,33 @@
   <RestoreBanner show={authorization.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="HIPAA authorization" onsubmit={submit}>
-    <Step1Patient />
-    <Step2Signer />
-    <Step3DisclosingSource />
-    <Step4AuthorizedRecipient />
-    <Step5RecordsToDisclose />
-    <Step6PurposeOfDisclosure />
-    <Step7Expiration />
-    <Step8PatientRights />
-    <Step9SignatureWitness />
+    <div class="contents" data-step="1">
+      <Step1Patient />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Signer />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3DisclosingSource />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4AuthorizedRecipient />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5RecordsToDisclose />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6PurposeOfDisclosure />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Expiration />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8PatientRights />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9SignatureWitness />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check validity &amp; view report</Button>

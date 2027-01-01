@@ -1,5 +1,15 @@
 import type { AssessmentData, FiredRule } from './types.js';
 
+// DVLA requires glucose testing around driving for insulin, and for a
+// sulphonylurea or glinide in Group 2. It is only advisory for Group 1 on those,
+// and not required for diet or metformin.
+function testingRequired(dvla: Partial<AssessmentData['dvla']>): boolean {
+  return (
+    dvla.insulinOrSulphonylurea === 'insulin' ||
+    (dvla.insulinOrSulphonylurea === 'sulphonylurea' && dvla.licenceGroup === 'group-2')
+  );
+}
+
 export function evaluateScore(data: Partial<AssessmentData>) {
   const d = data || {};
   const dvla = d.dvla || ({} as Partial<AssessmentData['dvla']>);
@@ -96,7 +106,7 @@ export function evaluateScore(data: Partial<AssessmentData>) {
       missingItems.push(
         'Checks glucose <=2h before driving and every 2h while driving (or CGM with confirmatory finger-prick)'
       );
-    else if (val === 'no') {
+    else if (val === 'no' && testingRequired(dvla)) {
       rawScore += 2;
       firedRules.push({
         id: 'R-DIAB1-MON',

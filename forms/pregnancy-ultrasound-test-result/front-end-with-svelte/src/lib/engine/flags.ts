@@ -1,5 +1,5 @@
 import type { AssessmentData, TestResultFlag } from './types.js';
-import { hasCriticalFinding, missingRequired } from './rules.js';
+import { hasCriticalFinding, inadequacy, missingRequired } from './rules.js';
 
 export function detectFlags(r: Partial<AssessmentData>): TestResultFlag[] {
   const flags: TestResultFlag[] = [];
@@ -49,12 +49,32 @@ export function detectFlags(r: Partial<AssessmentData>): TestResultFlag[] {
     });
   }
 
-  if (r.scanAdequacy === 'non-diagnostic') {
+  if (r.placentaPraevia || r.structuralAnomaly) {
+    flags.push({
+      flagId: 'F-MAJOR-001',
+      category: 'urgent-referral',
+      priority: 'high',
+      description: 'Placenta praevia or a structural fetal anomaly recorded.',
+      suggestedAction: 'Arrange obstetric or fetal-medicine review and document the plan.'
+    });
+  }
+  if (r.fetalCount === 0) {
+    flags.push({
+      flagId: 'F-NOFETUS-001',
+      category: 'urgent-referral',
+      priority: 'high',
+      description: 'No fetus recorded: ectopic pregnancy and pregnancy loss are not excluded.',
+      suggestedAction:
+        'Arrange early-pregnancy assessment within 48 hours; treat pain, bleeding or collapse as an emergency.'
+    });
+  }
+
+  if (inadequacy(r).length > 0) {
     flags.push({
       flagId: 'F-ADEQUACY-001',
       category: 'inadequate-technique',
       priority: 'medium',
-      description: 'Examination adequacy is limited or non-diagnostic.',
+      description: `Examination adequacy is limited or non-diagnostic (${inadequacy(r).join('; ')}).`,
       suggestedAction: 'Consider a repeat or alternative examination to obtain diagnostic views.'
     });
   }

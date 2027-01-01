@@ -24,14 +24,13 @@ export function evaluateHbpm(data: Partial<AssessmentData>) {
 
   let avgSbp: number | null = null;
   let avgDbp: number | null = null;
-  let maxSbp: number | null = null;
-  let maxDbp: number | null = null;
+  // Peaks come from whatever has been entered: a severe reading cannot wait for a full diary.
+  const maxSbp = sVals.length > 0 ? Math.max(...sVals) : null;
+  const maxDbp = dVals.length > 0 ? Math.max(...dVals) : null;
 
   if (sVals.length === 4 && dVals.length === 4) {
     avgSbp = Math.round(sVals.reduce((a, v) => a + v, 0) / 4);
     avgDbp = Math.round(dVals.reduce((a, v) => a + v, 0) / 4);
-    maxSbp = Math.max(...sVals);
-    maxDbp = Math.max(...dVals);
     firedRules.push({
       id: 'R-HBPM-AVG',
       instrument: 'nice-ng136-hbpm',

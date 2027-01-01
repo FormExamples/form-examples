@@ -1,0 +1,12 @@
+ALTER TABLE "uk_pip_assessments" DROP CONSTRAINT IF EXISTS "uk_pip_assessments_budgeting_decisions_check";
+ALTER TABLE "uk_pip_assessments" DROP CONSTRAINT IF EXISTS "uk_pip_assessments_communicating_verbally_check";
+ALTER TABLE "uk_pip_assessments" DROP CONSTRAINT IF EXISTS "uk_pip_assessments_managing_toilet_check";
+ALTER TABLE "uk_pip_assessments" DROP CONSTRAINT IF EXISTS "uk_pip_assessments_washing_bathing_check";
+ALTER TABLE "uk_pip_assessments" DROP CONSTRAINT IF EXISTS "uk_pip_assessments_managing_therapy_check";
+ALTER TABLE "uk_pip_assessments" DROP CONSTRAINT IF EXISTS "uk_pip_assessments_taking_nutrition_check";
+ALTER TABLE "uk_pip_assessments" ADD CONSTRAINT "uk_pip_assessments_taking_nutrition_check" CHECK (taking_nutrition IN ('0', '2', '4', '8', '')) NOT VALID;
+ALTER TABLE "uk_pip_assessments" ADD CONSTRAINT "uk_pip_assessments_managing_therapy_check" CHECK (managing_therapy IN ('0', '2', '4', '8', '')) NOT VALID;
+ALTER TABLE "uk_pip_assessments" ADD CONSTRAINT "uk_pip_assessments_washing_bathing_check" CHECK (washing_bathing IN ('0', '2', '4', '8', '')) NOT VALID;
+ALTER TABLE "uk_pip_assessments" ADD CONSTRAINT "uk_pip_assessments_managing_toilet_check" CHECK (managing_toilet IN ('0', '2', '4', '8', '')) NOT VALID;
+ALTER TABLE "uk_pip_assessments" ADD CONSTRAINT "uk_pip_assessments_communicating_verbally_check" CHECK (communicating_verbally IN ('0', '2', '4', '8', '')) NOT VALID;
+ALTER TABLE "uk_pip_assessments" ADD CONSTRAINT "uk_pip_assessments_budgeting_decisions_check" CHECK (budgeting_decisions IN ('0', '2', '4', '8', '')) NOT VALID;

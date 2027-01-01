@@ -27,8 +27,8 @@ file only records changes scoped to the **STOP-BANG Sleep Apnoea Screening Quest
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Two STOP items with male sex, BMI over 35 or a large neck is high risk, as published; STOP-Bang is no longer described as public domain.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

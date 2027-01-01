@@ -10,3 +10,4 @@ mod mchat_rf_screening;
 mod mchat_rf_screening_grade;
 mod mchat_rf_screening_grade_rule;
 mod mchat_rf_screening_grade_flag;
+mod live_parent;

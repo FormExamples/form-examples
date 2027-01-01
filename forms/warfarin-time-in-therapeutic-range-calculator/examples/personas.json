@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T12:00",
           "careSetting": "anticoagulation-clinic"
         },
@@ -51,7 +51,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T12:00",
           "careSetting": "anticoagulation-clinic"
         },
@@ -86,6 +86,13 @@
         ],
         "flaggedIssues": [
           {
+            "id": "F-WARF-LATEST-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Latest INR 1.7 is below the usual target ranges.",
+            "suggestedAction": "Check the target range, adherence and interacting drugs, adjust the dose by protocol and recheck the INR."
+          },
+          {
             "id": "F-WARF-DOAC-001",
             "category": "poor-ttr-doac-review",
             "priority": "medium",
@@ -101,7 +108,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T12:00",
           "careSetting": "anticoagulation-clinic"
         },
@@ -158,7 +165,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T12:00",
           "careSetting": "anticoagulation-clinic"
         },
@@ -193,6 +200,147 @@
             "priority": "low",
             "description": "Missing warfarin TTR input(s) (3): Total INR tests over past 6 months, Number of INR tests in target range, Most recent INR reading.",
             "suggestedAction": "Provide total INR tests, tests in range, and latest INR."
+          }
+        ]
+      }
+    },
+    {
+      "name": "latest-inr-1-0",
+      "description": "TTR 80% but latest INR 1.0.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "anticoagulation-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "INR-9401"
+        },
+        "warfarin": {
+          "totalInrTests": 10,
+          "testsInRange": 8,
+          "latestInr": 1
+        },
+        "note": {
+          "clinicalNotes": "Stable target 2.0–3.0."
+        }
+      },
+      "expected": {
+        "score": 80,
+        "riskBand": "",
+        "recommendedAction": "TTR 80% is 65% or more, but the latest INR 1 is outside both usual target ranges (2.0–3.0 and 2.5–3.5) — not classified as adequate; check the patient's target, dose, adherence and interactions, and recheck the INR.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WARF-TTR",
+            "instrument": "warfarin-ttr",
+            "points": 80,
+            "band": "",
+            "category": "anticoagulation-quality",
+            "description": "Time in Therapeutic Range (TTR) = 80% (8 of 10 INR tests in range; NICE NG196 target >= 65%)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WARF-LATEST-001",
+            "category": "other",
+            "priority": "high",
+            "description": "Latest INR 1 is below the usual target ranges: markedly subtherapeutic, with a high risk of thrombosis.",
+            "suggestedAction": "Check the target range, adherence and interacting drugs, adjust the dose by protocol and recheck the INR."
+          }
+        ]
+      }
+    },
+    {
+      "name": "latest-inr-4-9",
+      "description": "TTR 80% but latest INR 4.9.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "anticoagulation-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "INR-9401"
+        },
+        "warfarin": {
+          "totalInrTests": 10,
+          "testsInRange": 8,
+          "latestInr": 4.9
+        },
+        "note": {
+          "clinicalNotes": "Stable target 2.0–3.0."
+        }
+      },
+      "expected": {
+        "score": 80,
+        "riskBand": "",
+        "recommendedAction": "TTR 80% is 65% or more, but the latest INR 4.9 is outside both usual target ranges (2.0–3.0 and 2.5–3.5) — not classified as adequate; check the patient's target, dose, adherence and interactions, and recheck the INR.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-WARF-TTR",
+            "instrument": "warfarin-ttr",
+            "points": 80,
+            "band": "",
+            "category": "anticoagulation-quality",
+            "description": "Time in Therapeutic Range (TTR) = 80% (8 of 10 INR tests in range; NICE NG196 target >= 65%)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-WARF-LATEST-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Latest INR 4.9 is above the usual target ranges.",
+            "suggestedAction": "Check the target range, adherence and interacting drugs, adjust the dose by protocol and recheck the INR."
+          }
+        ]
+      }
+    },
+    {
+      "name": "in-range-exceeds-total",
+      "description": "12 in range of 10 tests.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "anticoagulation-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "INR-9401"
+        },
+        "warfarin": {
+          "totalInrTests": 10,
+          "testsInRange": 12,
+          "latestInr": 2.4
+        },
+        "note": {
+          "clinicalNotes": "Stable target 2.0–3.0."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "More INR results in range than tests taken, which is impossible — correct the counts.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-WARF-INPUT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "More INR results in range than tests taken: no time-in-range figure is given.",
+            "suggestedAction": "Correct the number of tests and the number in range."
           }
         ]
       }

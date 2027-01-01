@@ -56,6 +56,23 @@ export function evaluateScore(data: Partial<AssessmentData>) {
     }
   }
   {
+    const val = String(vaers.reportableTableEvent ?? '');
+    if (!val)
+      missingItems.push(
+        'Event in the VAERS Table of Reportable Events within its time interval, or a package-insert contraindication to further doses'
+      );
+    else if (val === 'yes') {
+      firedRules.push({
+        id: 'R-VAERS-RPT',
+        instrument: 'us-cdc-vaers',
+        points: 0,
+        band: '',
+        category: 'mandatory-report',
+        description: 'Legally reportable event (42 U.S.C. 300aa-25(b)).'
+      });
+    }
+  }
+  {
     const val = String(vaers.vaccineLotRecorded ?? '');
     if (!val)
       missingItems.push('Vaccine manufacturer, brand, lot number, and anatomical site recorded');

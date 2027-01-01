@@ -134,8 +134,8 @@
       <NumberInput
         id="bloodPressureSystolic"
         label="Blood pressure systolic"
-        min={70}
-        max={250}
+        min={40}
+        max={300}
         bind:value={p.bloodPressureSystolic}
       />
     </Field>
@@ -143,8 +143,8 @@
       <NumberInput
         id="bloodPressureDiastolic"
         label="Blood pressure diastolic"
-        min={40}
-        max={150}
+        min={20}
+        max={200}
         bind:value={p.bloodPressureDiastolic}
       />
     </Field>

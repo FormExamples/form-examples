@@ -44,6 +44,8 @@ enum CharlsonCciCvaDementiaCopdEnum {
   CVADEMENTIACOPD_V_1 = 2;  // 1
   CVADEMENTIACOPD_V_2 = 3;  // 2
   CVADEMENTIACOPD_V_3_PLUS = 4;  // 3-plus
+  CVADEMENTIACOPD_V_4 = 5;  // 4
+  CVADEMENTIACOPD_V_5 = 6;  // 5
 }
 
 enum CharlsonCciDiabetesTierEnum {

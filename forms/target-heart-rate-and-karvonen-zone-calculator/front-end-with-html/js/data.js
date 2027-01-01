@@ -6,7 +6,7 @@ export const sampleAssessments = [
     "patientName": "Claire Ford",
     "assessedDate": "2026-08-22",
     "score": 135,
-    "riskBand": "moderate-aerobic-zone",
+    "riskBand": "vigorous-anaerobic-zone",
     "flagCount": 0
   },
   {
@@ -14,8 +14,8 @@ export const sampleAssessments = [
     "patientIdentifier": "HRZ-7902",
     "patientName": "Peter Bell",
     "assessedDate": "2026-08-22",
-    "score": 115,
-    "riskBand": "light-recovery-rehab-zone",
+    "score": 109,
+    "riskBand": "moderate-aerobic-zone",
     "flagCount": 1
   },
   {
@@ -23,7 +23,7 @@ export const sampleAssessments = [
     "patientIdentifier": "HRZ-7903",
     "patientName": "Alex Shaw",
     "assessedDate": "2026-08-22",
-    "score": 173,
+    "score": 172,
     "riskBand": "vigorous-anaerobic-zone",
     "flagCount": 1
   }

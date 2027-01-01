@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateGrade } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Context from '#lib/components/steps/Step1Context.svelte';
   import Step2Identification from '#lib/components/steps/Step2Identification.svelte';
@@ -76,15 +75,18 @@
     {isNew ? 'New WHO-5 Index assessment' : `WHO-5 Index assessment ${id}`}
   </h1>
   <p class="mt-1 text-sm text-base-content/70">
-    Public-domain World Health Organization 5-item subjective wellbeing scale (raw 0–25, transformed
-    0–100%) screening for poor wellbeing and depression.
+    World Health Organization (CC BY-NC-SA 3.0 IGO) 5-item subjective wellbeing scale (raw 0–25,
+    transformed 0–100%) screening for poor wellbeing and depression.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -99,10 +101,18 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="WHO-5 Well-Being Index" onsubmit={submit}>
-    <Step1Context />
-    <Step2Identification />
-    <Step3Who5 />
-    <Step4Notes />
+    <div class="contents" data-step="1">
+      <Step1Context />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Identification />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Who5 />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Notes />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute score &amp; view report</Button>

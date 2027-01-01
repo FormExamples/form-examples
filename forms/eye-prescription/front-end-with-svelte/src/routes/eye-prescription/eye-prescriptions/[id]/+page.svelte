@@ -2,14 +2,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import Step01Prescriber from '#lib/components/steps/Step01Prescriber.svelte';
   import Step02Patient from '#lib/components/steps/Step02Patient.svelte';
   import Step03Examination from '#lib/components/steps/Step03Examination.svelte';
@@ -87,12 +86,15 @@
     Complete the eleven sections; the refractive classification, complexity grade, and safety flags
     are computed live and finalised on submit.
   </p>
-  <Progress label="Prescription sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Prescription sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Prescription sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -105,17 +107,39 @@
   {/if}
 
   <Form novalidate label="Eye prescription" onsubmit={submit}>
-    <Step01Prescriber />
-    <Step02Patient />
-    <Step03Examination />
-    <Step04VisualAcuity />
-    <Step05RightEye />
-    <Step06LeftEye />
-    <Step07Addition />
-    <Step08PupillaryDistance />
-    <Step09LensRecommendation />
-    <Step10OcularHealth />
-    <Step11Summary />
+    <div class="contents" data-step="01">
+      <Step01Prescriber />
+    </div>
+    <div class="contents" data-step="02">
+      <Step02Patient />
+    </div>
+    <div class="contents" data-step="03">
+      <Step03Examination />
+    </div>
+    <div class="contents" data-step="04">
+      <Step04VisualAcuity />
+    </div>
+    <div class="contents" data-step="05">
+      <Step05RightEye />
+    </div>
+    <div class="contents" data-step="06">
+      <Step06LeftEye />
+    </div>
+    <div class="contents" data-step="07">
+      <Step07Addition />
+    </div>
+    <div class="contents" data-step="08">
+      <Step08PupillaryDistance />
+    </div>
+    <div class="contents" data-step="09">
+      <Step09LensRecommendation />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10OcularHealth />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">View prescription report</Button>

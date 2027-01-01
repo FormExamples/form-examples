@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "33 is severe",
+      "source": "Maddrey WC et al. Gastroenterology 1978;75:193-9; Carithers RL et al. Ann Intern Med 1989;110:685-90",
+      "working": "4.6 x (17 - 12) + 171 / 17.1 = 33.0; 32 or more is severe",
+      "set": {
+        "labs.patientPtSec": 17,
+        "labs.controlPtSec": 12,
+        "labs.bilirubinUmolL": 171,
+        "labs.infectionScreened": "yes"
+      },
+      "expected": {
+        "score": 33,
+        "riskBand": "severe-alcoholic-hepatitis"
+      }
+    },
+    {
+      "name": "14.2 is not",
+      "source": "Maddrey WC et al. Gastroenterology 1978;75:193-9; Carithers RL et al. Ann Intern Med 1989;110:685-90",
+      "working": "4.6 x 2 + 85.5 / 17.1 = 14.2",
+      "set": {
+        "labs.patientPtSec": 14,
+        "labs.controlPtSec": 12,
+        "labs.bilirubinUmolL": 85.5,
+        "labs.infectionScreened": "yes"
+      },
+      "expected": {
+        "score": 14.2,
+        "riskBand": "non-severe-alcoholic-hepatitis"
+      }
+    }
+  ]
+}

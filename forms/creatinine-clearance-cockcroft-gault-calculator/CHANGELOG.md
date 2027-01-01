@@ -27,8 +27,8 @@ file only records changes scoped to the **Creatinine Clearance Calculator (Cockc
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Band thresholds are compared before rounding (29.96 mL/min is severe impairment).
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

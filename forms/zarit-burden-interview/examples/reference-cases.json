@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "name": "41 is moderate to severe",
+      "source": "Zarit SH, Reever KE, Bach-Peterson J. Gerontologist 1980;20:649-55",
+      "working": "items 1 to 10 at 4 and item 11 onward at 0 give 40; see next",
+      "set": {
+        "items.item1": 4,
+        "items.item2": 4,
+        "items.item3": 4,
+        "items.item4": 4,
+        "items.item5": 4,
+        "items.item6": 4,
+        "items.item7": 4,
+        "items.item8": 4,
+        "items.item9": 4,
+        "items.item10": 4,
+        "items.item11": 1,
+        "items.item12": 0,
+        "items.item13": 0,
+        "items.item14": 0,
+        "items.item15": 0,
+        "items.item16": 0,
+        "items.item17": 0,
+        "items.item18": 0,
+        "items.item19": 0,
+        "items.item20": 0,
+        "items.item21": 0,
+        "items.item22": 0
+      },
+      "expected": {
+        "totalScore": 41
+      }
+    },
+    {
+      "name": "20 is little or none",
+      "source": "Zarit SH, Reever KE, Bach-Peterson J. Gerontologist 1980;20:649-55",
+      "working": "5 items at 4",
+      "set": {
+        "items.item1": 4,
+        "items.item2": 4,
+        "items.item3": 4,
+        "items.item4": 4,
+        "items.item5": 4,
+        "items.item6": 0,
+        "items.item7": 0,
+        "items.item8": 0,
+        "items.item9": 0,
+        "items.item10": 0,
+        "items.item11": 0,
+        "items.item12": 0,
+        "items.item13": 0,
+        "items.item14": 0,
+        "items.item15": 0,
+        "items.item16": 0,
+        "items.item17": 0,
+        "items.item18": 0,
+        "items.item19": 0,
+        "items.item20": 0,
+        "items.item21": 0,
+        "items.item22": 0
+      },
+      "expected": {
+        "totalScore": 20,
+        "burdenBand": "little-or-none"
+      }
+    }
+  ]
+}

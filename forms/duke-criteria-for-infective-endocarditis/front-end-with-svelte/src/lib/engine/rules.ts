@@ -14,6 +14,8 @@ export function evaluateDuke(data: Partial<AssessmentData>) {
   const minVasc = c.minorVascular || '';
   const minImm = c.minorImmunologic || '';
   const minMicro = c.minorMicrobiology || '';
+  const minImag = c.minorImaging || '';
+  const minExam = c.minorPhysicalExam || '';
 
   if (!path) missingItems.push('Pathologic criteria');
   if (!majMicro) missingItems.push('Major microbiology criterion');
@@ -23,6 +25,8 @@ export function evaluateDuke(data: Partial<AssessmentData>) {
   if (!minVasc) missingItems.push('Minor vascular phenomena');
   if (!minImm) missingItems.push('Minor immunologic phenomena');
   if (!minMicro) missingItems.push('Minor microbiologic evidence');
+  if (!minImag) missingItems.push('Minor imaging (PET/CT)');
+  if (!minExam) missingItems.push('Minor physical examination');
 
   let majorCount = 0;
   let minorCount = 0;
@@ -115,6 +119,29 @@ export function evaluateDuke(data: Partial<AssessmentData>) {
       band: '',
       category: 'minor',
       description: 'Minor microbiologic evidence not meeting major criterion.'
+    });
+  }
+  if (minImag === 'yes') {
+    minorCount += 1;
+    firedRules.push({
+      id: 'R-DUKE-MIN-PET',
+      instrument: 'duke-iscvid-2023',
+      points: 1,
+      band: '',
+      category: 'minor',
+      description: 'Minor imaging criterion (PET/CT uptake within 3 months of implantation).'
+    });
+  }
+  if (minExam === 'yes') {
+    minorCount += 1;
+    firedRules.push({
+      id: 'R-DUKE-MIN-EXM',
+      instrument: 'duke-iscvid-2023',
+      points: 1,
+      band: '',
+      category: 'minor',
+      description:
+        'Minor physical examination criterion (new regurgitant murmur, echocardiography not available).'
     });
   }
 

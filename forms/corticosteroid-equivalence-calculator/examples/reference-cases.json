@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "dexamethasone 6 mg",
+      "source": "British National Formulary, glucocorticoid equivalent anti-inflammatory doses",
+      "working": "0.75 mg equals prednisolone 5 mg: 6 mg = 40 mg",
+      "set": {
+        "steroid.corticosteroidAgent": "dexamethasone",
+        "steroid.dailyDoseMg": 6,
+        "steroid.durationWeeks": 6
+      },
+      "expected": {
+        "score": 40
+      }
+    },
+    {
+      "name": "hydrocortisone 100 mg",
+      "source": "British National Formulary, glucocorticoid equivalent anti-inflammatory doses",
+      "working": "20 mg equals prednisolone 5 mg: 100 mg = 25 mg",
+      "set": {
+        "steroid.corticosteroidAgent": "hydrocortisone",
+        "steroid.dailyDoseMg": 100,
+        "steroid.durationWeeks": 6
+      },
+      "expected": {
+        "score": 25
+      }
+    }
+  ]
+}

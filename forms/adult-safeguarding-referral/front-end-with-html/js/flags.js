@@ -18,6 +18,24 @@ export function detectFlaggedIssues(_data, ev, riskBand) {
       suggestedAction: 'Report to police and preserve evidence without alerting an alleged perpetrator.'
     });
   }
+  if (ev.othersAtRisk === 'yes') {
+    flags.push({
+      id: 'F-SG-OTHERS-001',
+      category: 'other',
+      priority: 'high',
+      description: 'Other adults or children are at risk of harm.',
+      suggestedAction: 'Share information with the Local Authority safeguarding team today; make a children\'s safeguarding referral if a child may be at risk.'
+    });
+  }
+  if (ev.coercionOrDuress === 'yes') {
+    flags.push({
+      id: 'F-SG-COERCION-001',
+      category: 'other',
+      priority: 'high',
+      description: 'Coercion, undue influence or duress is suspected.',
+      suggestedAction: 'Speak with the adult alone and safely, and consider domestic abuse (MARAC) and legal safeguarding routes.'
+    });
+  }
   if (ev.adultConsentGiven === 'no' && (ev.othersAtRisk === 'yes' || ev.coercionOrDuress === 'yes' || ev.suspectedCrime === 'yes')) {
     flags.push({
       id: 'F-SG-OVERRIDE-001',

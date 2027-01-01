@@ -7,7 +7,7 @@ Structured United States Portable Orders for Life-Sustaining Treatment (National
 ## Scope and summary
 
 - **Form slug:** `united-states-polst-portable-medical-orders`
-- **Summary:** National POLST form for serious illness: Section A (CPR), Section B (Medical Interventions), Section C (Artificial Nutrition), consistency check, and statutory signatures.
+- **Summary:** National POLST form for serious illness: Section A (CPR), Section B (Medical Interventions), Section D (Medically Assisted Nutrition), consistency check, and statutory signatures.
 - **PostgreSQL schema:** `united_states_polst_portable_medical_orders`
 - **Scoring engine:** Deterministic client-side grading in both `front-end-with-html/` and `front-end-with-svelte/` with 100% parity.
 
@@ -23,7 +23,7 @@ Completed in order on a single continuous single-page wizard.
 | --- | --- | --- |
 | 1 | Assessment context | Clinician name, Clinician role, Date and time, Care setting |
 | 2 | Patient identification | Patient identifier |
-| 3 | Sections A–C — Portable medical orders | Section A — Cardiopulmonary Resuscitation (when pulseless and apnoeic), Section B — Initial Treatment Orders (when patient has pulse and/or is breathing), Section C — Artificially Administered Nutrition (always offer oral food/fluids if tolerated) |
+| 3 | Sections A, B and D — Portable medical orders | Section A — Cardiopulmonary Resuscitation (when pulseless and apnoeic), Section B — Initial Treatment Orders (when patient has pulse and/or is breathing), Section D — Medically Assisted Nutrition (offer food by mouth if desired and tolerated; includes "Not discussed or no decision made") |
 | 4 | Statutory signatures | Signed and dated by authorized healthcare professional (MD/DO/NP/PA per state law)?, Signed and dated by patient or legally authorized surrogate? |
 | 5 | Clinical notes | Clinical notes |
 

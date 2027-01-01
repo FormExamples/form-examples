@@ -111,6 +111,7 @@
       <input
         type="radio"
         class="radio-input"
+        name="patient-interpreterRequired"
         bind:group={store.data.patient.interpreterRequired}
         value="yes"
       /> Yes
@@ -119,6 +120,7 @@
       <input
         type="radio"
         class="radio-input"
+        name="patient-interpreterRequired"
         bind:group={store.data.patient.interpreterRequired}
         value="no"
       /> No

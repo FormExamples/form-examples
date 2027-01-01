@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "four shaded answers screen positive",
+      "source": "Kessler RC et al. Psychol Med 2005;35:245-56 (ASRS v1.1 Part A)",
+      "working": "questions 1 to 3 count from sometimes, 4 to 6 from often: 3 + 1 = 4",
+      "set": {
+        "asrs.a1WrapUpDetails": "sometimes",
+        "asrs.a2Organization": "sometimes",
+        "asrs.a3Appointments": "sometimes",
+        "asrs.a4AvoidThoughtTasks": "sometimes",
+        "asrs.a5Fidget": "often",
+        "asrs.a6OverlyActive": "never",
+        "asrs.partBShadedCount": "0-to-3"
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "highly-consistent-with-adhd"
+      }
+    },
+    {
+      "name": "sometimes does not count on question 4 to 6",
+      "source": "Kessler RC et al. Psychol Med 2005;35:245-56 (ASRS v1.1 Part A)",
+      "working": "rarely on 1 to 3 and sometimes on 4 to 6: none shaded",
+      "set": {
+        "asrs.a1WrapUpDetails": "rarely",
+        "asrs.a2Organization": "rarely",
+        "asrs.a3Appointments": "rarely",
+        "asrs.a4AvoidThoughtTasks": "sometimes",
+        "asrs.a5Fidget": "sometimes",
+        "asrs.a6OverlyActive": "sometimes",
+        "asrs.partBShadedCount": "0-to-3"
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "unlikely-adult-adhd"
+      }
+    }
+  ]
+}

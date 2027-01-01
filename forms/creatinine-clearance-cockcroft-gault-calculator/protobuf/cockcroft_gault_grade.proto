@@ -19,7 +19,7 @@ message CockcroftGaultGrade {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string cockcroft_gault_id = 5;  // UUID — uuid
-  double score = 6;  // NUMERIC(8,1) — numeric(8,1)
+  double score = 6;  // NUMERIC(12,6) — numeric(12,6)
   CockcroftGaultGradeRiskBandEnum risk_band = 7;  // VARCHAR(25)
   string recommended_action = 8;  // TEXT
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601

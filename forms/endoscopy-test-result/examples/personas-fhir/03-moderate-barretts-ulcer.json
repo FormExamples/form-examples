@@ -630,8 +630,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-CLASS-ABNORMAL-01",
+              "display": "result-classification"
             }
           ]
         },
@@ -670,8 +670,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-SEV-MODERATE-01",
+              "display": "abnormality-severity"
             }
           ]
         },
@@ -710,8 +710,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-COMP-FULL-01",
+              "display": "report-completeness"
             }
           ]
         },
@@ -750,8 +750,8 @@
           "coding": [
             {
               "system": "urn:form-examples:endoscopy-test-result:rules",
-              "code": "",
-              "display": "Grading rule"
+              "code": "R-FU-RECOMMENDED-01",
+              "display": "follow-up-urgency"
             }
           ]
         },

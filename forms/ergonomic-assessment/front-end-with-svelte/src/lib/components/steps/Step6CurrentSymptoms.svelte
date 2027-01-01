@@ -79,7 +79,7 @@
 
   <Select
     label="How long have you had these symptoms?"
-    name="duration"
+    name="symptomDuration"
     options={[
       { value: 'less-than-1-week', label: 'Less than 1 week' },
       { value: '1-4-weeks', label: '1-4 weeks' },

@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "15 is high risk",
+      "source": "Lindstrom J, Tuomilehto J. Diabetes Care 2003;26:725-31",
+      "working": "3 + 1 + 3 + 2 + 1 + 2 + 0 + 3 = 15; 15 to 20 is high",
+      "set": {
+        "findrisc.ageBand": "55-64",
+        "findrisc.bmiBand": "25-30",
+        "findrisc.waistBand": "moderate",
+        "findrisc.dailyActivity30Min": "no",
+        "findrisc.dailyFruitVeg": "not-every-day",
+        "findrisc.antihypertensiveMeds": "yes",
+        "findrisc.historyHighGlucose": "no",
+        "findrisc.familyHistoryDiabetes": "second-degree"
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "high-risk"
+      }
+    },
+    {
+      "name": "0 is low risk",
+      "source": "Lindstrom J, Tuomilehto J. Diabetes Care 2003;26:725-31",
+      "working": "every item in the lowest group",
+      "set": {
+        "findrisc.ageBand": "under-45",
+        "findrisc.bmiBand": "under-25",
+        "findrisc.waistBand": "low",
+        "findrisc.dailyActivity30Min": "yes",
+        "findrisc.dailyFruitVeg": "every-day",
+        "findrisc.antihypertensiveMeds": "no",
+        "findrisc.historyHighGlucose": "no",
+        "findrisc.familyHistoryDiabetes": "no"
+      },
+      "expected": {
+        "score": 0,
+        "riskBand": "low-risk"
+      }
+    }
+  ]
+}

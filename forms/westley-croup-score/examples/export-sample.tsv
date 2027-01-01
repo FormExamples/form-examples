@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	croup.stridor	croup.retractions	croup.airEntry	croup.cyanosis	croup.consciousness	note.clinicalNotes
+Dr L. Evans	doctor	2026-08-22T22:00	paediatric-ed	PED-5101	1	1	0	0	0	Barking cough, stridor only when crying.

@@ -203,6 +203,16 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'minimal-0': ['minimal-depression', 0],
+  'mild-9': ['', 9],
+  'moderate-11': ['moderate-depression', 11],
+  'moderately-severe-18': ['moderately-severe-depression', 18],
+  'severe-27': ['severe-depression', 27],
+  'incomplete-blank': ['', null]
+};
+
 describe('PHQ-9 Patient Health Questionnaire (Depression Severity) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -217,9 +227,93 @@ describe('PHQ-9 Patient Health Questionnaire (Depression Severity) scoring engin
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'item9-only',
+      state: {
+        context: {
+          clinicianName: 'Dr R. Chen',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T10:00',
+          careSetting: 'primary-care'
+        },
+        identification: {
+          patientIdentifier: 'MH-4501'
+        },
+        phq: {
+          q1Anhedonia: '0',
+          q2DepressedMood: '0',
+          q3Sleep: '0',
+          q4Fatigue: '0',
+          q5Appetite: '0',
+          q6Guilt: '0',
+          q7Concentration: '0',
+          q8Psychomotor: '0',
+          q9SelfHarm: '3'
+        },
+        note: {
+          clinicalNotes: 'Routine mood screen.'
+        }
+      },
+      expect: {
+        riskBand: ''
+      },
+      flags: ['F-PHQ9-Q9-001'],
+      noflags: []
+    },
+    {
+      name: 'two-items-only',
+      state: {
+        context: {
+          clinicianName: 'Dr R. Chen',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T10:00',
+          careSetting: 'primary-care'
+        },
+        identification: {
+          patientIdentifier: 'MH-4501'
+        },
+        phq: {
+          q1Anhedonia: '3',
+          q2DepressedMood: '3',
+          q3Sleep: '',
+          q4Fatigue: '',
+          q5Appetite: '',
+          q6Guilt: '',
+          q7Concentration: '',
+          q8Psychomotor: '',
+          q9SelfHarm: ''
+        },
+        note: {
+          clinicalNotes: 'Routine mood screen.'
+        }
+      },
+      expect: {
+        riskBand: '',
+        complete: false
+      },
+      flags: [],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

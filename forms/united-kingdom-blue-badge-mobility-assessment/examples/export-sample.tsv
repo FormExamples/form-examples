@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	bb.automaticEligibility	bb.walkingDifficulty	bb.nonVisibleDisability	bb.enduringThreeYears	note.clinicalNotes
+OT R. Bennett	other	2026-08-22T16:00	local-authority	BB-6801	yes	none	no	yes	Awarded 10 points PIP Moving Around — automatic eligibility.

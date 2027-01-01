@@ -66,5 +66,11 @@ export function evaluateScore(data) {
   }
   }
   const totalScore = rawScore;
-  return { rawScore, totalScore, firedRules, missingItems };
+  // A danger sign alone decides the band: it scores only 4 or 5 of 17.
+  const dangerSign =
+    String(croup.consciousness ?? '') === '5' || ['4', '5'].includes(String(croup.cyanosis ?? ''));
+  if (dangerSign && totalScore < 12) {
+    firedRules.push({ id: 'R-WC-DANGER', instrument: 'westley-croup', points: 0, band: 'impending-respiratory-failure', category: 'danger-sign', description: 'Altered consciousness or cyanosis: impending respiratory failure whatever the total score.' });
+  }
+  return { rawScore, totalScore, dangerSign, firedRules, missingItems };
 }

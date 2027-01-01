@@ -14,10 +14,12 @@ export function evaluateNavyBodyFat(data) {
   if (ht === null) missingItems.push('Height (cm)');
   if (neck === null) missingItems.push('Neck circumference (cm)');
   if (waist === null) missingItems.push('Waist circumference (cm)');
-  if (hip === null) missingItems.push('Hip circumference (cm)');
+  // Only the female equation uses the hip, so a man need not give it.
+  const hipNeeded = sex !== 'male';
+  if (hipNeeded && hip === null) missingItems.push('Hip circumference (cm)');
 
   let bfPct = null;
-  if (sex && ht !== null && neck !== null && waist !== null && hip !== null) {
+  if (sex && ht !== null && neck !== null && waist !== null && (!hipNeeded || hip !== null)) {
     const raw =
       sex === 'male'
         ? 495 / (1.0324 - 0.19077 * Math.log10(Math.max(1, waist - neck)) + 0.15456 * Math.log10(ht)) - 450
@@ -29,7 +31,7 @@ export function evaluateNavyBodyFat(data) {
       points: Math.round(bfPct),
       band: '',
       category: 'body-composition',
-      description: `US Navy circumference estimated body fat = ${bfPct}% (${sex}; height ${ht} cm, neck ${neck} cm, waist ${waist} cm, hip ${hip} cm).`
+      description: `US Navy circumference estimated body fat = ${bfPct}% (${sex}; height ${ht} cm, neck ${neck} cm, waist ${waist} cm${hipNeeded ? `, hip ${hip} cm` : ''}).`
     });
   }
   return { bfPct, sex, firedRules, missingItems };

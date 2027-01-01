@@ -1,0 +1,17 @@
+{
+  "cases": [
+    {
+      "name": "combative is agitated",
+      "source": "Sessler CN et al. Am J Respir Crit Care Med 2002;166:1338-44",
+      "working": "+3 as recorded",
+      "set": {
+        "sedation.rassLevel": "3",
+        "sedation.targetStatus": "off-target"
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "agitated-or-combative"
+      }
+    }
+  ]
+}

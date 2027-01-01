@@ -31,7 +31,27 @@ export function evaluateScore(data: Partial<AssessmentData>) {
         points: 2,
         band: '',
         category: 'look',
-        description: 'Multiple adverse external features or facial trauma (+2).'
+        description: 'Two adverse external airway features (+2).'
+      });
+    } else if (val === 'three-features') {
+      rawScore += 3;
+      firedRules.push({
+        id: 'R-LEM-LOOK',
+        instrument: 'lemon-airway',
+        points: 3,
+        band: '',
+        category: 'look',
+        description: '3 adverse external airway features (+3).'
+      });
+    } else if (val === 'four-features') {
+      rawScore += 4;
+      firedRules.push({
+        id: 'R-LEM-LOOK',
+        instrument: 'lemon-airway',
+        points: 4,
+        band: '',
+        category: 'look',
+        description: '4 adverse external airway features (+4).'
       });
     }
   }
@@ -87,14 +107,14 @@ export function evaluateScore(data: Partial<AssessmentData>) {
         description: 'Mallampati Class III \u2014 soft palate & base of uvula only (+1).'
       });
     } else if (val === 'class-4') {
-      rawScore += 2;
+      rawScore += 1;
       firedRules.push({
         id: 'R-LEM-MALL',
         instrument: 'lemon-airway',
-        points: 2,
+        points: 1,
         band: '',
         category: 'mallampati',
-        description: 'Mallampati Class IV \u2014 hard palate only (+2).'
+        description: 'Mallampati Class IV \u2014 hard palate only (+1).'
       });
     }
   }
@@ -105,6 +125,16 @@ export function evaluateScore(data: Partial<AssessmentData>) {
         'O \u2014 Obstruction or Obesity (epiglottitis, abscess, stridor, haematoma, or BMI >40)'
       );
     else if (val === 'obesity-only') {
+      rawScore += 0;
+      firedRules.push({
+        id: 'R-LEM-OBST',
+        instrument: 'lemon-airway',
+        points: 0,
+        band: '',
+        category: 'obstruction',
+        description: 'Severe obesity (BMI >40): not a scored LEMON item (0).'
+      });
+    } else if (val === 'airway-obstruction') {
       rawScore += 1;
       firedRules.push({
         id: 'R-LEM-OBST',
@@ -112,17 +142,7 @@ export function evaluateScore(data: Partial<AssessmentData>) {
         points: 1,
         band: '',
         category: 'obstruction',
-        description: 'Severe obesity (BMI >40) limiting airway alignment (+1).'
-      });
-    } else if (val === 'airway-obstruction') {
-      rawScore += 2;
-      firedRules.push({
-        id: 'R-LEM-OBST',
-        instrument: 'lemon-airway',
-        points: 2,
-        band: '',
-        category: 'obstruction',
-        description: 'Upper airway obstruction/stridor/haematoma (+2).'
+        description: 'Upper airway obstruction/stridor/haematoma (+1).'
       });
     }
   }

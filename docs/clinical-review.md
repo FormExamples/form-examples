@@ -1,10 +1,41 @@
 # Questions for clinical review
 
-The scoring corrections of 2026-12-23 ([audit](audits/2026-12-22.md), A16 to A19) follow
+The scoring corrections of 2026-12-23 (audit of 2026-12-22, A16 to A19, kept in git history) follow
 published methods where one could be read. **No clinician has checked them.** This page
 lists what a clinician, or the maintainer, still needs to decide. Each form's
 `spec/index.md` gives its rules and sources. Take a line off when it is decided, and
 record the decision in that form's spec.
+
+## Choices made while fixing the 2026-12-31 audit
+
+The [2026-12-31 audit](audits/2026-12-31.md) found wrong or missing rules. The fixes
+needed these choices, which no clinician has checked. Nor has any clinician checked the
+cases in each form's `examples/reference-cases.json`, which an AI tool worked from the
+publications.
+
+| Form | Question |
+| --- | --- |
+| `mascc-febrile-neutropenia-risk-index` | Review [when hypotension or severe illness excludes the outpatient band](../forms/mascc-febrile-neutropenia-risk-index/spec/index.md) (ASCO/IDSA 2018), whatever the MASCC total. |
+| `ideal-and-adjusted-body-weight-calculator` | Confirm the [band for actual weight below ideal weight](../forms/ideal-and-adjusted-body-weight-calculator/spec/index.md) and the warning below 152.4 cm. |
+| `ankle-brachial-pressure-index-calculator` | The [band limits](../forms/ankle-brachial-pressure-index-calculator/spec/index.md) were left as they were at 0.90. ACC/AHA calls 0.90 itself abnormal. Which should the form follow? |
+| `warfarin-time-in-therapeutic-range-calculator` | Time in range is a [percentage of results in range](../forms/warfarin-time-in-therapeutic-range-calculator/spec/index.md), not the Rosendaal method. Is that acceptable? |
+| `united-kingdom-deprivation-of-liberty-safeguards-request` | Review the [assessment after the Supreme Court judgment of 2 June 2026](../forms/united-kingdom-deprivation-of-liberty-safeguards-request/spec/index.md) and the older band codes it keeps. |
+| `united-states-polst-portable-medical-orders` | “Not discussed” was not added where the [form](../forms/united-states-polst-portable-medical-orders/spec/index.md) lacked it. Should it be? |
+| `phq-9-depression-scale` | The [minimal and mild bands](../forms/phq-9-depression-scale/spec/index.md) are withheld when item 9 is above 0. Confirm. |
+| `united-kingdom-personal-independence-payment-assessment` | Saved answers of the older value 8 are still accepted. See the [descriptor points](../forms/united-kingdom-personal-independence-payment-assessment/spec/index.md). |
+| `paediatric-early-warning-score` | Its age bands and thresholds are the form's own, so [`instruments.md`](instruments.md) no longer calls it a published method. Should it follow the national chart? |
+| `rockall-score-for-upper-gastrointestinal-bleeding`, `modified-early-warning-score` | A low total with shock is now reported as intermediate, and with reduced consciousness as medium. Neither publication says so. Confirm. |
+| `curb-65-pneumonia-severity-score`, `grace-score-for-acute-coronary-syndrome` | A low total with shock (or new confusion for CURB-65; cardiac arrest or heart failure for GRACE) is now reported as intermediate. Neither publication says so. Confirm. |
+| `curb-65-pneumonia-severity-score` | A low diastolic pressure alone is now flagged at medium priority, not high. |
+| `national-early-warning-score-2`, `quick-sequential-organ-failure-assessment`, `sequential-organ-failure-assessment` | A "low" or "lower" band can still appear beside a high-priority flag, because it is the published band. Should it? |
+| All forms | [`unread-answers-baseline.tsv`](../etc/unread-answers-baseline.tsv) lists the answers no engine reads. Should any of them count? |
+| 23 forms with a clinician role | Personas recorded a role the form does not offer. `nurse` became `nurse-practitioner` and `pharmacist` became `other`. Should the forms offer those roles instead? |
+| `endoscopy-test-result`, `pregnancy-ultrasound-test-result` | Sedation, biopsy and gestation answers are recorded but do not change the grade ([endoscopy](../forms/endoscopy-test-result/spec/index.md), [ultrasound](../forms/pregnancy-ultrasound-test-result/spec/index.md)). Should they? |
+| `difficult-airway-lemon-assessment` | The [points follow Reed 2005](../forms/difficult-airway-lemon-assessment/spec/index.md), but the band cut-offs are the form’s own, and obesity, which is not a Reed item, only prevents a low band. |
+| `estimated-due-date-and-gestational-age-calculator` | Confirm the [45-week ceiling](../forms/estimated-due-date-and-gestational-age-calculator/spec/index.md), which is the form’s own limit. |
+| `mid-parental-target-height-calculator` | The same extreme height limits apply to both sexes. No source was found for separate ones. |
+| `united-kingdom-driver-and-vehicle-licensing-agency-d4-form` | Review the [scoring of the new diabetes question](../forms/united-kingdom-driver-and-vehicle-licensing-agency-d4-form/spec/index.md). The points are the form’s own. |
+| every form with a number field | Both front ends now refuse a number outside its field’s limits. The limits are plausibility choices, not clinical ranges. Are any still too tight or too loose? |
 
 ## Look at these first
 

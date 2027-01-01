@@ -27,7 +27,8 @@ file only records changes scoped to the **Meeting** form.
 - _Pending._
 
 ### Fixed
-- Clear the meeting preview when details or rows change.
+-- HTML now refuses a number outside its limits here too: the range check did not cover this form's button or hand-built fields.
+ Clear the meeting preview when details or rows change.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

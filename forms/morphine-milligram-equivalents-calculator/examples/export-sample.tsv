@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	opioid.opioidAgent	opioid.dailyDoseAmount	opioid.concurrentBenzodiazepine	note.clinicalNotes
+Pharm R. Patel	other	2026-08-22T10:00	pharmacy	MME-9001	morphine-oral	30	no	Short-course postoperative analgesia.

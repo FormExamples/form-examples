@@ -15,6 +15,10 @@ Bedside haemovigilance and blood component administration checklist aligned with
 
 Enforces zero-tolerance bedside identity, ABO/RhD compatibility, expiry/visual integrity, special requirements, consent, and baseline observation gates. Classifies into `safe-completed` (complete checks + no reaction), `pause-clinical-review` (mild febrile/allergic reaction), `do-not-transfuse` (any failed safety check), or `stop-emergency-reaction` (suspected severe reaction).
 
+A missed 15-minute observation set or a breach of the 4-hour window gives
+`pause-clinical-review`. A blank component type, unit donation number or
+4-hour answer leaves the record incomplete, never `safe-completed`.
+
 ## Wizard steps
 
 Completed in order on a single continuous single-page wizard.

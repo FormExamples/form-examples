@@ -319,7 +319,7 @@ function listEditor(opts) {
 
       const grid = document.createElement('div');
       grid.className = 'list-grid';
-      opts.renderFields(item, grid, paint);
+      opts.renderFields(item, grid, paint, i);
       row.appendChild(grid);
 
       const rm = document.createElement('button');
@@ -629,17 +629,16 @@ function renderStep4() {
     getItems: () => state.qualityStrategies,
     add: () => state.qualityStrategies.push(''),
     removeAt: (i) => state.qualityStrategies.splice(i, 1),
-    renderFields: (_item, grid) => {
-      // qualityStrategies is an array of plain strings; bind by index.
-      const idx = state.qualityStrategies.indexOf(_item);
+    renderFields: (_item, grid, _paint, idx) => {
+      // qualityStrategies is an array of plain strings; bind by position,
+      // since two entries can hold the same text.
       const el = document.createElement('input');
       el.type = 'text';
       el.className = 'text-input';
       el.placeholder = 'Quality strategy';
       el.value = _item == null ? '' : _item;
       el.addEventListener('input', () => {
-        const i = idx;
-        state.qualityStrategies[i] = el.value;
+        state.qualityStrategies[idx] = el.value;
         saveState(state);
         refreshProgress();
       });

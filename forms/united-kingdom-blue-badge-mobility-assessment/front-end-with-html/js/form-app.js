@@ -124,7 +124,7 @@ const STEPS = [
         "type": "radio",
         "required": false,
         "placeholder": "",
-        "hint": "",
+        "hint": "Automatic: PIP 8 or more points for moving around; PIP 10 points under descriptor E of planning and following journeys (any other score there, including 12, is not automatic); higher rate DLA mobility; registered severely sight impaired; War Pensioners' Mobility Supplement; or AFCS tariff 1 to 8 with a permanent walking disability.",
         "options": [
           [
             "no",

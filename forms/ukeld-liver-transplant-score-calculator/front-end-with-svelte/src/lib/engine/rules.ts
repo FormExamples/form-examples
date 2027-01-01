@@ -39,8 +39,12 @@ export function evaluateUkeld(data: Partial<AssessmentData>) {
       1.485 * Math.log(crClamped) +
       3.13 * Math.log(bili) -
       81.565 * Math.log(naClamped) +
-      435.8;
+      435;
+    // Bands compare the unrounded value; the displayed whole number never crosses a threshold.
     ukeld = Math.round(raw);
+    for (const limit of [49, 60]) {
+      if (raw < limit && ukeld >= limit) ukeld = limit - 1;
+    }
     firedRules.push({
       id: 'R-UKELD-CALC',
       instrument: 'nhsbt-ukeld',

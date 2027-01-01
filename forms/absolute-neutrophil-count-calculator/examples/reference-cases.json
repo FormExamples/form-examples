@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "0.496 is severe, although it rounds to 0.5",
+      "source": "NCI CTCAE v5.0 neutrophil count decreased; Freifeld AG et al. Clin Infect Dis 2011;52:e56 (IDSA)",
+      "working": "1.6 x (30 + 1) / 100 = 0.496; below 0.5 is grade 4",
+      "set": {
+        "cbc.wbc10e9L": 1.6,
+        "cbc.segmentedNeutrophilsPct": 30,
+        "cbc.bandsPct": 1,
+        "cbc.febrileOrUnwell": "yes"
+      },
+      "expected": {
+        "riskBand": "severe-neutropenia"
+      },
+      "flags": [
+        "F-ANC-NEUTSEP-001"
+      ]
+    },
+    {
+      "name": "a normal count",
+      "source": "NCI CTCAE v5.0 neutrophil count decreased; Freifeld AG et al. Clin Infect Dis 2011;52:e56 (IDSA)",
+      "working": "6 x (58 + 2) / 100 = 3.6",
+      "set": {
+        "cbc.wbc10e9L": 6,
+        "cbc.segmentedNeutrophilsPct": 58,
+        "cbc.bandsPct": 2,
+        "cbc.febrileOrUnwell": "no"
+      },
+      "expected": {
+        "score": 3.6,
+        "riskBand": "normal-anc"
+      },
+      "notFlags": [
+        "F-ANC-NEUTSEP-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "8 of 10 in range",
+      "source": "NICE NG196 (reassess anticoagulation below 65% in range). The form counts the share of tests in range, not Rosendaal interpolation",
+      "working": "8 / 10 = 80%",
+      "set": {
+        "warfarin.totalInrTests": 10,
+        "warfarin.testsInRange": 8,
+        "warfarin.latestInr": 2.4
+      },
+      "expected": {
+        "score": 80
+      }
+    },
+    {
+      "name": "5 of 10 is poor control",
+      "source": "NICE NG196 (reassess anticoagulation below 65% in range). The form counts the share of tests in range, not Rosendaal interpolation",
+      "working": "50%",
+      "set": {
+        "warfarin.totalInrTests": 10,
+        "warfarin.testsInRange": 5,
+        "warfarin.latestInr": 2.4
+      },
+      "expected": {
+        "score": 50,
+        "riskBand": "poor-anticoagulation-control"
+      }
+    }
+  ]
+}

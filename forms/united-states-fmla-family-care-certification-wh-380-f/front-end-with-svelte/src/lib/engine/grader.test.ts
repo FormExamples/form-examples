@@ -144,6 +144,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'certified-continuous': ['certified-family-fmla-leave', 6],
+  'certified-intermittent': ['certified-family-fmla-leave', 6],
+  'clarification-needed': ['does-not-meet-fmla-criteria', 3],
+  'not-meeting-criteria': ['does-not-meet-fmla-criteria', 0],
+  'incomplete-blank': ['', null]
+};
+
 describe('US FMLA Medical Certification \u2014 Family Member (Form WH-380-F) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -158,9 +167,54 @@ describe('US FMLA Medical Certification \u2014 Family Member (Form WH-380-F) sco
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'non-qualifying-relative',
+      state: {
+        context: {
+          clinicianName: 'Dr R. Miller, MD',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T11:00',
+          careSetting: 'primary-care'
+        },
+        identification: {
+          patientIdentifier: 'FML-6301'
+        },
+        fmla: {
+          qualifyingFamilyRelationship: 'no',
+          seriousHealthCondition: 'yes',
+          careNeededFromEmployee: 'yes',
+          leaveSchedule: 'continuous'
+        },
+        note: {
+          clinicalNotes: 'Post-surgical inpatient recovery requiring 4 weeks family assistance.'
+        }
+      },
+      expect: {
+        riskBand: 'does-not-meet-fmla-criteria'
+      },
+      flags: [],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

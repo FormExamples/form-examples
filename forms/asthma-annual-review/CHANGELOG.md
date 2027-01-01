@@ -27,8 +27,8 @@ file only records changes scoped to the **Asthma Annual Review** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- An oral steroid course, admission or symptom no longer grades as well controlled (NICE NG245).
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,growth.motherHeightCm,growth.fatherHeightCm,growth.childSex,note.clinicalNotes
+Dr E. Brooks,doctor,2026-08-22T13:30,paediatric-endocrinology,GRW-9701,164,178,male,Child tracking along 50th centile matching target.

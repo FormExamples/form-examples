@@ -16,6 +16,55 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
+## Remaining work, 31 December 2026
+
+From [`docs/audits/2026-12-31.md`](docs/audits/2026-12-31.md) (audited at
+`d92c5df256`), which has the evidence, the full list and the red-first test for
+each fix. Uncommitted work on `audit-2026-12-31` may already address some of
+these. Tick an item only once its fix is committed and CI passes.
+
+### CI and release
+
+- [ ] Jiff gate: match the word `chrono`, not `chronological_age_weeks`. The
+      failure hides 32 later drift steps, so rerun them all.
+- [ ] `TextAreaInput` needs `autoResize` (`bin/svelte-lily-components --check --all`).
+- [ ] PIP Svelte report: give each rule a unique id (`each_key_duplicate`).
+- [ ] FHIR persona bundles: no empty `coding.code`; fail the generator's `--check` on one.
+- [ ] Browser expectations for the new forms in `e2e/fixtures/browser-reports.json`.
+- [ ] Export samples for the new forms (nightly `bin/generate-export-samples --check`).
+- [ ] Get a green CI run on all 496 forms, and make the site deploy require one.
+- [ ] Release a fixed version: the v3.1.0 commit (`8630bbbb9d`) failed CI.
+
+### Safety (P0)
+
+- [ ] Enforce number ranges in both stacks, imports included (audit P0-2).
+- [ ] Fix the engines that return wrong or falsely reassuring results (audit P0-3),
+      with a hand-written, cited expected result for each.
+- [ ] Take off the public site any DoLS, PIP, MME or dosing calculator that cannot
+      be corrected quickly.
+- [ ] QRISK3 audit trail: bound the request id, fail closed, make the table
+      append-only and exempt the real health routes (audit P0-4).
+
+### Gates, wiring and claims (P1, P2)
+
+- [ ] Give each instrument a cited worked example that `--update` cannot rewrite.
+- [ ] Cover the new forms in Svelte scoring tests, cleared-answer checks, the
+      blank-form bands and the mutation baseline.
+- [ ] Make the input-immutability, duplicate-rule-id, CRUD-write and
+      clinical-promotion checks able to fail.
+- [ ] Fix the always-full Svelte progress bar, unused answers, lost concurrent
+      PATCH updates, records attached to a soft-deleted patient and the QRISK3
+      dashboard's missing `Authorization` header.
+- [ ] Correct the departures from cited instruments and the claims that do not
+      match the code (audit P1 tables).
+- [ ] Clear the P2 hygiene items.
+
+### Maintainer decisions
+
+- [ ] Clinical review of the 113 new forms; none is in `docs/clinical-review.md`.
+- [ ] Protect `main` and turn on secret scanning.
+- [ ] Merge `audit-2026-12-31` once it is green (`AI_STATEMENT.md` §6).
+
 ## Scoring handoff, 29 December 2026 (next batch)
 
 Resume B10 and B14 together. Completed in this session:

@@ -14,7 +14,7 @@ CREATE TABLE qtc_interval_calculator.qtc_calculation (
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('cardiology', 'psychiatry', 'emergency', 'oncology', '')),
     qt_ms INTEGER CHECK (qt_ms IS NULL OR qt_ms BETWEEN 200 AND 800),
-    heart_rate_bpm INTEGER CHECK (heart_rate_bpm IS NULL OR heart_rate_bpm BETWEEN 25 AND 250),
+    heart_rate_bpm INTEGER CHECK (heart_rate_bpm IS NULL OR heart_rate_bpm BETWEEN 20 AND 250),
     sex VARCHAR(10) NOT NULL DEFAULT '' CHECK (sex IN ('male', 'female', '')),
     qt_prolonging_meds VARCHAR(5) NOT NULL DEFAULT '' CHECK (qt_prolonging_meds IN ('yes', 'no', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''

@@ -112,6 +112,11 @@ riskBand = mewsScore >= 5 ? 'high'
 singleParameterTrigger = any parameter sub-score == 3
 ```
 
+- **Reduced consciousness or low blood pressure is never low risk.** When the
+  band would be `low` and AVPU is not `alert`, or the systolic pressure scores a
+  point, the band is `medium`. This is the form's own rule; the
+  published points are unchanged.
+
 - **Incomplete observations.** A parameter that is not recorded has no sub-score
   (`null`, shown "—"). While any is missing, the engine adds the recorded
   sub-scores: the lowest total still possible. In the low band, the band and the

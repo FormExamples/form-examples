@@ -1,6 +1,6 @@
 # Foreign-key audit (`forms/*/sql/`)
 
-Audit date: 2026-12-30. Covers all 383 forms under `forms/*/sql/[0-9]*.sql`.
+Audit date: 2026-12-30. Covers the 383 forms there were on that date, under `forms/*/sql/[0-9]*.sql`.
 
 ## Method
 

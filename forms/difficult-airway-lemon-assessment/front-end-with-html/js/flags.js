@@ -11,6 +11,15 @@ export function detectFlaggedIssues(data, ev, _riskBand) {
       suggestedAction: "Call senior anaesthesia and ENT immediately; consider awake intubation and double-setup FONA."
     });
   }
+  if (airway?.obstructionObesity === 'obesity-only') {
+    flags.push({
+      id: 'F-LEM-OBESITY-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'Severe obesity (BMI over 40): anticipate difficult ventilation and laryngoscopy; it is not a scored LEMON item.',
+      suggestedAction: 'Ramp the patient, pre-oxygenate well and have rescue equipment ready.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

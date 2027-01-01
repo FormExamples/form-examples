@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "name": "two yellow triggers call for review",
+      "source": "CEMACH, Saving Mothers' Lives 2007; Singh S et al. Anaesthesia 2012;67:12-8 (one red or two yellow triggers)",
+      "working": "systolic 95 (yellow) and heart rate 110 (yellow)",
+      "set": {
+        "identification.gestationPhase": "antenatal",
+        "obs.respiratoryRate": 16,
+        "obs.oxygenSaturation": 99,
+        "obs.temperatureC": 36.8,
+        "obs.heartRate": 110,
+        "obs.systolicBp": 95,
+        "obs.diastolicBp": 70,
+        "neuro.neuroResponse": "alert",
+        "obstetric.proteinuria": "none-or-trace",
+        "obstetric.painScore": "0-1-mild",
+        "obstetric.lochiaAbnormal": "no",
+        "obstetric.looksUnwell": "no"
+      },
+      "expected": {
+        "yellowTriggers": 2,
+        "redTriggers": 0,
+        "riskBand": "urgent-review"
+      }
+    },
+    {
+      "name": "one red trigger calls for review",
+      "source": "CEMACH, Saving Mothers' Lives 2007; Singh S et al. Anaesthesia 2012;67:12-8 (one red or two yellow triggers)",
+      "working": "systolic 170",
+      "set": {
+        "identification.gestationPhase": "antenatal",
+        "obs.respiratoryRate": 16,
+        "obs.oxygenSaturation": 99,
+        "obs.temperatureC": 36.8,
+        "obs.heartRate": 80,
+        "obs.systolicBp": 170,
+        "obs.diastolicBp": 80,
+        "neuro.neuroResponse": "alert",
+        "obstetric.proteinuria": "none-or-trace",
+        "obstetric.painScore": "0-1-mild",
+        "obstetric.lochiaAbnormal": "no",
+        "obstetric.looksUnwell": "no"
+      },
+      "expected": {
+        "riskBand": "urgent-review"
+      }
+    },
+    {
+      "name": "nothing outside the green zone",
+      "source": "CEMACH, Saving Mothers' Lives 2007; Singh S et al. Anaesthesia 2012;67:12-8 (one red or two yellow triggers)",
+      "working": "all normal",
+      "set": {
+        "identification.gestationPhase": "antenatal",
+        "obs.respiratoryRate": 16,
+        "obs.oxygenSaturation": 99,
+        "obs.temperatureC": 36.8,
+        "obs.heartRate": 80,
+        "obs.systolicBp": 120,
+        "obs.diastolicBp": 75,
+        "neuro.neuroResponse": "alert",
+        "obstetric.proteinuria": "none-or-trace",
+        "obstetric.painScore": "0-1-mild",
+        "obstetric.lochiaAbnormal": "no",
+        "obstetric.looksUnwell": "no"
+      },
+      "expected": {
+        "yellowTriggers": 0,
+        "redTriggers": 0,
+        "riskBand": "routine"
+      }
+    }
+  ]
+}

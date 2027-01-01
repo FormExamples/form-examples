@@ -16,10 +16,12 @@
   <Field label="1. Preparing food" inputId="dailyLiving-preparingFood">
     <Select id="dailyLiving-preparingFood" label="1. Preparing food" bind:value={s.preparingFood}>
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Can prepare and cook a simple meal unaided</option>
+      <option value="2">
+        2 — Needs an aid or appliance, or prompting, or can only cook using a microwave
+      </option>
+      <option value="4">4 — Needs supervision or assistance</option>
+      <option value="8">8 — Cannot prepare and cook food</option>
     </Select>
   </Field>
 
@@ -30,10 +32,15 @@
       bind:value={s.takingNutrition}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Can take nutrition unaided</option>
+      <option value="2">
+        2 — Needs an aid or appliance, supervision, help cutting up food, or a therapeutic source
+      </option>
+      <option value="4">4 — Needs prompting</option>
+      <option value="6">6 — Needs help to manage a therapeutic source</option>
+      <option value="10">
+        10 — Cannot convey food and drink to their mouth without another person
+      </option>
     </Select>
   </Field>
 
@@ -47,10 +54,14 @@
       bind:value={s.managingTherapy}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — No medication, therapy or monitoring, or manages it unaided</option>
+      <option value="1">
+        1 — Needs an aid or appliance, or help to manage medication or monitor a condition
+      </option>
+      <option value="2">2 — Needs help with therapy, up to 3.5 hours a week</option>
+      <option value="4">4 — Needs help with therapy, over 3.5 and up to 7 hours a week</option>
+      <option value="6">6 — Needs help with therapy, over 7 and up to 14 hours a week</option>
+      <option value="8">8 — Needs help with therapy, over 14 hours a week</option>
     </Select>
   </Field>
 
@@ -61,10 +72,14 @@
       bind:value={s.washingBathing}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Can wash and bathe unaided</option>
+      <option value="2">
+        2 — Needs an aid or appliance, supervision or prompting, or help below the waist or with
+        hair
+      </option>
+      <option value="3">3 — Needs help to get in or out of a bath or shower</option>
+      <option value="4">4 — Needs help to wash between the shoulders and waist</option>
+      <option value="8">8 — Cannot wash and bathe at all</option>
     </Select>
   </Field>
 
@@ -75,10 +90,11 @@
       bind:value={s.managingToilet}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Manages toilet needs or incontinence unaided</option>
+      <option value="2">2 — Needs an aid or appliance, supervision or prompting</option>
+      <option value="4">4 — Needs assistance with toilet needs</option>
+      <option value="6">6 — Needs assistance with incontinence of bladder or bowel</option>
+      <option value="8">8 — Needs assistance with incontinence of both bladder and bowel</option>
     </Select>
   </Field>
 
@@ -89,10 +105,12 @@
       bind:value={s.dressingUndressing}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Can dress and undress unaided</option>
+      <option value="2">
+        2 — Needs an aid or appliance, prompting, help choosing clothes, or help with the lower body
+      </option>
+      <option value="4">4 — Needs help to dress or undress the upper body</option>
+      <option value="8">8 — Cannot dress or undress at all</option>
     </Select>
   </Field>
 
@@ -103,10 +121,11 @@
       bind:value={s.communicatingVerbally}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Can express and understand verbal information unaided</option>
+      <option value="2">2 — Needs an aid or appliance to speak or hear</option>
+      <option value="4">4 — Needs communication support for complex information</option>
+      <option value="8">8 — Needs communication support for basic information</option>
+      <option value="12">12 — Cannot express or understand verbal information at all</option>
     </Select>
   </Field>
 
@@ -120,10 +139,14 @@
       bind:value={s.readingUnderstanding}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">
+        0 — Can read and understand unaided, or with glasses or contact lenses
+      </option>
+      <option value="2">
+        2 — Needs another aid or appliance, or prompting for complex information
+      </option>
+      <option value="4">4 — Needs prompting for basic written information</option>
+      <option value="8">8 — Cannot read or understand signs, symbols or words</option>
     </Select>
   </Field>
 
@@ -137,10 +160,10 @@
       bind:value={s.engagingFaceToFace}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Can engage with other people unaided</option>
+      <option value="2">2 — Needs prompting</option>
+      <option value="4">4 — Needs social support</option>
+      <option value="8">8 — Cannot engage: overwhelming distress or risk of harm</option>
     </Select>
   </Field>
 
@@ -151,10 +174,10 @@
       bind:value={s.budgetingDecisions}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent without aids</option>
-      <option value="2">2 — Needs aid, appliance, or prompting</option>
-      <option value="4">4 — Needs supervision or physical assistance</option>
-      <option value="8">8 — Cannot perform / needs full assistance</option>
+      <option value="0">0 — Can manage complex budgeting decisions unaided</option>
+      <option value="2">2 — Needs help with complex budgeting decisions</option>
+      <option value="4">4 — Needs help with simple budgeting decisions</option>
+      <option value="6">6 — Cannot make any budgeting decisions</option>
     </Select>
   </Field>
 </Fieldset>

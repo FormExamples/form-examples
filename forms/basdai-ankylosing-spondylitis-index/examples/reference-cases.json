@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "name": "the two stiffness items are averaged",
+      "source": "Garrett S et al. J Rheumatol 1994;21:2286-91",
+      "working": "(6 + 5 + 4 + 3 + (8 + 6) / 2) / 5 = 5.0; 4 or more is active",
+      "set": {
+        "basdai.q1Fatigue": 6,
+        "basdai.q2SpinalPain": 5,
+        "basdai.q3PeripheralPain": 4,
+        "basdai.q4Enthesitis": 3,
+        "basdai.q5StiffnessSeverity": 8,
+        "basdai.q6StiffnessDuration": 6
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "active-disease-biologic-threshold"
+      }
+    },
+    {
+      "name": "low activity",
+      "source": "Garrett S et al. J Rheumatol 1994;21:2286-91",
+      "working": "(2 + 2 + 1 + 1 + (2 + 2) / 2) / 5 = 1.6",
+      "set": {
+        "basdai.q1Fatigue": 2,
+        "basdai.q2SpinalPain": 2,
+        "basdai.q3PeripheralPain": 1,
+        "basdai.q4Enthesitis": 1,
+        "basdai.q5StiffnessSeverity": 2,
+        "basdai.q6StiffnessDuration": 2
+      },
+      "expected": {
+        "score": 1.6,
+        "riskBand": "low-disease-activity"
+      }
+    }
+  ]
+}

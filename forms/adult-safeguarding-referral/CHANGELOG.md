@@ -27,8 +27,9 @@ file only records changes scoped to the **Adult Safeguarding Referral (Care Act 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- A suspected crime, others at risk or coercion now rules out "no safeguarding
+  concern identified" and raises a high-priority flag each. Leaving those three
+  answers blank now leaves the referral incomplete.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

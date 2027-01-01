@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,criteria.pathologicCriteria,criteria.majorMicrobiology,criteria.majorImagingOrSurgical,criteria.minorPredisposition,criteria.minorFever,criteria.minorVascular,criteria.minorImmunologic,criteria.minorMicrobiology,criteria.minorImaging,criteria.minorPhysicalExam,note.clinicalNotes
+Dr T. Sato,doctor,2026-08-22T15:00,infectious-diseases,INF-4401,no,no,no,no,no,no,no,no,no,no,Negative blood cultures and normal TTE.

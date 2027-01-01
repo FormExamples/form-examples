@@ -87,7 +87,7 @@ on `main`; adopters who pin should rebase.
 **Do not open a public issue for a suspected vulnerability.**
 
 Report privately to **<joel@joelparkerhenderson.com>** (also published as
-[`/.well-known/security.txt`](https://formexamples.com/.well-known/security.txt)),
+[`/.well-known/security.txt`](https://formexamples.github.io/.well-known/security.txt)),
 or through GitHub's private vulnerability reporting on the **Security** tab, with:
 
 - what you found, and where — file path and line, or the form slug and stack;

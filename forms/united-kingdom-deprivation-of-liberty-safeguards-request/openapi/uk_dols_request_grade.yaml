@@ -317,7 +317,7 @@ components:
         score:
           type: [integer, 'null']
           format: int32
-          description: DoLS acid-test criteria score (0-8).
+          description: DoLS screening score (0-8); no score decides deprivation of liberty.
         risk_band:
           type: string
           enum:
@@ -360,7 +360,7 @@ components:
         score:
           type: [integer, 'null']
           format: int32
-          description: DoLS acid-test criteria score (0-8).
+          description: DoLS screening score (0-8); no score decides deprivation of liberty.
         risk_band:
           type: string
           enum:
@@ -400,7 +400,7 @@ components:
         score:
           type: [integer, 'null']
           format: int32
-          description: DoLS acid-test criteria score (0-8).
+          description: DoLS screening score (0-8); no score decides deprivation of liberty.
         risk_band:
           type: string
           enum:

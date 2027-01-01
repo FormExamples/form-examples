@@ -9,7 +9,14 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
   let riskBand = '';
   let recommendedAction = '';
 
-  if (ev.expectedPaco2 !== null && ev.low !== null && ev.high !== null && ev.actualPaco2 !== null) {
+  if (ev.notAcidotic) {
+    recommendedAction = `Not applicable: bicarbonate ${ev.hco3} mmol/L is not below 22, so there is no metabolic acidosis to compensate for. Interpret the blood gas as a whole.`;
+  } else if (
+    ev.expectedPaco2 !== null &&
+    ev.low !== null &&
+    ev.high !== null &&
+    ev.actualPaco2 !== null
+  ) {
     if (ev.actualPaco2 > ev.high) {
       riskBand = 'concomitant-respiratory-acidosis';
       recommendedAction = `Mixed disorder: concomitant primary respiratory acidosis (PaCO2 ${ev.actualPaco2} > ${ev.high} mmHg) — evaluate for respiratory fatigue, opioid/sedative depression, or acute lung pathology.`;

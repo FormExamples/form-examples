@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	fourTs.thrombocytopenia	fourTs.timing	fourTs.thrombosis	fourTs.otherCauses	note.clinicalNotes
+Dr C. Evans	doctor	2026-08-22T09:00	inpatient-ward	HAE-1001	drop-under-30-or-nadir-under-10	within-4d-no-recent-exposure	none	definite	Sepsis-related thrombocytopenia on day 2 of admission.

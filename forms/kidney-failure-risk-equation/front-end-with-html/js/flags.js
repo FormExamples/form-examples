@@ -1,6 +1,15 @@
 export function detectFlaggedIssues(_data, ev, riskBand) {
   const flags = [];
-  if (riskBand === 'high-risk') {
+  if (ev.uacrHigh) {
+    flags.push({
+      id: 'F-KFRE-ACR70-001',
+      category: 'nephrology-referral-indicated',
+      priority: 'high',
+      description: `Urine ACR ${ev.uacr} mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion.`,
+      suggestedAction: 'Refer to nephrology unless known to be caused by diabetes and already appropriately treated; check for haematuria and review RAAS blockade and SGLT2 inhibitor.'
+    });
+  }
+  if (ev.risk5yrPct !== null && ev.risk5yrPct >= 5.0) {
     flags.push({
       id: 'F-KFRE-NEPH-001',
       category: 'nephrology-referral-indicated',

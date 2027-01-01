@@ -61,5 +61,15 @@ export function evaluatePecarn(data) {
     }
   }
 
-  return { ageGroup, highCount, intCount, score: highCount * 3 + intCount, firedRules, missingItems };
+  // A skull-fracture sign recorded for the branch that was not used (or with no
+  // age group) is never ignored: the age group or the finding may be wrong.
+  const otherAgeSigns = [];
+  if (ageGroup !== 'under-2' && hi.palpableSkullFracture === 'yes') {
+    otherAgeSigns.push('palpable skull fracture (under-2 rule)');
+  }
+  if (ageGroup !== '2-and-older' && hi.basilarSkullFractureSign === 'yes') {
+    otherAgeSigns.push('signs of basilar skull fracture (2-and-older rule)');
+  }
+
+  return { ageGroup, highCount, intCount, score: highCount * 3 + intCount, firedRules, missingItems, otherAgeSigns };
 }

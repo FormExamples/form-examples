@@ -18,6 +18,18 @@ export function detectFlaggedIssues(_data, ev, riskBand) {
       suggestedAction: 'Maintain cervical spine immobilization and obtain CT cervical spine (or radiographs per local NICE NG41 pathway).'
     });
   }
+  // The exclusion criteria are not asked, so a negative result must be confirmed.
+  if (riskBand === 'no-imaging-indicated') {
+    flags.push({
+      id: 'F-CCR-EXCL-001',
+      category: 'other',
+      priority: 'medium',
+      description:
+        'Exclusion criteria are not asked. This negative result is valid only if none applies: age under 16, GCS below 15, abnormal vital signs, injury over 48 hours ago, penetrating trauma, acute paralysis, known vertebral disease, previous neck surgery or injury, return visit for this injury, pregnancy.',
+      suggestedAction:
+        'Confirm that no exclusion criterion applies before clearing the cervical spine; if one does, do not use the rule.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

@@ -449,7 +449,7 @@ function renderStep5() {
   card.appendChild(textInput({ label: 'Antiplatelet agent', section: 'bleeding', field: 'antiplateletAgent', placeholder: 'e.g. aspirin, clopidogrel' }));
   card.appendChild(grid('two-col', [
     textInput({ label: 'INR', section: 'bleeding', field: 'inr', type: 'number', min: 0.5, max: 20, step: 0.1 }),
-    textInput({ label: 'Platelet count', section: 'bleeding', field: 'plateletCount', type: 'number', min: 0, max: 2000, step: 1, unit: '×10⁹/L' })
+    textInput({ label: 'Platelet count', section: 'bleeding', field: 'plateletCount', type: 'number', min: 0, max: 3000, step: 1, unit: '×10⁹/L' })
   ]));
   card.appendChild(boolField({ label: 'Known bleeding disorder / coagulopathy', section: 'bleeding', field: 'bleedingDisorder' }));
   card.appendChild(boolField({ label: 'Local skin / soft-tissue infection at puncture site', section: 'bleeding', field: 'localSkinInfection' }));

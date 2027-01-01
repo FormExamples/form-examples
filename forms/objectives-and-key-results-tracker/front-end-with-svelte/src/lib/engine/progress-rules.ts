@@ -31,7 +31,8 @@ export function gradeProgress(s: RawScores): [RagBand, FiredRule[]] {
     2: { green: 30, red: 10 },
     3: { green: 25, red: -1 }
   } as const;
-  const t = thresholds[tier];
+  // A tier the scale does not have is judged as tier 1, the strictest.
+  const t = thresholds[tier] ?? thresholds[1];
   const band: RagBand = p >= t.green ? 'green' : p < t.red ? 'red' : 'amber';
   return [
     band,

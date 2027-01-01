@@ -9,9 +9,7 @@
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
 
   import Step1Practitioner from '#lib/components/steps/Step1Practitioner.svelte';
   import Step2Patient from '#lib/components/steps/Step2Patient.svelte';
@@ -88,12 +86,17 @@
     Complete the nine sections; the eligibility outcome, fired rules, and advisory flags are
     computed on submit. NHSBSA accepts only the original paper form signed in ink.
   </p>
-  <Progress label="Application sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Application sections" current={TOTAL_STEPS}>
-    {#each steps.filter((s) => s.number < TOTAL_STEPS) as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Application sections"
+    steps={steps
+      .filter((s) => s.number < TOTAL_STEPS)
+      .map((step) => ({
+        number: step.number,
+        name: step.shortTitle,
+        title: step.title
+      }))}
+    data={application.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -106,15 +109,33 @@
   {/if}
 
   <Form novalidate label="FP92A application" onsubmit={submit}>
-    <Step1Practitioner />
-    <Step2Patient />
-    <Step3ExistingExemption />
-    <Step4AgeCheck />
-    <Step5PregnancyCheck />
-    <Step6ConditionSelection />
-    <Step7ConditionDetail />
-    <Step8DisabilityAppliance />
-    <Step9Declaration />
+    <div class="contents" data-step="1">
+      <Step1Practitioner />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Patient />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3ExistingExemption />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4AgeCheck />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5PregnancyCheck />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6ConditionSelection />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7ConditionDetail />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8DisabilityAppliance />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Declaration />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Evaluate eligibility &amp; view report</Button>

@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,gout.maleSex,gout.previousAttack,gout.onsetWithin1Day,gout.jointRedness,gout.firstMtpJoint,gout.hypertensionOrCvd,gout.uricAcidHigh,note.clinicalNotes
+Dr M. Reid,doctor,2026-08-22T12:00,primary-care,GOU-5701,no,no,no,no,no,no,no,"Subacute knee swelling, low gout probability."

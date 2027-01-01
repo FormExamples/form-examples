@@ -1,7 +1,7 @@
-export function detectFlaggedIssues(_data, ev, _riskBand) {
-
+export function detectFlaggedIssues(data, ev, _riskBand) {
   const flags = [];
-  if (ev.totalScore >= 4.5) {
+  // A red joint may be septic whatever the gout probability (NICE NG219 1.1.3).
+  if (ev.totalScore >= 4.5 || data?.gout?.jointRedness === 'yes') {
     flags.push({
       id: "F-GOUT-SEP-001",
       category: "septic-arthritis-caveat",

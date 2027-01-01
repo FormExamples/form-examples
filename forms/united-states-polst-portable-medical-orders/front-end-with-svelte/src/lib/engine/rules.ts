@@ -10,7 +10,7 @@ export function evaluatePolst(data: Partial<AssessmentData>) {
 
   if (!ord.cprOrder) missingItems.push('Section A: CPR order');
   if (!ord.medicalInterventions) missingItems.push('Section B: Medical interventions');
-  if (!ord.artificialNutrition) missingItems.push('Section C: Artificially administered nutrition');
+  if (!ord.artificialNutrition) missingItems.push('Section D: Medically assisted nutrition');
   if (!sig.clinicianSigned) missingItems.push('Licensed healthcare professional signature');
   if (!sig.patientOrSurrogateSigned)
     missingItems.push('Patient or legally authorized surrogate signature');

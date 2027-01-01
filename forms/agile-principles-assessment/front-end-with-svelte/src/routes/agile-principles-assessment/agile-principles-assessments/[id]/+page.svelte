@@ -2,15 +2,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { STEPS, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { STEPS } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button } from '@lilydesignsystem/svelte-headless';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step01 from '#lib/components/steps/Step01Respondent.svelte';
@@ -102,12 +100,15 @@
   <p class="mt-2 text-sm font-medium text-base-content/80">
     {result.answeredCount} of 12 principles scored
   </p>
-  <Progress label="Principles scored" value={result.answeredCount} max={12} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each STEPS as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.short}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={STEPS.map((step) => ({
+      number: step.number,
+      name: step.short,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -126,6 +127,7 @@
       {#each stepComponents as StepComponent, i (i)}
         <section
           id="step-{i + 1}"
+          data-step={i + 1}
           class="scroll-mt-20 rounded-lg border border-base-300 bg-base-100 p-6 shadow-sm"
         >
           <StepComponent />

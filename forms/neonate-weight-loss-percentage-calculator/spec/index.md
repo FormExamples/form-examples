@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `neonate_weight_loss_percentage_calculator` with rel
 
 Computes `Weight Loss (%) = ((Birth_g − Current_g) / Birth_g) × 100`: **Expected (<7.0%)**, **Feeding review (7.0–9.9%)**, **Significant — urgent assessment (10.0–11.9%)**, **Critical (>=12.0%)**.
 
+A baby older than 21 days who is still below birth weight is not "expected": the band is withheld and flagged (NICE NG75). Birth weight outside 400–6500 g or current weight outside 400–8000 g is treated as missing.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

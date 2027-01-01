@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateApplication } from '#lib/engine/ss5-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleApplications } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Request from '#lib/components/steps/Step1Request.svelte';
   import Step2Applicant from '#lib/components/steps/Step2Applicant.svelte';
@@ -82,12 +81,15 @@
     is documentation support, not legal advice, and the Social Security Administration decides every
     application. Do not enter the Social Security number.
   </p>
-  <Progress label="Application sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Application sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Application sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -102,12 +104,24 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Social Security card application" onsubmit={submit}>
-    <Step1Request />
-    <Step2Applicant />
-    <Step3Evidence />
-    <Step4Filer />
-    <Step5TellSsa />
-    <Step6Summary />
+    <div class="contents" data-step="1">
+      <Step1Request />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Applicant />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Evidence />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Filer />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5TellSsa />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check &amp; view report</Button>

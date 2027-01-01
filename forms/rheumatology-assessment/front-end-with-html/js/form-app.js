@@ -890,7 +890,7 @@ function renderStep6() {
   }));
   cbc.appendChild(textInput({
     label: 'Platelets', section: 'laboratoryResults', field: 'plateletCount',
-    type: 'number', min: 0, max: 1000, unit: 'x10^9/L'
+    type: 'number', min: 0, max: 3000, unit: 'x10^9/L'
   }));
   card.appendChild(cbc);
 

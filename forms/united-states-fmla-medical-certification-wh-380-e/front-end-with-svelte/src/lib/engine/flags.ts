@@ -28,6 +28,16 @@ export function detectFlaggedIssues(
         'Remove any genetic test or family medical history details per 29 CFR 1635.8(b)(1)(i)(B).'
     });
   }
+  if (ev.leaveScheduleType === 'none' && ev.qualifyingCategories > 0) {
+    flags.push({
+      id: 'F-FMLA-NOLEAVE-001',
+      category: 'other',
+      priority: 'medium',
+      description: 'A qualifying category is recorded but no leave is certified as needed.',
+      suggestedAction:
+        'Confirm with the healthcare provider whether continuous, intermittent or reduced-schedule leave is medically necessary.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

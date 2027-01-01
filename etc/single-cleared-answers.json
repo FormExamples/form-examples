@@ -1713,5 +1713,1249 @@
         "scheduleCompliance": ["activeExposureIncident"]
       }
     }
+  ],
+  "a-a-oxygen-gradient-and-p-f-ratio-calculator": [
+    {
+      "persona": "normal-room-air",
+      "before": { "riskBand": "normal-oxygenation" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "gas": ["ageYears", "fio2Percent", "pao2MmHg", "paco2MmHg"]
+      }
+    }
+  ],
+  "abcd2-score-for-tia-stroke-risk": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "abcd2": ["age60OrOlder", "bpElevated", "clinicalFeatures", "symptomDuration", "diabetesPresent"]
+      }
+    }
+  ],
+  "absolute-neutrophil-count-calculator": [
+    {
+      "persona": "normal-3-6",
+      "before": { "riskBand": "normal-anc" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "cbc": ["wbc10e9L", "segmentedNeutrophilsPct", "bandsPct", "febrileOrUnwell"]
+      }
+    }
+  ],
+  "adult-safeguarding-referral": [
+    {
+      "persona": "no-safeguarding-action",
+      "before": { "riskBand": "no-safeguarding-action" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "s42": ["hasCareNeeds", "experiencingAbuseOrNeglect", "unableToProtectSelf"],
+        "risk": ["immediateDanger", "suspectedCrime", "othersAtRisk", "coercionOrDuress"],
+        "msp": ["adultConsentGiven"]
+      }
+    }
+  ],
+  "alvarado-score-for-appendicitis": [
+    {
+      "persona": "low-probability-0",
+      "before": { "riskBand": "low-probability" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "symptoms": ["migrationOfPain", "anorexia", "nauseaOrVomiting"],
+        "signs": ["rlqTenderness", "reboundTenderness", "elevatedTemperature"],
+        "labs": ["leukocytosis", "leftShift"]
+      }
+    }
+  ],
+  "ankle-brachial-pressure-index-calculator": [
+    {
+      "persona": "normal-1-05",
+      "before": { "riskBand": "normal-abpi" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "doppler": ["leftBrachialMmHg", "rightBrachialMmHg", "highestAnkleMmHg"]
+      }
+    }
+  ],
+  "apfel-score-for-postoperative-nausea-and-vomiting": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "apfel": ["femaleSex", "nonSmoker", "historyPonvOrMotionSickness", "postopOpioidsExpected"]
+      }
+    }
+  ],
+  "apri-liver-fibrosis-score-calculator": [
+    {
+      "persona": "low-0-25",
+      "before": { "riskBand": "low-probability-fibrosis" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "labs": ["astUL", "astUpperLimitNormalUL", "platelets10e9L"]
+      }
+    }
+  ],
+  "asthma-annual-review": [
+    {
+      "persona": "well-controlled",
+      "before": { "riskBand": "well-controlled" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "control": ["rcpDifficultySleeping", "rcpDaytimeSymptoms", "rcpActivityInterference"],
+        "risk": ["sabaOveruse", "oralSteroidCourses", "edOrHospitalAdmission"],
+        "care": ["inhalerTechniqueSatisfactory", "actionPlanCurrent"]
+      }
+    }
+  ],
+  "audit-alcohol-use-disorders-identification-test": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-risk-drinking" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "aud": ["q1Frequency", "q2TypicalUnits", "q3BingeFreq", "q4ImpairedControl", "q5FailedExpectations", "q6MorningDrink", "q7GuiltRemorse", "q8Blackouts", "q9AlcoholInjury", "q10OthersConcerned"]
+      }
+    }
+  ],
+  "basal-metabolic-rate-mifflin-st-jeor-calculator": [
+    {
+      "persona": "standard-adult-male",
+      "before": { "riskBand": "standard-energy-requirement" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "nutrition": ["ageYears", "weightKg", "heightCm", "sex", "activityLevel"]
+      }
+    }
+  ],
+  "basdai-ankylosing-spondylitis-index": [
+    {
+      "persona": "low-activity-1-6",
+      "before": { "riskBand": "low-disease-activity" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "basdai": ["q1Fatigue", "q2SpinalPain", "q3PeripheralPain", "q4Enthesitis", "q5StiffnessSeverity", "q6StiffnessDuration"]
+      }
+    }
+  ],
+  "bisap-score-for-pancreatitis-mortality": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-mortality-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "bisap": ["bunElevated", "impairedMentalStatus", "sirsCriteriaMet", "ageOver60", "pleuralEffusion"]
+      }
+    }
+  ],
+  "blood-transfusion-administration-record": [
+    {
+      "persona": "safe-completed",
+      "before": { "riskBand": "safe-completed" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "checks": ["twoPersonIdVerified", "bloodGroupCompatibilityChecked", "expiryAndVisualIntegrityOk", "specialRequirementsChecked", "informedConsentDocumented"],
+        "monitoring": ["baselineObsRecorded", "fifteenMinObsRecorded", "withinFourHourWindow", "reactionSeverity"]
+      }
+    }
+  ],
+  "body-fat-percentage-navy-calculator": [
+    {
+      "persona": "healthy-male",
+      "before": { "riskBand": "healthy-fitness-range" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "body": ["sex", "heightCm", "neckCm", "waistCm"]
+      }
+    }
+  ],
+  "calcium-phosphate-product-and-ckd-mbd-calculator": [
+    {
+      "persona": "within-targets",
+      "before": { "riskBand": "within-ckd-mbd-targets" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "mbd": ["correctedCalciumMmolL", "serumPhosphateMmolL"]
+      }
+    }
+  ],
+  "canadian-c-spine-rule": [
+    {
+      "persona": "clear-no-imaging",
+      "before": { "riskBand": "no-imaging-indicated" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "highRisk": ["age65OrOlder", "dangerousMechanism", "paraesthesiasInExtremities"],
+        "lowRisk": ["simpleRearEndMvc", "sittingPositionInEd", "ambulatoryAtAnyTime", "delayedOnsetNeckPain", "absenceMidlineTenderness"],
+        "rotation": ["canRotate45Degrees"]
+      }
+    }
+  ],
+  "canadian-ct-head-rule": [
+    {
+      "persona": "no-ct-indicated",
+      "before": { "riskBand": "no-ct-indicated" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "highRisk": ["gcsUnder15At2h", "openOrDepressedSkullFracture", "basalSkullFractureSign", "vomitingTwoOrMore", "age65OrOlder"],
+        "mediumRisk": ["retrogradeAmnesia30Min", "dangerousMechanism"]
+      }
+    }
+  ],
+  "carboplatin-calvert-dosing-calculator": [
+    {
+      "persona": "standard-auc5-gfr80",
+      "before": { "riskBand": "standard-calvert-dose" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "chemo": ["targetAuc", "gfrMlMin"]
+      }
+    }
+  ],
+  "charlson-comorbidity-index": [
+    {
+      "persona": "zero-comorbidity",
+      "before": { "riskBand": "no-comorbidity" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "cci": ["ageBand", "miOrChfOrPvd", "cvaDementiaCopd", "diabetesTier", "liverTier", "renalDisease", "hemiplegia", "malignancyTier", "aids"]
+      }
+    }
+  ],
+  "ciwa-ar-alcohol-withdrawal-scale": [
+    {
+      "persona": "mild-0",
+      "before": { "riskBand": "absent-or-mild" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "ciwa": ["nauseaVomiting", "tremor", "paroxysmalSweats", "anxiety", "agitation", "tactileDisturbances", "auditoryDisturbances", "visualDisturbances", "headache", "orientation"]
+      }
+    }
+  ],
+  "clinical-dehydration-scale-for-children": [
+    {
+      "persona": "no-dehydration-0",
+      "before": { "riskBand": "no-dehydration" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "cds": ["generalAppearance", "eyes", "mucousMembranes", "tears"]
+      }
+    }
+  ],
+  "clinical-opiate-withdrawal-scale": [
+    {
+      "persona": "none-0",
+      "before": { "riskBand": "no-active-withdrawal" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "cows": ["restingPulse", "sweating", "restlessness", "pupilSize", "boneJointAches", "runnyNoseTearing", "giUpset", "tremor", "yawning", "anxietyIrritability", "goosefleshSkin"]
+      }
+    }
+  ],
+  "corrected-sodium-and-serum-osmolality-calculator": [
+    {
+      "persona": "normal-profile",
+      "before": { "riskBand": "normal-electrolytes-and-osmolality" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "labs": ["measuredSodiumMmolL", "glucoseMmolL", "ureaMmolL", "measuredOsmolalityMosmKg"]
+      }
+    }
+  ],
+  "creatinine-clearance-cockcroft-gault-calculator": [
+    {
+      "persona": "normal-male-109",
+      "before": { "riskBand": "normal-or-mild" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "params": ["ageYears", "dosingWeightKg", "serumCreatinineUmolL", "sex"]
+      }
+    }
+  ],
+  "critical-care-pain-observation-tool": [
+    {
+      "persona": "comfortable-0",
+      "before": { "riskBand": "no-significant-pain" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "cpot": ["facialExpression", "bodyMovements", "muscleTension", "ventilatorOrVocalization"]
+      }
+    }
+  ],
+  "das28-rheumatoid-arthritis-activity-score": [
+    {
+      "persona": "low-activity",
+      "before": { "riskBand": "low-disease-activity" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "ra": ["tenderJointCount28", "swollenJointCount28", "esrMmHr", "patientGlobalVasMm"]
+      }
+    }
+  ],
+  "difficult-airway-lemon-assessment": [
+    {
+      "persona": "low-risk-clean",
+      "before": { "riskBand": "low-difficult-airway-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "airway": ["lookExternally", "evaluate332", "mallampatiClass", "obstructionObesity", "neckMobility"]
+      }
+    }
+  ],
+  "feverpain-score-for-acute-sore-throat": [
+    {
+      "persona": "low-score-0",
+      "before": { "riskBand": "low-likelihood-no-antibiotic" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "fp": ["feverPast24h", "purulence", "attendRapidly", "inflamedTonsils", "noCoughOrCoryza"]
+      }
+    }
+  ],
+  "fib-4-index-for-liver-fibrosis": [
+    {
+      "persona": "low-risk-adult",
+      "before": { "riskBand": "low-risk-fibrosis" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "labs": ["ageYears", "astUL", "altUL", "platelets10e9L"]
+      }
+    }
+  ],
+  "findrisc-type-2-diabetes-risk-score": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "findrisc": ["ageBand", "bmiBand", "waistBand", "dailyActivity30Min", "dailyFruitVeg", "antihypertensiveMeds", "historyHighGlucose", "familyHistoryDiabetes"]
+      }
+    }
+  ],
+  "four-ts-score-for-heparin-induced-thrombocytopenia": [
+    {
+      "persona": "low-probability-0",
+      "before": { "riskBand": "low-probability" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "fourTs": ["thrombocytopenia", "timing", "thrombosis", "otherCauses"]
+      }
+    }
+  ],
+  "free-water-deficit-calculator": [
+    {
+      "persona": "normal-sodium",
+      "before": { "riskBand": "no-free-water-deficit" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "fluid": ["weightKg", "serumSodiumMmolL", "tbwGroup"]
+      }
+    }
+  ],
+  "friedewald-and-sampson-ldl-cholesterol-calculator": [
+    {
+      "persona": "optimal-friedewald",
+      "before": { "riskBand": "optimal-or-near-optimal-ldl" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "lipids": ["totalCholesterolMmolL", "hdlCholesterolMmolL", "triglyceridesMmolL"]
+      }
+    }
+  ],
+  "gad-7-anxiety-scale": [
+    {
+      "persona": "minimal-0",
+      "before": { "riskBand": "minimal-anxiety" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "gad": ["q1Nervous", "q2UncontrollableWorry", "q3ExcessiveWorry", "q4TroubleRelaxing", "q5Restless", "q6Irritable", "q7Afraid"]
+      }
+    }
+  ],
+  "geriatric-depression-scale-15": [
+    {
+      "persona": "normal-0",
+      "before": { "riskBand": "normal-mood" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "gds": ["q1Satisfied", "q2DroppedActivities", "q3LifeEmpty", "q4OftenBored", "q5GoodSpirits", "q6AfraidBad", "q7FeelHappy", "q8FeelHelpless", "q9StayHome", "q10MemoryProblems", "q11WonderfulAlive", "q12FeelWorthless", "q13FullOfEnergy", "q14Hopeless", "q15OthersBetterOff"]
+      }
+    }
+  ],
+  "gout-diagnostic-rule": [
+    {
+      "persona": "low-0",
+      "before": { "riskBand": "low-probability-gout" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "gout": ["maleSex", "previousAttack", "onsetWithin1Day", "jointRedness", "firstMtpJoint", "hypertensionOrCvd", "uricAcidHigh"]
+      }
+    }
+  ],
+  "hba1c-to-estimated-average-glucose-calculator": [
+    {
+      "persona": "normal-36",
+      "before": { "riskBand": "normal-glycaemia" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "glycaemia": ["hba1cIfccMmolMol", "alteredRbcTurnover"]
+      }
+    }
+  ],
+  "heart-score-for-major-cardiac-events": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "heart": ["history", "ecg", "ageBand", "riskFactors", "troponin"]
+      }
+    }
+  ],
+  "homa-ir-insulin-resistance-calculator": [
+    {
+      "persona": "normal-1-28",
+      "before": { "riskBand": "normal-insulin-sensitivity" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "metabolic": ["fastingGlucoseMmolL", "fastingInsulinMuL", "fastingConfirmed"]
+      }
+    }
+  ],
+  "international-prostate-symptom-score": [
+    {
+      "persona": "mild-0",
+      "before": { "riskBand": "mild-luts" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "ipss": ["q1IncompleteEmptying", "q2Frequency", "q3Intermittency", "q4Urgency", "q5WeakStream", "q6Straining", "q7Nocturia", "q8QualityOfLife"]
+      }
+    }
+  ],
+  "iv-infusion-drip-rate-and-mcg-kg-min-calculator": [
+    {
+      "persona": "standard-infusion",
+      "before": { "riskBand": "standard-infusion-rate" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "infusion": ["weightKg", "targetMcgKgMin", "drugAmountMg", "diluentVolumeMl", "isVasopressorOrHighAlert"]
+      }
+    }
+  ],
+  "kidney-failure-risk-equation": [
+    {
+      "persona": "low-risk-ckd3a",
+      "before": { "riskBand": "low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "labs": ["ageYears", "sex", "egfrMlMin", "uacrMgMmol"]
+      }
+    }
+  ],
+  "lawton-iadl-scale": [
+    {
+      "persona": "dependent-0",
+      "before": { "riskBand": "low-function-dependent" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "iadl": ["telephone", "shopping", "foodPreparation", "housekeeping", "laundry", "transportation", "medications", "finances"]
+      }
+    }
+  ],
+  "lrinec-score-for-necrotizing-fasciitis": [
+    {
+      "persona": "low-lrinec-zero",
+      "before": { "riskBand": "low-lrinec-does-not-exclude" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "lab": ["crpLevel", "wbcLevel", "hbLevel", "sodiumLevel", "creatinineLevel", "glucoseLevel", "painOutOfProportion"]
+      }
+    }
+  ],
+  "m-chat-rf-autism-screening": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "partA": ["q1FollowsPoint", "q2SuspectedDeaf", "q3PretendPlay", "q4ClimbsThings", "q5UnusualFingerMovements", "q6PointsToAsk", "q7PointsToShow", "q8InterestInChildren", "q9ShowsObjects", "q10RespondsToName"],
+        "partB": ["q11SmilesBack", "q12UpsetByNoise", "q13Walks", "q14EyeContact", "q15CopiesActions", "q16LooksWhereYouLook", "q17SeeksAttention", "q18UnderstandsInstructions", "q19ChecksFaceWhenNew", "q20LikesMovement"]
+      }
+    }
+  ],
+  "maintenance-iv-fluids-holliday-segar-calculator": [
+    {
+      "persona": "infant-8kg-full",
+      "before": { "riskBand": "standard-maintenance-rate" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "fluid": ["weightKg", "fluidRestriction"]
+      }
+    }
+  ],
+  "mascc-febrile-neutropenia-risk-index": [
+    {
+      "persona": "low-risk-26",
+      "before": { "riskBand": "low-risk-outpatient-eligible" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "mascc": ["burdenOfIllness", "noHypotension", "noCopd", "solidTumourOrNoFungal", "noDehydrationIv", "outpatientStatus", "ageUnder60"]
+      }
+    }
+  ],
+  "mean-arterial-pressure-and-pulse-pressure-calculator": [
+    {
+      "persona": "normal-map-90",
+      "before": { "riskBand": "normal-perfusion" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "vitals": ["systolicBpMmHg", "diastolicBpMmHg", "heartRateBpm"]
+      }
+    }
+  ],
+  "medication-administration-record": [
+    {
+      "persona": "safe-double-checked-4",
+      "before": { "riskBand": "safe-administration-complete" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "mar": ["fiveRightsVerified", "allergyChecked", "highAlertDoubleChecked", "administrationStatus"]
+      }
+    }
+  ],
+  "mid-parental-target-height-calculator": [
+    {
+      "persona": "standard-boy",
+      "before": { "riskBand": "standard-genetic-target-range" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "growth": ["motherHeightCm", "fatherHeightCm", "childSex"]
+      }
+    }
+  ],
+  "modified-early-obstetric-warning-score": [
+    {
+      "persona": "routine-green",
+      "before": { "riskBand": "routine" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "obs": ["respiratoryRate", "oxygenSaturation", "temperatureC", "heartRate", "systolicBp", "diastolicBp"],
+        "neuro": ["neuroResponse"],
+        "obstetric": ["proteinuria", "painScore", "lochiaAbnormal", "looksUnwell"]
+      }
+    }
+  ],
+  "morse-fall-scale": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-fall-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "mfs": ["historyOfFalling", "secondaryDiagnosis", "ambulatoryAid", "ivOrHeparinLock", "gait", "mentalStatus"]
+      }
+    }
+  ],
+  "nhs-vte-risk-assessment": [
+    {
+      "persona": "low-risk-mobile",
+      "before": { "riskBand": "low-vte-risk-no-prophylaxis" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "vte": ["reducedMobility", "majorSurgeryOrTrauma", "patientVteRiskFactors", "activeBleedingOrCoagulopathy", "neurosurgeryLumbarOrStroke"]
+      }
+    }
+  ],
+  "orbit-bleeding-risk-score": [
+    {
+      "persona": "low-risk-zero",
+      "before": { "riskBand": "low-bleeding-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "orbit": ["olderAge75", "reducedHbAnaemia", "bleedingHistory", "insufficientKidney", "antiplateletTherapy"]
+      }
+    }
+  ],
+  "pack-years-smoking-and-lung-screening-calculator": [
+    {
+      "persona": "never-smoker",
+      "before": { "riskBand": "low-or-no-exposure" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "smoking": ["ageYears", "cigarettesPerDay", "yearsSmoked", "yearsSinceQuit", "smokingStatus"]
+      }
+    }
+  ],
+  "pasi-psoriasis-area-and-severity-index": [
+    {
+      "persona": "mild-2-1",
+      "before": { "riskBand": "mild-psoriasis" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "pasi": ["headArea", "headSeveritySum", "upperArea", "upperSeveritySum", "trunkArea", "trunkSeveritySum", "lowerArea", "lowerSeveritySum"]
+      }
+    }
+  ],
+  "pecarn-paediatric-head-injury-rule": [
+    {
+      "persona": "under-2-very-low-risk",
+      "before": { "riskBand": "very-low-risk-no-ct" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "highRisk": ["gcsUnder15OrAms", "palpableSkullFracture"],
+        "intermediate": ["nonFrontalHaematoma", "locFiveSecOrMore", "severeMechanism", "notActingNormallyPerParent"]
+      }
+    }
+  ],
+  "phq-9-depression-scale": [
+    {
+      "persona": "minimal-0",
+      "before": { "riskBand": "minimal-depression" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "phq": ["q1Anhedonia", "q2DepressedMood", "q3Sleep", "q4Fatigue", "q5Appetite", "q6Guilt", "q7Concentration", "q8Psychomotor", "q9SelfHarm"]
+      }
+    }
+  ],
+  "pressure-ulcer-staging-and-push-tool": [
+    {
+      "persona": "mild-cat1-2",
+      "before": { "riskBand": "mild-or-healing-wound" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "wound": ["npiapStage", "lengthXWidth", "exudateAmount", "tissueType"]
+      }
+    }
+  ],
+  "prisma-7-frailty-screening": [
+    {
+      "persona": "negative-0",
+      "before": { "riskBand": "negative-frailty-screen" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "p7": ["ageOver85", "maleSex", "healthLimitsActivities", "needRegularHelp", "healthRequiresStayingHome", "canCountOnSomeone", "usesMobilityAid"]
+      }
+    }
+  ],
+  "qtc-interval-calculator": [
+    {
+      "persona": "normal-male",
+      "before": { "riskBand": "normal-qtc" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "ecg": ["qtMs", "heartRateBpm", "sex", "qtProlongingMeds"]
+      }
+    }
+  ],
+  "sbar-clinical-handover": [
+    {
+      "persona": "routine-complete",
+      "before": { "riskBand": "routine-complete" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "sbar": ["situation", "background", "assessment", "recommendation"],
+        "escalation": ["urgencyLevel", "readBackConfirmed"]
+      }
+    }
+  ],
+  "simplified-pesi-score-for-pulmonary-embolism": [
+    {
+      "persona": "low-risk-0",
+      "before": { "riskBand": "low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "spesi": ["ageOver80", "historyOfCancer", "chronicCardiopulmonaryDisease", "heartRate110OrMore", "systolicBpUnder100", "spo2Under90"]
+      }
+    }
+  ],
+  "stop-bang-sleep-apnoea-screening": [
+    {
+      "persona": "low-risk-zero",
+      "before": { "riskBand": "low-risk-osa" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "sb": ["snoring", "tired", "observedApnoea", "bloodPressure", "bmiOver35", "ageOver50", "neckOver40", "maleGender"]
+      }
+    }
+  ],
+  "surgical-site-infection-surveillance": [
+    {
+      "persona": "clean-wound-0",
+      "before": { "riskBand": "no-ssi-identified" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "ssi": ["purulentDrainage", "positiveMicrobiology", "deepOrOrganInvolvement", "prostheticImplantPresent"]
+      }
+    }
+  ],
+  "united-kingdom-deprivation-of-liberty-safeguards-request": [
+    {
+      "persona": "standard-dols-6",
+      "before": { "riskBand": "standard-dols-request-required" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "dols": ["lacksCapacityForCare", "continuousSupervision", "notFreeToLeave"]
+      }
+    }
+  ],
+  "united-states-vaers-vaccine-adverse-event-report": [
+    {
+      "persona": "standard-ed-visit-2",
+      "before": { "riskBand": "standard-vaers-report" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "vaers": ["erOrDoctorVisit"]
+      }
+    }
+  ],
+  "waist-to-height-and-waist-to-hip-ratio-calculator": [
+    {
+      "persona": "healthy-female",
+      "before": { "riskBand": "healthy-central-adiposity" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "measures": ["waistCm", "hipCm", "heightCm", "sex"]
+      }
+    }
+  ],
+  "westley-croup-score": [
+    {
+      "persona": "mild-2",
+      "before": { "riskBand": "mild-croup" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "croup": ["stridor", "retractions", "airEntry", "cyanosis", "consciousness"]
+      }
+    }
+  ],
+  "adverse-drug-reaction-report": [
+    {
+      "persona": "doubtful-minus-4",
+      "before": { "riskBand": "doubtful-adr" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "naranjo": ["priorConclusiveReports", "appearedAfterDrug", "improvedOnDiscontinuation", "reappearedOnRechallenge", "alternativeCausesPresent", "reappearedWithPlacebo", "toxicDrugConcentration", "doseResponseRelationship", "similarPriorReaction", "confirmedByObjectiveEvidence"]
+      }
+    }
+  ],
+  "asrs-v1-1-adult-adhd-screener": [
+    {
+      "persona": "unlikely-0",
+      "before": { "riskBand": "unlikely-adult-adhd" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "asrs": ["a1WrapUpDetails", "a2Organization", "a3Appointments", "a4AvoidThoughtTasks", "a5Fidget", "a6OverlyActive", "partBShadedCount"]
+      }
+    }
+  ],
+  "barthel-index-for-activities-of-daily-living": [
+    {
+      "persona": "independent-100",
+      "before": { "riskBand": "slight-or-independent" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "adl": ["feeding", "bathing", "grooming", "dressing", "bowels", "bladder", "toiletUse", "transfers", "mobility", "stairs"]
+      }
+    }
+  ],
+  "bishop-score-for-cervical-ripening": [
+    {
+      "persona": "unfavourable-0",
+      "before": { "riskBand": "unfavourable-ripening-needed" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "bishop": ["dilation", "effacement", "station", "consistency", "position"]
+      }
+    }
+  ],
+  "corrected-gestational-age-preterm-calculator": [
+    {
+      "persona": "term-infant",
+      "before": { "riskBand": "term-no-adjustment-needed" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "preterm": ["chronologicalAgeWeeks", "gestationAtBirthWeeks"]
+      }
+    }
+  ],
+  "corrected-phenytoin-winter-tozer-calculator": [
+    {
+      "persona": "therapeutic-hypoalbumin",
+      "before": { "riskBand": "therapeutic-phenytoin" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "tdm": ["measuredPhenytoinMgL", "serumAlbuminGL", "crclUnder10"]
+      }
+    }
+  ],
+  "corticosteroid-equivalence-calculator": [
+    {
+      "persona": "physiologic-hydrocortisone",
+      "before": { "riskBand": "physiologic-or-low-dose" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "steroid": ["corticosteroidAgent", "dailyDoseMg", "durationWeeks"]
+      }
+    }
+  ],
+  "diabetes-annual-review": [
+    {
+      "persona": "on-target",
+      "before": { "riskBand": "on-target" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "glycaemia": ["hba1cBand", "severeHypoglycaemia"],
+        "cardiorenal": ["bpControlled", "albuminuriaPresent"],
+        "screening": ["footRiskStatus", "retinalScreeningCurrent", "lipidsAndStatinReviewed"]
+      }
+    }
+  ],
+  "duke-criteria-for-infective-endocarditis": [
+    {
+      "persona": "not-meeting-zero",
+      "before": { "riskBand": "not-meeting-criteria" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "criteria": ["pathologicCriteria", "majorMicrobiology", "majorImagingOrSurgical", "minorPredisposition", "minorFever", "minorVascular", "minorImmunologic", "minorMicrobiology", "minorImaging", "minorPhysicalExam"]
+      }
+    }
+  ],
+  "estimated-due-date-and-gestational-age-calculator": [
+    {
+      "persona": "first-trimester-9w",
+      "before": { "riskBand": "first-trimester" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "dating": ["lmpDate", "referenceDate", "cycleLengthDays"]
+      }
+    }
+  ],
+  "flacc-paediatric-pain-scale": [
+    {
+      "persona": "comfortable-0",
+      "before": { "riskBand": "relaxed-comfortable" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "flacc": ["face", "legs", "activity", "cry", "consolability"]
+      }
+    }
+  ],
+  "fractional-excretion-of-sodium-and-urea-calculator": [
+    {
+      "persona": "prerenal-fena-low",
+      "before": { "riskBand": "pre-renal-azotaemia" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "labs": ["serumSodiumMmolL", "urineSodiumMmolL", "serumCreatinineUmolL", "urineCreatinineMmolL", "serumUreaMmolL", "urineUreaMmolL", "onDiuretics"]
+      }
+    }
+  ],
+  "ganzoni-iron-deficit-calculator": [
+    {
+      "persona": "stores-only-500",
+      "before": { "riskBand": "stores-repletion-only" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "iron": ["weightKg", "targetHbGDl", "actualHbGDl"]
+      }
+    }
+  ],
+  "home-blood-pressure-monitoring-average-calculator": [
+    {
+      "persona": "normotensive",
+      "before": { "riskBand": "normotensive-hbpm" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "bp": ["day2Sbp", "day2Dbp", "day3Sbp", "day3Dbp", "day4Sbp", "day4Dbp", "day5Sbp", "day5Dbp"]
+      }
+    }
+  ],
+  "ideal-and-adjusted-body-weight-calculator": [
+    {
+      "persona": "aligned-male",
+      "before": { "riskBand": "aligned-with-ibw" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "body": ["heightCm", "actualWeightKg", "sex"]
+      }
+    }
+  ],
+  "maddrey-discriminant-function-for-alcoholic-hepatitis": [
+    {
+      "persona": "non-severe-14",
+      "before": { "riskBand": "non-severe-alcoholic-hepatitis" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "labs": ["patientPtSec", "controlPtSec", "bilirubinUmolL", "infectionScreened"]
+      }
+    }
+  ],
+  "mental-capacity-assessment": [
+    {
+      "persona": "has-capacity-full",
+      "before": { "riskBand": "has-capacity" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "decision": ["specificDecision", "practicableStepsTaken"],
+        "functional": ["canUnderstand", "canRetain", "canUseOrWeigh", "canCommunicate"],
+        "diagnostic": ["impairmentPresent"]
+      }
+    }
+  ],
+  "modified-aldrete-recovery-score": [
+    {
+      "persona": "ready-score-10",
+      "before": { "riskBand": "ready-for-pacu-discharge" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "rec": ["activity", "respiration", "circulation", "consciousness", "oxygenSaturation"]
+      }
+    }
+  ],
+  "modified-rankin-scale": [
+    {
+      "persona": "independent-mrs-0",
+      "before": { "riskBand": "functional-independence" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "mrs": ["mrsGrade", "assessmentTimepoint"]
+      }
+    }
+  ],
+  "morphine-milligram-equivalents-calculator": [
+    {
+      "persona": "lower-morphine-30",
+      "before": { "riskBand": "lower-opioid-burden" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "opioid": ["opioidAgent", "dailyDoseAmount", "concurrentBenzodiazepine"]
+      }
+    }
+  ],
+  "neonate-weight-loss-percentage-calculator": [
+    {
+      "persona": "expected-4-4",
+      "before": { "riskBand": "expected-physiological-range" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "neonate": ["birthWeightGrams", "currentWeightGrams", "postnatalAgeDays"]
+      }
+    }
+  ],
+  "paediatric-schwartz-egfr-calculator": [
+    {
+      "persona": "normal-g1",
+      "before": { "riskBand": "kdigo-g1-normal-paediatric" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "renal": ["heightCm", "serumCreatinineUmolL"]
+      }
+    }
+  ],
+  "paediatric-weight-based-dose-calculator": [
+    {
+      "persona": "standard-15kg-child",
+      "before": { "riskBand": "weight-based-dose-ready" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "dose": ["weightKg", "mgPerKgPerDay", "dosesPerDay", "adultMaxSingleDoseMg", "suspensionMgPer5Ml"]
+      }
+    }
+  ],
+  "revised-cardiac-risk-index": [
+    {
+      "persona": "class-i-zero",
+      "before": { "riskBand": "class-i-low-risk" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "rcri": ["highRiskSurgery", "ischaemicHeartDisease", "heartFailure", "cerebrovascularDisease", "insulinTherapy", "creatinineOver2"]
+      }
+    }
+  ],
+  "richmond-agitation-sedation-scale": [
+    {
+      "persona": "alert-calm-at-target",
+      "before": { "riskBand": "target-alert-or-light-sedation" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "sedation": ["rassLevel", "targetStatus"]
+      }
+    }
+  ],
+  "sepsis-six-care-bundle": [
+    {
+      "persona": "bundle-complete-6",
+      "before": { "riskBand": "bundle-complete" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "bundle": ["oxygenGiven", "bloodCulturesTaken", "ivAntibioticsGiven", "ivFluidsStarted", "lactateMeasured", "urineOutputMonitored"]
+      }
+    }
+  ],
+  "target-heart-rate-and-karvonen-zone-calculator": [
+    {
+      "persona": "moderate-aerobic",
+      "before": { "riskBand": "moderate-aerobic-zone" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "cardio": ["ageYears", "restingHeartRateBpm", "targetIntensityPct", "onBetaBlocker"]
+      }
+    }
+  ],
+  "ukeld-liver-transplant-score-calculator": [
+    {
+      "persona": "below-listing-45",
+      "before": { "riskBand": "below-listing-threshold" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "labs": ["inr", "creatinineUmolL", "bilirubinUmolL", "sodiumMmolL"]
+      }
+    }
+  ],
+  "united-kingdom-blue-badge-mobility-assessment": [
+    {
+      "persona": "eligible-automatic",
+      "before": { "riskBand": "eligible-for-blue-badge" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "bb": ["automaticEligibility", "walkingDifficulty", "nonVisibleDisability", "enduringThreeYears"]
+      }
+    }
+  ],
+  "united-kingdom-driver-and-vehicle-licensing-agency-d4-form": [
+    {
+      "persona": "meets-group2",
+      "before": { "riskBand": "meets-group2-d4-standards" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "d4": ["visionStandardMet", "neurologicalClear", "cardiacBpClear", "sleepApnoeaControlled", "psychiatricSubstanceClear", "musculoskeletalClear", "diabetesStatus"]
+      }
+    }
+  ],
+  "united-kingdom-driver-and-vehicle-licensing-agency-diab1-form": [
+    {
+      "persona": "meets-standards-group1",
+      "before": { "riskBand": "meets-dvla-standards" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "dvla": ["licenceGroup", "insulinOrSulphonylurea", "severeHypoPast12Months", "impairedHypoAwareness", "glucoseMonitoringCompliant", "visualOrNeuropathyComplication"]
+      }
+    }
+  ],
+  "united-kingdom-driver-and-vehicle-licensing-agency-fep1-form": [
+    {
+      "persona": "meets-group1-0",
+      "before": { "riskBand": "meets-group-1-standards" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "fep": ["licenceGroup", "seizureHistory", "medicationWithdrawalActive", "structuralBrainLesion"]
+      }
+    }
+  ],
+  "united-kingdom-notifiable-infectious-disease-report": [
+    {
+      "persona": "not-notifiable-0",
+      "before": { "riskBand": "not-statutorily-notifiable" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "noids": ["diseaseUrgency", "highRiskSetting", "isolationImplemented"]
+      }
+    }
+  ],
+  "united-kingdom-personal-independence-payment-assessment": [
+    {
+      "persona": "below-threshold-0",
+      "before": { "riskBand": "below-award-threshold" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "dailyLiving": ["preparingFood", "takingNutrition", "managingTherapy", "washingBathing", "managingToilet", "dressingUndressing", "communicatingVerbally", "readingUnderstanding", "engagingFaceToFace", "budgetingDecisions"],
+        "mobility": ["planningFollowingJourneys", "movingAround"]
+      }
+    }
+  ],
+  "united-states-ada-workplace-accommodation-request": [
+    {
+      "persona": "ready-to-implement",
+      "before": { "riskBand": "ready-to-implement" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "request": ["functionalLimitation", "requestedAccommodation", "affectsEssentialFunctions"],
+        "review": ["interactiveDialogueHeld", "undueHardshipClaimed"]
+      }
+    }
+  ],
+  "united-states-fmla-family-care-certification-wh-380-f": [
+    {
+      "persona": "certified-continuous",
+      "before": { "riskBand": "certified-family-fmla-leave" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "fmla": ["qualifyingFamilyRelationship", "seriousHealthCondition", "careNeededFromEmployee", "leaveSchedule"]
+      }
+    }
+  ],
+  "united-states-fmla-medical-certification-wh-380-e": [
+    {
+      "persona": "certified-inpatient",
+      "before": { "riskBand": "certified-serious-condition" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "medical": ["inpatientCare", "incapacityPlusTreatment", "pregnancyOrPrenatal", "chronicCondition", "permanentOrMultipleTreatments"],
+        "work": ["unableEssentialFunctions", "leaveScheduleType", "providerSigned"]
+      }
+    }
+  ],
+  "united-states-polst-portable-medical-orders": [
+    {
+      "persona": "valid-dnr-comfort",
+      "before": { "riskBand": "valid-dnr-order" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "orders": ["cprOrder", "medicalInterventions", "artificialNutrition"],
+        "signatures": ["clinicianSigned", "patientOrSurrogateSigned"]
+      }
+    }
+  ],
+  "warfarin-time-in-therapeutic-range-calculator": [
+    {
+      "persona": "adequate-80",
+      "before": { "riskBand": "adequate-anticoagulation-control" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "warfarin": ["totalInrTests", "testsInRange", "latestInr"]
+      }
+    }
+  ],
+  "who-5-well-being-index": [
+    {
+      "persona": "good-100",
+      "before": { "riskBand": "good-wellbeing" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "who5": ["cheerfulGoodSpirits", "calmRelaxed", "activeVigorous", "wokeFreshRested", "dailyLifeInteresting"]
+      }
+    }
+  ],
+  "winters-formula-metabolic-acidosis-calculator": [
+    {
+      "persona": "appropriate-compensation",
+      "before": { "riskBand": "appropriate-respiratory-compensation" },
+      "after": { "riskBand": "" },
+      "flag": "F-INCOMPLETE-001",
+      "required": {
+        "abg": ["bicarbonateMmolL", "actualPaco2MmHg"]
+      }
+    }
   ]
 }

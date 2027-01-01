@@ -1,8 +1,8 @@
 export const BAND_LABELS: Record<string, string> = {
-  'low-probability-fibrosis': 'Low Fibrosis Risk (<0.50)',
-  'indeterminate-fibrosis': 'Indeterminate (0.50\u20131.49)',
-  'significant-fibrosis-likely': 'Significant Fibrosis (1.50\u20131.99)',
-  'high-probability-cirrhosis': 'High Probability Cirrhosis (>=2.00)'
+  'low-probability-fibrosis': 'Low Fibrosis Risk (APRI 0.50 or below)',
+  'indeterminate-fibrosis': 'Indeterminate (not used since WHO 2024)',
+  'significant-fibrosis-likely': 'Significant Fibrosis (above 0.50, up to 1.00)',
+  'high-probability-cirrhosis': 'High Probability Cirrhosis (above 1.00)'
 };
 
 export const BAND_COLORS: Record<string, string> = {

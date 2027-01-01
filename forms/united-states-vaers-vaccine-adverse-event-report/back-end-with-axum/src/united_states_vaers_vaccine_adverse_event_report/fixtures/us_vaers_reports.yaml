@@ -10,6 +10,7 @@
   hospitalizationOrDisability: "no"
   erOrDoctorVisit: "no"
   vaccineLotRecorded: "yes"
+  reportableTableEvent: "no"
   clinicalNotes: "Mild soreness."
   patientId: "8e0170e7-0bc9-557c-acb4-cac9e52fa4f9"
   clinicianId: null

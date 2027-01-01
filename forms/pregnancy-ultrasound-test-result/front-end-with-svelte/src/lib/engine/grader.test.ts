@@ -306,3 +306,95 @@ describe('Pregnancy Ultrasound Test Result scoring engine', () => {
     });
   }
 });
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'limited-cancelled-no-fetus',
+      state: {
+        originatingRequestReference: 'OBS-US-2026-001',
+        reportStatus: 'cancelled',
+        performedDate: '2026-08-22',
+        reportedDate: '2026-08-22',
+        scanType: 'viability',
+        gestationWeeks: 20,
+        fetalCount: 0,
+        scanAdequacy: 'limited',
+        clinicalHistory: 'Routine NHS FASP mid-trimester anomaly scan at 20+0 weeks.',
+        ectopicPregnancy: false,
+        absentCardiacActivity: false,
+        vasaPraevia: false,
+        absentReversedDoppler: false,
+        placentaPraevia: false,
+        fetalGrowthRestriction: false,
+        structuralAnomaly: false,
+        oligohydramnios: false,
+        shortenedCervix: false,
+        breechPresentation: false,
+        findingsNarrative:
+          'Single live intrauterine fetus. Cardiac activity present. Complete FASP anatomy survey normal. Posterior high placenta. Normal amniotic fluid volume.',
+        impression: 'Normal 20-week fetal anomaly ultrasound.',
+        reportingCategory: '',
+        recommendedFollowUp: 'Continue routine midwifery antenatal care.',
+        criticalResultCommunicated: false,
+        reportedTo: ''
+      },
+      expect: {
+        resultClassification: 'inconclusive',
+        followUpUrgency: 'urgent',
+        targetTimeframe: 'Within 48 hours'
+      },
+      flags: ['F-NOFETUS-001', 'F-ADEQUACY-001'],
+      noflags: []
+    },
+    {
+      name: 'placenta-praevia-only',
+      state: {
+        originatingRequestReference: 'OBS-US-2026-001',
+        reportStatus: 'final',
+        performedDate: '2026-08-22',
+        reportedDate: '2026-08-22',
+        scanType: 'anomaly',
+        gestationWeeks: 20,
+        fetalCount: 1,
+        scanAdequacy: 'adequate',
+        clinicalHistory: 'Routine NHS FASP mid-trimester anomaly scan at 20+0 weeks.',
+        ectopicPregnancy: false,
+        absentCardiacActivity: false,
+        vasaPraevia: false,
+        absentReversedDoppler: false,
+        placentaPraevia: true,
+        fetalGrowthRestriction: false,
+        structuralAnomaly: false,
+        oligohydramnios: false,
+        shortenedCervix: false,
+        breechPresentation: false,
+        findingsNarrative:
+          'Single live intrauterine fetus. Cardiac activity present. Complete FASP anatomy survey normal. Posterior high placenta. Normal amniotic fluid volume.',
+        impression: 'Normal 20-week fetal anomaly ultrasound.',
+        reportingCategory: '',
+        recommendedFollowUp: 'Continue routine midwifery antenatal care.',
+        criticalResultCommunicated: false,
+        reportedTo: ''
+      },
+      expect: {
+        resultClassification: 'abnormal',
+        abnormalitySeverity: 'major'
+      },
+      flags: ['F-MAJOR-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
+});

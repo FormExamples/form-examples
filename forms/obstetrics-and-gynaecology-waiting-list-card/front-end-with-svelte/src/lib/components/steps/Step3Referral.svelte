@@ -87,6 +87,7 @@
       <input
         type="radio"
         class="radio-input"
+        name="referral-suspectedCancer"
         bind:group={store.data.referral.suspectedCancer}
         value="yes"
       /> Yes
@@ -95,6 +96,7 @@
       <input
         type="radio"
         class="radio-input"
+        name="referral-suspectedCancer"
         bind:group={store.data.referral.suspectedCancer}
         value="no"
       /> No

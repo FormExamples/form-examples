@@ -12,6 +12,10 @@ Stored in PostgreSQL schema `ideal_and_adjusted_body_weight_calculator` with rel
 
 Computes `IBW/PBW = (50.0 male / 45.5 female) + 2.3 × (Height_in − 60)`, `AdjBW = IBW + 0.4 × (Actual − IBW)`, and `ARDS Vt = 6 mL/kg PBW`.
 
+Bands, compared before any rounding: `use-actual-body-weight-underweight` when actual weight is below IBW (by any amount); `use-adjusted-body-weight` when actual weight is at least 1.2 × IBW; `aligned-with-ibw` otherwise.
+
+The Devine equation starts at 5 ft. A height below 152.4 cm is an extrapolation, and raises a `medium` priority flag (`F-IBW-HEIGHT-001`, category `other`), whether or not the other inputs are answered. IBW is floored at 25 kg.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

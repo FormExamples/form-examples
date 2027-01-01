@@ -171,6 +171,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'below-threshold-0': ['below-award-threshold', 0],
+  'standard-both-16': ['standard-award-indicated', 16],
+  'enhanced-both-28': ['enhanced-award-indicated', 28],
+  'incomplete-blank': ['', null]
+};
+
 describe('United Kingdom Personal Independence Payment (PIP2) Assessment scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -185,9 +193,66 @@ describe('United Kingdom Personal Independence Payment (PIP2) Assessment scoring
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'nutrition-10-therapy-1',
+      state: {
+        context: {
+          clinicianName: 'OT H. Patel',
+          clinicianRole: 'other',
+          assessedAt: '2026-08-22T12:00',
+          careSetting: 'welfare-advice'
+        },
+        identification: {
+          patientIdentifier: 'PIP-6401'
+        },
+        dailyLiving: {
+          preparingFood: '0',
+          takingNutrition: '10',
+          managingTherapy: '1',
+          washingBathing: '0',
+          managingToilet: '2',
+          dressingUndressing: '0',
+          communicatingVerbally: '0',
+          readingUnderstanding: '0',
+          engagingFaceToFace: '0',
+          budgetingDecisions: '0'
+        },
+        mobility: {
+          planningFollowingJourneys: '0',
+          movingAround: '0'
+        },
+        note: {
+          clinicalNotes:
+            'Functional descriptor review using reliably/safely/repeatedly/timely test.'
+        }
+      },
+      expect: {
+        riskBand: 'enhanced-award-indicated',
+        dailyLivingPoints: 13
+      },
+      flags: ['F-PIP-DL-ENH-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

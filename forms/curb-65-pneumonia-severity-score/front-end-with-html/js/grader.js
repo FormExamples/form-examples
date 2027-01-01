@@ -141,7 +141,15 @@ function calculateCurb65Grade(data) {
   // Positive criteria so far: while one is missing, the lowest total still
   // possible. A "low" band is then withheld; a higher band already reached stands.
   const lowestTotal = scored.filter((p) => p === 1).length;
-  const lowestBand = usesUrea ? bandCurb65(lowestTotal) : bandCrb65(lowestTotal);
+  const scoredBand = usesUrea ? bandCurb65(lowestTotal) : bandCrb65(lowestTotal);
+  // A shocked or newly confused patient is never reported as low risk: the low
+  // band advises treatment at home.
+  const systolic = data.bloodPressure.systolicBp;
+  const lowestBand =
+    scoredBand === 'low' &&
+    ((systolic !== null && systolic < 90) || data.confusion.confusionPresent === 'yes')
+      ? 'intermediate'
+      : scoredBand;
   const withheld = !complete && lowestBand === 'low';
   const totalScore = withheld ? null : lowestTotal;
   const curb65Score = usesUrea ? totalScore : null;

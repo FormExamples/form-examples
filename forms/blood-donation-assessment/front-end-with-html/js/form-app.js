@@ -729,11 +729,11 @@ function renderStep8() {
   bp.className = 'two-col';
   bp.appendChild(textInput({
     label: 'Systolic BP', section: 'vitalSigns', field: 'systolicBp',
-    type: 'number', min: 60, max: 250, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   bp.appendChild(textInput({
     label: 'Diastolic BP', section: 'vitalSigns', field: 'diastolicBp',
-    type: 'number', min: 30, max: 150, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   card.appendChild(bp);
 
@@ -741,11 +741,11 @@ function renderStep8() {
   pt.className = 'two-col';
   pt.appendChild(textInput({
     label: 'Pulse', section: 'vitalSigns', field: 'pulseBpm',
-    type: 'number', min: 30, max: 200, unit: 'bpm'
+    type: 'number', min: 20, max: 250, unit: 'bpm'
   }));
   pt.appendChild(textInput({
     label: 'Temperature', section: 'vitalSigns', field: 'temperatureCelsius',
-    type: 'number', min: 33, max: 42, step: 0.1, unit: '°C'
+    type: 'number', min: 25, max: 45, step: 0.1, unit: '°C'
   }));
   card.appendChild(pt);
 

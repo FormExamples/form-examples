@@ -29,7 +29,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:30',
         careSetting: 'primary-care'
       },
@@ -55,7 +55,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:30',
         careSetting: 'primary-care'
       },
@@ -81,7 +81,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:30',
         careSetting: 'primary-care'
       },
@@ -106,7 +106,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:30',
         careSetting: 'primary-care'
       },
@@ -131,7 +131,7 @@ const personas = [
     state: {
       context: {
         clinicianName: 'RN S. Green',
-        clinicianRole: 'nurse',
+        clinicianRole: 'nurse-practitioner',
         assessedAt: '2026-08-22T10:30',
         careSetting: 'primary-care'
       },
@@ -152,6 +152,15 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'never-smoker': ['low-or-no-exposure', 0],
+  'moderate-current-42y': ['moderate-heavy-exposure', 15],
+  'ldct-eligible-current': ['ldct-screening-eligible', 35],
+  'ldct-eligible-former': ['ldct-screening-eligible', 25],
+  'incomplete-blank': ['', null]
+};
+
 describe('Smoking Pack-Years & Lung Cancer Screening Eligibility Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -166,9 +175,85 @@ describe('Smoking Pack-Years & Lung Cancer Screening Eligibility Calculator scor
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'just-under-twenty',
+      state: {
+        context: {
+          clinicianName: 'RN S. Green',
+          clinicianRole: 'nurse-practitioner',
+          assessedAt: '2026-08-22T10:30',
+          careSetting: 'primary-care'
+        },
+        identification: {
+          patientIdentifier: 'SMK-8101'
+        },
+        smoking: {
+          ageYears: 62,
+          cigarettesPerDay: 19,
+          yearsSmoked: 21,
+          yearsSinceQuit: 0,
+          smokingStatus: 'current'
+        },
+        note: {
+          clinicalNotes: 'Lifelong non-smoker.'
+        }
+      },
+      expect: {
+        riskBand: 'moderate-heavy-exposure',
+        score: 19.9
+      },
+      flags: [],
+      noflags: []
+    },
+    {
+      name: 'never-with-amounts',
+      state: {
+        context: {
+          clinicianName: 'RN S. Green',
+          clinicianRole: 'nurse-practitioner',
+          assessedAt: '2026-08-22T10:30',
+          careSetting: 'primary-care'
+        },
+        identification: {
+          patientIdentifier: 'SMK-8101'
+        },
+        smoking: {
+          ageYears: 45,
+          cigarettesPerDay: 20,
+          yearsSmoked: 30,
+          yearsSinceQuit: 0,
+          smokingStatus: 'never'
+        },
+        note: {
+          clinicalNotes: 'Lifelong non-smoker.'
+        }
+      },
+      expect: {
+        riskBand: ''
+      },
+      flags: ['F-SMK-CONTRA-001'],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

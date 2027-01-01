@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "all seven",
+      "source": "Antman EM et al. JAMA 2000;284:835-42",
+      "working": "7 points; 14-day risk 40.9%",
+      "set": {
+        "identification.sex": "male",
+        "riskProfile.ageOver65": "yes",
+        "riskProfile.threeOrMoreCadRiskFactors": "yes",
+        "cardiacHistory.knownCadStenosis": "yes",
+        "cardiacHistory.aspirinUsePrior7Days": "yes",
+        "presentation.twoOrMoreAnginaEpisodes24h": "yes",
+        "investigations.stDeviation": "yes",
+        "investigations.positiveCardiacMarker": "yes"
+      },
+      "expected": {
+        "timiScore": 7,
+        "riskBand": "high",
+        "fourteenDayRiskPercent": 40.9
+      }
+    },
+    {
+      "name": "three are intermediate",
+      "source": "Antman EM et al. JAMA 2000;284:835-42",
+      "working": "3 points; 13.2%",
+      "set": {
+        "identification.sex": "male",
+        "riskProfile.ageOver65": "yes",
+        "riskProfile.threeOrMoreCadRiskFactors": "yes",
+        "cardiacHistory.knownCadStenosis": "yes",
+        "cardiacHistory.aspirinUsePrior7Days": "no",
+        "presentation.twoOrMoreAnginaEpisodes24h": "no",
+        "investigations.stDeviation": "no",
+        "investigations.positiveCardiacMarker": "no"
+      },
+      "expected": {
+        "timiScore": 3,
+        "riskBand": "intermediate",
+        "fourteenDayRiskPercent": 13.2
+      }
+    }
+  ]
+}

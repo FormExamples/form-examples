@@ -12,6 +12,12 @@ Stored in PostgreSQL schema `friedewald_and_sampson_ldl_cholesterol_calculator` 
 
 Computes **LDL-C (mmol/L)** (Friedewald when TG < 4.5 mmol/L; NIH Sampson 2020 when TG >= 4.5 mmol/L) and **Non-HDL-C** (`TC − HDL`): **Optimal/near-optimal (<3.0)**, **Elevated (3.0–4.89)**, **Very high / FH screen (>=4.9)**.
 
+LDL-C and the band are withheld, never clamped to zero, when:
+
+- HDL-C is not below total cholesterol (impossible; non-HDL-C is withheld too);
+- triglycerides are above 800 mg/dL (9.03 mmol/L), the limit up to which the Sampson equation is validated; or
+- the equation gives zero or less.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

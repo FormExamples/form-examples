@@ -27,8 +27,9 @@ file only records changes scoped to the **Winter's Formula Calculator for Metabo
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Number limits widened so that extreme but real readings are accepted.
+- Winter's formula is no longer applied without a metabolic acidosis, which reported a normal blood gas as a mixed disorder.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

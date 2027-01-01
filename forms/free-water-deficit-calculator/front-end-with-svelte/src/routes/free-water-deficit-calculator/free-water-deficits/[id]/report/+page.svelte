@@ -61,7 +61,11 @@
   <main class="mx-16 px-4 py-6">
     <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.riskBand ?? '')}">
       <div class="text-3xl font-bold">
-        Score: {result.score === null || result.score === undefined ? 'Incomplete' : result.score}
+        Score: {result.score === null || result.score === undefined
+          ? result.complete
+            ? 'Not applicable'
+            : 'Incomplete'
+          : result.score}
       </div>
       <div class="mt-2 text-lg font-semibold">
         {bandLabel(result.riskBand ?? '', result.complete)}

@@ -19,7 +19,7 @@ message AbpiDopplerGrade {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string abpi_doppler_id = 5;  // UUID — uuid
-  double score = 6;  // NUMERIC(5,2) — numeric(5,2)
+  double score = 6;  // NUMERIC(9,6) — numeric(9,6)
   AbpiDopplerGradeRiskBandEnum risk_band = 7;  // VARCHAR(30)
   string recommended_action = 8;  // TEXT
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601

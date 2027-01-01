@@ -81,5 +81,20 @@ export function evaluateNhsVte(data: Partial<AssessmentData>) {
     });
   }
 
-  return { vteRiskCount, bleedRiskCount, reducedMobility: mob, firedRules, missingItems };
+  // Department of Health VTE risk assessment tool: for a medical patient not
+  // expected to have significantly reduced mobility, the assessment is complete.
+  // The orthopaedics and maternity settings are not treated as medical.
+  const careSetting = (d.context && d.context.careSetting) || '';
+  const medicalNotReducedMobility =
+    mob === 'no' && surg === 'no' && careSetting !== 'orthopaedics' && careSetting !== 'maternity';
+
+  return {
+    vteRiskCount,
+    bleedRiskCount,
+    reducedMobility: mob,
+    medicalNotReducedMobility,
+    patientRiskFactors: patVte === 'yes',
+    firedRules,
+    missingItems
+  };
 }

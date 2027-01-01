@@ -1,6 +1,6 @@
 export const BAND_LABELS: Record<string, string> = {
-  'unfavourable-ripening-needed': 'Unfavourable (0\u20135 \u2014 Ripening)',
-  intermediate: 'Intermediate (6\u20137)',
+  'unfavourable-ripening-needed': 'Unfavourable (0\u20136 \u2014 Ripening)',
+  intermediate: 'Intermediate (7)',
   'favourable-for-induction': 'Favourable (>=8)'
 };
 

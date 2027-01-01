@@ -150,7 +150,13 @@ export function gradeMews(data: AssessmentData): GradingResult {
   // Sum of the recorded subscores. Every subscore is 0 or more, so while an
   // observation is missing this is the lowest total still possible.
   const lowestTotal = SUBSCORE_KEYS.reduce((sum, k) => sum + (subscores[k] ?? 0), 0);
-  const lowestBand = aggregateBand(lowestTotal);
+  // Reduced consciousness or a low blood pressure is never reported as low risk,
+  // whatever the total.
+  const aggregate = aggregateBand(lowestTotal);
+  const lowestBand: RiskBand =
+    aggregate === 'low' && ((subscores.avpu ?? 0) > 0 || (subscores.systolicBloodPressure ?? 0) > 0)
+      ? 'medium'
+      : aggregate;
   const singleParameterTrigger = SUBSCORE_KEYS.some((k) => subscores[k] === 3);
 
   // An unrecorded observation is not a normal one: the low band is given only

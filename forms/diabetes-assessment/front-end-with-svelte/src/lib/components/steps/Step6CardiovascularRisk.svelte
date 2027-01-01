@@ -21,7 +21,7 @@
       <NumberInput
         id="systolicBp"
         label="Systolic BP"
-        min={60}
+        min={40}
         max={300}
         placeholder="e.g. 130"
         bind:value={d.systolicBp}
@@ -31,7 +31,7 @@
       <NumberInput
         id="diastolicBp"
         label="Diastolic BP"
-        min={30}
+        min={20}
         max={200}
         placeholder="e.g. 80"
         bind:value={d.diastolicBp}

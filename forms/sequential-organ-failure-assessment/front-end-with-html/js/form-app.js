@@ -523,7 +523,7 @@ function renderStep4() {
   card.appendChild(textInput({
     label: 'Platelet count',
     section: 'coagulation', field: 'platelets',
-    type: 'number', min: 0, max: 1500, step: 1, unit: '×10⁹/L',
+    type: 'number', min: 0, max: 3000, step: 1, unit: '×10⁹/L',
     hint: 'Equivalently ×10³/µL.'
   }));
   card.appendChild(readOnlyReadout({

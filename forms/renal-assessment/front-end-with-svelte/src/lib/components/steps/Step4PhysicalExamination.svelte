@@ -36,8 +36,8 @@
       <NumberInput
         id="systolicBp"
         label="Systolic BP"
-        min={50}
-        max={280}
+        min={40}
+        max={300}
         bind:value={p.systolicBp}
       />
     </Field>
@@ -45,8 +45,8 @@
       <NumberInput
         id="diastolicBp"
         label="Diastolic BP"
-        min={30}
-        max={180}
+        min={20}
+        max={200}
         bind:value={p.diastolicBp}
       />
     </Field>

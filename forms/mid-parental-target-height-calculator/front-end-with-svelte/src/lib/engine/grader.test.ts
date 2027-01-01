@@ -92,6 +92,13 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'standard-boy': ['standard-genetic-target-range', 177.5],
+  'extreme-short-girl': ['extreme-familial-target-range', 146.5],
+  'incomplete-blank': ['', null]
+};
+
 describe('Mid-Parental Target Height Calculator (Tanner Formula) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -106,7 +113,7 @@ describe('Mid-Parental Target Height Calculator (Tanner Formula) scoring engine'
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

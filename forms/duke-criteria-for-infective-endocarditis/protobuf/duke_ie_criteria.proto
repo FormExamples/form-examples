@@ -68,6 +68,18 @@ enum DukeIeCriteriaMinorMicrobiologyEnum {
   MINORMICROBIOLOGY_NO = 2;  // no
 }
 
+enum DukeIeCriteriaMinorImagingEnum {
+  MINORIMAGING_UNSPECIFIED = 0;
+  MINORIMAGING_YES = 1;  // yes
+  MINORIMAGING_NO = 2;  // no
+}
+
+enum DukeIeCriteriaMinorPhysicalExamEnum {
+  MINORPHYSICALEXAM_UNSPECIFIED = 0;
+  MINORPHYSICALEXAM_YES = 1;  // yes
+  MINORPHYSICALEXAM_NO = 2;  // no
+}
+
 message DukeIeCriteria {
   string id = 1;  // UUID — uuid
   string created_at = 2;  // TIMESTAMPTZ — iso 8601
@@ -87,5 +99,7 @@ message DukeIeCriteria {
   DukeIeCriteriaMinorVascularEnum minor_vascular = 16;  // VARCHAR(5)
   DukeIeCriteriaMinorImmunologicEnum minor_immunologic = 17;  // VARCHAR(5)
   DukeIeCriteriaMinorMicrobiologyEnum minor_microbiology = 18;  // VARCHAR(5)
-  string clinical_notes = 19;  // TEXT
+  DukeIeCriteriaMinorImagingEnum minor_imaging = 19;  // VARCHAR(5)
+  DukeIeCriteriaMinorPhysicalExamEnum minor_physical_exam = 20;  // VARCHAR(5)
+  string clinical_notes = 21;  // TEXT
 }

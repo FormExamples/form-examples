@@ -2,17 +2,15 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateControl } from '#lib/engine/diabetes-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import Button from '#lib/components/ui/Button.svelte';
-  import Progress from '#lib/components/ui/Progress.svelte';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
   import ErrorSummary from '#lib/components/ui/ErrorSummary.svelte';
 
   import Step1PatientInformation from '#lib/components/steps/Step1PatientInformation.svelte';
@@ -86,12 +84,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the control level and composite score are computed on submit.
   </p>
-  <Progress label="Review sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Review sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Review sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -106,16 +107,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Diabetes review" onsubmit={submit}>
-    <Step1PatientInformation />
-    <Step2DiabetesHistory />
-    <Step3GlycaemicControl />
-    <Step4Medications />
-    <Step5ComplicationsScreening />
-    <Step6CardiovascularRisk />
-    <Step7SelfCareLifestyle />
-    <Step8PsychologicalWellbeing />
-    <Step9FootAssessment />
-    <Step10ReviewCarePlan />
+    <div class="contents" data-step="1">
+      <Step1PatientInformation />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2DiabetesHistory />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3GlycaemicControl />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Medications />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5ComplicationsScreening />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6CardiovascularRisk />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7SelfCareLifestyle />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8PsychologicalWellbeing />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9FootAssessment />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10ReviewCarePlan />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute control &amp; view report</Button>

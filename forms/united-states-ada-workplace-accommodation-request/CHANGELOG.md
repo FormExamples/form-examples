@@ -27,8 +27,7 @@ file only records changes scoped to the **United States ADA Workplace Accommodat
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- A request whose limitation is reported as not affecting essential job functions or equal benefits is no longer "Ready to Implement"; it stays in "Interactive Process Pending" with a flag.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -39,7 +39,8 @@ deploy workflow.
 Every deployment must be pinned to an **immutable 40-character monorepo commit
 SHA** (passed as `source_rev` on `workflow_dispatch`, or recorded in
 `formexamples.github.io/SOURCE_REVISION`). The workflow must never check out a
-floating branch name such as `main`.
+floating branch name such as `main`. It must also refuse to publish a commit for
+which the monorepo's `ci.yml` has no successful run.
 
 Before upload, `formexamples.github.io/scripts/build-forms.mjs` must:
 

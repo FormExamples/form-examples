@@ -10,3 +10,4 @@ mod map_shock_index;
 mod map_shock_index_grade;
 mod map_shock_index_grade_rule;
 mod map_shock_index_grade_flag;
+mod live_parent;

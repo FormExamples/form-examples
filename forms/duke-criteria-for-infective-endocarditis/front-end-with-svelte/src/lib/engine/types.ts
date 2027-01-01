@@ -17,6 +17,8 @@ export interface AssessmentData {
     minorVascular: string;
     minorImmunologic: string;
     minorMicrobiology: string;
+    minorImaging: string;
+    minorPhysicalExam: string;
   };
   note: {
     clinicalNotes: string;

@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `medication_administration_record` with relational t
 
 Scores 4 mandatory medication-safety checks (0–4; complete assessment required for safe clearance): **Safe administration complete (4/4)**, **Safety check gap — hold (2–3)**, **Critical safety stop (0–1)**.
 
+An omitted critical dose is always `critical-medication-safety-stop`, whatever the other answers.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

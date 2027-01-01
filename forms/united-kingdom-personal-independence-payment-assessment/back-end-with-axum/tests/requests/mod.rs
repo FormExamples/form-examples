@@ -10,3 +10,4 @@ mod uk_pip_assessment;
 mod uk_pip_assessment_grade;
 mod uk_pip_assessment_grade_rule;
 mod uk_pip_assessment_grade_flag;
+mod live_parent;

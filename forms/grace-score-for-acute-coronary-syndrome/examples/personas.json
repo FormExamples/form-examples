@@ -816,6 +816,113 @@
           }
         ]
       }
+    },
+    {
+      "name": "heart-failure-never-low",
+      "description": "GRACE points in the low range with Killip class II: the risk category is intermediate while the published mortality band stays low.",
+      "state": {
+        "context": {
+          "clinicianName": "",
+          "clinicianRole": "",
+          "assessedAt": "",
+          "careSetting": "",
+          "presentationType": ""
+        },
+        "identification": {
+          "patientIdentifier": "",
+          "ageYears": 45,
+          "sex": "male"
+        },
+        "haemodynamics": {
+          "heartRate": 70,
+          "systolicBloodPressure": 130
+        },
+        "renal": {
+          "serumCreatinine": 1,
+          "serumCreatinineUnit": "mg/dL"
+        },
+        "heartFailure": {
+          "killipClass": "II"
+        },
+        "highRiskFeatures": {
+          "cardiacArrestAtAdmission": "no",
+          "stSegmentDeviation": "no",
+          "elevatedCardiacEnzymes": "no"
+        },
+        "note": {
+          "clinicalNote": ""
+        }
+      },
+      "expected": {
+        "agePoints": 25,
+        "heartRatePoints": 9,
+        "sbpPoints": 34,
+        "creatininePoints": 7,
+        "killipPoints": 20,
+        "arrestPoints": 0,
+        "stPoints": 0,
+        "enzymePoints": 0,
+        "gracePoints": 95,
+        "minimumScore": 95,
+        "complete": true,
+        "provisional": false,
+        "inHospitalMortalityBand": "low",
+        "riskCategory": "intermediate",
+        "invasiveStrategy": "Invasive strategy: coronary angiography within 72 hours.",
+        "firedContributors": [
+          {
+            "id": "R-AGE-01",
+            "variable": "age",
+            "points": 25,
+            "category": "grace-variable",
+            "description": "Age band 40–49 years"
+          },
+          {
+            "id": "R-HEART-RATE-01",
+            "variable": "heart-rate",
+            "points": 9,
+            "category": "grace-variable",
+            "description": "Heart rate band 70–89 beats/min"
+          },
+          {
+            "id": "R-SYSTOLIC-BLOOD-PRESSURE-01",
+            "variable": "systolic-blood-pressure",
+            "points": 34,
+            "category": "grace-variable",
+            "description": "Systolic BP band 120–139 mmHg (inverse weight)"
+          },
+          {
+            "id": "R-CREATININE-01",
+            "variable": "creatinine",
+            "points": 7,
+            "category": "grace-variable",
+            "description": "Serum creatinine band 0.8–1.19 mg/dL"
+          },
+          {
+            "id": "R-KILLIP-01",
+            "variable": "killip",
+            "points": 20,
+            "category": "grace-variable",
+            "description": "Killip class II"
+          },
+          {
+            "id": "R-BAND-01",
+            "variable": "band",
+            "points": 0,
+            "category": "risk-band",
+            "description": "GRACE 95 — risk category intermediate (cardiac arrest, heart failure or shock)"
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KILLIP-CLASS-001",
+            "category": "killip-2-plus",
+            "priority": "high",
+            "description": "Killip class II — clinical heart failure to cardiogenic shock",
+            "suggestedAction": "Escalate: assess perfusion and oxygenation, treat heart failure, and involve critical care as needed."
+          }
+        ]
+      }
     }
   ]
 }

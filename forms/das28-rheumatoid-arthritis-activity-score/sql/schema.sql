@@ -276,7 +276,7 @@ CREATE TABLE das28_rheumatoid_arthritis_activity_score.das28_ra_score_grade (
 
     das28_ra_score_id UUID NOT NULL UNIQUE REFERENCES das28_rheumatoid_arthritis_activity_score.das28_ra_score(id) ON DELETE CASCADE,
 
-    score NUMERIC(5,2),
+    score NUMERIC(9,6),
     risk_band VARCHAR(30) NOT NULL DEFAULT '' CHECK (risk_band IN ('remission', 'low-disease-activity', 'moderate-disease-activity', 'high-disease-activity', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

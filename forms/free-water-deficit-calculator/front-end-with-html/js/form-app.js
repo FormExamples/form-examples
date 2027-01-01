@@ -138,7 +138,7 @@ const STEPS = [
         "placeholder": "",
         "hint": "",
         "options": [],
-        "min": 120,
+        "min": 90,
         "max": 200,
         "step": 1
       },
@@ -398,7 +398,11 @@ function renderReport(result) {
   const el = document.getElementById('report');
   if (!el) return;
   const scoreText =
-    result.score === null || result.score === undefined ? 'Incomplete' : String(result.score);
+    result.score === null || result.score === undefined
+      ? result.complete
+        ? 'Not applicable'
+        : 'Incomplete'
+      : String(result.score);
   const rulesHtml = (result.firedRules || [])
     .map(
       (r) =>

@@ -19,12 +19,18 @@ export function evaluatePaedDose(data) {
   let singleDoseMg = null;
   let volumeMl = null;
   let capped = false;
+  // Too small a volume to draw up accurately with an oral syringe.
+  let unmeasurable = false;
 
   if (wt !== null && mgKgDay !== null && freq !== null && maxSingle !== null && concMgPer5Ml !== null) {
     const rawSingle = (wt * mgKgDay) / freq;
     capped = rawSingle > maxSingle;
-    singleDoseMg = Math.round(Math.min(rawSingle, maxSingle) * 10) / 10;
-    volumeMl = Math.round(((singleDoseMg / concMgPer5Ml) * 5) * 10) / 10;
+    // Volume comes from the unrounded dose; both are shown to 3 significant figures.
+    const exactDose = Math.min(rawSingle, maxSingle);
+    const exactVolume = (exactDose / concMgPer5Ml) * 5;
+    singleDoseMg = Number(exactDose.toPrecision(3));
+    volumeMl = Number(exactVolume.toPrecision(3));
+    unmeasurable = exactVolume < 0.1 - 1e-9;
     firedRules.push({
       id: 'R-PED-DOSE',
       instrument: 'paed-weight-dose',
@@ -34,5 +40,5 @@ export function evaluatePaedDose(data) {
       description: `Single dose = ${singleDoseMg} mg (${volumeMl} mL of ${concMgPer5Ml} mg/5 mL suspension, ${freq}×/day; capped at adult max: ${capped ? 'YES' : 'no'}).`
     });
   }
-  return { singleDoseMg, volumeMl, capped, firedRules, missingItems };
+  return { singleDoseMg, volumeMl, capped, unmeasurable, firedRules, missingItems };
 }

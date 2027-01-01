@@ -17,22 +17,27 @@
       bind:value={s.planningFollowingJourneys}
     >
       <option value="">— Select —</option>
-      <option value="0">0 — Independent (&gt;200 m / plans journeys)</option>
-      <option value="4">4 — Needs prompting or walks 50–200 m</option>
-      <option value="8">8 — Walks 20–50 m / psychological distress</option>
-      <option value="10">10 — Cannot follow unfamiliar journey / walks 20–50 m aided</option>
-      <option value="12">12 — Cannot follow any journey / cannot stand or move &gt;20 m</option>
+      <option value="0">0 — Can plan and follow a journey unaided</option>
+      <option value="4">4 — Needs prompting for any journey to avoid overwhelming distress</option>
+      <option value="8">8 — Cannot plan the route of a journey</option>
+      <option value="10">
+        10 — Cannot follow an unfamiliar route alone, or cannot undertake any journey because of
+        distress
+      </option>
+      <option value="12">12 — Cannot follow a familiar route alone</option>
     </Select>
   </Field>
 
   <Field label="12. Moving around" inputId="mobility-movingAround">
     <Select id="mobility-movingAround" label="12. Moving around" bind:value={s.movingAround}>
       <option value="">— Select —</option>
-      <option value="0">0 — Independent (&gt;200 m / plans journeys)</option>
-      <option value="4">4 — Needs prompting or walks 50–200 m</option>
-      <option value="8">8 — Walks 20–50 m / psychological distress</option>
-      <option value="10">10 — Cannot follow unfamiliar journey / walks 20–50 m aided</option>
-      <option value="12">12 — Cannot follow any journey / cannot stand or move &gt;20 m</option>
+      <option value="0">0 — Can stand and move more than 200 metres</option>
+      <option value="4">4 — Can move more than 50 but no more than 200 metres</option>
+      <option value="8">8 — Can move more than 20 but no more than 50 metres unaided</option>
+      <option value="10">10 — Can move more than 20 but no more than 50 metres with an aid</option>
+      <option value="12">
+        12 — Can move no more than 20 metres, or cannot stand or move 1 metre
+      </option>
     </Select>
   </Field>
 </Fieldset>

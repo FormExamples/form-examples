@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "3 is high risk",
+      "source": "BAPEN. Malnutrition Universal Screening Tool, 2003",
+      "working": "BMI under 18.5 (2) + loss 5 to 10% (1) = 3; 2 or more is high",
+      "set": {
+        "nutritionalScreening.bmiCategory": "<18.5",
+        "nutritionalScreening.weightLossCategory": "5-10",
+        "nutritionalScreening.acuteDisease": "none"
+      },
+      "expected": {
+        "mustScore": 3,
+        "mustRisk": "high"
+      }
+    },
+    {
+      "name": "1 is medium risk",
+      "source": "BAPEN. Malnutrition Universal Screening Tool, 2003",
+      "working": "BMI 18.5 to 20 (1)",
+      "set": {
+        "nutritionalScreening.bmiCategory": "18.5-20",
+        "nutritionalScreening.weightLossCategory": "<5",
+        "nutritionalScreening.acuteDisease": "none"
+      },
+      "expected": {
+        "mustScore": 1,
+        "mustRisk": "medium"
+      }
+    }
+  ]
+}

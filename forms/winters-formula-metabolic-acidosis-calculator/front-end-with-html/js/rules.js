@@ -26,5 +26,7 @@ export function evaluateWinters(data) {
       description: `Winter's expected PaCO2 = ${expectedPaco2} mmHg (acceptable range ${low}–${high} mmHg for HCO3- ${hco3} mmol/L).`
     });
   }
-  return { expectedPaco2, low, high, actualPaco2: paco2, firedRules, missingItems };
+  // Winter's formula predicts compensation for a metabolic acidosis (HCO3- below 22) only.
+  const notAcidotic = hco3 !== null && hco3 >= 22;
+  return { expectedPaco2, low, high, actualPaco2: paco2, hco3, notAcidotic, firedRules, missingItems };
 }

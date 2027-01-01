@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	findrisc.ageBand	findrisc.bmiBand	findrisc.waistBand	findrisc.dailyActivity30Min	findrisc.dailyFruitVeg	findrisc.antihypertensiveMeds	findrisc.historyHighGlucose	findrisc.familyHistoryDiabetes	note.clinicalNotes
+Nurse A. Brooks	nurse-practitioner	2026-08-22T10:00	primary-care	DM-3201	under-45	under-25	low	yes	every-day	no	no	no	Routine prevention screen.

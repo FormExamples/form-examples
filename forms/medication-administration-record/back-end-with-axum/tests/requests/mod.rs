@@ -10,3 +10,4 @@ mod mar_safety_record;
 mod mar_safety_record_grade;
 mod mar_safety_record_grade_rule;
 mod mar_safety_record_grade_flag;
+mod live_parent;

@@ -59,7 +59,13 @@
   </header>
 
   <main class="mx-16 px-4 py-6">
-    <div class="mb-6 rounded-xl border-2 p-6 text-center {bandColor(result.riskBand ?? '')}">
+    <div
+      class="mb-6 rounded-xl border-2 p-6 text-center {(result.flaggedIssues ?? []).some(
+        (f) => f.priority === 'high'
+      )
+        ? 'border-error bg-error/10 text-base-content'
+        : bandColor(result.riskBand ?? '')}"
+    >
       <div class="text-3xl font-bold">
         Score: {result.score === null || result.score === undefined ? 'Incomplete' : result.score}
       </div>

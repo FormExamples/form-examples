@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `asthma_annual_review` with relational tables `patie
 
 Scores symptom control via the Royal College of Physicians Three Questions (0–3), SABA overuse (+2), oral steroid courses (+1 or +3), recent ED/hospital admission (+3), and care-process gaps (inhaler technique +1, missing PAAP +1). Bands: `well-controlled` (0–1, complete only), `partially-controlled` (2–4), `high-risk-uncontrolled` (>=5).
 
+Following NICE NG245, a course of oral corticosteroids, an emergency attendance or an admission is `high-risk-uncontrolled` whatever the total, and any "yes" to the three RCP questions is at least `partially-controlled`; `well-controlled` needs none of these.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

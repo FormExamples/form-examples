@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	fluid.weightKg	fluid.fluidRestriction	note.clinicalNotes
+Dr E. Brooks	doctor	2026-08-22T11:30	paediatrics	IVF-7301	8	full-maintenance	Nil by mouth pre-op maintenance.

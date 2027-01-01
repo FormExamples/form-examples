@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	measures.waistCm	measures.hipCm	measures.heightCm	measures.sex	note.clinicalNotes
+RN K. Morris	nurse-practitioner	2026-08-22T12:00	primary-care	WHT-8401	76	96	170	female	Healthy waist-to-height ratio.

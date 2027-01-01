@@ -52,6 +52,18 @@ jobs:
           fi
           printf 'sha=%s\n' "$rev" >> "$GITHUB_OUTPUT"
 
+      # Publish only a revision that the monorepo's CI has passed.
+      - name: Require a passing CI run for that revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REV: ${{ steps.source_rev.outputs.sha }}
+        run: |
+          passed="$(gh api "repos/FormExamples/form-examples/actions/workflows/ci.yml/runs?head_sha=${REV}&status=success&per_page=1" --jq .total_count)"
+          if [ "${passed:-0}" -lt 1 ]; then
+            echo "::error::no successful CI run for FormExamples/form-examples at ${REV}" >&2
+            exit 1
+          fi
+
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
         with:
           version: '12'

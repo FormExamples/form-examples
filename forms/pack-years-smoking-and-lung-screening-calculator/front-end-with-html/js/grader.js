@@ -7,11 +7,13 @@ export function calculateGrade(data) {
   let riskBand = '';
   let recommendedAction = '';
 
-  if (ev.packYears !== null && complete) {
+  if (ev.contradictory) {
+    recommendedAction = 'Smoking status "never" contradicts the smoking amounts recorded — confirm the history before assessing screening eligibility.';
+  } else if (ev.packYears !== null && complete) {
     if (ev.ldctEligible) {
       riskBand = 'ldct-screening-eligible';
       recommendedAction = `High cumulative exposure (${ev.packYears} pack-years) AND meets USPSTF LDCT screening criteria — offer annual low-dose chest CT plus smoking cessation support.`;
-    } else if (ev.packYears >= 10) {
+    } else if (ev.packYearsRaw >= 10) {
       riskBand = 'moderate-heavy-exposure';
       recommendedAction = `Significant cumulative tobacco exposure (${ev.packYears} pack-years) — offer smoking cessation, evaluate COPD/spirometry if symptomatic, and optimize cardiovascular risk.`;
     } else {

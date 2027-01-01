@@ -16,7 +16,7 @@
     <NumberInput
       id="bloodPressure-systolicBloodPressure"
       label="Systolic blood pressure (mmHg)"
-      min={50}
+      min={40}
       max={300}
       step={1}
       placeholder="e.g. 138"
@@ -28,7 +28,7 @@
     <NumberInput
       id="bloodPressure-diastolicBloodPressure"
       label="Diastolic blood pressure (mmHg)"
-      min={30}
+      min={20}
       max={200}
       step={1}
       placeholder="e.g. 84"

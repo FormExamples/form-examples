@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradePrehospital } from '#lib/engine/prehospital-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1CallerAndScene from '#lib/components/steps/Step1CallerAndScene.svelte';
   import Step2ChiefComplaintAndVitals from '#lib/components/steps/Step2ChiefComplaintAndVitals.svelte';
@@ -86,12 +85,15 @@
     Complete the sixteen sections; triage category, completeness and flagged issues are computed on
     submit.
   </p>
-  <Progress label="Encounter sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Encounter sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Encounter sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -106,22 +108,54 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Prehospital encounter" onsubmit={submit}>
-    <Step1CallerAndScene />
-    <Step2ChiefComplaintAndVitals />
-    <Step3HighRiskSigns />
-    <Step4Triage />
-    <Step5Airway />
-    <Step6Breathing />
-    <Step7Circulation />
-    <Step8Disability />
-    <Step9Exposure />
-    <Step10SampleHistory />
-    <Step11InjuryDetails />
-    <Step12PhysicalExam />
-    <Step13AdditionalInterventions />
-    <Step14AssessmentAndPlan />
-    <Step15Reassessment />
-    <Step16Disposition />
+    <div class="contents" data-step="1">
+      <Step1CallerAndScene />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ChiefComplaintAndVitals />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3HighRiskSigns />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Triage />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Airway />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Breathing />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Circulation />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Disability />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9Exposure />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10SampleHistory />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11InjuryDetails />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12PhysicalExam />
+    </div>
+    <div class="contents" data-step="13">
+      <Step13AdditionalInterventions />
+    </div>
+    <div class="contents" data-step="14">
+      <Step14AssessmentAndPlan />
+    </div>
+    <div class="contents" data-step="15">
+      <Step15Reassessment />
+    </div>
+    <div class="contents" data-step="16">
+      <Step16Disposition />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check &amp; view report</Button>

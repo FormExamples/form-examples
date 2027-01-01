@@ -13,7 +13,7 @@ CREATE TABLE homa_ir_insulin_resistance_calculator.homa_ir_calc (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('endocrinology', 'primary-care', 'obstetrics', '')),
-    fasting_glucose_mmol_l NUMERIC(4,1) CHECK (fasting_glucose_mmol_l IS NULL OR fasting_glucose_mmol_l BETWEEN 2.0 AND 30.0),
+    fasting_glucose_mmol_l NUMERIC(4,1) CHECK (fasting_glucose_mmol_l IS NULL OR fasting_glucose_mmol_l BETWEEN 0.5 AND 100.0),
     fasting_insulin_mu_l NUMERIC(5,1) CHECK (fasting_insulin_mu_l IS NULL OR fasting_insulin_mu_l BETWEEN 0.5 AND 300.0),
     fasting_confirmed VARCHAR(5) NOT NULL DEFAULT '' CHECK (fasting_confirmed IN ('yes', 'no', '')),
     clinical_notes TEXT NOT NULL DEFAULT ''

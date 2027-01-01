@@ -27,8 +27,9 @@ file only records changes scoped to the **Home Blood Pressure Monitoring (HBPM) 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Number limits widened so that extreme but real readings are accepted.
+- A severe reading is flagged even while the diary is incomplete.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -13,7 +13,9 @@ Public-domain hepatology calculator implementing the official NHSBT UKELD Equati
 
 ## Scoring and grading
 
-Computes `UKELD = round(5.395×ln(INR) + 1.485×ln(Cr_µmol) + 3.13×ln(Bili_µmol) − 81.565×ln(Na) + 435.8)`: **Below listing (<49)**, **Meets NHSBT listing threshold (49–59)**, **High mortality / urgent (>=60)**.
+Computes `UKELD = 5.395×ln(INR) + 1.485×ln(Cr_µmol) + 3.13×ln(Bili_µmol) − 81.565×ln(Na) + 435` (Barber et al. 2011): **Below listing (<49)**, **Meets NHSBT listing threshold (49–59)**, **High mortality / urgent (>=60)**.
+
+Thresholds are compared with the unrounded value. The score is shown as a whole number that never crosses a threshold (for example 48.6 is shown as 48, below listing).
 
 ## Wizard steps
 

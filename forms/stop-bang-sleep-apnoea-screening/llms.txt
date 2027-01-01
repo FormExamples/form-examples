@@ -1,6 +1,6 @@
 # STOP-BANG Sleep Apnoea Screening Questionnaire
 
-> Public-domain implementation of the STOP-BANG questionnaire (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
+> Implementation of the STOP-Bang questionnaire, © University Health Network, all rights reserved (permission is needed to use it); (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
 
 ## Docs
 

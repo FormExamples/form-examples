@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "a man",
+      "source": "Cockcroft DW, Gault MH. Nephron 1976;16:31-41 (SI: factor 1.23 men, 1.04 women)",
+      "working": "100 umol/L / 88.4 = 1.131 mg/dL; (140 - 60) x 70 / (72 x 1.131) = 68.8",
+      "set": {
+        "params.ageYears": 60,
+        "params.dosingWeightKg": 70,
+        "params.serumCreatinineUmolL": 100,
+        "params.sex": "male"
+      },
+      "expected": {
+        "score": 68.8,
+        "riskBand": "normal-or-mild"
+      }
+    },
+    {
+      "name": "a woman with severe impairment",
+      "source": "Cockcroft DW, Gault MH. Nephron 1976;16:31-41 (SI: factor 1.23 men, 1.04 women)",
+      "working": "120 umol/L / 88.4 = 1.357 mg/dL; (140 - 80) x 50 / (72 x 1.357) x 0.85 = 26.1; severe is under 30",
+      "set": {
+        "params.ageYears": 80,
+        "params.dosingWeightKg": 50,
+        "params.serumCreatinineUmolL": 120,
+        "params.sex": "female"
+      },
+      "expected": {
+        "score": 26.1,
+        "riskBand": "severe-impairment"
+      }
+    }
+  ]
+}

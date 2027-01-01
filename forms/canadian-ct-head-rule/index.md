@@ -13,7 +13,7 @@ Bedside implementation of the published Canadian CT Head Rule (Stiell et al., La
 
 ## Scoring and grading
 
-Evaluates five **high-risk** criteria (+3 each: GCS <15 at 2h, open/depressed skull fracture, basal skull fracture sign, >=2 episodes of vomiting, age >=65) and two **medium-risk** criteria (+1 each: retrograde amnesia >=30 min, dangerous mechanism). Bands: `no-ct-indicated` (0, complete only), `medium-risk-ct-indicated` (1–2), `high-risk-ct-urgent` (>=3).
+Evaluates five **high-risk** criteria (+3 each: GCS <15 at 2h, open/depressed skull fracture, basal skull fracture sign, >=2 episodes of vomiting, age >=65) and two **medium-risk** criteria (+1 each: retrograde amnesia >=30 min, dangerous mechanism). Bands: `no-ct-indicated` (0, complete only), `medium-risk-ct-indicated` (1–2), `high-risk-ct-urgent` (>=3). The rule's exclusion criteria are not asked: a negative result is flagged with the list to confirm.
 
 ## Wizard steps
 

@@ -35,7 +35,7 @@ export function detectFlaggedIssues(
       category: 'incomplete-assessment',
       priority: 'low',
       description: `Missing POLST element(s): ${ev.missingItems.join(', ')}.`,
-      suggestedAction: 'Complete Sections A, B, C, and both signature confirmations.'
+      suggestedAction: 'Complete Sections A, B, D, and both signature confirmations.'
     });
   }
   return flags;

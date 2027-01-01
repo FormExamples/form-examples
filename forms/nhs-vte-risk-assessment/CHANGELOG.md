@@ -27,6 +27,10 @@ file only records changes scoped to the **NHS National VTE Risk Assessment (NICE
 - _Pending._
 
 ### Fixed
+- Scoring: a medical patient without significantly reduced mobility or
+  qualifying surgery/trauma is no longer advised LMWH for patient-related
+  factors alone; low VTE risk with a medium flag (orthopaedic and maternity
+  settings unchanged).
 - _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 

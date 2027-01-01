@@ -1,0 +1,24 @@
+{
+  "cases": [
+    {
+      "name": "AUDIT-C and MUST are summed",
+      "source": "Bush K et al. Arch Intern Med 1998;158:1789-95 (AUDIT-C); BAPEN MUST 2003; CPOC preoperative optimisation guidance",
+      "working": "AUDIT-C 2 + 2 + 1 = 5; BMI 17.3 scores 2 on MUST, no weight loss, not acutely ill",
+      "set": {
+        "patient.sex": "male",
+        "alcohol.auditCFrequency": 2,
+        "alcohol.auditCTypicalQuantity": 2,
+        "alcohol.auditCBingeFrequency": 1,
+        "nutrition.heightAsCm": 170,
+        "nutrition.weightAsKg": 50,
+        "nutrition.usualWeightAsKg": 50,
+        "nutrition.acutelyIll": "no",
+        "nutrition.noNutritionalIntakeOver5Days": "no"
+      },
+      "expected": {
+        "auditCScore": 5,
+        "mustScore": 2
+      }
+    }
+  ]
+}

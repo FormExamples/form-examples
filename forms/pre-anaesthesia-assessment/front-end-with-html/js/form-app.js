@@ -1032,7 +1032,7 @@ function renderStep8() {
   card.appendChild(g1);
 
   const g2 = document.createElement('div'); g2.className = 'three-col';
-  g2.appendChild(textInput({ label: 'Sodium', section: 'renalHepatic', field: 'sodiumMmolL', type: 'number', min: 100, max: 200, step: 0.1, unit: 'mmol/L' }));
+  g2.appendChild(textInput({ label: 'Sodium', section: 'renalHepatic', field: 'sodiumMmolL', type: 'number', min: 90, max: 200, step: 0.1, unit: 'mmol/L' }));
   g2.appendChild(textInput({ label: 'Potassium', section: 'renalHepatic', field: 'potassiumMmolL', type: 'number', min: 0, max: 10, step: 0.1, unit: 'mmol/L' }));
   g2.appendChild(selectInput({
     label: 'CKD stage', section: 'renalHepatic', field: 'ckdStage',
@@ -1091,7 +1091,7 @@ function renderStep9() {
   const g1 = document.createElement('div'); g1.className = 'three-col';
   g1.appendChild(textInput({ label: 'Hb', section: 'haematology', field: 'hbGL', type: 'number', min: 0, max: 300, unit: 'g/L' }));
   g1.appendChild(textInput({ label: 'WCC', section: 'haematology', field: 'wcc109L', type: 'number', min: 0, max: 200, step: 0.1, unit: '10⁹/L' }));
-  g1.appendChild(textInput({ label: 'Platelets', section: 'haematology', field: 'platelets109L', type: 'number', min: 0, max: 2000, unit: '10⁹/L' }));
+  g1.appendChild(textInput({ label: 'Platelets', section: 'haematology', field: 'platelets109L', type: 'number', min: 0, max: 3000, unit: '10⁹/L' }));
   card.appendChild(g1);
 
   const g2 = document.createElement('div'); g2.className = 'three-col';

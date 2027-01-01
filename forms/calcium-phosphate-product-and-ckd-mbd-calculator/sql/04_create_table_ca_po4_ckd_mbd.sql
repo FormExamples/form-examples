@@ -13,7 +13,7 @@ CREATE TABLE calcium_phosphate_product_and_ckd_mbd_calculator.ca_po4_ckd_mbd (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('nephrology', 'dialysis', '')),
-    corrected_calcium_mmol_l NUMERIC(4,2) CHECK (corrected_calcium_mmol_l IS NULL OR corrected_calcium_mmol_l BETWEEN 1.0 AND 4.5),
+    corrected_calcium_mmol_l NUMERIC(4,2) CHECK (corrected_calcium_mmol_l IS NULL OR corrected_calcium_mmol_l BETWEEN 0.5 AND 6.0),
     serum_phosphate_mmol_l NUMERIC(4,2) CHECK (serum_phosphate_mmol_l IS NULL OR serum_phosphate_mmol_l BETWEEN 0.3 AND 5.0),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );

@@ -986,7 +986,7 @@ function renderStep13() {
     description: 'Domain 8. Blood pressure at or above 180/110, uncontrolled airways disease, an ejection fraction below 40%, or an unassessed high STOP-BANG all trigger it.'
   });
   card.appendChild(grid('three-col', [
-    textInput({ label: 'Systolic BP', section: 'cardioresp', field: 'systolicBp', type: 'number', min: 50, max: 300, unit: 'mmHg' }),
+    textInput({ label: 'Systolic BP', section: 'cardioresp', field: 'systolicBp', type: 'number', min: 40, max: 300, unit: 'mmHg' }),
     textInput({ label: 'Diastolic BP', section: 'cardioresp', field: 'diastolicBp', type: 'number', min: 20, max: 200, unit: 'mmHg' }),
     textInput({ label: 'Heart rate', section: 'cardioresp', field: 'heartRate', type: 'number', min: 20, max: 250, unit: 'bpm' })
   ]));
@@ -996,7 +996,7 @@ function renderStep13() {
     selectInput({ label: 'Exercise tolerance', section: 'cardioresp', field: 'exerciseTolerance', options: OPTIONS.exerciseTolerance })
   ]));
   card.appendChild(grid('two-col', [
-    textInput({ label: 'Ejection fraction', section: 'cardioresp', field: 'ejectionFractionPercent', type: 'number', min: 5, max: 80, unit: '%' }),
+    textInput({ label: 'Ejection fraction', section: 'cardioresp', field: 'ejectionFractionPercent', type: 'number', min: 1, max: 90, unit: '%' }),
     textInput({ label: 'Echocardiogram date', section: 'cardioresp', field: 'echoDate', type: 'date' })
   ]));
   card.appendChild(subHead('Respiratory'));

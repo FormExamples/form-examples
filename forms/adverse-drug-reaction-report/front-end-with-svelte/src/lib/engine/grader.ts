@@ -1,5 +1,5 @@
 import type { AssessmentData, GradingResult } from './types.js';
-import { evaluateScore } from './rules.js';
+import { SERIOUS_REACTIONS, evaluateScore } from './rules.js';
 import { detectFlaggedIssues } from './flags.js';
 
 export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
@@ -23,6 +23,11 @@ export function calculateGrade(data: Partial<AssessmentData>): GradingResult {
     riskBand = 'doubtful-adr';
     recommendedAction =
       'Doubtful ADR (Naranjo <= 0) \u2014 reaction likely related to factors other than the suspected drug; review differential diagnoses.';
+  }
+  const seriousness = SERIOUS_REACTIONS[data?.identification?.seriousness ?? ''];
+  if (seriousness) {
+    const advice = `SERIOUS reaction (${seriousness}) — submit an MHRA Yellow Card (or FDA MedWatch) report whatever the causality score.`;
+    recommendedAction = `${advice} ${recommendedAction || 'Complete the Naranjo items to classify causality.'}`;
   }
   const score = !complete && riskBand === '' ? null : ev.totalScore;
   const flaggedIssues = detectFlaggedIssues(data, ev, riskBand);

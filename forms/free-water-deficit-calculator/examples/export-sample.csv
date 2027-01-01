@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,fluid.weightKg,fluid.serumSodiumMmolL,fluid.tbwGroup,note.clinicalNotes
+Dr J. Reed,doctor,2026-08-22T11:00,acute-medicine,FWD-7201,70,142,adult-male,Normonatraemic.

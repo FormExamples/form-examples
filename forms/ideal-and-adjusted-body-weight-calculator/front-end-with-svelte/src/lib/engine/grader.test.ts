@@ -115,6 +115,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'aligned-male': ['aligned-with-ibw', 70.5],
+  'underweight-female': ['use-actual-body-weight-underweight', 56.9],
+  'obese-adjusted-bw': ['use-adjusted-body-weight', 75],
+  'incomplete-blank': ['', null]
+};
+
 describe('Ideal Body Weight (Devine), Adjusted BW & ARDS Tidal Volume Calculator scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -129,9 +137,109 @@ describe('Ideal Body Weight (Devine), Adjusted BW & ARDS Tidal Volume Calculator
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });
   }
+});
+
+describe('audit 2026-12-31 cases', () => {
+  const cases = [
+    {
+      name: 'just-below-ideal',
+      state: {
+        context: {
+          clinicianName: 'Dr R. Patel',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T11:30',
+          careSetting: 'icu'
+        },
+        identification: {
+          patientIdentifier: 'IBW-8301'
+        },
+        body: {
+          heightCm: 175,
+          actualWeightKg: 65,
+          sex: 'male'
+        },
+        note: {
+          clinicalNotes: 'Lung-protective ventilation setup.'
+        }
+      },
+      expect: {
+        riskBand: 'use-actual-body-weight-underweight',
+        score: 70.5
+      },
+      flags: [],
+      noflags: ['F-IBW-HEIGHT-001']
+    },
+    {
+      name: 'short-stature',
+      state: {
+        context: {
+          clinicianName: 'Dr R. Patel',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T11:30',
+          careSetting: 'icu'
+        },
+        identification: {
+          patientIdentifier: 'IBW-8301'
+        },
+        body: {
+          heightCm: 150,
+          actualWeightKg: 48,
+          sex: 'male'
+        },
+        note: {
+          clinicalNotes: 'Lung-protective ventilation setup.'
+        }
+      },
+      expect: {
+        riskBand: 'aligned-with-ibw',
+        score: 47.8
+      },
+      flags: ['F-IBW-HEIGHT-001'],
+      noflags: []
+    },
+    {
+      name: 'exactly-one-point-two-times-ideal',
+      state: {
+        context: {
+          clinicianName: 'Dr R. Patel',
+          clinicianRole: 'doctor',
+          assessedAt: '2026-08-22T11:30',
+          careSetting: 'icu'
+        },
+        identification: {
+          patientIdentifier: 'IBW-8301'
+        },
+        body: {
+          heightCm: 175,
+          actualWeightKg: 85,
+          sex: 'male'
+        },
+        note: {
+          clinicalNotes: 'Lung-protective ventilation setup.'
+        }
+      },
+      expect: {
+        riskBand: 'use-adjusted-body-weight'
+      },
+      flags: [],
+      noflags: []
+    }
+  ];
+
+  it.each(cases)('$name', ({ state, expect: wanted, flags, noflags }) => {
+    const result = calculateGrade(state as never) as unknown as Record<string, unknown>;
+    const raised = (result.flaggedIssues ?? result.flags ?? []) as {
+      id?: string;
+      flagId?: string;
+    }[];
+    const ids = raised.map((f) => f.id ?? f.flagId);
+    expect(result).toMatchObject(wanted);
+    for (const id of flags) expect(ids).toContain(id);
+    for (const id of noflags) expect(ids).not.toContain(id);
+  });
 });

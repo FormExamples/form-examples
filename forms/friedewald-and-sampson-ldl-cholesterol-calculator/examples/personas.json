@@ -189,6 +189,179 @@
           }
         ]
       }
+    },
+    {
+      "name": "sampson-9-0-within-limit",
+      "description": "TG 9.0 mmol/L is within the Sampson limit.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIP-7801"
+        },
+        "lipids": {
+          "totalCholesterolMmolL": 8,
+          "hdlCholesterolMmolL": 1,
+          "triglyceridesMmolL": 9
+        },
+        "note": {
+          "clinicalNotes": "TG 9.0 mmol/L is within the Sampson limit."
+        }
+      },
+      "expected": {
+        "score": 3.17,
+        "riskBand": "elevated-ldl",
+        "recommendedAction": "Elevated LDL-C (3.17 mmol/L; Non-HDL-C 7 mmol/L) — compute 10-year CVD risk (QRISK3 / SCORE2 / PREVENT) to guide statin therapy.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LIP-LDL",
+            "instrument": "ldl-calculator",
+            "points": 32,
+            "band": "",
+            "category": "ldl-cholesterol",
+            "description": "Calculated LDL-C = 3.17 mmol/L via sampson-2020 (Sampson=3.17, Friedewald=2.91, Non-HDL-C=7 mmol/L)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-LIP-TG-001",
+            "category": "hypertriglyceridaemia-sampson-switch",
+            "priority": "high",
+            "description": "Triglycerides 9 mmol/L (>= 4.5 mmol/L / 400 mg/dL) — Friedewald formula is invalid; switched to NIH Sampson 2020 equation (check pancreatitis risk if TG >= 10 mmol/L).",
+            "suggestedAction": "Use Non-HDL-C and ApoB alongside Sampson LDL-C; evaluate secondary hypertriglyceridaemia (diabetes, alcohol, hypothyroidism)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "tg-9-1-above-limit",
+      "description": "TG 9.1 mmol/L is above 800 mg/dL: LDL-C withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIP-7801"
+        },
+        "lipids": {
+          "totalCholesterolMmolL": 8,
+          "hdlCholesterolMmolL": 1,
+          "triglyceridesMmolL": 9.1
+        },
+        "note": {
+          "clinicalNotes": "TG 9.1 mmol/L is above 800 mg/dL: LDL-C withheld."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "LDL-C not calculated: triglycerides 9.1 mmol/L exceed the 800 mg/dL (9.03 mmol/L) limit of the Sampson equation — use non-HDL-C (7 mmol/L) or a direct LDL-C assay.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-LIP-TG-002",
+            "category": "hypertriglyceridaemia-sampson-switch",
+            "priority": "high",
+            "description": "Triglycerides 9.1 mmol/L exceed 800 mg/dL (9.03 mmol/L) — neither Friedewald nor Sampson is valid (pancreatitis risk if TG >= 10 mmol/L).",
+            "suggestedAction": "Use Non-HDL-C, ApoB or a direct LDL-C assay; evaluate secondary hypertriglyceridaemia and assess pancreatitis risk."
+          }
+        ]
+      }
+    },
+    {
+      "name": "hdl-not-below-total",
+      "description": "HDL above total cholesterol is impossible: LDL-C withheld.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIP-7801"
+        },
+        "lipids": {
+          "totalCholesterolMmolL": 2,
+          "hdlCholesterolMmolL": 4,
+          "triglyceridesMmolL": 1
+        },
+        "note": {
+          "clinicalNotes": "HDL above total cholesterol is impossible: LDL-C withheld."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "LDL-C not calculated: HDL cholesterol is not below total cholesterol, which is impossible — check both results and their units.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-LIP-INPUT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "HDL cholesterol is not below total cholesterol — impossible, so LDL-C and non-HDL-C are withheld.",
+            "suggestedAction": "Check both results and their units, and repeat the lipid profile if needed."
+          }
+        ]
+      }
+    },
+    {
+      "name": "equation-gives-negative-ldl",
+      "description": "Friedewald gives a negative value: LDL-C withheld, not clamped to 0.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T14:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIP-7801"
+        },
+        "lipids": {
+          "totalCholesterolMmolL": 2,
+          "hdlCholesterolMmolL": 1.5,
+          "triglyceridesMmolL": 4
+        },
+        "note": {
+          "clinicalNotes": "Friedewald gives a negative value: LDL-C withheld, not clamped to 0."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "LDL-C not calculated: the equation gives zero or less, which is not a real value — check the results or request a direct LDL-C assay (non-HDL-C 0.5 mmol/L).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-LIP-INPUT-002",
+            "category": "other",
+            "priority": "medium",
+            "description": "The LDL-C equation gives zero or less for these results, so LDL-C is withheld.",
+            "suggestedAction": "Check the results, or request a direct LDL-C assay."
+          }
+        ]
+      }
     }
   ]
 }

@@ -61,9 +61,9 @@
       <span class="mr-2 font-medium text-base-content/80">Band</span>
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
-        <option value="light-recovery-rehab-zone">Light / Rehab (&lt;60% HRR)</option>
-        <option value="moderate-aerobic-zone">Moderate Aerobic (60–79% HRR)</option>
-        <option value="vigorous-anaerobic-zone">Vigorous / Threshold (&gt;=80% HRR)</option>
+        <option value="light-recovery-rehab-zone">Light / Rehab (&lt;40% HRR)</option>
+        <option value="moderate-aerobic-zone">Moderate Aerobic (40–59% HRR)</option>
+        <option value="vigorous-anaerobic-zone">Vigorous / Threshold (&gt;=60% HRR)</option>
       </select>
     </label>
   </div>

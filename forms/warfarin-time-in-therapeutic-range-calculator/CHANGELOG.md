@@ -27,8 +27,8 @@ file only records changes scoped to the **Warfarin Time in Therapeutic Range (TT
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- A latest INR outside both usual target ranges is flagged and is not "adequate control"; more results in range than tests is rejected.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

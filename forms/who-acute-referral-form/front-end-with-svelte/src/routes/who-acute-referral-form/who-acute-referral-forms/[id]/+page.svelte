@@ -2,16 +2,15 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateReferral } from '#lib/engine/referral-validator.js';
   import { detectFlaggedIssues } from '#lib/engine/flagged-issues.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1PatientIdentification from '#lib/components/steps/Step1PatientIdentification.svelte';
   import Step2FacilityAndTransport from '#lib/components/steps/Step2FacilityAndTransport.svelte';
@@ -86,12 +85,15 @@
     Complete the eight sections using the SBAR framework; the completeness summary and flagged
     issues are computed on submit.
   </p>
-  <Progress label="Referral sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Referral sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Referral sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -106,14 +108,30 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="WHO acute referral form" onsubmit={submit}>
-    <Step1PatientIdentification />
-    <Step2FacilityAndTransport />
-    <Step3Situation />
-    <Step4Background />
-    <Step5Assessment />
-    <Step6Recommendations />
-    <Step7ProviderSignoff />
-    <Step8ReferralFacilityReceipt />
+    <div class="contents" data-step="1">
+      <Step1PatientIdentification />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2FacilityAndTransport />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Situation />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Background />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Assessment />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Recommendations />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7ProviderSignoff />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8ReferralFacilityReceipt />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check &amp; view report</Button>

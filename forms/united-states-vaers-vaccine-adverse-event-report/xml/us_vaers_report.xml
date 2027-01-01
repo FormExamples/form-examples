@@ -13,6 +13,7 @@
 <life_threatening_or_death>yes</life_threatening_or_death>
 <hospitalization_or_disability>yes</hospitalization_or_disability>
 <er_or_doctor_visit>yes</er_or_doctor_visit>
+<reportable_table_event>yes</reportable_table_event>
 <vaccine_lot_recorded>yes</vaccine_lot_recorded>
 <clinical_notes>Example text.</clinical_notes>
 </us_vaers_report>

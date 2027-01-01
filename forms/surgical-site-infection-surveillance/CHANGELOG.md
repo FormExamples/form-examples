@@ -27,8 +27,9 @@ file only records changes scoped to the **Surgical Site Infection (SSI) Surveill
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+- The class now follows tissue depth (CDC NHSN) instead of added points: organ/space alone is deep/organ-space, and superficial-only with pus and culture stays superficial.
+- Contradictory or missing depth with a positive criterion withholds the class and raises a high-priority flag.
+- Deep or organ/space infection raises a high-priority flag.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "name": "normal renal function",
+      "source": "Winter ME, Tozer TN. In: Applied Pharmacokinetics; Sheiner LB, Tozer TN 1978",
+      "working": "10 / (0.02 x 28 + 0.1 = 0.66) = 15.2",
+      "set": {
+        "tdm.measuredPhenytoinMgL": 10,
+        "tdm.serumAlbuminGL": 28,
+        "tdm.crclUnder10": "no"
+      },
+      "expected": {
+        "score": 15.2,
+        "riskBand": "therapeutic-phenytoin"
+      }
+    },
+    {
+      "name": "creatinine clearance under 10",
+      "source": "Winter ME, Tozer TN. In: Applied Pharmacokinetics; Sheiner LB, Tozer TN 1978",
+      "working": "6 / (0.01 x 20 + 0.1 = 0.30) = 20.0",
+      "set": {
+        "tdm.measuredPhenytoinMgL": 6,
+        "tdm.serumAlbuminGL": 20,
+        "tdm.crclUnder10": "yes"
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "therapeutic-phenytoin"
+      }
+    },
+    {
+      "name": "a low level stays low",
+      "source": "Winter ME, Tozer TN. In: Applied Pharmacokinetics; Sheiner LB, Tozer TN 1978",
+      "working": "4 / (0.02 x 40 + 0.1 = 0.90) = 4.4",
+      "set": {
+        "tdm.measuredPhenytoinMgL": 4,
+        "tdm.serumAlbuminGL": 40,
+        "tdm.crclUnder10": "no"
+      },
+      "expected": {
+        "score": 4.4,
+        "riskBand": "subtherapeutic-phenytoin"
+      }
+    }
+  ]
+}

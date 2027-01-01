@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "two STOP answers and male sex are high risk",
+      "source": "Chung F et al. Anesthesiology 2008;108:812-21; Br J Anaesth 2012;108:768-75 (two STOP answers with male sex, BMI or neck is high risk)",
+      "working": "snoring + tired + male = 3",
+      "set": {
+        "sb.snoring": "yes",
+        "sb.tired": "yes",
+        "sb.observedApnoea": "no",
+        "sb.bloodPressure": "no",
+        "sb.bmiOver35": "no",
+        "sb.ageOver50": "no",
+        "sb.neckOver40": "no",
+        "sb.maleGender": "yes"
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "high-risk-osa"
+      }
+    },
+    {
+      "name": "one answer is low risk",
+      "source": "Chung F et al. Anesthesiology 2008;108:812-21; Br J Anaesth 2012;108:768-75 (two STOP answers with male sex, BMI or neck is high risk)",
+      "working": "snoring",
+      "set": {
+        "sb.snoring": "yes",
+        "sb.tired": "no",
+        "sb.observedApnoea": "no",
+        "sb.bloodPressure": "no",
+        "sb.bmiOver35": "no",
+        "sb.ageOver50": "no",
+        "sb.neckOver40": "no",
+        "sb.maleGender": "no"
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "low-risk-osa"
+      }
+    }
+  ]
+}

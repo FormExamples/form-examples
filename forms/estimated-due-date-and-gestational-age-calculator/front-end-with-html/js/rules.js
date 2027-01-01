@@ -19,9 +19,14 @@ export function evaluatePregnancyDating(data) {
   if (lmpStr && refStr && cycleDays !== null) {
     const lmpMs = Date.parse(`${lmpStr}T00:00:00Z`);
     const refMs = Date.parse(`${refStr}T00:00:00Z`);
-    if (Number.isFinite(lmpMs) && Number.isFinite(refMs)) {
+    const elapsedDays = Math.round((refMs - lmpMs) / 86400000);
+    // Dates that cannot describe a current pregnancy are not calculated. The
+    // 45-week ceiling is this form's own plausibility limit.
+    if (elapsedDays < 0) missingItems.push('LMP on or before the assessment date');
+    else if (elapsedDays >= 45 * 7) missingItems.push('LMP within 45 weeks of the assessment date (check the dates)');
+    if (Number.isFinite(lmpMs) && Number.isFinite(refMs) && elapsedDays >= 0 && elapsedDays < 45 * 7) {
       const cycleAdj = cycleDays - 28;
-      const totalDays = Math.max(0, Math.round((refMs - lmpMs) / 86400000) - cycleAdj);
+      const totalDays = Math.max(0, elapsedDays - cycleAdj);
       gaWeeks = Math.floor(totalDays / 7);
       gaRemDays = totalDays % 7;
       const eddDate = new Date(lmpMs + (280 + cycleAdj) * 86400000);

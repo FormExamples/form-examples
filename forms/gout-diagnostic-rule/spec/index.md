@@ -16,6 +16,8 @@ An unanswered scored item is never treated as normal or reassuring. When any req
 
 ## 4. Safety Flags
 
+The septic arthritis caveat is raised when the score is 4.5 or more, or when the joint is red at any score: a low probability of gout does not make a red joint safe (NICE NG219 1.1.3 and 1.1.4).
+
 Allowed flag categories: `septic-arthritis-caveat`, `incomplete-assessment`, `other`.
 
 ## 5. References

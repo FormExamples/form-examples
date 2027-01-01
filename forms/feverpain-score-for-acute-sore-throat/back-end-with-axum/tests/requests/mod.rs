@@ -10,3 +10,4 @@ mod feverpain_score;
 mod feverpain_score_grade;
 mod feverpain_score_grade_rule;
 mod feverpain_score_grade_flag;
+mod live_parent;

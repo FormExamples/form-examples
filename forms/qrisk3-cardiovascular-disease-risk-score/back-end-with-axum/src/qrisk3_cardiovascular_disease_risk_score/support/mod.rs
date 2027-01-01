@@ -5,6 +5,7 @@
 pub mod audit;
 pub mod auth;
 pub mod model;
+pub mod nul;
 pub mod patch;
 pub mod prelude;
 pub mod seed;

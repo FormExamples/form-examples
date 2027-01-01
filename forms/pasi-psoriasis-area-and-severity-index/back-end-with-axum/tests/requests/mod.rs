@@ -10,3 +10,4 @@ mod pasi_psoriasis;
 mod pasi_psoriasis_grade;
 mod pasi_psoriasis_grade_rule;
 mod pasi_psoriasis_grade_flag;
+mod live_parent;

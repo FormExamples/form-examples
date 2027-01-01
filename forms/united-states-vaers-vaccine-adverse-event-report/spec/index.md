@@ -10,7 +10,9 @@ Stored in PostgreSQL schema `united_states_vaers_vaccine_adverse_event_report` w
 
 ## 3. Scoring and Incomplete-Assessment Policy
 
-Triages adverse events following immunization across statutory serious criteria and batch traceability: **Non-serious local reaction (0–1)**, **Standard VAERS report (2–3)**, **Mandatory urgent serious-AEFI VAERS report (>=4)**.
+Triages adverse events following immunization across statutory serious criteria and batch traceability: **Non-serious local reaction (0–1)**, **Standard VAERS report (2–3, or any legally reportable event)**, **Mandatory urgent serious-AEFI VAERS report (>=4)**.
+
+The form asks whether the event is in the VAERS Table of Reportable Events within its time interval, or is a package-insert contraindication to further doses (`reportableTableEvent`, column `reportable_table_event`). Health care providers must by law report both (42 U.S.C. § 300aa-25(b)). A "yes" scores no points, but grades at least **Standard VAERS report** and raises a `high` `other` flag; the question is required before **Non-serious local reaction** can be given. 21 CFR 600.80 binds licence holders (manufacturers), not providers, and is not cited as the provider's duty.
 
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 

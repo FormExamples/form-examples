@@ -10,3 +10,4 @@ mod nhs_vte_assess;
 mod nhs_vte_assess_grade;
 mod nhs_vte_assess_grade_rule;
 mod nhs_vte_assess_grade_flag;
+mod live_parent;

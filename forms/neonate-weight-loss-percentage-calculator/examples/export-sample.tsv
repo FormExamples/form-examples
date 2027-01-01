@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	neonate.birthWeightGrams	neonate.currentWeightGrams	neonate.postnatalAgeDays	note.clinicalNotes
+MW C. Patel	other	2026-08-22T10:00	postnatal-ward	NEO-9901	3400	3250	4	Day 4 routine postnatal weigh; feeding well.

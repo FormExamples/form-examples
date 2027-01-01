@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "a total of 15",
+      "source": "Vincent JL et al. Intensive Care Med 1996;22:707-10 (SI units)",
+      "working": "P/F 180 ventilated (3) + platelets 45 (3) + bilirubin 60 (2) + noradrenaline 0.2 (4) + GCS 13 (1) + creatinine 200 (2)",
+      "set": {
+        "baseline.baselineSofaTotal": 0,
+        "respiration.pao2Fio2Ratio": 180,
+        "respiration.respiratorySupport": "ventilated",
+        "coagulation.platelets": 45,
+        "liver.bilirubin": 60,
+        "cardiovascular.map": 65,
+        "cardiovascular.vasopressor": "noradrenaline",
+        "cardiovascular.vasopressorDose": 0.2,
+        "cns.glasgowComaScale": 13,
+        "cns.sedated": "no",
+        "renal.creatinine": 200,
+        "renal.urineOutput": 700
+      },
+      "expected": {
+        "totalSofa": 15
+      }
+    },
+    {
+      "name": "normal values score 0",
+      "source": "Vincent JL et al. Intensive Care Med 1996;22:707-10 (SI units)",
+      "working": "every organ normal",
+      "set": {
+        "baseline.baselineSofaTotal": 0,
+        "respiration.pao2Fio2Ratio": 450,
+        "respiration.respiratorySupport": "none",
+        "coagulation.platelets": 250,
+        "liver.bilirubin": 10,
+        "cardiovascular.map": 80,
+        "cardiovascular.vasopressor": "none",
+        "cardiovascular.vasopressorDose": null,
+        "cns.glasgowComaScale": 15,
+        "cns.sedated": "no",
+        "renal.creatinine": 80,
+        "renal.urineOutput": 1500
+      },
+      "expected": {
+        "totalSofa": 0
+      }
+    }
+  ]
+}

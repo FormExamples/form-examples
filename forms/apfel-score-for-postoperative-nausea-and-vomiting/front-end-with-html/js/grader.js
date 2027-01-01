@@ -16,7 +16,9 @@ export function calculateGrade(data) {
   }
   else if (complete) {
     riskBand = "low-risk";
-    recommendedAction = "Low PONV risk (10\u201321%) \u2014 consider 0\u20131 prophylactic antiemetic or wait-and-see with rescue antiemetic prescribed (SAMBA 2020 guidelines).";
+    recommendedAction = ev.totalScore === 0
+      ? "Low PONV risk (about 10%; no risk factors) — no routine multimodal prophylaxis; a single antiemetic or rescue antiemetic as clinically indicated (Fourth Consensus Guidelines, 2020)."
+      : "Low PONV risk (about 21%; 1 risk factor) — administer 2 prophylactic antiemetics from distinct classes; the Fourth Consensus Guidelines (2020) recommend multimodal prophylaxis for adults with any risk factor.";
   }
   const score = !complete && riskBand === '' ? null : ev.totalScore;
   const flaggedIssues = detectFlaggedIssues(data, ev, riskBand);

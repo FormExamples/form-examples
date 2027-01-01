@@ -2,16 +2,15 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateNEWS2 } from '#lib/engine/news2-calculator.js';
   import { detectFlaggedIssues } from '#lib/engine/flagged-issues.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2NextOfKinGP from '#lib/components/steps/Step2NextOfKinGP.svelte';
@@ -89,12 +88,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the fourteen sections; the NEWS2 score and clinical response are computed on submit.
   </p>
-  <Progress label="Casualty card sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Casualty card sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Casualty card sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -109,20 +111,48 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Casualty card" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2NextOfKinGP />
-    <Step3ArrivalTriage />
-    <Step4PresentingComplaint />
-    <Step5PainAssessment />
-    <Step6MedicalHistory />
-    <Step7VitalSigns />
-    <Step8PrimarySurvey />
-    <Step9ClinicalExamination />
-    <Step10Investigations />
-    <Step11Treatment />
-    <Step12AssessmentPlan />
-    <Step13Disposition />
-    <Step14SafeguardingConsent />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2NextOfKinGP />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3ArrivalTriage />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4PresentingComplaint />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5PainAssessment />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6MedicalHistory />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7VitalSigns />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8PrimarySurvey />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9ClinicalExamination />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10Investigations />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11Treatment />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12AssessmentPlan />
+    </div>
+    <div class="contents" data-step="13">
+      <Step13Disposition />
+    </div>
+    <div class="contents" data-step="14">
+      <Step14SafeguardingConsent />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute NEWS2 &amp; view report</Button>

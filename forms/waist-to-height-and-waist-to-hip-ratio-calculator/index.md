@@ -13,7 +13,7 @@ Public-domain anthropometric screening calculator implementing NICE Guideline NG
 
 ## Scoring and grading
 
-Computes **Waist-to-Height Ratio (WHtR)**: **Healthy (<0.50)**, **Increased central adiposity (0.50–0.59)**, **High central adiposity (>=0.60)**, plus WHO **Waist-to-Hip Ratio** flag (>=0.90 men / >=0.85 women).
+Computes **Waist-to-Height Ratio (WHtR)**: **Healthy (<0.50)**, **Increased central adiposity (0.50–0.59)**, **High central adiposity (>=0.60)**, plus WHO **Waist-to-Hip Ratio** flag (>=0.90 men / >=0.85 women). Ratios are compared with these cut-offs before rounding; where rounding to two decimals would reach a cut-off, the displayed value is truncated instead.
 
 ## Wizard steps
 

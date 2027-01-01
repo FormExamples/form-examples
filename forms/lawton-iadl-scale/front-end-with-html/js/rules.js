@@ -8,9 +8,9 @@ export function evaluateScore(data) {
   {
     const val = String(iadl.telephone ?? '');
     if (!val) missingItems.push("1. Ability to use telephone");
-  else if (val === "independent") {
+  else if (val === "independent" || val === "assisted") {
     rawScore += 1;
-    firedRules.push({ id: "R-LAWTON-01", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: "1. Ability to use telephone: independent (+1)." });
+    firedRules.push({ id: "R-LAWTON-01", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: `1. Ability to use telephone: ${val === 'assisted' ? 'some help' : 'independent'} (+1).` });
   }
   }
   {
@@ -32,25 +32,25 @@ export function evaluateScore(data) {
   {
     const val = String(iadl.housekeeping ?? '');
     if (!val) missingItems.push("4. Housekeeping");
-  else if (val === "independent") {
+  else if (val === "independent" || val === "assisted") {
     rawScore += 1;
-    firedRules.push({ id: "R-LAWTON-04", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: "4. Housekeeping: independent (+1)." });
+    firedRules.push({ id: "R-LAWTON-04", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: `4. Housekeeping: ${val === 'assisted' ? 'some help' : 'independent'} (+1).` });
   }
   }
   {
     const val = String(iadl.laundry ?? '');
     if (!val) missingItems.push("5. Laundry");
-  else if (val === "independent") {
+  else if (val === "independent" || val === "assisted") {
     rawScore += 1;
-    firedRules.push({ id: "R-LAWTON-05", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: "5. Laundry: independent (+1)." });
+    firedRules.push({ id: "R-LAWTON-05", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: `5. Laundry: ${val === 'assisted' ? 'some help' : 'independent'} (+1).` });
   }
   }
   {
     const val = String(iadl.transportation ?? '');
     if (!val) missingItems.push("6. Mode of transportation");
-  else if (val === "independent") {
+  else if (val === "independent" || val === "assisted") {
     rawScore += 1;
-    firedRules.push({ id: "R-LAWTON-06", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: "6. Mode of transportation: independent (+1)." });
+    firedRules.push({ id: "R-LAWTON-06", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: `6. Mode of transportation: ${val === 'assisted' ? 'some help' : 'independent'} (+1).` });
   }
   }
   {
@@ -64,9 +64,9 @@ export function evaluateScore(data) {
   {
     const val = String(iadl.finances ?? '');
     if (!val) missingItems.push("8. Ability to handle finances");
-  else if (val === "independent") {
+  else if (val === "independent" || val === "assisted") {
     rawScore += 1;
-    firedRules.push({ id: "R-LAWTON-08", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: "8. Ability to handle finances: independent (+1)." });
+    firedRules.push({ id: "R-LAWTON-08", instrument: "lawton-iadl", points: 1, band: '', category: "iadl", description: `8. Ability to handle finances: ${val === 'assisted' ? 'some help' : 'independent'} (+1).` });
   }
   }
   const totalScore = rawScore;

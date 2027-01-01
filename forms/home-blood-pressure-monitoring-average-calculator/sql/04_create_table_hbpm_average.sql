@@ -13,14 +13,14 @@ CREATE TABLE home_blood_pressure_monitoring_average_calculator.hbpm_average (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('primary-care', 'self-assessment', 'cardiology', '')),
-    day2_sbp INTEGER CHECK (day2_sbp IS NULL OR day2_sbp BETWEEN 70 AND 260),
-    day2_dbp INTEGER CHECK (day2_dbp IS NULL OR day2_dbp BETWEEN 40 AND 160),
-    day3_sbp INTEGER CHECK (day3_sbp IS NULL OR day3_sbp BETWEEN 70 AND 260),
-    day3_dbp INTEGER CHECK (day3_dbp IS NULL OR day3_dbp BETWEEN 40 AND 160),
-    day4_sbp INTEGER CHECK (day4_sbp IS NULL OR day4_sbp BETWEEN 70 AND 260),
-    day4_dbp INTEGER CHECK (day4_dbp IS NULL OR day4_dbp BETWEEN 40 AND 160),
-    day5_sbp INTEGER CHECK (day5_sbp IS NULL OR day5_sbp BETWEEN 70 AND 260),
-    day5_dbp INTEGER CHECK (day5_dbp IS NULL OR day5_dbp BETWEEN 40 AND 160),
+    day2_sbp INTEGER CHECK (day2_sbp IS NULL OR day2_sbp BETWEEN 40 AND 300),
+    day2_dbp INTEGER CHECK (day2_dbp IS NULL OR day2_dbp BETWEEN 20 AND 200),
+    day3_sbp INTEGER CHECK (day3_sbp IS NULL OR day3_sbp BETWEEN 40 AND 300),
+    day3_dbp INTEGER CHECK (day3_dbp IS NULL OR day3_dbp BETWEEN 20 AND 200),
+    day4_sbp INTEGER CHECK (day4_sbp IS NULL OR day4_sbp BETWEEN 40 AND 300),
+    day4_dbp INTEGER CHECK (day4_dbp IS NULL OR day4_dbp BETWEEN 20 AND 200),
+    day5_sbp INTEGER CHECK (day5_sbp IS NULL OR day5_sbp BETWEEN 40 AND 300),
+    day5_dbp INTEGER CHECK (day5_dbp IS NULL OR day5_dbp BETWEEN 20 AND 200),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );
 

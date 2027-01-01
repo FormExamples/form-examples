@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeEuTrauma } from '#lib/engine/eu-trauma-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1PatientRegistration from '#lib/components/steps/Step1PatientRegistration.svelte';
   import Step2ChiefComplaintAndVitals from '#lib/components/steps/Step2ChiefComplaintAndVitals.svelte';
@@ -93,12 +92,15 @@
     Complete the seventeen sections; triage classification, completeness, and flagged issues are
     computed on submit.
   </p>
-  <Progress label="Encounter sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Encounter sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Encounter sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -113,23 +115,57 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Emergency unit trauma encounter" onsubmit={submit}>
-    <Step1PatientRegistration />
-    <Step2ChiefComplaintAndVitals />
-    <Step3HighRiskSigns />
-    <Step4Triage />
-    <Step5Airway />
-    <Step6Breathing />
-    <Step7Circulation />
-    <Step8Disability />
-    <Step9ExposureAndFast />
-    <Step10InjuryHistory />
-    <Step11PastHistories />
-    <Step12PhysicalExam />
-    <Step13AssessmentAndPlan />
-    <Step14Diagnostics />
-    <Step15MedicationsAndProcedures />
-    <Step16Reassessment />
-    <Step17Disposition />
+    <div class="contents" data-step="1">
+      <Step1PatientRegistration />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ChiefComplaintAndVitals />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3HighRiskSigns />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Triage />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Airway />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Breathing />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Circulation />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Disability />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9ExposureAndFast />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10InjuryHistory />
+    </div>
+    <div class="contents" data-step="11">
+      <Step11PastHistories />
+    </div>
+    <div class="contents" data-step="12">
+      <Step12PhysicalExam />
+    </div>
+    <div class="contents" data-step="13">
+      <Step13AssessmentAndPlan />
+    </div>
+    <div class="contents" data-step="14">
+      <Step14Diagnostics />
+    </div>
+    <div class="contents" data-step="15">
+      <Step15MedicationsAndProcedures />
+    </div>
+    <div class="contents" data-step="16">
+      <Step16Reassessment />
+    </div>
+    <div class="contents" data-step="17">
+      <Step17Disposition />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Check &amp; view report</Button>

@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { resultStore } from '#lib/stores/result.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateGrade } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleReports } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1ReviewIdentification from '#lib/components/steps/Step1ReviewIdentification.svelte';
   import Step2WorkerIdentification from '#lib/components/steps/Step2WorkerIdentification.svelte';
@@ -80,12 +79,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the six sections; the four-axis grade is computed on submit.
   </p>
-  <Progress label="Review sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Review sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Review sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={resultStore.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -100,12 +102,24 @@
   <RestoreBanner show={resultStore.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Neurodiversity adjustment review" onsubmit={submit}>
-    <Step1ReviewIdentification />
-    <Step2WorkerIdentification />
-    <Step3Effectiveness />
-    <Step4WorkerExperience />
-    <Step5ChangesAndNextSteps />
-    <Step6SignOff />
+    <div class="contents" data-step="1">
+      <Step1ReviewIdentification />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2WorkerIdentification />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Effectiveness />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4WorkerExperience />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5ChangesAndNextSteps />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6SignOff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view review</Button>

@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "name": "one point is a minor stroke",
+      "source": "National Institutes of Health Stroke Scale; Brott T et al. Stroke 1989;20:864-70",
+      "working": "facial palsy 1",
+      "set": {
+        "nihssAssessment.consciousness": 0,
+        "nihssAssessment.consciousnessQuestions": 0,
+        "nihssAssessment.consciousnessCommands": 0,
+        "nihssAssessment.gaze": 0,
+        "nihssAssessment.visual": 0,
+        "nihssAssessment.facialPalsy": 1,
+        "nihssAssessment.motorLeftArm": 0,
+        "nihssAssessment.motorRightArm": 0,
+        "nihssAssessment.motorLeftLeg": 0,
+        "nihssAssessment.motorRightLeg": 0,
+        "nihssAssessment.limbAtaxia": 0,
+        "nihssAssessment.sensory": 0,
+        "nihssAssessment.language": 0,
+        "nihssAssessment.dysarthria": 0,
+        "nihssAssessment.extinctionInattention": 0
+      },
+      "expected": {
+        "nihssScore": 1,
+        "nihssSeverity": "Minor stroke"
+      }
+    },
+    {
+      "name": "the items add",
+      "source": "National Institutes of Health Stroke Scale; Brott T et al. Stroke 1989;20:864-70",
+      "working": "motor 4 + 4 + 4 + 4, consciousness 2, questions 2, language 2 = 22",
+      "set": {
+        "nihssAssessment.consciousness": 2,
+        "nihssAssessment.consciousnessQuestions": 2,
+        "nihssAssessment.consciousnessCommands": 0,
+        "nihssAssessment.gaze": 0,
+        "nihssAssessment.visual": 0,
+        "nihssAssessment.facialPalsy": 0,
+        "nihssAssessment.motorLeftArm": 4,
+        "nihssAssessment.motorRightArm": 4,
+        "nihssAssessment.motorLeftLeg": 4,
+        "nihssAssessment.motorRightLeg": 4,
+        "nihssAssessment.limbAtaxia": 0,
+        "nihssAssessment.sensory": 0,
+        "nihssAssessment.language": 2,
+        "nihssAssessment.dysarthria": 0,
+        "nihssAssessment.extinctionInattention": 0
+      },
+      "expected": {
+        "nihssScore": 22,
+        "nihssSeverity": "Severe stroke"
+      }
+    }
+  ]
+}

@@ -50,8 +50,8 @@
       <NumberInput
         id="respiratoryRate"
         label="Respiratory rate"
-        min={4}
-        max={60}
+        min={1}
+        max={80}
         bind:value={v.respiratoryRate}
       />
     </Field>
@@ -62,7 +62,7 @@
       <NumberInput
         id="temperature"
         label="Temperature"
-        min={30}
+        min={25}
         max={45}
         step={0.1}
         bind:value={v.temperature}

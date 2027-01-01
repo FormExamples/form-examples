@@ -12,15 +12,15 @@
     <NumberField
       label="Resting systolic BP"
       unit="mmHg"
-      min={50}
-      max={260}
+      min={40}
+      max={300}
       bind:value={store.data.restingSystolicBp}
     />
     <NumberField
       label="Resting diastolic BP"
       unit="mmHg"
-      min={30}
-      max={160}
+      min={20}
+      max={200}
       bind:value={store.data.restingDiastolicBp}
     />
     <NumberField

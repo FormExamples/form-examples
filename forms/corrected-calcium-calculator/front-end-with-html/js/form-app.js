@@ -440,7 +440,7 @@ function renderStep3() {
   card.appendChild(textInput({
     label: 'Measured total calcium',
     section: 'calcium', field: 'totalCalcium',
-    type: 'number', min: 0, max: 5, step: 0.01, unit: 'mmol/L',
+    type: 'number', min: 0, max: 6, step: 0.01, unit: 'mmol/L',
     hint: 'Adult total-calcium results typically fall around 2.2–2.6 mmol/L.'
   }));
 

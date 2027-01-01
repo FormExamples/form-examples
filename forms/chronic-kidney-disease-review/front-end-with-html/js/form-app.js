@@ -498,11 +498,11 @@ function renderStep5() {
   });
   card.appendChild(numberInput({
     label: 'Systolic blood pressure (mmHg)', section: 'bloodPressure',
-    field: 'systolicBloodPressure', min: 50, max: 300, step: 1, placeholder: 'e.g. 138'
+    field: 'systolicBloodPressure', min: 40, max: 300, step: 1, placeholder: 'e.g. 138'
   }));
   card.appendChild(numberInput({
     label: 'Diastolic blood pressure (mmHg)', section: 'bloodPressure',
-    field: 'diastolicBloodPressure', min: 30, max: 200, step: 1, placeholder: 'e.g. 84'
+    field: 'diastolicBloodPressure', min: 20, max: 200, step: 1, placeholder: 'e.g. 84'
   }));
   return card;
 }
@@ -558,11 +558,11 @@ function renderStep7() {
   }));
   card.appendChild(numberInput({
     label: 'Bicarbonate (mmol/L)', section: 'bloods', field: 'bicarbonate',
-    min: 1, max: 50, step: 0.1, placeholder: 'e.g. 24'
+    min: 1, max: 60, step: 0.1, placeholder: 'e.g. 24'
   }));
   card.appendChild(numberInput({
     label: 'Calcium (mmol/L)', section: 'bloods', field: 'calcium',
-    min: 1, max: 5, step: 0.01, placeholder: 'e.g. 2.35'
+    min: 0.5, max: 6, step: 0.01, placeholder: 'e.g. 2.35'
   }));
   card.appendChild(numberInput({
     label: 'Phosphate (mmol/L)', section: 'bloods', field: 'phosphate',

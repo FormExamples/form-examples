@@ -41,8 +41,9 @@ const ROOT = path.resolve(__dirname, '..');
 const BASELINE = path.join(ROOT, 'etc', 'engine-coverage-baseline.tsv');
 const TARGET = 99;
 // draw-sections only updates DOM nodes and focus. The HTML answer suite exercises it.
+// range-check only guards the page's submit button; it has no scoring logic.
 const NO_TARGET = new RegExp('/(types|utils|labels|options|constants|index|factory|defaults|result-text|report|exports|'
-  + 'linkage|sample-data|schemas?|paths|bulk-import|form-export|form-import|restore-banner|wizard|draw-sections|comparison-app)[.][jt]s$');
+  + 'linkage|sample-data|schemas?|paths|bulk-import|form-export|form-import|restore-banner|wizard|draw-sections|comparison-app|range-check)[.][jt]s$');
 const ENGINELESS = require('./lib/engineless.cjs');
 // Care privacy notice puts its DOM renderer and blank-state factory under nonstandard names.
 const excluded = (slug, name) => NO_TARGET.test(name) ||

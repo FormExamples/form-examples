@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	lipids.totalCholesterolMmolL	lipids.hdlCholesterolMmolL	lipids.triglyceridesMmolL	note.clinicalNotes
+Dr S. Patel	doctor	2026-08-22T14:00	primary-care	LIP-7801	4.4	1.5	1.1	Routine lipid check.

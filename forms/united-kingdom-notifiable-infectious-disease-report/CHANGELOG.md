@@ -27,8 +27,8 @@ file only records changes scoped to the **UK Notifiable Infectious Disease Repor
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- A condition that is not notifiable no longer "requires statutory written notification" because of the setting or isolation answers.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

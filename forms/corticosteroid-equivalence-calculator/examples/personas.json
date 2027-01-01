@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:30",
           "careSetting": "pharmacy"
         },
@@ -51,7 +51,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:30",
           "careSetting": "pharmacy"
         },
@@ -93,7 +93,7 @@
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:30",
           "careSetting": "pharmacy"
         },
@@ -138,12 +138,104 @@
       }
     },
     {
+      "name": "high-dose-two-weeks",
+      "description": "Prednisolone 40 mg for 2 weeks -> steroid card flag.",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "STR-9101"
+        },
+        "steroid": {
+          "corticosteroidAgent": "prednisolone",
+          "dailyDoseMg": 40,
+          "durationWeeks": 2
+        },
+        "note": {
+          "clinicalNotes": "Physiologic glucocorticoid equivalence check."
+        }
+      },
+      "expected": {
+        "score": 40,
+        "riskBand": "supraphysiologic-adrenal-risk",
+        "recommendedAction": "High-dose or prolonged systemic steroid (40 mg/day pred eq for 2 weeks) — issue Steroid Emergency Card, require structured taper, monitor glucose/BP, and review GI/bone prophylaxis.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-STR-EQ",
+            "instrument": "steroid-equivalence",
+            "points": 40,
+            "band": "",
+            "category": "glucocorticoid-potency",
+            "description": "Equivalent to 40 mg/day prednisolone (~160 mg hydrocortisone, ~6 mg dexamethasone; Prednisolone / Prednisone (5 mg = 5 mg pred))."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-STR-HPA-001",
+            "category": "adrenal-suppression-steroid-card",
+            "priority": "high",
+            "description": "More than 1 week at >= 40 mg/day prednisolone equivalent (40 mg/day for 2 weeks) — high risk of HPA-axis adrenal suppression (NHS Steroid Emergency Card criterion).",
+            "suggestedAction": "Do NOT stop abruptly; taper gradually, issue NHS Steroid Emergency Card, counsel on Sick Day Rules, and assess bone protection (DEXA/bisphosphonate)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "high-dose-one-week",
+      "description": "Prednisolone 60 mg for 1 week only -> no card flag (criterion is longer than 1 week).",
+      "state": {
+        "context": {
+          "clinicianName": "Pharm K. Ali",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "pharmacy"
+        },
+        "identification": {
+          "patientIdentifier": "STR-9101"
+        },
+        "steroid": {
+          "corticosteroidAgent": "prednisolone",
+          "dailyDoseMg": 60,
+          "durationWeeks": 1
+        },
+        "note": {
+          "clinicalNotes": "Physiologic glucocorticoid equivalence check."
+        }
+      },
+      "expected": {
+        "score": 60,
+        "riskBand": "supraphysiologic-adrenal-risk",
+        "recommendedAction": "High-dose or prolonged systemic steroid (60 mg/day pred eq for 1 weeks) — issue Steroid Emergency Card, require structured taper, monitor glucose/BP, and review GI/bone prophylaxis.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-STR-EQ",
+            "instrument": "steroid-equivalence",
+            "points": 60,
+            "band": "",
+            "category": "glucocorticoid-potency",
+            "description": "Equivalent to 60 mg/day prednisolone (~240 mg hydrocortisone, ~9 mg dexamethasone; Prednisolone / Prednisone (5 mg = 5 mg pred))."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
       "name": "incomplete-blank",
       "description": "Blank steroid inputs — withheld physiologic clearance.",
       "state": {
         "context": {
           "clinicianName": "Pharm K. Ali",
-          "clinicianRole": "pharmacist",
+          "clinicianRole": "other",
           "assessedAt": "2026-08-22T10:30",
           "careSetting": "pharmacy"
         },

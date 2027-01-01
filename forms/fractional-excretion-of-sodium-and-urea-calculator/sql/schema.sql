@@ -226,7 +226,7 @@ CREATE TABLE fractional_excretion_of_sodium_and_urea_calculator.fena_feurea_calc
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('nephrology', 'acute-medicine', 'icu', '')),
-    serum_sodium_mmol_l NUMERIC(5,1) CHECK (serum_sodium_mmol_l IS NULL OR serum_sodium_mmol_l BETWEEN 100 AND 190),
+    serum_sodium_mmol_l NUMERIC(5,1) CHECK (serum_sodium_mmol_l IS NULL OR serum_sodium_mmol_l BETWEEN 90 AND 200),
     urine_sodium_mmol_l NUMERIC(5,1) CHECK (urine_sodium_mmol_l IS NULL OR urine_sodium_mmol_l BETWEEN 1 AND 300),
     serum_creatinine_umol_l NUMERIC(6,1) CHECK (serum_creatinine_umol_l IS NULL OR serum_creatinine_umol_l BETWEEN 20 AND 2000),
     urine_creatinine_mmol_l NUMERIC(5,2) CHECK (urine_creatinine_mmol_l IS NULL OR urine_creatinine_mmol_l BETWEEN 0.5 AND 50),

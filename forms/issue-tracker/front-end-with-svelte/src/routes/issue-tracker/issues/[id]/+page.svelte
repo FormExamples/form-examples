@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeIssue } from '#lib/engine/composite-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1ReporterMetadata from '#lib/components/steps/Step1ReporterMetadata.svelte';
   import Step2ChiefComplaint from '#lib/components/steps/Step2ChiefComplaint.svelte';
@@ -79,12 +78,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the composite priority and safety flags are computed on submit.
   </p>
-  <Progress label="Issue sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Issue sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Issue sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -99,16 +101,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Issue report" onsubmit={submit}>
-    <Step1ReporterMetadata />
-    <Step2ChiefComplaint />
-    <Step3Participants />
-    <Step4Symptoms />
-    <Step5Fractures />
-    <Step6History />
-    <Step7Investigations />
-    <Step8Diagnosis />
-    <Step9TreatmentsPrognosis />
-    <Step10ScoresSignoff />
+    <div class="contents" data-step="1">
+      <Step1ReporterMetadata />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ChiefComplaint />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Participants />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Symptoms />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Fractures />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6History />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Investigations />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Diagnosis />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9TreatmentsPrognosis />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10ScoresSignoff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute priority &amp; view report</Button>

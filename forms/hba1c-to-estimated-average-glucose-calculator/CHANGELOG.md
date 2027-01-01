@@ -12,6 +12,11 @@ file only records changes scoped to the **HbA1c (IFCC ↔ DCCT) & Estimated Aver
 
 ## [Unreleased]
 
+### Fixed
+
+- Estimated average glucose is converted from the unrounded DCCT percentage: 48 mmol/mol now gives 7.8 mmol/L, not 7.7.
+- With altered red-cell turnover, HbA1c below 48 mmol/mol is no longer banded normal or prediabetes, and higher values no longer advise diagnosis or titration from HbA1c.
+
 ### Added
 - _Pending — record new fields, new fired-rule categories, new schema columns,
   new front-end steps, new clinical references, new examples, etc._

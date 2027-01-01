@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,iadl.telephone,iadl.shopping,iadl.foodPreparation,iadl.housekeeping,iadl.laundry,iadl.transportation,iadl.medications,iadl.finances,note.clinicalNotes
+OT K. Patel,other,2026-08-22T11:00,geriatric-clinic,GER-2201,independent,independent,independent,independent,independent,independent,independent,independent,"Manages home, medications, and finances independently."

@@ -1,0 +1,42 @@
+{
+  "cases": [
+    {
+      "name": "20 is severe",
+      "source": "Barry MJ et al. J Urol 1992;148:1549-57",
+      "working": "3 x 6 + 2 = 20; quality of life is not added",
+      "set": {
+        "ipss.q1IncompleteEmptying": "3",
+        "ipss.q2Frequency": "3",
+        "ipss.q3Intermittency": "3",
+        "ipss.q4Urgency": "3",
+        "ipss.q5WeakStream": "3",
+        "ipss.q6Straining": "3",
+        "ipss.q7Nocturia": "2",
+        "ipss.q8QualityOfLife": "6"
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "severe-luts"
+      }
+    },
+    {
+      "name": "7 is mild",
+      "source": "Barry MJ et al. J Urol 1992;148:1549-57",
+      "working": "1 x 7 = 7",
+      "set": {
+        "ipss.q1IncompleteEmptying": "1",
+        "ipss.q2Frequency": "1",
+        "ipss.q3Intermittency": "1",
+        "ipss.q4Urgency": "1",
+        "ipss.q5WeakStream": "1",
+        "ipss.q6Straining": "1",
+        "ipss.q7Nocturia": "1",
+        "ipss.q8QualityOfLife": "1"
+      },
+      "expected": {
+        "score": 7,
+        "riskBand": "mild-luts"
+      }
+    }
+  ]
+}

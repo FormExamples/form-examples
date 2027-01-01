@@ -5,8 +5,8 @@ export function detectFlaggedIssues(_data, ev, _riskBand) {
       id: 'F-PIP-MOB-ENH-001',
       category: 'enhanced-mobility-passport',
       priority: 'medium',
-      description: `Enhanced Mobility threshold met (${ev.mobilityPoints} pts >= 12) — passported eligibility for Motability and Blue Badge.`,
-      suggestedAction: 'Advise claimant on Motability scheme, vehicle excise duty exemption, and automatic Blue Badge eligibility.'
+      description: `Enhanced Mobility threshold met (${ev.mobilityPoints} pts >= 12) — eligible for the Motability scheme.`,
+      suggestedAction: 'Advise on the Motability scheme and vehicle excise duty exemption. A Blue Badge is not automatic from the enhanced rate: it follows from 8 or more points for moving around (or 10 for distress when planning journeys) — check the descriptors.'
     });
   }
   if (ev.dailyLivingRate === 'enhanced') {

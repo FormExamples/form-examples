@@ -27,6 +27,7 @@ export function emptyAssessment() {
     "lifeThreateningOrDeath": "",
     "hospitalizationOrDisability": "",
     "erOrDoctorVisit": "",
+    "reportableTableEvent": "",
     "vaccineLotRecorded": ""
   },
   "note": {

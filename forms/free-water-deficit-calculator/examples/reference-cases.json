@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "name": "a man",
+      "source": "Adrogue HJ, Madias NE. N Engl J Med 2000;342:1493-9",
+      "working": "0.6 x 70 x (160 / 140 - 1) = 6.0 L",
+      "set": {
+        "fluid.weightKg": 70,
+        "fluid.serumSodiumMmolL": 160,
+        "fluid.tbwGroup": "adult-male"
+      },
+      "expected": {
+        "score": 6,
+        "riskBand": "severe-hypernatraemia"
+      }
+    },
+    {
+      "name": "an older woman",
+      "source": "Adrogue HJ, Madias NE. N Engl J Med 2000;342:1493-9",
+      "working": "0.45 x 60 x (152 / 140 - 1) = 2.31 L",
+      "set": {
+        "fluid.weightKg": 60,
+        "fluid.serumSodiumMmolL": 152,
+        "fluid.tbwGroup": "elderly-female"
+      },
+      "expected": {
+        "score": 2.31
+      }
+    }
+  ]
+}

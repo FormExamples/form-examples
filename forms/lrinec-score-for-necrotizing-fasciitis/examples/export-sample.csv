@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,lab.crpLevel,lab.wbcLevel,lab.hbLevel,lab.sodiumLevel,lab.creatinineLevel,lab.glucoseLevel,lab.painOutOfProportion,note.clinicalNotes
+Dr R. Adams,doctor,2026-08-22T16:00,emergency,SUR-4201,under-150,under-15,over-13-5,135-or-more,141-or-less,10-or-less,no,Uncomplicated cellulitis; marked border for serial monitoring.

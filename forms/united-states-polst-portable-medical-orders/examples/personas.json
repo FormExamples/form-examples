@@ -199,7 +199,7 @@
         "missingItems": [
           "Section A: CPR order",
           "Section B: Medical interventions",
-          "Section C: Artificially administered nutrition",
+          "Section D: Medically assisted nutrition",
           "Licensed healthcare professional signature",
           "Patient or legally authorized surrogate signature"
         ],
@@ -209,8 +209,8 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing POLST element(s): Section A: CPR order, Section B: Medical interventions, Section C: Artificially administered nutrition, Licensed healthcare professional signature, Patient or legally authorized surrogate signature.",
-            "suggestedAction": "Complete Sections A, B, C, and both signature confirmations."
+            "description": "Missing POLST element(s): Section A: CPR order, Section B: Medical interventions, Section D: Medically assisted nutrition, Licensed healthcare professional signature, Patient or legally authorized surrogate signature.",
+            "suggestedAction": "Complete Sections A, B, D, and both signature confirmations."
           }
         ]
       }

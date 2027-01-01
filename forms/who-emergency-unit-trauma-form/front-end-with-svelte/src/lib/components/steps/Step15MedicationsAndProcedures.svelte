@@ -14,7 +14,7 @@
 >
   <h3 class="mb-2 text-base font-semibold text-base-content">Pre-printed medication categories</h3>
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-    <NumberInput label="IVF" name="ivfMls" bind:value={m.ivfMls} unit="mL" min={0} step={10} />
+    <NumberInput label="IVF" name="medsIvfMls" bind:value={m.ivfMls} unit="mL" min={0} step={10} />
     <TextInput label="IVF type (NS / LR / Other)" name="ivfType" bind:value={m.ivfType} />
   </div>
   <TextInput label="Blood (units)" name="bloodUnits" bind:value={m.bloodUnits} />

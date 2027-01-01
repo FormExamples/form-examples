@@ -86,7 +86,8 @@ gracePoints = agePoints + heartRatePoints + sbpPoints + creatininePoints
 
 inHospitalMortalityBand = gracePoints <= 108 ? 'low'
                         : gracePoints <= 140 ? 'intermediate' : 'high'
-riskCategory            = inHospitalMortalityBand
+riskCategory            = inHospitalMortalityBand, but never 'low' with cardiac arrest,
+                          Killip class II-IV or systolic pressure below 90 (then 'intermediate')
 ```
 
 - The exact per-band point coefficients live in the engine (`grace-rules.ts`) as

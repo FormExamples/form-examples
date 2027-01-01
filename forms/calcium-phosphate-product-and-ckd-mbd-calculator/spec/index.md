@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `calcium_phosphate_product_and_ckd_mbd_calculator` w
 
 Computes `Ca × PO4 (mmol²/L²)` and US equivalent (`mg²/dL²`): **Within KDIGO targets (<=4.4 & normal Ca/PO4)**, **Individual Ca/PO4 abnormality (<=4.4)**, **High vascular calcification risk (>4.4 mmol²/L² / >55 mg²/dL²)**.
 
+Phosphate below 0.8 mmol/L is an individual abnormality, flagged high below 0.32 mmol/L. Corrected calcium above 3.5 or below 1.9 mmol/L raises a high-priority flag.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

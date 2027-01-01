@@ -41,7 +41,7 @@
             "points": 16,
             "band": "",
             "category": "body-composition",
-            "description": "US Navy circumference estimated body fat = 15.7% (male; height 178 cm, neck 38 cm, waist 84 cm, hip 96 cm)."
+            "description": "US Navy circumference estimated body fat = 15.7% (male; height 178 cm, neck 38 cm, waist 84 cm)."
           }
         ],
         "flaggedIssues": []
@@ -187,7 +187,96 @@
             "category": "incomplete-assessment",
             "priority": "low",
             "description": "Missing circumference input(s) (5): Biological sex, Height (cm), Neck circumference (cm), Waist circumference (cm), Hip circumference (cm).",
-            "suggestedAction": "Provide sex, height, neck, waist, and hip circumferences (cm)."
+            "suggestedAction": "Provide sex, height, neck and waist circumferences (cm), and the hip circumference for women."
+          }
+        ]
+      }
+    },
+    {
+      "name": "male-without-hip",
+      "description": "Male with no hip measurement is complete.",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "sports-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "BFP-8701"
+        },
+        "body": {
+          "sex": "male",
+          "heightCm": 178,
+          "neckCm": 38,
+          "waistCm": 84,
+          "hipCm": null
+        },
+        "note": {
+          "clinicalNotes": "Male with no hip measurement is complete."
+        }
+      },
+      "expected": {
+        "score": 15.7,
+        "riskBand": "healthy-fitness-range",
+        "recommendedAction": "Healthy / fitness body fat range (15.7% for male) — maintain resistance training, aerobic activity, and balanced nutrition.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NAVY-BF",
+            "instrument": "us-navy-body-fat",
+            "points": 16,
+            "band": "",
+            "category": "body-composition",
+            "description": "US Navy circumference estimated body fat = 15.7% (male; height 178 cm, neck 38 cm, waist 84 cm)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "female-without-hip",
+      "description": "Female with no hip measurement is incomplete.",
+      "state": {
+        "context": {
+          "clinicianName": "PT M. Davies",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "sports-medicine"
+        },
+        "identification": {
+          "patientIdentifier": "BFP-8701"
+        },
+        "body": {
+          "sex": "female",
+          "heightCm": 164,
+          "neckCm": 34,
+          "waistCm": 92,
+          "hipCm": null
+        },
+        "note": {
+          "clinicalNotes": "Female with no hip measurement is incomplete."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Hip circumference (cm)"
+        ],
+        "firedRules": [],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing circumference input(s) (1): Hip circumference (cm).",
+            "suggestedAction": "Provide sex, height, neck and waist circumferences (cm), and the hip circumference for women."
           }
         ]
       }

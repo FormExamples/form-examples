@@ -24,11 +24,23 @@
   <Field label="Type 1 opt-out (from this practice)">
     <RadioGroup label="Type 1 opt-out" id="ack-type1OptOut">
       <label>
-        <input type="radio" class="radio-input" bind:group={ack.type1OptOut} value="opt-in" />
+        <input
+          type="radio"
+          class="radio-input"
+          name="ack-type1OptOut"
+          bind:group={ack.type1OptOut}
+          value="opt-in"
+        />
         Opt in — I consent to my information being used for research and planning purposes
       </label>
       <label>
-        <input type="radio" class="radio-input" bind:group={ack.type1OptOut} value="opt-out" />
+        <input
+          type="radio"
+          class="radio-input"
+          name="ack-type1OptOut"
+          bind:group={ack.type1OptOut}
+          value="opt-out"
+        />
         Opt out — I do not want my identifiable information shared from this practice for research or
         planning
       </label>
@@ -41,6 +53,7 @@
         <input
           type="radio"
           class="radio-input"
+          name="ack-nationalDataOptOut"
           bind:group={ack.nationalDataOptOut}
           value="opt-in"
         />
@@ -51,6 +64,7 @@
         <input
           type="radio"
           class="radio-input"
+          name="ack-nationalDataOptOut"
           bind:group={ack.nationalDataOptOut}
           value="opt-out"
         />

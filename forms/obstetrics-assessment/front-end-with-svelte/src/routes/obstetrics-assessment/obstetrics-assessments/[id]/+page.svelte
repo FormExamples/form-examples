@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { calculateAntenatalRisk } from '#lib/engine/antenatal-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1MaternalDemographics from '#lib/components/steps/Step1MaternalDemographics.svelte';
   import Step2ObstetricHistory from '#lib/components/steps/Step2ObstetricHistory.svelte';
@@ -79,12 +78,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the NG201 risk level and care pathway are computed on submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -99,16 +101,36 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Obstetrics assessment" onsubmit={submit}>
-    <Step1MaternalDemographics />
-    <Step2ObstetricHistory />
-    <Step3MedicalHistory />
-    <Step4CurrentPregnancyDetails />
-    <Step5LifestyleSocialFactors />
-    <Step6ScreeningTestResults />
-    <Step7MentalHealthAssessment />
-    <Step8FetalAssessment />
-    <Step9BirthPreferences />
-    <Step10CarePlanFollowup />
+    <div class="contents" data-step="1">
+      <Step1MaternalDemographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ObstetricHistory />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3MedicalHistory />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4CurrentPregnancyDetails />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5LifestyleSocialFactors />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6ScreeningTestResults />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7MentalHealthAssessment />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8FetalAssessment />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9BirthPreferences />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10CarePlanFollowup />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute risk &amp; view report</Button>

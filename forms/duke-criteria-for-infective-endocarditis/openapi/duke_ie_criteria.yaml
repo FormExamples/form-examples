@@ -399,6 +399,20 @@ components:
             - "no"
             - ""
           description: Minor microbiologic criterion met.
+        minor_imaging:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Minor imaging criterion met.
+        minor_physical_exam:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Minor physical examination criterion met.
         clinical_notes:
           type: string
           description: Endocarditis MDT notes.
@@ -417,6 +431,8 @@ components:
         - minor_vascular
         - minor_immunologic
         - minor_microbiology
+        - minor_imaging
+        - minor_physical_exam
         - clinical_notes
       description: 2023 Duke-ISCVID infective endocarditis diagnostic criteria record.
     DukeIeCriteriaCreate:
@@ -512,6 +528,20 @@ components:
             - "no"
             - ""
           description: Minor microbiologic criterion met.
+        minor_imaging:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Minor imaging criterion met.
+        minor_physical_exam:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Minor physical examination criterion met.
         clinical_notes:
           type: string
           description: Endocarditis MDT notes.
@@ -528,6 +558,8 @@ components:
         - minor_vascular
         - minor_immunologic
         - minor_microbiology
+        - minor_imaging
+        - minor_physical_exam
         - clinical_notes
     DukeIeCriteriaPatch:
       type: object
@@ -622,6 +654,20 @@ components:
             - "no"
             - ""
           description: Minor microbiologic criterion met.
+        minor_imaging:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Minor imaging criterion met.
+        minor_physical_exam:
+          type: string
+          enum:
+            - "yes"
+            - "no"
+            - ""
+          description: Minor physical examination criterion met.
         clinical_notes:
           type: string
           description: Endocarditis MDT notes.

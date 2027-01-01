@@ -121,6 +121,14 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'low-probability-0': ['low-probability', 0],
+  'intermediate-probability-4': ['intermediate-probability', 4],
+  'high-probability-8': ['high-probability', 8],
+  'incomplete-blank': ['', null]
+};
+
 describe('4Ts Score for Heparin-Induced Thrombocytopenia (HIT) scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -135,7 +143,7 @@ describe('4Ts Score for Heparin-Induced Thrombocytopenia (HIT) scoring engine', 
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

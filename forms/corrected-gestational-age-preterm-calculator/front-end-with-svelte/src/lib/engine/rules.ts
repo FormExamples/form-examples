@@ -26,7 +26,8 @@ export function evaluatePretermAge(data: Partial<AssessmentData>) {
   let correctedWeeks: number | null = null;
   if (chronoWks !== null && gaBirth !== null) {
     pretermWeeks = gaBirth < 37 ? Math.max(0, 40 - gaBirth) : 0;
-    correctedWeeks = Math.max(0, Math.round((chronoWks - pretermWeeks) * 10) / 10);
+    // Negative before the due date: that is so many weeks short of term.
+    correctedWeeks = Math.round((chronoWks - pretermWeeks) * 10) / 10;
     firedRules.push({
       id: 'R-PRET-CORR',
       instrument: 'preterm-corrected-age',

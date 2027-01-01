@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { formState } from '$stores/formState.svelte';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeObjective } from '$engine/composite-grader';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleObjectives } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step01 from '#lib/components/steps/Step01ReporterAndCycle.svelte';
   import Step02 from '#lib/components/steps/Step02Objective.svelte';
@@ -76,12 +75,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the ten sections; the composite RAG band and flags are computed on submit.
   </p>
-  <Progress label="Tracker sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Tracker sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Tracker sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={formState.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -97,16 +99,36 @@
 
   <Form novalidate label="Objectives and key results tracker" onsubmit={submit}>
     <div class="space-y-6">
-      <Step01 />
-      <Step02 />
-      <Step03 />
-      <Step04 />
-      <Step05 />
-      <Step06 />
-      <Step07 />
-      <Step08 />
-      <Step09 />
-      <Step10 />
+      <div class="contents" data-step="01">
+        <Step01 />
+      </div>
+      <div class="contents" data-step="02">
+        <Step02 />
+      </div>
+      <div class="contents" data-step="03">
+        <Step03 />
+      </div>
+      <div class="contents" data-step="04">
+        <Step04 />
+      </div>
+      <div class="contents" data-step="05">
+        <Step05 />
+      </div>
+      <div class="contents" data-step="06">
+        <Step06 />
+      </div>
+      <div class="contents" data-step="07">
+        <Step07 />
+      </div>
+      <div class="contents" data-step="08">
+        <Step08 />
+      </div>
+      <div class="contents" data-step="09">
+        <Step09 />
+      </div>
+      <div class="contents" data-step="10">
+        <Step10 />
+      </div>
     </div>
 
     <div class="button-group mt-6">

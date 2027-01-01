@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "eligible at exactly 20 pack-years",
+      "source": "US Preventive Services Task Force. JAMA 2021;325:962-70 (age 50 to 80, 20 pack-years, current or quit within 15 years)",
+      "working": "20 / 20 x 20 = 20",
+      "set": {
+        "smoking.ageYears": 60,
+        "smoking.cigarettesPerDay": 20,
+        "smoking.yearsSmoked": 20,
+        "smoking.yearsSinceQuit": 0,
+        "smoking.smokingStatus": "current"
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "ldct-screening-eligible"
+      }
+    },
+    {
+      "name": "a former smoker, 16 years after quitting",
+      "source": "US Preventive Services Task Force. JAMA 2021;325:962-70 (age 50 to 80, 20 pack-years, current or quit within 15 years)",
+      "working": "30 pack-years, but quit more than 15 years ago",
+      "set": {
+        "smoking.ageYears": 70,
+        "smoking.cigarettesPerDay": 30,
+        "smoking.yearsSmoked": 20,
+        "smoking.yearsSinceQuit": 16,
+        "smoking.smokingStatus": "former"
+      },
+      "expected": {
+        "score": 30,
+        "riskBand": "moderate-heavy-exposure"
+      }
+    }
+  ]
+}

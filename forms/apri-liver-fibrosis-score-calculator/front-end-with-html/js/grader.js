@@ -7,19 +7,17 @@ export function calculateGrade(data) {
   let riskBand = '';
   let recommendedAction = '';
 
-  if (ev.apri !== null) {
-    if (ev.apri >= 2.0) {
+  // WHO 2024 hepatitis B cut-offs: APRI > 0.5 significant fibrosis, > 1.0 cirrhosis.
+  if (ev.apriExact !== null) {
+    if (ev.apriExact > 1.0) {
       riskBand = 'high-probability-cirrhosis';
-      recommendedAction = `High probability of cirrhosis (APRI ${ev.apri} >= 2.0; WHO viral hepatitis cutoff) — prioritize hepatology referral, antiviral therapy, and HCC/variceal screening.`;
-    } else if (ev.apri >= 1.5) {
+      recommendedAction = `APRI ${ev.apri} > 1.0, the WHO 2024 cut-off for cirrhosis (F4) — interpret with clinical findings; prioritize hepatology referral, antiviral therapy, and HCC/variceal surveillance.`;
+    } else if (ev.apriExact > 0.5) {
       riskBand = 'significant-fibrosis-likely';
-      recommendedAction = `Significant hepatic fibrosis likely (APRI ${ev.apri}; 1.5–1.99) — arrange FibroScan / specialist hepatology evaluation.`;
-    } else if (ev.apri >= 0.5) {
-      riskBand = 'indeterminate-fibrosis';
-      recommendedAction = `Indeterminate fibrosis range (APRI ${ev.apri}; 0.5–1.49) — pair with FIB-4 and second-tier elastography (FibroScan).`;
+      recommendedAction = `APRI ${ev.apri} > 0.5, the WHO 2024 cut-off for significant fibrosis (F2 or above) — assess for antiviral therapy and arrange FibroScan / hepatology review.`;
     } else if (complete) {
       riskBand = 'low-probability-fibrosis';
-      recommendedAction = `Low probability of significant fibrosis/cirrhosis (APRI ${ev.apri} < 0.50) — routine follow-up and modifiable liver-risk reduction.`;
+      recommendedAction = `APRI ${ev.apri}, not above the WHO 2024 significant-fibrosis cut-off of 0.5 — this does not exclude fibrosis; routine follow-up and modifiable liver-risk reduction.`;
     }
   }
 

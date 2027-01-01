@@ -195,6 +195,108 @@
           }
         ]
       }
+    },
+    {
+      "name": "not-notifiable-high-risk-setting",
+      "description": "Not notifiable, high-risk setting, no isolation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NOI-6701"
+        },
+        "noids": {
+          "diseaseUrgency": "not-notifiable",
+          "highRiskSetting": "yes",
+          "isolationImplemented": "no"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated viral upper respiratory tract infection."
+        }
+      },
+      "expected": {
+        "score": 4,
+        "riskBand": "not-statutorily-notifiable",
+        "recommendedAction": "Condition does not fall under UKHSA Schedule 1 statutory notification — manage clinically and escalate if an unusual outbreak or cluster emerges.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-NOIDS-SET",
+            "instrument": "ukhsa-noids",
+            "points": 2,
+            "band": "",
+            "category": "outbreak-risk",
+            "description": "High-risk institutional/food-handler setting — urgent exclusion & contact tracing (+2)."
+          },
+          {
+            "id": "R-NOIDS-ISO",
+            "instrument": "ukhsa-noids",
+            "points": 2,
+            "band": "",
+            "category": "ipc",
+            "description": "Infection-control isolation/PPE not yet implemented (+2)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "disease-unanswered",
+      "description": "Category blank, high-risk setting.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:30",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NOI-6701"
+        },
+        "noids": {
+          "diseaseUrgency": "",
+          "highRiskSetting": "yes",
+          "isolationImplemented": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Uncomplicated viral upper respiratory tract infection."
+        }
+      },
+      "expected": {
+        "score": null,
+        "riskBand": "",
+        "recommendedAction": "",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "Suspected notifiable infectious disease category (Health Protection Regulations 2010)"
+        ],
+        "firedRules": [
+          {
+            "id": "R-NOIDS-SET",
+            "instrument": "ukhsa-noids",
+            "points": 2,
+            "band": "",
+            "category": "outbreak-risk",
+            "description": "High-risk institutional/food-handler setting — urgent exclusion & contact tracing (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing scored item(s) (1): Suspected notifiable infectious disease category (Health Protection Regulations 2010).",
+            "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
     }
   ]
 }

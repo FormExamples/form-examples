@@ -842,7 +842,7 @@ function renderStep7() {
   }));
   r1.appendChild(textInput({
     label: 'Respiratory Rate', path: 'vitalSigns.respiratoryRate',
-    type: 'number', min: 1, max: 60, unit: '/min'
+    type: 'number', min: 1, max: 80, unit: '/min'
   }));
   card.appendChild(r1);
 
@@ -866,7 +866,7 @@ function renderStep7() {
   }));
   r3.appendChild(textInput({
     label: 'Temperature', path: 'vitalSigns.temperature',
-    type: 'number', min: 30, max: 45, step: 0.1, unit: '\u00B0C'
+    type: 'number', min: 25, max: 45, step: 0.1, unit: '\u00B0C'
   }));
   card.appendChild(r3);
 

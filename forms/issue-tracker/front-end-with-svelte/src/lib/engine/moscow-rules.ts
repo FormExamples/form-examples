@@ -12,7 +12,7 @@ const MOSCOW_LABELS: Record<number, string> = {
 
 export function gradeMoscow(scores: RawScores): { band: Band; firedRules: FiredRule[] } {
   const m = scores.scoreByMoscowRequirement;
-  if (m === null) return { band: 'low', firedRules: [] };
+  if (m === null || !(m in MOSCOW_LABELS)) return { band: 'low', firedRules: [] };
 
   let band: Band;
   if (m === 1) band = 'high';

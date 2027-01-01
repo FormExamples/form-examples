@@ -10,3 +10,4 @@ mod barthel_adl_index;
 mod barthel_adl_index_grade;
 mod barthel_adl_index_grade_rule;
 mod barthel_adl_index_grade_flag;
+mod live_parent;

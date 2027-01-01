@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,vaers.lifeThreateningOrDeath,vaers.hospitalizationOrDisability,vaers.erOrDoctorVisit,vaers.reportableTableEvent,vaers.vaccineLotRecorded,note.clinicalNotes
+Pharm D. Chen,other,2026-08-22T13:00,vaccination-clinic,VAX-6401,no,no,no,no,yes,Mild deltoid soreness resolving within 24 hours; lot #EL3248.

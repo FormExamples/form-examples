@@ -1,6 +1,42 @@
 export function detectFlaggedIssues(_data, ev, _riskBand) {
   const flags = [];
-  if (ev.mapMmHg !== null && ev.mapMmHg < 65) {
+  if (ev.impossible) {
+    flags.push({
+      id: 'F-HD-INPUT-001',
+      category: 'other',
+      priority: 'high',
+      description: `Diastolic ${ev.dbp} mmHg is not below systolic ${ev.sbp} mmHg: the readings are impossible or swapped.`,
+      suggestedAction: 'Repeat the blood pressure and correct the entries before any decision.'
+    });
+  }
+  if (ev.hypotension) {
+    flags.push({
+      id: 'F-HD-HYPOTENSION-001',
+      category: 'other',
+      priority: 'high',
+      description: `Hypotension: systolic BP ${ev.sbp} mmHg is below 90 mmHg.`,
+      suggestedAction: 'Assess immediately, repeat observations and escalate.'
+    });
+  }
+  if (ev.severeHypertension) {
+    flags.push({
+      id: 'F-HD-HYPERTENSION-001',
+      category: 'other',
+      priority: 'high',
+      description: `Severe hypertension: ${ev.sbp ?? '?'}/${ev.dbp ?? '?'} mmHg (systolic 180 or more, or diastolic 120 or more).`,
+      suggestedAction: 'Repeat the reading and assess for hypertensive emergency (NICE NG136).'
+    });
+  }
+  if (ev.narrowPulse && !ev.impossible) {
+    flags.push({
+      id: 'F-HD-PP-001',
+      category: 'other',
+      priority: 'medium',
+      description: `Narrow pulse pressure ${ev.pulsePressure} mmHg (below a quarter of systolic).`,
+      suggestedAction: 'Consider hypovolaemia, tamponade, aortic stenosis or measurement error.'
+    });
+  }
+  if (ev.mapExact !== null && ev.mapExact < 65) {
     flags.push({
       id: 'F-HD-MAP-001',
       category: 'hypoperfusion-map-low',

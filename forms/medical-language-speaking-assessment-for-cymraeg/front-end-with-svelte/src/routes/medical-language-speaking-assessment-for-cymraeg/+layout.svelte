@@ -48,6 +48,7 @@
   const localeLabels = Object.fromEntries(LOCALE_OPTIONS.map((opt) => [opt.value, opt.label]));
   const textSizeValues = TEXT_SIZE_OPTIONS.map((o) => o.value);
   const textSizeLabels = Object.fromEntries(TEXT_SIZE_OPTIONS.map((o) => [o.value, o.label]));
+  import RangeGuard from '#lib/components/ui/RangeGuard.svelte';
 </script>
 
 <svelte:head>
@@ -124,5 +125,6 @@
     or personal data.
   </aside>
 
+  <RangeGuard />
   {@render children()}
 </div>

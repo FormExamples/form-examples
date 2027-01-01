@@ -5,7 +5,7 @@ description: "Explains what the WHO-5 Well-Being Index form measures, its scorin
 
 # WHO-5 Well-Being Index
 
-Public-domain implementation of the WHO-5 Well-Being Index (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.
+Implementation of the WHO-5 Well-Being Index, © World Health Organization, licensed CC BY-NC-SA 3.0 IGO (non-commercial use with attribution) (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `who-5-well-being-index-maintainer-skill` instead.
 

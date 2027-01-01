@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "name": "20 is severe",
+      "source": "Kroenke K, Spitzer RL, Williams JB. J Gen Intern Med 2001;16:606-13",
+      "working": "3 x 6 + 2 = 20",
+      "set": {
+        "phq.q1Anhedonia": "3",
+        "phq.q2DepressedMood": "3",
+        "phq.q3Sleep": "3",
+        "phq.q4Fatigue": "3",
+        "phq.q5Appetite": "3",
+        "phq.q6Guilt": "3",
+        "phq.q7Concentration": "2",
+        "phq.q8Psychomotor": "0",
+        "phq.q9SelfHarm": "0"
+      },
+      "expected": {
+        "score": 20,
+        "riskBand": "severe-depression"
+      }
+    },
+    {
+      "name": "item 9 is flagged at any total",
+      "source": "Kroenke K, Spitzer RL, Williams JB. J Gen Intern Med 2001;16:606-13",
+      "working": "only item 9 = 1",
+      "set": {
+        "phq.q1Anhedonia": "0",
+        "phq.q2DepressedMood": "0",
+        "phq.q3Sleep": "0",
+        "phq.q4Fatigue": "0",
+        "phq.q5Appetite": "0",
+        "phq.q6Guilt": "0",
+        "phq.q7Concentration": "0",
+        "phq.q8Psychomotor": "0",
+        "phq.q9SelfHarm": "1"
+      },
+      "expected": {
+        "score": 1
+      },
+      "flags": [
+        "F-PHQ9-Q9-001"
+      ]
+    },
+    {
+      "name": "10 is moderate",
+      "source": "Kroenke K, Spitzer RL, Williams JB. J Gen Intern Med 2001;16:606-13",
+      "working": "2 x 5 = 10",
+      "set": {
+        "phq.q1Anhedonia": "2",
+        "phq.q2DepressedMood": "2",
+        "phq.q3Sleep": "2",
+        "phq.q4Fatigue": "2",
+        "phq.q5Appetite": "2",
+        "phq.q6Guilt": "0",
+        "phq.q7Concentration": "0",
+        "phq.q8Psychomotor": "0",
+        "phq.q9SelfHarm": "0"
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "moderate-depression"
+      }
+    }
+  ]
+}

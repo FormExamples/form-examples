@@ -19,8 +19,8 @@
     <NumberInput
       id="mbd-correctedCalciumMmolL"
       label="Corrected serum calcium (mmol/L; divide mg/dL by 4.01)"
-      min={1.0}
-      max={4.5}
+      min={0.5}
+      max={6}
       step={0.05}
       bind:value={s.correctedCalciumMmolL}
     />

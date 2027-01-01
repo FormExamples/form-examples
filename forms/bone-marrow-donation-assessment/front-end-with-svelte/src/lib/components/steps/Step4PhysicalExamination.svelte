@@ -16,7 +16,7 @@
       <NumberInput
         id="bpSystolic"
         label="BP Systolic"
-        min={50}
+        min={40}
         max={300}
         bind:value={d.bpSystolic}
       />
@@ -25,7 +25,7 @@
       <NumberInput
         id="bpDiastolic"
         label="BP Diastolic"
-        min={30}
+        min={20}
         max={200}
         bind:value={d.bpDiastolic}
       />
@@ -37,7 +37,7 @@
       <NumberInput
         id="temperature"
         label="Temperature"
-        min={30}
+        min={25}
         max={45}
         step={0.1}
         bind:value={d.temperature}
@@ -47,8 +47,8 @@
       <NumberInput
         id="respiratoryRate"
         label="Respiratory Rate"
-        min={4}
-        max={60}
+        min={1}
+        max={80}
         bind:value={d.respiratoryRate}
       />
     </Field>

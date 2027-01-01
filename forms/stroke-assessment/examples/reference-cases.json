@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "name": "a total of 15 is moderate",
+      "source": "National Institutes of Health Stroke Scale; Brott T et al. Stroke 1989;20:864-70",
+      "working": "left arm 4 + left leg 4 + consciousness 3 + language 2 + neglect 2 = 15",
+      "set": {
+        "levelOfConsciousness.loc": 3,
+        "levelOfConsciousness.locQuestions": 0,
+        "levelOfConsciousness.locCommands": 0,
+        "bestGazeVisual.bestGaze": 0,
+        "bestGazeVisual.visual": 0,
+        "facialPalsy.facialPalsy": 0,
+        "facialPalsy.leftArm": 4,
+        "facialPalsy.rightArm": 0,
+        "facialPalsy.leftLeg": 4,
+        "facialPalsy.rightLeg": 0,
+        "limbAtaxiaSensory.limbAtaxia": 0,
+        "limbAtaxiaSensory.sensory": 0,
+        "languageDysarthria.bestLanguage": 2,
+        "languageDysarthria.dysarthria": 0,
+        "extinctionInattention.extinctionInattention": 2
+      },
+      "expected": {
+        "nihssScore": 15,
+        "nihssCategoryLabel": "Moderate stroke"
+      }
+    },
+    {
+      "name": "no deficit scores 0",
+      "source": "National Institutes of Health Stroke Scale; Brott T et al. Stroke 1989;20:864-70",
+      "working": "every item 0",
+      "set": {
+        "levelOfConsciousness.loc": 0,
+        "levelOfConsciousness.locQuestions": 0,
+        "levelOfConsciousness.locCommands": 0,
+        "bestGazeVisual.bestGaze": 0,
+        "bestGazeVisual.visual": 0,
+        "facialPalsy.facialPalsy": 0,
+        "facialPalsy.leftArm": 0,
+        "facialPalsy.rightArm": 0,
+        "facialPalsy.leftLeg": 0,
+        "facialPalsy.rightLeg": 0,
+        "limbAtaxiaSensory.limbAtaxia": 0,
+        "limbAtaxiaSensory.sensory": 0,
+        "languageDysarthria.bestLanguage": 0,
+        "languageDysarthria.dysarthria": 0,
+        "extinctionInattention.extinctionInattention": 0
+      },
+      "expected": {
+        "nihssScore": 0
+      }
+    }
+  ]
+}

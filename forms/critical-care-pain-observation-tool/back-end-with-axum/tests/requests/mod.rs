@@ -10,3 +10,4 @@ mod cpot_pain_tool;
 mod cpot_pain_tool_grade;
 mod cpot_pain_tool_grade_rule;
 mod cpot_pain_tool_grade_flag;
+mod live_parent;

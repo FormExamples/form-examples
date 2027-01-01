@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "name": "25 kg",
+      "source": "Holliday MA, Segar WE. Pediatrics 1957;19:823-32 (4-2-1 rule, usual ceiling 100 mL/h)",
+      "working": "4 x 10 + 2 x 10 + 1 x 5 = 65 mL/h",
+      "set": {
+        "fluid.weightKg": 25,
+        "fluid.fluidRestriction": "full-maintenance"
+      },
+      "expected": {
+        "score": 65
+      }
+    },
+    {
+      "name": "restriction applies after the ceiling",
+      "source": "Holliday MA, Segar WE. Pediatrics 1957;19:823-32 (4-2-1 rule, usual ceiling 100 mL/h)",
+      "working": "110 kg: 150 capped at 100, then two thirds = 66.7",
+      "set": {
+        "fluid.weightKg": 110,
+        "fluid.fluidRestriction": "two-thirds"
+      },
+      "expected": {
+        "score": 66.7
+      }
+    }
+  ]
+}

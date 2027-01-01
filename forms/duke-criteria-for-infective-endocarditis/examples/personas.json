@@ -24,7 +24,9 @@
           "minorFever": "no",
           "minorVascular": "no",
           "minorImmunologic": "no",
-          "minorMicrobiology": "no"
+          "minorMicrobiology": "no",
+          "minorImaging": "no",
+          "minorPhysicalExam": "no"
         },
         "note": {
           "clinicalNotes": "Negative blood cultures and normal TTE."
@@ -62,7 +64,9 @@
           "minorFever": "no",
           "minorVascular": "no",
           "minorImmunologic": "no",
-          "minorMicrobiology": "no"
+          "minorMicrobiology": "no",
+          "minorImaging": "no",
+          "minorPhysicalExam": "no"
         },
         "note": {
           "clinicalNotes": "Negative blood cultures and normal TTE."
@@ -125,14 +129,16 @@
           "minorFever": "yes",
           "minorVascular": "yes",
           "minorImmunologic": "yes",
-          "minorMicrobiology": "yes"
+          "minorMicrobiology": "yes",
+          "minorImaging": "yes",
+          "minorPhysicalExam": "yes"
         },
         "note": {
           "clinicalNotes": "Negative blood cultures and normal TTE."
         }
       },
       "expected": {
-        "score": 7,
+        "score": 9,
         "riskBand": "definite-endocarditis",
         "recommendedAction": "Definite Infective Endocarditis (2023 Duke-ISCVID) — activate Endocarditis MDT, initiate targeted IV antimicrobial therapy, and assess early surgical indications.",
         "complete": true,
@@ -202,6 +208,22 @@
             "band": "",
             "category": "minor",
             "description": "Minor microbiologic evidence not meeting major criterion."
+          },
+          {
+            "id": "R-DUKE-MIN-PET",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor imaging criterion (PET/CT uptake within 3 months of implantation)."
+          },
+          {
+            "id": "R-DUKE-MIN-EXM",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor physical examination criterion (new regurgitant murmur, echocardiography not available)."
           }
         ],
         "flaggedIssues": [
@@ -243,7 +265,9 @@
           "minorFever": "",
           "minorVascular": "",
           "minorImmunologic": "",
-          "minorMicrobiology": ""
+          "minorMicrobiology": "",
+          "minorImaging": "",
+          "minorPhysicalExam": ""
         },
         "note": {
           "clinicalNotes": "Negative blood cultures and normal TTE."
@@ -263,7 +287,9 @@
           "Minor fever >= 38.0 C",
           "Minor vascular phenomena",
           "Minor immunologic phenomena",
-          "Minor microbiologic evidence"
+          "Minor microbiologic evidence",
+          "Minor imaging (PET/CT)",
+          "Minor physical examination"
         ],
         "firedRules": [],
         "flaggedIssues": [
@@ -271,10 +297,75 @@
             "id": "F-INCOMPLETE-001",
             "category": "incomplete-assessment",
             "priority": "low",
-            "description": "Missing Duke-ISCVID item(s) (8): Pathologic criteria, Major microbiology criterion, Major imaging / surgical criterion, Minor predisposition / prosthetic valve, Minor fever >= 38.0 C, Minor vascular phenomena, Minor immunologic phenomena, Minor microbiologic evidence.",
+            "description": "Missing Duke-ISCVID item(s) (10): Pathologic criteria, Major microbiology criterion, Major imaging / surgical criterion, Minor predisposition / prosthetic valve, Minor fever >= 38.0 C, Minor vascular phenomena, Minor immunologic phenomena, Minor microbiologic evidence, Minor imaging (PET/CT), Minor physical examination.",
             "suggestedAction": "Complete all pathologic, major, and minor criteria."
           }
         ]
+      }
+    },
+    {
+      "name": "three-minors-with-new-domains",
+      "description": "Fever, PET/CT and new murmur.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr T. Sato",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "infectious-diseases"
+        },
+        "identification": {
+          "patientIdentifier": "INF-4401"
+        },
+        "criteria": {
+          "pathologicCriteria": "no",
+          "majorMicrobiology": "no",
+          "majorImagingOrSurgical": "no",
+          "minorPredisposition": "no",
+          "minorFever": "yes",
+          "minorVascular": "no",
+          "minorImmunologic": "no",
+          "minorMicrobiology": "no",
+          "minorImaging": "yes",
+          "minorPhysicalExam": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Negative blood cultures and normal TTE."
+        }
+      },
+      "expected": {
+        "score": 3,
+        "riskBand": "possible-endocarditis",
+        "recommendedAction": "Possible Infective Endocarditis — repeat blood cultures, perform TOE / advanced imaging (FDG-PET/CT or cardiac CT), and consult Infectious Diseases.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DUKE-MIN-FEV",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor fever >= 38.0 C."
+          },
+          {
+            "id": "R-DUKE-MIN-PET",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor imaging criterion (PET/CT uptake within 3 months of implantation)."
+          },
+          {
+            "id": "R-DUKE-MIN-EXM",
+            "instrument": "duke-iscvid-2023",
+            "points": 1,
+            "band": "",
+            "category": "minor",
+            "description": "Minor physical examination criterion (new regurgitant murmur, echocardiography not available)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

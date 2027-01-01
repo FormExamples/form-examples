@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `sbar_clinical_handover` with relational tables `pat
 
 Scores SBAR section completeness (0–4) and escalation urgency (`routine-complete`, `urgent-handover`, `immediate-escalation`), flagging missing read-back confirmation or pending critical results.
 
+`routine-complete` needs the read-back confirmed; with it recorded as not done, no band is given.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

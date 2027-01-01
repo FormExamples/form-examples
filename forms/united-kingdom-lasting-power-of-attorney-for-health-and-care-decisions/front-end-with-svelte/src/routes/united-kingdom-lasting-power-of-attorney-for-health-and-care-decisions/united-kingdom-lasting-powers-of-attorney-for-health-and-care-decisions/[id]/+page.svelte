@@ -8,7 +8,7 @@
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
   import { Button, ErrorSummary, Panel } from '@lilydesignsystem/svelte-headless';
-  import Progress from '#lib/components/ui/Progress.svelte';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
 
   import Step01Donor from '#lib/components/steps/Step01Donor.svelte';
   import Step02Scope from '#lib/components/steps/Step02Scope.svelte';
@@ -100,17 +100,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the {STEP_COUNT} sections; statutory validity and flagged issues are computed on submit.
   </p>
-  <div class="mt-4">
-    <Progress label="LP1H sections" value={STEP_COUNT} max={STEP_COUNT} />
-  </div>
-  <ol class="mt-3 grid gap-1 text-sm text-base-content/70 sm:grid-cols-2">
-    {#each STEPS.slice(0, STEP_COUNT) as step (step.number)}
-      <li>
-        <span class="font-mono text-xs text-base-content/60">{step.lp1hSection}</span>
-        {step.title}
-      </li>
-    {/each}
-  </ol>
+  <FormProgress
+    label="LP1H sections"
+    steps={STEPS.slice(0, STEP_COUNT).map((step) => ({
+      number: step.number,
+      name: `${step.lp1hSection} ${step.title}`,
+      title: step.title
+    }))}
+    data={lpaStore.application}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -135,7 +133,9 @@
           <h2 class="text-xl font-semibold text-base-content">{step.title}</h2>
           <p class="mt-1 text-sm text-base-content/70">{step.description}</p>
         </header>
-        <StepComponent />
+        <div class="contents" data-step={step.number}>
+          <StepComponent />
+        </div>
       </Panel>
     {/each}
 

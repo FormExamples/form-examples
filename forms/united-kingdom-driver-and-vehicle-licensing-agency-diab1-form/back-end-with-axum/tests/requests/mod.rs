@@ -10,3 +10,4 @@ mod uk_dvla_diab1;
 mod uk_dvla_diab1_grade;
 mod uk_dvla_diab1_grade_rule;
 mod uk_dvla_diab1_grade_flag;
+mod live_parent;

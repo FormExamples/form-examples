@@ -86,7 +86,7 @@ function detectFlaggedIssues(data, grade) {
     flags.push({
       id: 'F-HYPOTENSION-001',
       category: 'hypotension',
-      priority: 'high',
+      priority: lowSys ? 'high' : 'medium',
       description: `Hypotension: ${parts.join(' and ')} — risk of shock`,
       suggestedAction:
         'Reassess perfusion, consider fluid resuscitation and continuous blood-pressure monitoring.'

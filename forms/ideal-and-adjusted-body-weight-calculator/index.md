@@ -13,7 +13,7 @@ Public-domain critical-care and clinical-pharmacy calculator implementing the De
 
 ## Scoring and grading
 
-Computes `IBW/PBW = (50.0 male / 45.5 female) + 2.3 × (Height_in − 60)`, `AdjBW = IBW + 0.4 × (Actual − IBW)`, and `ARDS Vt = 6 mL/kg PBW`.
+Computes `IBW/PBW = (50.0 male / 45.5 female) + 2.3 × (Height_in − 60)`, `AdjBW = IBW + 0.4 × (Actual − IBW)`, and `ARDS Vt = 6 mL/kg PBW`. Below IBW: dose on actual weight. At least 20% above IBW: dose on adjusted weight. A height below 152.4 cm is flagged as an extrapolation.
 
 ## Wizard steps
 

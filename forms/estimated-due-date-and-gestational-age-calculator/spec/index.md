@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `estimated_due_date_and_gestational_age_calculator` 
 
 Computes cycle-adjusted `EDD = LMP + 280 + (Cycle − 28) days` and **Gestational Age (weeks+days)**: **First trimester (<14w)**, **Second trimester (14–27w)**, **Third trimester (28–36w)**, **Term (37–40w)**, **Post-term induction review (>=41w)**.
 
+An assessment date before the LMP, or 45 weeks or more after it, gives no gestational age, due date or band (the ceiling is this form's own).
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

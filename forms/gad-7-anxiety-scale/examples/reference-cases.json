@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "15 is severe",
+      "source": "Spitzer RL et al. Arch Intern Med 2006;166:1092-7",
+      "working": "3 + 3 + 3 + 3 + 3 + 0 + 0 = 15",
+      "set": {
+        "gad.q1Nervous": "3",
+        "gad.q2UncontrollableWorry": "3",
+        "gad.q3ExcessiveWorry": "3",
+        "gad.q4TroubleRelaxing": "3",
+        "gad.q5Restless": "3",
+        "gad.q6Irritable": "0",
+        "gad.q7Afraid": "0"
+      },
+      "expected": {
+        "score": 15,
+        "riskBand": "severe-anxiety"
+      }
+    },
+    {
+      "name": "10 is moderate",
+      "source": "Spitzer RL et al. Arch Intern Med 2006;166:1092-7",
+      "working": "3 + 3 + 3 + 1 = 10",
+      "set": {
+        "gad.q1Nervous": "3",
+        "gad.q2UncontrollableWorry": "3",
+        "gad.q3ExcessiveWorry": "3",
+        "gad.q4TroubleRelaxing": "1",
+        "gad.q5Restless": "0",
+        "gad.q6Irritable": "0",
+        "gad.q7Afraid": "0"
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "moderate-anxiety"
+      }
+    }
+  ]
+}

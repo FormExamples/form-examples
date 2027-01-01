@@ -178,8 +178,8 @@
       },
       "expected": {
         "score": 3,
-        "riskBand": "clarification-or-partial-criteria",
-        "recommendedAction": "Partial criteria met — confirm qualifying family relationship (spouse/child/parent), specific care duties, or intermittent frequency/duration estimate before signing.",
+        "riskBand": "does-not-meet-fmla-criteria",
+        "recommendedAction": "Does not meet statutory FMLA WH-380-F serious health condition or family-care criteria — discuss state paid-family-leave or employer leave options.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -289,6 +289,140 @@
             "priority": "low",
             "description": "Missing scored item(s) (4): Care is for qualifying FMLA family member (spouse, child, or parent), Family member meets 29 CFR 825.113 Serious Health Condition criteria (inpatient, chronic, or incapacity >3 days), Employee is needed to provide physical/psychological care or transport for medical treatment, Certified family-care leave schedule.",
             "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "non-qualifying-relative",
+      "description": "The relationship does not qualify.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Miller, MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "FML-6301"
+        },
+        "fmla": {
+          "qualifyingFamilyRelationship": "no",
+          "seriousHealthCondition": "yes",
+          "careNeededFromEmployee": "yes",
+          "leaveSchedule": "continuous"
+        },
+        "note": {
+          "clinicalNotes": "Post-surgical inpatient recovery requiring 4 weeks family assistance."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "does-not-meet-fmla-criteria",
+        "recommendedAction": "Does not meet statutory FMLA WH-380-F serious health condition or family-care criteria — discuss state paid-family-leave or employer leave options.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-380F-SHC",
+            "instrument": "us-dol-wh-380-f",
+            "points": 2,
+            "band": "",
+            "category": "clinical-criteria",
+            "description": "Serious Health Condition criteria met (+2)."
+          },
+          {
+            "id": "R-380F-CARE",
+            "instrument": "us-dol-wh-380-f",
+            "points": 2,
+            "band": "",
+            "category": "care-need",
+            "description": "Employee care/supervision clinically needed (+2)."
+          },
+          {
+            "id": "R-380F-SCH",
+            "instrument": "us-dol-wh-380-f",
+            "points": 1,
+            "band": "",
+            "category": "schedule",
+            "description": "Continuous family-care leave certified (+1)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-380F-GINA-001",
+            "category": "gina-privacy-reminder",
+            "priority": "low",
+            "description": "US Genetic Information Nondiscrimination Act (GINA) safe-harbour reminder for family medical certifications.",
+            "suggestedAction": "Do not include genetic test results or unnecessary family medical history beyond what supports WH-380-F care certification."
+          }
+        ]
+      }
+    },
+    {
+      "name": "criteria-met-no-leave-needed",
+      "description": "All criteria met but no leave needed.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Miller, MD",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "FML-6301"
+        },
+        "fmla": {
+          "qualifyingFamilyRelationship": "yes",
+          "seriousHealthCondition": "yes",
+          "careNeededFromEmployee": "yes",
+          "leaveSchedule": "none"
+        },
+        "note": {
+          "clinicalNotes": "Post-surgical inpatient recovery requiring 4 weeks family assistance."
+        }
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "clarification-or-partial-criteria",
+        "recommendedAction": "No leave is certified as needed — confirm with the provider whether continuous or intermittent leave is needed, with its frequency and duration, before signing.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-380F-REL",
+            "instrument": "us-dol-wh-380-f",
+            "points": 1,
+            "band": "",
+            "category": "eligibility",
+            "description": "Qualifying family relationship (spouse/child/parent) (+1)."
+          },
+          {
+            "id": "R-380F-SHC",
+            "instrument": "us-dol-wh-380-f",
+            "points": 2,
+            "band": "",
+            "category": "clinical-criteria",
+            "description": "Serious Health Condition criteria met (+2)."
+          },
+          {
+            "id": "R-380F-CARE",
+            "instrument": "us-dol-wh-380-f",
+            "points": 2,
+            "band": "",
+            "category": "care-need",
+            "description": "Employee care/supervision clinically needed (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-380F-GINA-001",
+            "category": "gina-privacy-reminder",
+            "priority": "low",
+            "description": "US Genetic Information Nondiscrimination Act (GINA) safe-harbour reminder for family medical certifications.",
+            "suggestedAction": "Do not include genetic test results or unnecessary family medical history beyond what supports WH-380-F care certification."
           }
         ]
       }

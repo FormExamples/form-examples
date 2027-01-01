@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeReconciliation } from '#lib/engine/medication-reconciliation-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleReconciliations } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Encounter from '#lib/components/steps/Step1Encounter.svelte';
   import Step2Identification from '#lib/components/steps/Step2Identification.svelte';
@@ -95,12 +94,15 @@
     Complete the seven sections; the reconciliation status, counts, and safety flags are computed on
     submit.
   </p>
-  <Progress label="Reconciliation sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Reconciliation sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Reconciliation sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -115,13 +117,27 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Medication reconciliation" onsubmit={submit}>
-    <Step1Encounter />
-    <Step2Identification />
-    <Step3InformationSources />
-    <Step4Allergies />
-    <Step5MedicationLineItems />
-    <Step6Reconciliation />
-    <Step7Summary />
+    <div class="contents" data-step="1">
+      <Step1Encounter />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Identification />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3InformationSources />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Allergies />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5MedicationLineItems />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Reconciliation />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Summary />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Reconcile &amp; view report</Button>

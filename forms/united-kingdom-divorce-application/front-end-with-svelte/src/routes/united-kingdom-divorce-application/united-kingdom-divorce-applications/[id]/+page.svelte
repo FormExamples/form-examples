@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { validateApplication } from '#lib/engine/divorce-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleApplications } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Application from '#lib/components/steps/Step1Application.svelte';
   import Step2Marriage from '#lib/components/steps/Step2Marriage.svelte';
@@ -93,12 +92,15 @@
     result and the flagged issues are computed on submit. This is a completeness check, not a
     numeric score, and it gives no legal advice.
   </p>
-  <Progress label="Application sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Application sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Application sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -113,13 +115,27 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="United Kingdom Divorce Application" onsubmit={submit}>
-    <Step1Application />
-    <Step2Marriage />
-    <Step3Jurisdiction />
-    <Step4Parties />
-    <Step5Children />
-    <Step6Finances />
-    <Step7Progress />
+    <div class="contents" data-step="1">
+      <Step1Application />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Marriage />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Jurisdiction />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Parties />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5Children />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Finances />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Progress />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Validate &amp; view report</Button>

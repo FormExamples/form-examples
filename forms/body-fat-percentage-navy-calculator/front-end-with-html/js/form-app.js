@@ -177,7 +177,7 @@ const STEPS = [
       },
       {
         "key": "hipCm",
-        "label": "Hip circumference (cm)",
+        "label": "Hip circumference (cm) — women only",
         "type": "number",
         "required": false,
         "placeholder": "",

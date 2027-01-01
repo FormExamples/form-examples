@@ -177,4 +177,49 @@
       </label>
     </RadioGroup>
   </Field>
+
+  <Field label="Diabetes mellitus — treatment and Group 2 standard">
+    <RadioGroup label="Diabetes mellitus — treatment and Group 2 standard">
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="d4-diabetesStatus"
+          value="none-or-diet"
+          bind:group={s.diabetesStatus}
+        />
+        No diabetes, or diet alone
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="d4-diabetesStatus"
+          value="other-medication"
+          bind:group={s.diabetesStatus}
+        />
+        Treated with medication that does not cause hypoglycaemia (notify DVLA)
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="d4-diabetesStatus"
+          value="insulin-or-hypo-risk"
+          bind:group={s.diabetesStatus}
+        />
+        Insulin, sulfonylurea or glinide, meeting the Group 2 standard (notify DVLA)
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="d4-diabetesStatus"
+          value="standard-not-met"
+          bind:group={s.diabetesStatus}
+        />
+        Severe hypoglycaemia in the last 12 months, reduced awareness, or a disqualifying complication
+      </label>
+    </RadioGroup>
+  </Field>
 </Fieldset>

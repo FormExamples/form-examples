@@ -71,8 +71,8 @@
             bind:value={s.hepBSurfaceAntibodyLevel}
           />
         </Field>
-        <Field label="Date" inputId="hepBDate">
-          <DateInput id="hepBDate" label="Date" bind:value={s.hepBSurfaceAntibodyDate} />
+        <Field label="Date" inputId="hepBSerologyDate">
+          <DateInput id="hepBSerologyDate" label="Date" bind:value={s.hepBSurfaceAntibodyDate} />
         </Field>
       </div>
     {/if}

@@ -13,7 +13,7 @@ Bedside implementation of the published Bishop Score (Bishop, Obstet Gynecol 196
 
 ## Scoring and grading
 
-Sums dilation (0–3), effacement (0–3), fetal station (0–3), consistency (0–2), and position (0–2) for a total of 0–13 (complete assessment required): **Unfavourable (0–5)**, **Intermediate (6–7)**, **Favourable (>=8)**.
+Sums dilation (0–3), effacement (0–3), fetal station (0–3), consistency (0–2), and position (0–2) for a total of 0–13 (complete assessment required): **Unfavourable (0–6)**, **Intermediate (7)**, **Favourable (>=8)**. NICE NG207 1.3.7–1.3.9: a score of 6 or less calls for cervical ripening (dinoprostone or low-dose oral misoprostol; a mechanical method if pharmacological methods are unsuitable); a score of more than 6 (the intermediate and favourable bands) calls for amniotomy and an intravenous oxytocin infusion. NG207 gives 8 or more as the score that generally indicates a ready cervix.
 
 ## Wizard steps
 

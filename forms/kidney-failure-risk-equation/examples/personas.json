@@ -176,6 +176,14 @@
         "missingItems": [],
         "firedRules": [
           {
+            "id": "R-KFRE-NICE-ACR70",
+            "instrument": "kfre-4var",
+            "points": 3,
+            "band": "",
+            "category": "nephrology-referral",
+            "description": "Urine ACR 120 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion whatever the KFRE result."
+          },
+          {
             "id": "R-KFRE-NICE-5PCT",
             "instrument": "kfre-4var",
             "points": 3,
@@ -193,6 +201,13 @@
           }
         ],
         "flaggedIssues": [
+          {
+            "id": "F-KFRE-ACR70-001",
+            "category": "nephrology-referral-indicated",
+            "priority": "high",
+            "description": "Urine ACR 120 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion.",
+            "suggestedAction": "Refer to nephrology unless known to be caused by diabetes and already appropriately treated; check for haematuria and review RAAS blockade and SGLT2 inhibitor."
+          },
           {
             "id": "F-KFRE-NEPH-001",
             "category": "nephrology-referral-indicated",
@@ -253,6 +268,233 @@
             "category": "incomplete-assessment",
             "priority": "low",
             "description": "Missing KFRE input(s): age (years), sex (male/female), eGFR (mL/min/1.73m2), urine ACR (mg/mmol).",
+            "suggestedAction": "Provide age, sex, eGFR, and urine ACR to calculate 2-year and 5-year KFRE risk."
+          }
+        ]
+      }
+    },
+    {
+      "name": "acr-80-low-kfre",
+      "description": "uACR 80 with 5-year risk about 1%: still a referral.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": 80,
+          "sex": "female",
+          "egfrMlMin": 55,
+          "uacrMgMmol": 80
+        },
+        "note": {
+          "clinicalNotes": "uACR 80 with 5-year risk about 1%: still a referral."
+        }
+      },
+      "expected": {
+        "score": 1.1,
+        "twoYearRiskPct": 0.3,
+        "riskBand": "high-risk",
+        "recommendedAction": "5-year kidney failure risk 1.1% (2-year 0.3%) is below the KFRE referral threshold, but urine ACR 80 mg/mmol (>=70) is a NICE NG203 referral criterion on its own — refer to nephrology unless the proteinuria is known to be caused by diabetes and already appropriately treated.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KFRE-NICE-ACR70",
+            "instrument": "kfre-4var",
+            "points": 3,
+            "band": "",
+            "category": "nephrology-referral",
+            "description": "Urine ACR 80 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion whatever the KFRE result."
+          },
+          {
+            "id": "R-KFRE-LOW-01",
+            "instrument": "kfre-4var",
+            "points": 0,
+            "band": "low-risk",
+            "category": "ckd-monitoring",
+            "description": "5-year KFRE risk 1.1% (<3.0%) — low near-term progression risk."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KFRE-ACR70-001",
+            "category": "nephrology-referral-indicated",
+            "priority": "high",
+            "description": "Urine ACR 80 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion.",
+            "suggestedAction": "Refer to nephrology unless known to be caused by diabetes and already appropriately treated; check for haematuria and review RAAS blockade and SGLT2 inhibitor."
+          }
+        ]
+      }
+    },
+    {
+      "name": "acr-70-boundary",
+      "description": "uACR exactly 70 meets the NG203 criterion.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": 80,
+          "sex": "female",
+          "egfrMlMin": 55,
+          "uacrMgMmol": 70
+        },
+        "note": {
+          "clinicalNotes": "uACR exactly 70 meets the NG203 criterion."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "twoYearRiskPct": 0.3,
+        "riskBand": "high-risk",
+        "recommendedAction": "5-year kidney failure risk 1% (2-year 0.3%) is below the KFRE referral threshold, but urine ACR 70 mg/mmol (>=70) is a NICE NG203 referral criterion on its own — refer to nephrology unless the proteinuria is known to be caused by diabetes and already appropriately treated.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KFRE-NICE-ACR70",
+            "instrument": "kfre-4var",
+            "points": 3,
+            "band": "",
+            "category": "nephrology-referral",
+            "description": "Urine ACR 70 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion whatever the KFRE result."
+          },
+          {
+            "id": "R-KFRE-LOW-01",
+            "instrument": "kfre-4var",
+            "points": 0,
+            "band": "low-risk",
+            "category": "ckd-monitoring",
+            "description": "5-year KFRE risk 1% (<3.0%) — low near-term progression risk."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KFRE-ACR70-001",
+            "category": "nephrology-referral-indicated",
+            "priority": "high",
+            "description": "Urine ACR 70 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion.",
+            "suggestedAction": "Refer to nephrology unless known to be caused by diabetes and already appropriately treated; check for haematuria and review RAAS blockade and SGLT2 inhibitor."
+          }
+        ]
+      }
+    },
+    {
+      "name": "acr-69-9-below-criterion",
+      "description": "uACR 69.9 does not meet the NG203 ACR criterion.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": 80,
+          "sex": "female",
+          "egfrMlMin": 55,
+          "uacrMgMmol": 69.9
+        },
+        "note": {
+          "clinicalNotes": "uACR 69.9 does not meet the NG203 ACR criterion."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "twoYearRiskPct": 0.3,
+        "riskBand": "low-risk",
+        "recommendedAction": "5-year kidney failure risk 1% (2-year 0.3%) — manage in primary care with annual eGFR/uACR and BP/lipid control.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-KFRE-LOW-01",
+            "instrument": "kfre-4var",
+            "points": 0,
+            "band": "low-risk",
+            "category": "ckd-monitoring",
+            "description": "5-year KFRE risk 1% (<3.0%) — low near-term progression risk."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "acr-80-incomplete",
+      "description": "uACR 80 with other inputs missing: referral still flagged.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr V. Shah",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T09:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "CKD-3101"
+        },
+        "labs": {
+          "ageYears": null,
+          "sex": "",
+          "egfrMlMin": null,
+          "uacrMgMmol": 80
+        },
+        "note": {
+          "clinicalNotes": "uACR 80 with other inputs missing: referral still flagged."
+        }
+      },
+      "expected": {
+        "score": null,
+        "twoYearRiskPct": null,
+        "riskBand": "",
+        "recommendedAction": "KFRE not calculated, but urine ACR 80 mg/mmol (>=70) is a NICE NG203 referral criterion — refer to nephrology unless the proteinuria is known to be caused by diabetes and already appropriately treated.",
+        "complete": false,
+        "provisional": true,
+        "missingItems": [
+          "age (years)",
+          "sex (male/female)",
+          "eGFR (mL/min/1.73m2)"
+        ],
+        "firedRules": [
+          {
+            "id": "R-KFRE-NICE-ACR70",
+            "instrument": "kfre-4var",
+            "points": 3,
+            "band": "",
+            "category": "nephrology-referral",
+            "description": "Urine ACR 80 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion whatever the KFRE result."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-KFRE-ACR70-001",
+            "category": "nephrology-referral-indicated",
+            "priority": "high",
+            "description": "Urine ACR 80 mg/mmol (>=70) meets a NICE NG203 nephrology referral criterion.",
+            "suggestedAction": "Refer to nephrology unless known to be caused by diabetes and already appropriately treated; check for haematuria and review RAAS blockade and SGLT2 inhibitor."
+          },
+          {
+            "id": "F-INCOMPLETE-001",
+            "category": "incomplete-assessment",
+            "priority": "low",
+            "description": "Missing KFRE input(s): age (years), sex (male/female), eGFR (mL/min/1.73m2).",
             "suggestedAction": "Provide age, sex, eGFR, and urine ACR to calculate 2-year and 5-year KFRE risk."
           }
         ]

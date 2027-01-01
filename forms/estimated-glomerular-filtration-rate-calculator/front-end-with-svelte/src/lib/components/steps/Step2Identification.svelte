@@ -34,7 +34,7 @@
       id="identification-ageYears"
       aria-describedby="identification-ageYears-desc"
       label="Age in years"
-      min={18}
+      min={1}
       max={120}
       step={1}
       bind:value={p.ageYears}

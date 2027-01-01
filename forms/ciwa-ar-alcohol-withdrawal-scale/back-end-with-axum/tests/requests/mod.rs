@@ -10,3 +10,4 @@ mod ciwa_ar_scale;
 mod ciwa_ar_scale_grade;
 mod ciwa_ar_scale_grade_rule;
 mod ciwa_ar_scale_grade_flag;
+mod live_parent;

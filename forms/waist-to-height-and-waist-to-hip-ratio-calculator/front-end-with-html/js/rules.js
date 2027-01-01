@@ -1,3 +1,15 @@
+// Removes floating-point noise only; cut-offs are compared on unrounded ratios.
+const clean = (value) => Math.round(value * 1e9) / 1e9;
+
+// Two decimal places for display, truncated instead when rounding up would
+// show a ratio on the wrong side of a cut-off.
+function display(value, cutoffs) {
+  const rounded = Math.round(value * 100) / 100;
+  return cutoffs.some((cut) => value < cut && rounded >= cut)
+    ? Math.floor(value * 100) / 100
+    : rounded;
+}
+
 export function evaluateCentralAdiposity(data) {
   const d = data || {};
   const m = d.measures || ({});
@@ -16,11 +28,15 @@ export function evaluateCentralAdiposity(data) {
 
   let whtr = null;
   let whr = null;
+  let whtrExact = null;
   let whrHigh = false;
   if (waist !== null && hip !== null && height !== null && sex) {
-    whtr = Math.round((waist / height) * 100) / 100;
-    whr = Math.round((waist / hip) * 100) / 100;
-    whrHigh = (sex === 'male' && whr >= 0.9) || (sex === 'female' && whr >= 0.85);
+    whtrExact = clean(waist / height);
+    whtr = display(whtrExact, [0.5, 0.6]);
+    const whrExact = clean(waist / hip);
+    const whrCutoff = sex === 'male' ? 0.9 : sex === 'female' ? 0.85 : null;
+    whr = display(whrExact, whrCutoff === null ? [] : [whrCutoff]);
+    whrHigh = whrCutoff !== null && whrExact >= whrCutoff;
     firedRules.push({
       id: 'R-WHTR-CALC',
       instrument: 'nice-whtr-whr',
@@ -30,5 +46,5 @@ export function evaluateCentralAdiposity(data) {
       description: `Waist-to-Height Ratio = ${whtr} (NICE NG246 healthy < 0.50); WHO Waist-to-Hip Ratio = ${whr}.`
     });
   }
-  return { whtr, whr, sex, whrHigh, firedRules, missingItems };
+  return { whtr, whtrExact, whr, sex, whrHigh, firedRules, missingItems };
 }

@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	bisap.bunElevated	bisap.impairedMentalStatus	bisap.sirsCriteriaMet	bisap.ageOver60	bisap.pleuralEffusion	note.clinicalNotes
+Dr P. Adams	doctor	2026-08-22T20:00	emergency-department	PAN-9501	no	no	no	no	no	Mild gallstone pancreatitis, alert and well perfused.

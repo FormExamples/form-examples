@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "name": "P/F of 200 is moderate, not mild",
+      "source": "ARDS Definition Task Force. JAMA 2012;307:2526-33 (Berlin definition)",
+      "working": "P/F = 80 / 0.40 = 200; moderate is over 100 up to 200",
+      "set": {
+        "gas.ageYears": 50,
+        "gas.fio2Percent": 40,
+        "gas.pao2MmHg": 80,
+        "gas.paco2MmHg": 40
+      },
+      "expected": {
+        "score": 200,
+        "riskBand": "moderate-hypoxaemia-ards"
+      }
+    },
+    {
+      "name": "P/F of 90 is severe",
+      "source": "ARDS Definition Task Force. JAMA 2012;307:2526-33 (Berlin definition)",
+      "working": "P/F = 90 / 1.00 = 90; severe is 100 or less",
+      "set": {
+        "gas.ageYears": 50,
+        "gas.fio2Percent": 100,
+        "gas.pao2MmHg": 90,
+        "gas.paco2MmHg": 40
+      },
+      "expected": {
+        "score": 90,
+        "riskBand": "severe-hypoxaemia-ards"
+      }
+    }
+  ]
+}

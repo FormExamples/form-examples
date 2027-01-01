@@ -14,6 +14,7 @@
 <neurological_clear>yes</neurological_clear>
 <cardiac_bp_clear>yes</cardiac_bp_clear>
 <sleep_apnoea_controlled>yes</sleep_apnoea_controlled>
+<diabetes_status>none-or-diet</diabetes_status>
 <psychiatric_substance_clear>yes</psychiatric_substance_clear>
 <musculoskeletal_clear>yes</musculoskeletal_clear>
 <clinical_notes>Example text.</clinical_notes>

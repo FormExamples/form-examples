@@ -24,5 +24,20 @@ export function evaluateNhsVte(data) {
   if (activeBleed === 'yes') { bleedRiskCount += 1; firedRules.push({ id: 'R-VTE-BLD1', instrument: 'nhs-vte-ng89', points: 1, band: '', category: 'bleeding-risk', description: 'Active bleeding, bleeding disorder, platelets <75, or concurrent full anticoagulation.' }); }
   if (procBleed === 'yes') { bleedRiskCount += 1; firedRules.push({ id: 'R-VTE-BLD2', instrument: 'nhs-vte-ng89', points: 1, band: '', category: 'bleeding-risk', description: 'High-risk bleeding procedure/condition (acute stroke, epidural/LP within 12h, neurosurgery/eye surgery).' }); }
 
-  return { vteRiskCount, bleedRiskCount, reducedMobility: mob, firedRules, missingItems };
+  // Department of Health VTE risk assessment tool: for a medical patient not
+  // expected to have significantly reduced mobility, the assessment is complete.
+  // The orthopaedics and maternity settings are not treated as medical.
+  const careSetting = (d.context && d.context.careSetting) || '';
+  const medicalNotReducedMobility =
+    mob === 'no' && surg === 'no' && careSetting !== 'orthopaedics' && careSetting !== 'maternity';
+
+  return {
+    vteRiskCount,
+    bleedRiskCount,
+    reducedMobility: mob,
+    medicalNotReducedMobility,
+    patientRiskFactors: patVte === 'yes',
+    firedRules,
+    missingItems
+  };
 }

@@ -200,6 +200,17 @@ const personas = [
   }
 ];
 
+// Each persona's band and score. Change one only when the scoring rule changes.
+const expected: Record<string, unknown[]> = {
+  'good-100': ['good-wellbeing', 100],
+  'good-80': ['good-wellbeing', 80],
+  'good-60': ['good-wellbeing', 60],
+  'reduced-40': ['reduced-wellbeing-screen', 40],
+  'likely-depression-20': ['likely-depression-screen', 20],
+  'likely-depression-0': ['likely-depression-screen', 0],
+  'incomplete-blank': ['', null]
+};
+
 describe('WHO-5 Well-Being Index scoring engine', () => {
   it('withholds reassuring classification on a blank assessment', () => {
     const result = calculateGrade(blankState as never);
@@ -214,7 +225,7 @@ describe('WHO-5 Well-Being Index scoring engine', () => {
   for (const persona of personas) {
     it(`grades persona: ${persona.name}`, () => {
       const result = calculateGrade(persona.state as never);
-      expect(result.riskBand).toBeDefined();
+      expect([result.riskBand, result.score]).toEqual(expected[persona.name]);
       expect(Array.isArray(result.firedRules)).toBe(true);
       expect(Array.isArray(result.flaggedIssues)).toBe(true);
     });

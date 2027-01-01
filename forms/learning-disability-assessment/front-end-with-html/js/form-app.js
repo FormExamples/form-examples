@@ -689,17 +689,17 @@ function renderStep5() {
   vitals.appendChild(textInput({
     label: 'Systolic BP',
     section: 'physicalExamination', field: 'bloodPressureSystolic',
-    type: 'number', min: 50, max: 260, unit: 'mmHg'
+    type: 'number', min: 40, max: 300, unit: 'mmHg'
   }));
   vitals.appendChild(textInput({
     label: 'Diastolic BP',
     section: 'physicalExamination', field: 'bloodPressureDiastolic',
-    type: 'number', min: 30, max: 180, unit: 'mmHg'
+    type: 'number', min: 20, max: 200, unit: 'mmHg'
   }));
   vitals.appendChild(textInput({
     label: 'Pulse',
     section: 'physicalExamination', field: 'pulse',
-    type: 'number', min: 30, max: 220, unit: 'bpm'
+    type: 'number', min: 20, max: 250, unit: 'bpm'
   }));
   card.appendChild(vitals);
 

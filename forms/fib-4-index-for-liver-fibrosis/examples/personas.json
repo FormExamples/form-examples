@@ -288,6 +288,57 @@
           }
         ]
       }
+    },
+    {
+      "name": "fib4-just-above-2-67",
+      "description": "FIB-4 2.6735.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr S. Kaur",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "LIV-2501"
+        },
+        "labs": {
+          "ageYears": 50,
+          "astUL": 53.47,
+          "altUL": 25,
+          "platelets10e9L": 200
+        },
+        "note": {
+          "clinicalNotes": "Routine MASLD fibrosis screen."
+        }
+      },
+      "expected": {
+        "score": 2.674,
+        "riskBand": "high-risk-fibrosis",
+        "recommendedAction": "High probability of advanced fibrosis (FIB-4 > 2.67) — refer to hepatology for FibroScan and specialist liver assessment.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FIB4-HIGH-01",
+            "instrument": "fib-4",
+            "points": 3,
+            "band": "high-risk-fibrosis",
+            "category": "fibrosis",
+            "description": "FIB-4 = 2.674 (> 2.67) — high probability of advanced liver fibrosis (F3–F4)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FIB4-HIGH-001",
+            "category": "advanced-fibrosis-risk",
+            "priority": "high",
+            "description": "FIB-4 = 2.674 (> 2.67) — high risk of advanced hepatic fibrosis or cirrhosis.",
+            "suggestedAction": "Refer to hepatology for transient elastography (FibroScan), cirrhosis/HCC surveillance assessment, and aetiology work-up."
+          }
+        ]
+      }
     }
   ]
 }

@@ -28,8 +28,8 @@
     <NumberInput
       id="investigations-sodium"
       label="Sodium (mmol/L)"
-      min={100}
-      max={180}
+      min={90}
+      max={200}
       step={0.1}
       bind:value={inv.sodium}
     />

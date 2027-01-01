@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	orders.cprOrder	orders.medicalInterventions	orders.artificialNutrition	signatures.clinicianSigned	signatures.patientOrSurrogateSigned	note.clinicalNotes
+Dr E. Brooks MD	doctor	2026-08-22T14:00	palliative-hospice	POL-5201	dnr	comfort-focused	none	yes	yes	Goals-of-care conversation completed with patient and spouse.

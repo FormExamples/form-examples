@@ -18,7 +18,7 @@ message Fib4LiverFibrosisGrade {
   string updated_at = 3;  // TIMESTAMPTZ — iso 8601
   string deleted_at = 4;  // TIMESTAMPTZ — iso 8601
   string fib4_liver_fibrosis_id = 5;  // UUID — uuid
-  double score = 6;  // NUMERIC(6,2) — numeric(6,2)
+  double score = 6;  // NUMERIC(10,6) — numeric(10,6)
   Fib4LiverFibrosisGradeRiskBandEnum risk_band = 7;  // VARCHAR(25)
   string recommended_action = 8;  // TEXT
   string graded_at = 9;  // TIMESTAMPTZ — iso 8601

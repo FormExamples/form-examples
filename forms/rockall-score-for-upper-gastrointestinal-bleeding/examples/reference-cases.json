@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "name": "the highest score is 11",
+      "source": "Rockall TA et al. Gut 1996;38:316-21",
+      "working": "age 80+ (2) + systolic under 100 (2) + renal, liver or metastatic disease (3) + malignancy (2) + high-risk stigmata (2)",
+      "set": {
+        "identification.ageYears": 82,
+        "shock.systolicBloodPressure": 90,
+        "shock.heartRate": 110,
+        "comorbidityStep.comorbidity": "severe",
+        "endoscopy.endoscopyPerformed": "yes",
+        "endoscopy.diagnosis": "upper-gi-malignancy",
+        "endoscopy.stigmata": "high-risk"
+      },
+      "expected": {
+        "fullRockallScore": 11,
+        "clinicalRockallScore": 7
+      }
+    },
+    {
+      "name": "tachycardia alone scores 1",
+      "source": "Rockall TA et al. Gut 1996;38:316-21",
+      "working": "pulse 100 with systolic 100",
+      "set": {
+        "identification.ageYears": 59,
+        "shock.systolicBloodPressure": 100,
+        "shock.heartRate": 100,
+        "comorbidityStep.comorbidity": "none",
+        "endoscopy.endoscopyPerformed": "yes",
+        "endoscopy.diagnosis": "mallory-weiss-or-none",
+        "endoscopy.stigmata": "none-or-dark-spot"
+      },
+      "expected": {
+        "fullRockallScore": 1,
+        "clinicalRockallScore": 1
+      }
+    }
+  ]
+}

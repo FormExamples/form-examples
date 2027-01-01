@@ -39,6 +39,12 @@ enum UsVaersReportErOrDoctorVisitEnum {
   ERORDOCTORVISIT_NO = 2;  // no
 }
 
+enum UsVaersReportReportableTableEventEnum {
+  REPORTABLETABLEEVENT_UNSPECIFIED = 0;
+  REPORTABLETABLEEVENT_YES = 1;  // yes
+  REPORTABLETABLEEVENT_NO = 2;  // no
+}
+
 enum UsVaersReportVaccineLotRecordedEnum {
   VACCINELOTRECORDED_UNSPECIFIED = 0;
   VACCINELOTRECORDED_YES = 1;  // yes
@@ -59,6 +65,7 @@ message UsVaersReport {
   UsVaersReportLifeThreateningOrDeathEnum life_threatening_or_death = 11;  // VARCHAR(5)
   UsVaersReportHospitalizationOrDisabilityEnum hospitalization_or_disability = 12;  // VARCHAR(5)
   UsVaersReportErOrDoctorVisitEnum er_or_doctor_visit = 13;  // VARCHAR(5)
-  UsVaersReportVaccineLotRecordedEnum vaccine_lot_recorded = 14;  // VARCHAR(5)
-  string clinical_notes = 15;  // TEXT
+  UsVaersReportReportableTableEventEnum reportable_table_event = 14;  // VARCHAR(5)
+  UsVaersReportVaccineLotRecordedEnum vaccine_lot_recorded = 15;  // VARCHAR(5)
+  string clinical_notes = 16;  // TEXT
 }

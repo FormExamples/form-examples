@@ -17,8 +17,8 @@
     <NumberInput
       id="bp-day2Sbp"
       label="Day 2 average systolic BP (mmHg)"
-      min={70}
-      max={260}
+      min={40}
+      max={300}
       step={1}
       bind:value={s.day2Sbp}
     />
@@ -28,8 +28,8 @@
     <NumberInput
       id="bp-day2Dbp"
       label="Day 2 average diastolic BP (mmHg)"
-      min={40}
-      max={160}
+      min={20}
+      max={200}
       step={1}
       bind:value={s.day2Dbp}
     />
@@ -39,8 +39,8 @@
     <NumberInput
       id="bp-day3Sbp"
       label="Day 3 average systolic BP (mmHg)"
-      min={70}
-      max={260}
+      min={40}
+      max={300}
       step={1}
       bind:value={s.day3Sbp}
     />
@@ -50,8 +50,8 @@
     <NumberInput
       id="bp-day3Dbp"
       label="Day 3 average diastolic BP (mmHg)"
-      min={40}
-      max={160}
+      min={20}
+      max={200}
       step={1}
       bind:value={s.day3Dbp}
     />
@@ -61,8 +61,8 @@
     <NumberInput
       id="bp-day4Sbp"
       label="Day 4 average systolic BP (mmHg)"
-      min={70}
-      max={260}
+      min={40}
+      max={300}
       step={1}
       bind:value={s.day4Sbp}
     />
@@ -72,8 +72,8 @@
     <NumberInput
       id="bp-day4Dbp"
       label="Day 4 average diastolic BP (mmHg)"
-      min={40}
-      max={160}
+      min={20}
+      max={200}
       step={1}
       bind:value={s.day4Dbp}
     />
@@ -83,8 +83,8 @@
     <NumberInput
       id="bp-day5Sbp"
       label="Day 5 average systolic BP (mmHg)"
-      min={70}
-      max={260}
+      min={40}
+      max={300}
       step={1}
       bind:value={s.day5Sbp}
     />
@@ -94,8 +94,8 @@
     <NumberInput
       id="bp-day5Dbp"
       label="Day 5 average diastolic BP (mmHg)"
-      min={40}
-      max={160}
+      min={20}
+      max={200}
       step={1}
       bind:value={s.day5Dbp}
     />

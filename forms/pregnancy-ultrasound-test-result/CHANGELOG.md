@@ -27,8 +27,8 @@ file only records changes scoped to the **Pregnancy Ultrasound Test Result** for
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- A limited or cancelled scan, or one with no fetus, is no longer "normal, adequate examination"; no fetus is followed up within 48 hours, and placenta praevia and structural anomaly are flagged.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

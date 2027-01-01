@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	symptoms.migrationOfPain	symptoms.anorexia	symptoms.nauseaOrVomiting	signs.rlqTenderness	signs.reboundTenderness	signs.elevatedTemperature	labs.leukocytosis	labs.leftShift	note.clinicalNotes
+Dr H. Bell	doctor	2026-08-22T19:00	emergency-department	SUR-9401	no	no	no	no	no	no	no	no	Soft, non-tender abdomen.

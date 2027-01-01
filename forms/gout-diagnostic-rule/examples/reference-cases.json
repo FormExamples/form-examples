@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "name": "6.5 is intermediate",
+      "source": "Janssens HJ et al. Arch Intern Med 2010;170:1120-6",
+      "working": "male (2) + previous attack (2) + first MTP joint (2.5) = 6.5",
+      "set": {
+        "gout.maleSex": "yes",
+        "gout.previousAttack": "yes",
+        "gout.onsetWithin1Day": "no",
+        "gout.jointRedness": "no",
+        "gout.firstMtpJoint": "yes",
+        "gout.hypertensionOrCvd": "no",
+        "gout.uricAcidHigh": "no"
+      },
+      "expected": {
+        "score": 6.5
+      }
+    },
+    {
+      "name": "13 is high",
+      "source": "Janssens HJ et al. Arch Intern Med 2010;170:1120-6",
+      "working": "2 + 2 + 0.5 + 1 + 2.5 + 1.5 + 3.5 = 13",
+      "set": {
+        "gout.maleSex": "yes",
+        "gout.previousAttack": "yes",
+        "gout.onsetWithin1Day": "yes",
+        "gout.jointRedness": "yes",
+        "gout.firstMtpJoint": "yes",
+        "gout.hypertensionOrCvd": "yes",
+        "gout.uricAcidHigh": "yes"
+      },
+      "expected": {
+        "score": 13,
+        "riskBand": "high-probability-gout"
+      }
+    }
+  ]
+}

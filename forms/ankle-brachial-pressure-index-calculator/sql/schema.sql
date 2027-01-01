@@ -226,8 +226,8 @@ CREATE TABLE ankle_brachial_pressure_index_calculator.abpi_doppler (
     patient_identifier VARCHAR(64) NOT NULL DEFAULT '',
     assessed_at TIMESTAMPTZ,
     care_setting VARCHAR(30) NOT NULL DEFAULT '' CHECK (care_setting IN ('vascular-clinic', 'primary-care', 'podiatry', '')),
-    left_brachial_mm_hg INTEGER CHECK (left_brachial_mm_hg IS NULL OR left_brachial_mm_hg BETWEEN 50 AND 260),
-    right_brachial_mm_hg INTEGER CHECK (right_brachial_mm_hg IS NULL OR right_brachial_mm_hg BETWEEN 50 AND 260),
+    left_brachial_mm_hg INTEGER CHECK (left_brachial_mm_hg IS NULL OR left_brachial_mm_hg BETWEEN 40 AND 300),
+    right_brachial_mm_hg INTEGER CHECK (right_brachial_mm_hg IS NULL OR right_brachial_mm_hg BETWEEN 40 AND 300),
     highest_ankle_mm_hg INTEGER CHECK (highest_ankle_mm_hg IS NULL OR highest_ankle_mm_hg BETWEEN 0 AND 300),
     clinical_notes TEXT NOT NULL DEFAULT ''
 );
@@ -274,7 +274,7 @@ CREATE TABLE ankle_brachial_pressure_index_calculator.abpi_doppler_grade (
 
     abpi_doppler_id UUID NOT NULL UNIQUE REFERENCES ankle_brachial_pressure_index_calculator.abpi_doppler(id) ON DELETE CASCADE,
 
-    score NUMERIC(5,2),
+    score NUMERIC(9,6),
     risk_band VARCHAR(30) NOT NULL DEFAULT '' CHECK (risk_band IN ('normal-abpi', 'mild-moderate-pad', 'severe-pad-cli', 'non-compressible-calcified', '')),
     recommended_action TEXT NOT NULL DEFAULT '',
     graded_at TIMESTAMPTZ NOT NULL DEFAULT now(),

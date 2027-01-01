@@ -53,6 +53,17 @@ export function evaluateScore(data) {
     firedRules.push({ id: "R-D4-MSK", instrument: "dvla-d4", points: 1, band: '', category: "musculoskeletal", description: "Musculoskeletal limitation requiring DVLA/mobility assessment (+1)." });
   }
   }
+  {
+    const val = String(d4.diabetesStatus ?? '');
+    if (!val) missingItems.push('Diabetes mellitus treatment and Group 2 standard');
+    else if (val === 'other-medication' || val === 'insulin-or-hypo-risk') {
+      rawScore += 1;
+      firedRules.push({ id: 'R-D4-DIAB', instrument: 'dvla-d4', points: 1, band: '', category: 'diabetes', description: 'Treated diabetes: Group 2 driver must notify DVLA (+1).' });
+    } else if (val === 'standard-not-met') {
+      rawScore += 3;
+      firedRules.push({ id: 'R-D4-DIAB', instrument: 'dvla-d4', points: 3, band: '', category: 'diabetes', description: 'Diabetes does not meet the Group 2 standard (+3).' });
+    }
+  }
   const totalScore = rawScore;
   return { rawScore, totalScore, firedRules, missingItems };
 }

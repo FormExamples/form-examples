@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	ipss.q1IncompleteEmptying	ipss.q2Frequency	ipss.q3Intermittency	ipss.q4Urgency	ipss.q5WeakStream	ipss.q6Straining	ipss.q7Nocturia	ipss.q8QualityOfLife	note.clinicalNotes
+Dr K. Patel	doctor	2026-08-22T11:00	urology	URO-5501	0	0	0	0	0	0	0	0	Minimal urinary symptoms.

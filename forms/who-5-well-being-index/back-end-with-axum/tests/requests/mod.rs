@@ -10,3 +10,4 @@ mod who5_wellbeing_index;
 mod who5_wellbeing_index_grade;
 mod who5_wellbeing_index_grade_rule;
 mod who5_wellbeing_index_grade_flag;
+mod live_parent;

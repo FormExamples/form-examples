@@ -9,6 +9,15 @@ export function detectFlaggedIssues(_data, ev, riskBand) {
       suggestedAction: 'Assess airway, respiratory effort, and need for urgent non-invasive or invasive ventilatory support.'
     });
   }
+  if (ev.notAcidotic && ev.actualPaco2 !== null && ev.actualPaco2 > 45) {
+    flags.push({
+      id: 'F-WINT-HYPERCAPNIA-001',
+      category: 'ventilatory-failure-alert',
+      priority: 'high',
+      description: `PaCO2 ${ev.actualPaco2} mmHg is raised (above 45) without a metabolic acidosis: possible respiratory failure.`,
+      suggestedAction: 'Assess airway, breathing and conscious level and interpret the blood gas with pH.'
+    });
+  }
   if (ev.missingItems.length > 0) {
     flags.push({
       id: 'F-INCOMPLETE-001',

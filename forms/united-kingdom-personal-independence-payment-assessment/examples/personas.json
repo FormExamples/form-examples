@@ -93,7 +93,7 @@
         "missingItems": [],
         "firedRules": [
           {
-            "id": "R-PIP-DL-PREPAR",
+            "id": "R-PIP-DL-preparingFood",
             "instrument": "pip-daily-living",
             "points": 2,
             "band": "",
@@ -101,7 +101,7 @@
             "description": "1. Preparing food: +2 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-DL-MANAGI",
+            "id": "R-PIP-DL-managingTherapy",
             "instrument": "pip-daily-living",
             "points": 2,
             "band": "",
@@ -109,7 +109,7 @@
             "description": "3. Managing therapy or monitoring a health condition: +2 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-DL-WASHIN",
+            "id": "R-PIP-DL-washingBathing",
             "instrument": "pip-daily-living",
             "points": 2,
             "band": "",
@@ -117,7 +117,7 @@
             "description": "4. Washing and bathing: +2 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-DL-DRESSI",
+            "id": "R-PIP-DL-dressingUndressing",
             "instrument": "pip-daily-living",
             "points": 2,
             "band": "",
@@ -125,7 +125,7 @@
             "description": "6. Dressing and undressing: +2 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-MOB-MOVING",
+            "id": "R-PIP-MOB-movingAround",
             "instrument": "pip-mobility",
             "points": 8,
             "band": "",
@@ -180,7 +180,7 @@
         "missingItems": [],
         "firedRules": [
           {
-            "id": "R-PIP-DL-PREPAR",
+            "id": "R-PIP-DL-preparingFood",
             "instrument": "pip-daily-living",
             "points": 4,
             "band": "",
@@ -188,7 +188,7 @@
             "description": "1. Preparing food: +4 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-DL-WASHIN",
+            "id": "R-PIP-DL-washingBathing",
             "instrument": "pip-daily-living",
             "points": 4,
             "band": "",
@@ -196,7 +196,7 @@
             "description": "4. Washing and bathing: +4 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-DL-MANAGI",
+            "id": "R-PIP-DL-managingToilet",
             "instrument": "pip-daily-living",
             "points": 4,
             "band": "",
@@ -204,7 +204,7 @@
             "description": "5. Managing toilet needs or incontinence: +4 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-DL-DRESSI",
+            "id": "R-PIP-DL-dressingUndressing",
             "instrument": "pip-daily-living",
             "points": 4,
             "band": "",
@@ -212,7 +212,7 @@
             "description": "6. Dressing and undressing: +4 PIP descriptor point(s)."
           },
           {
-            "id": "R-PIP-MOB-MOVING",
+            "id": "R-PIP-MOB-movingAround",
             "instrument": "pip-mobility",
             "points": 12,
             "band": "",
@@ -225,8 +225,8 @@
             "id": "F-PIP-MOB-ENH-001",
             "category": "enhanced-mobility-passport",
             "priority": "medium",
-            "description": "Enhanced Mobility threshold met (12 pts >= 12) — passported eligibility for Motability and Blue Badge.",
-            "suggestedAction": "Advise claimant on Motability scheme, vehicle excise duty exemption, and automatic Blue Badge eligibility."
+            "description": "Enhanced Mobility threshold met (12 pts >= 12) — eligible for the Motability scheme.",
+            "suggestedAction": "Advise on the Motability scheme and vehicle excise duty exemption. A Blue Badge is not automatic from the enhanced rate: it follows from 8 or more points for moving around (or 10 for distress when planning journeys) — check the descriptors."
           },
           {
             "id": "F-PIP-DL-ENH-001",
@@ -301,6 +301,85 @@
             "priority": "low",
             "description": "Missing PIP descriptor(s): 1. Preparing food, 2. Taking nutrition, 3. Managing therapy or monitoring a health condition, 4. Washing and bathing, 5. Managing toilet needs or incontinence, 6. Dressing and undressing, 7. Communicating verbally, 8. Reading and understanding signs/symbols/words, 9. Engaging with other people face to face, 10. Making budgeting decisions, 11. Planning and following journeys, 12. Moving around.",
             "suggestedAction": "Score all 10 Daily Living and 2 Mobility activities using the reliably/safely/repeatedly/timely test (>50% of days)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "nutrition-10-therapy-1",
+      "description": "Taking nutrition 10, therapy 1, dressing 2.",
+      "state": {
+        "context": {
+          "clinicianName": "OT H. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T12:00",
+          "careSetting": "welfare-advice"
+        },
+        "identification": {
+          "patientIdentifier": "PIP-6401"
+        },
+        "dailyLiving": {
+          "preparingFood": "0",
+          "takingNutrition": "10",
+          "managingTherapy": "1",
+          "washingBathing": "0",
+          "managingToilet": "2",
+          "dressingUndressing": "0",
+          "communicatingVerbally": "0",
+          "readingUnderstanding": "0",
+          "engagingFaceToFace": "0",
+          "budgetingDecisions": "0"
+        },
+        "mobility": {
+          "planningFollowingJourneys": "0",
+          "movingAround": "0"
+        },
+        "note": {
+          "clinicalNotes": "Functional descriptor review using reliably/safely/repeatedly/timely test."
+        }
+      },
+      "expected": {
+        "score": 13,
+        "dailyLivingPoints": 13,
+        "mobilityPoints": 0,
+        "riskBand": "enhanced-award-indicated",
+        "recommendedAction": "Enhanced rate threshold met — Daily Living: 13 pts (enhanced), Mobility: 0 pts (none).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PIP-DL-takingNutrition",
+            "instrument": "pip-daily-living",
+            "points": 10,
+            "band": "",
+            "category": "daily-living",
+            "description": "2. Taking nutrition: +10 PIP descriptor point(s)."
+          },
+          {
+            "id": "R-PIP-DL-managingTherapy",
+            "instrument": "pip-daily-living",
+            "points": 1,
+            "band": "",
+            "category": "daily-living",
+            "description": "3. Managing therapy or monitoring a health condition: +1 PIP descriptor point(s)."
+          },
+          {
+            "id": "R-PIP-DL-managingToilet",
+            "instrument": "pip-daily-living",
+            "points": 2,
+            "band": "",
+            "category": "daily-living",
+            "description": "5. Managing toilet needs or incontinence: +2 PIP descriptor point(s)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PIP-DL-ENH-001",
+            "category": "enhanced-daily-living",
+            "priority": "medium",
+            "description": "Enhanced Daily Living threshold met (13 pts >= 12).",
+            "suggestedAction": "Check associated entitlements (Carer Allowance for informal carer, disability premiums, Council Tax disregard)."
           }
         ]
       }

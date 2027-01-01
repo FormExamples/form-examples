@@ -6,6 +6,7 @@ export function detectFlaggedIssues(
     singleDoseMg: number | null;
     volumeMl: number | null;
     capped: boolean;
+    unmeasurable: boolean;
     firedRules: FiredRule[];
     missingItems: string[];
   },
@@ -20,6 +21,16 @@ export function detectFlaggedIssues(
       description: `Weight-based calculation exceeded adult maximum single-dose ceiling — dose automatically capped at ${ev.singleDoseMg} mg (${ev.volumeMl} mL).`,
       suggestedAction:
         'Confirm adult ceiling dose in BNFc / Lexicomp and consider solid oral formulation if volume is large.'
+    });
+  }
+  if (ev.unmeasurable) {
+    flags.push({
+      id: 'F-PED-VOL-001',
+      category: 'other',
+      priority: 'high',
+      description: `Calculated volume ${ev.volumeMl} mL (${ev.singleDoseMg} mg) is below 0.1 mL and cannot be measured accurately.`,
+      suggestedAction:
+        'Use a more dilute preparation, and check weight, dose per kilogram and units with a second practitioner.'
     });
   }
   if (ev.missingItems.length > 0) {

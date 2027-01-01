@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,mfs.historyOfFalling,mfs.secondaryDiagnosis,mfs.ambulatoryAid,mfs.ivOrHeparinLock,mfs.gait,mfs.mentalStatus,note.clinicalNotes
+RN P. Adams,nurse-practitioner,2026-08-22T08:00,inpatient-ward,FAL-5801,0,0,0,0,0,0,"Mobilizing independently, oriented."

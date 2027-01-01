@@ -184,6 +184,202 @@
           }
         ]
       }
+    },
+    {
+      "name": "still-preterm",
+      "description": "28 weeks, 4 weeks old.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": 4,
+          "gestationAtBirthWeeks": 28
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": -8,
+        "riskBand": "very-or-extremely-preterm-adjust-to-2y",
+        "recommendedAction": "Not yet at term: postmenstrual age 32 weeks, 8 weeks before the due date. Use preterm growth charts; keep vaccinations on chronological schedule.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PRET-CORR",
+            "instrument": "preterm-corrected-age",
+            "points": -8,
+            "band": "",
+            "category": "corrected-age",
+            "description": "Corrected age = -8 weeks (~-1.8 months; chronological 4w minus 12w prematurity)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PRET-VAX-001",
+            "category": "immunization-chronological-rule",
+            "priority": "medium",
+            "description": "Routine childhood immunizations MUST follow CHRONOLOGICAL age (not corrected age) per UK Green Book / CDC ACIP.",
+            "suggestedAction": "Schedule vaccinations by chronological date of birth while plotting growth and developmental milestones by corrected age up to 24 months (or 12 months if born 32–36w)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "past-correction-period",
+      "description": "34 weeks, 60 weeks old.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": 60,
+          "gestationAtBirthWeeks": 34
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": 54,
+        "riskBand": "moderate-late-preterm-adjust-to-1y",
+        "recommendedAction": "Past the correction period (12 months corrected age): use chronological age (60w).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PRET-CORR",
+            "instrument": "preterm-corrected-age",
+            "points": 54,
+            "band": "",
+            "category": "corrected-age",
+            "description": "Corrected age = 54 weeks (~12.4 months; chronological 60w minus 6w prematurity)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PRET-VAX-001",
+            "category": "immunization-chronological-rule",
+            "priority": "medium",
+            "description": "Routine childhood immunizations MUST follow CHRONOLOGICAL age (not corrected age) per UK Green Book / CDC ACIP.",
+            "suggestedAction": "Schedule vaccinations by chronological date of birth while plotting growth and developmental milestones by corrected age up to 24 months (or 12 months if born 32–36w)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "very-preterm-past-correction",
+      "description": "28 weeks, 120 weeks old.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": 120,
+          "gestationAtBirthWeeks": 28
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": 108,
+        "riskBand": "very-or-extremely-preterm-adjust-to-2y",
+        "recommendedAction": "Past the correction period (24 months corrected age): use chronological age (120w).",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PRET-CORR",
+            "instrument": "preterm-corrected-age",
+            "points": 108,
+            "band": "",
+            "category": "corrected-age",
+            "description": "Corrected age = 108 weeks (~24.9 months; chronological 120w minus 12w prematurity)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PRET-VAX-001",
+            "category": "immunization-chronological-rule",
+            "priority": "medium",
+            "description": "Routine childhood immunizations MUST follow CHRONOLOGICAL age (not corrected age) per UK Green Book / CDC ACIP.",
+            "suggestedAction": "Schedule vaccinations by chronological date of birth while plotting growth and developmental milestones by corrected age up to 24 months (or 12 months if born 32–36w)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "late-preterm-before-term",
+      "description": "34 weeks, 2 weeks old.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr E. Brooks",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:30",
+          "careSetting": "neonatal-follow-up"
+        },
+        "identification": {
+          "patientIdentifier": "PRE-1001"
+        },
+        "preterm": {
+          "chronologicalAgeWeeks": 2,
+          "gestationAtBirthWeeks": 34
+        },
+        "note": {
+          "clinicalNotes": "Born at 39 weeks term."
+        }
+      },
+      "expected": {
+        "score": -4,
+        "riskBand": "moderate-late-preterm-adjust-to-1y",
+        "recommendedAction": "Not yet at term: postmenstrual age 36 weeks, 4 weeks before the due date. Use preterm growth charts; keep vaccinations on chronological schedule.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-PRET-CORR",
+            "instrument": "preterm-corrected-age",
+            "points": -4,
+            "band": "",
+            "category": "corrected-age",
+            "description": "Corrected age = -4 weeks (~-0.9 months; chronological 2w minus 6w prematurity)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-PRET-VAX-001",
+            "category": "immunization-chronological-rule",
+            "priority": "medium",
+            "description": "Routine childhood immunizations MUST follow CHRONOLOGICAL age (not corrected age) per UK Green Book / CDC ACIP.",
+            "suggestedAction": "Schedule vaccinations by chronological date of birth while plotting growth and developmental milestones by corrected age up to 24 months (or 12 months if born 32–36w)."
+          }
+        ]
+      }
     }
   ]
 }

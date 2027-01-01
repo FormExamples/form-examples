@@ -27,8 +27,8 @@ file only records changes scoped to the **Preterm Infant Corrected Gestational A
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Before the due date the corrected age is negative rather than 0, and past the correction period the advice is to use chronological age.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

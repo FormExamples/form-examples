@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "3 is likely",
+      "source": "Wells PS et al. N Engl J Med 2003;349:1227-35",
+      "working": "active cancer + tenderness + whole leg swollen",
+      "set": {
+        "predisposing.activeCancer": "yes",
+        "predisposing.paralysisOrImmobilisation": "no",
+        "predisposing.recentlyBedriddenOrSurgery": "no",
+        "predisposing.previouslyDocumentedDvt": "no",
+        "examination.localisedTenderness": "yes",
+        "examination.entireLegSwollen": "yes",
+        "examination.calfSwellingOver3cm": "no",
+        "examination.pittingOedema": "no",
+        "examination.collateralSuperficialVeins": "no",
+        "alternative.alternativeDiagnosisAsLikely": "no"
+      },
+      "expected": {
+        "wellsScore": 3,
+        "twoLevelBand": "likely",
+        "threeLevelBand": "high"
+      }
+    },
+    {
+      "name": "an alternative diagnosis subtracts 2",
+      "source": "Wells PS et al. N Engl J Med 2003;349:1227-35",
+      "working": "3 - 2 = 1",
+      "set": {
+        "predisposing.activeCancer": "yes",
+        "predisposing.paralysisOrImmobilisation": "no",
+        "predisposing.recentlyBedriddenOrSurgery": "no",
+        "predisposing.previouslyDocumentedDvt": "no",
+        "examination.localisedTenderness": "yes",
+        "examination.entireLegSwollen": "yes",
+        "examination.calfSwellingOver3cm": "no",
+        "examination.pittingOedema": "no",
+        "examination.collateralSuperficialVeins": "no",
+        "alternative.alternativeDiagnosisAsLikely": "yes"
+      },
+      "expected": {
+        "wellsScore": 1,
+        "twoLevelBand": "unlikely",
+        "threeLevelBand": "moderate"
+      }
+    }
+  ]
+}

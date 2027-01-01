@@ -27,8 +27,8 @@ file only records changes scoped to the **SBAR Clinical Handover & Escalation** 
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- With read-back recorded as not done, the handover is no longer reported as complete with ownership confirmed.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

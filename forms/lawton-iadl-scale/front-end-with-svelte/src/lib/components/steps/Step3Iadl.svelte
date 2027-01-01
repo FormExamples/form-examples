@@ -9,7 +9,8 @@
 
 <Fieldset legend="Step 3 of 4 — Lawton 8 IADL domains">
   <p class="hint">
-    Score each instrumental activity as Independent (1) or Dependent / Needs assistance (0).
+    Choose the closest description; the published scale gives 1 point to some answers that still
+    involve help.
   </p>
 
   <Field label="1. Ability to use telephone">
@@ -22,7 +23,17 @@
           value="independent"
           bind:group={s.telephone}
         />
-        Independent (1)
+        Operates the telephone on own initiative (1)
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="iadl-telephone"
+          value="assisted"
+          bind:group={s.telephone}
+        />
+        Dials a few well-known numbers, or answers only (1)
       </label>
       <label>
         <input
@@ -32,7 +43,7 @@
           value="dependent"
           bind:group={s.telephone}
         />
-        Needs assistance / dependent (0)
+        Does not use the telephone (0)
       </label>
     </RadioGroup>
   </Field>
@@ -97,7 +108,17 @@
           value="independent"
           bind:group={s.housekeeping}
         />
-        Independent (1)
+        Keeps house alone or with occasional heavy help (1)
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="iadl-housekeeping"
+          value="assisted"
+          bind:group={s.housekeeping}
+        />
+        Does light tasks, or needs help with home maintenance (1)
       </label>
       <label>
         <input
@@ -107,7 +128,7 @@
           value="dependent"
           bind:group={s.housekeeping}
         />
-        Needs assistance / dependent (0)
+        Does not take part in housekeeping (0)
       </label>
     </RadioGroup>
   </Field>
@@ -122,7 +143,17 @@
           value="independent"
           bind:group={s.laundry}
         />
-        Independent (1)
+        Does all own laundry (1)
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="iadl-laundry"
+          value="assisted"
+          bind:group={s.laundry}
+        />
+        Launders small items only (1)
       </label>
       <label>
         <input
@@ -132,7 +163,7 @@
           value="dependent"
           bind:group={s.laundry}
         />
-        Needs assistance / dependent (0)
+        All laundry is done by others (0)
       </label>
     </RadioGroup>
   </Field>
@@ -147,7 +178,17 @@
           value="independent"
           bind:group={s.transportation}
         />
-        Independent (1)
+        Travels independently, drives or arranges own taxi (1)
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="iadl-transportation"
+          value="assisted"
+          bind:group={s.transportation}
+        />
+        Uses public transport when accompanied (1)
       </label>
       <label>
         <input
@@ -157,7 +198,7 @@
           value="dependent"
           bind:group={s.transportation}
         />
-        Needs assistance / dependent (0)
+        Only taxi or car with help, or does not travel (0)
       </label>
     </RadioGroup>
   </Field>
@@ -197,7 +238,17 @@
           value="independent"
           bind:group={s.finances}
         />
-        Independent (1)
+        Manages finances independently (1)
+      </label>
+      <label>
+        <input
+          type="radio"
+          class="radio-input"
+          name="iadl-finances"
+          value="assisted"
+          bind:group={s.finances}
+        />
+        Manages day-to-day purchases, needs help with banking (1)
       </label>
       <label>
         <input
@@ -207,7 +258,7 @@
           value="dependent"
           bind:group={s.finances}
         />
-        Needs assistance / dependent (0)
+        Cannot handle money (0)
       </label>
     </RadioGroup>
   </Field>

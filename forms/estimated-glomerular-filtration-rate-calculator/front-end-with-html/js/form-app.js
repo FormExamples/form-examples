@@ -416,7 +416,7 @@ function renderStep2() {
   card.appendChild(textInput({
     label: 'Age',
     section: 'identification', field: 'ageYears',
-    type: 'number', min: 18, max: 120, step: 1, unit: 'years', required: true,
+    type: 'number', min: 1, max: 120, step: 1, unit: 'years', required: true,
     hint: 'Whole years. The eGFR decays with age (0.9938 per year).'
   }));
   card.appendChild(selectInput({

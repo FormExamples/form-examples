@@ -216,7 +216,7 @@
             "category": "group-2-ten-year-bar",
             "priority": "high",
             "description": "Group 2 (lorry/bus) drivers require 5 years seizure-free off ASM (first seizure) or 10 years seizure-free off ASM (epilepsy).",
-            "suggestedAction": "Advise immediate cessation of Group 2 driving and submit DVLA FEP1V."
+            "suggestedAction": "Advise no Group 2 driving until DVLA confirms the seizure-free period off medication is met; twelve months is not enough. Submit DVLA FEP1V."
           }
         ]
       }
@@ -264,6 +264,57 @@
             "priority": "low",
             "description": "Missing scored item(s) (4): Driving licence entitlement, Seizure classification & recency, Active anti-seizure medication (ASM) withdrawal or change within past 6 months, Underlying structural brain lesion / epileptogenic EEG increasing recurrence risk > 20%/yr.",
             "suggestedAction": "Complete all scored items and re-evaluate."
+          }
+        ]
+      }
+    },
+    {
+      "name": "group2-seizure-free-12m",
+      "description": "Group 2, twelve months seizure-free.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr P. Hughes",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T15:00",
+          "careSetting": "neurology"
+        },
+        "identification": {
+          "patientIdentifier": "DVLA-6601"
+        },
+        "fep": {
+          "licenceGroup": "group-2",
+          "seizureHistory": "seizure-free-over-12m",
+          "medicationWithdrawalActive": "no",
+          "structuralBrainLesion": "no"
+        },
+        "note": {
+          "clinicalNotes": "Seizure-free 3 years on stable lamotrigine."
+        }
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "dvla-review-or-temporary-cessation",
+        "recommendedAction": "Temporary driving cessation / DVLA medical review required (ASM withdrawal 6-month rule, Group 2 5/10-year rule, or high-risk lesion) — submit FEP1 and confirm DVLA clearance before resuming.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-FEP1-GRP",
+            "instrument": "dvla-fep1",
+            "points": 2,
+            "band": "",
+            "category": "licence",
+            "description": "Group 2 (lorry/bus) 5–10 year statutory seizure-free standards apply (+2)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-FEP1-GRP2-001",
+            "category": "group-2-ten-year-bar",
+            "priority": "high",
+            "description": "Group 2 (lorry/bus) drivers require 5 years seizure-free off ASM (first seizure) or 10 years seizure-free off ASM (epilepsy).",
+            "suggestedAction": "Advise no Group 2 driving until DVLA confirms the seizure-free period off medication is met; twelve months is not enough. Submit DVLA FEP1V."
           }
         ]
       }

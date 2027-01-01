@@ -4,14 +4,13 @@
   import { assessment } from '#lib/stores/assessment.svelte.js';
   import { calculatePriorityLevel } from '#lib/engine/prescription-grader.js';
   import { detectAdditionalFlags } from '#lib/engine/flagged-issues.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import Step1PatientInformation from '#lib/components/steps/Step1PatientInformation.svelte';
   import Step2ClinicianInformation from '#lib/components/steps/Step2ClinicianInformation.svelte';
   import Step3PrescriptionDetails from '#lib/components/steps/Step3PrescriptionDetails.svelte';
@@ -90,12 +89,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the five sections; the priority classification is computed on submit.
   </p>
-  <Progress label="Request sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Request sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Request sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -108,11 +110,21 @@
   {/if}
 
   <Form novalidate label="Prescription request" onsubmit={submit}>
-    <Step1PatientInformation />
-    <Step2ClinicianInformation />
-    <Step3PrescriptionDetails />
-    <Step4SubstitutionOptions />
-    <Step5RequestType />
+    <div class="contents" data-step="1">
+      <Step1PatientInformation />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2ClinicianInformation />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3PrescriptionDetails />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4SubstitutionOptions />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5RequestType />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Classify &amp; view report</Button>

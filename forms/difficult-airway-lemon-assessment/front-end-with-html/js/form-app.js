@@ -136,11 +136,19 @@ const STEPS = [
           ],
           [
             "one-feature",
-            "One adverse feature e.g. beard/micrognathia (+1)"
+            "1 feature: facial trauma, large incisors, large tongue or beard (+1)"
           ],
           [
             "multiple-or-trauma",
-            "Multiple features or facial trauma (+2)"
+            "2 features (+2)"
+          ],
+          [
+            "three-features",
+            "3 features (+3)"
+          ],
+          [
+            "four-features",
+            "4 features (+4)"
           ]
         ],
         "min": null,
@@ -198,7 +206,7 @@ const STEPS = [
           ],
           [
             "class-4",
-            "Class IV \u2014 hard palate only (+2)"
+            "Class IV — hard palate only (+1)"
           ]
         ],
         "min": null,
@@ -219,11 +227,11 @@ const STEPS = [
           ],
           [
             "obesity-only",
-            "Severe obesity BMI >40 (+1)"
+            "Severe obesity BMI >40 (not scored; never low risk)"
           ],
           [
             "airway-obstruction",
-            "Active airway obstruction / stridor / haematoma (+2)"
+            "Active airway obstruction / stridor / haematoma (+1, high risk)"
           ]
         ],
         "min": null,

@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	smoking.ageYears	smoking.cigarettesPerDay	smoking.yearsSmoked	smoking.yearsSinceQuit	smoking.smokingStatus	note.clinicalNotes
+RN S. Green	nurse-practitioner	2026-08-22T10:30	primary-care	SMK-8101	45	0	0	0	never	Lifelong non-smoker.

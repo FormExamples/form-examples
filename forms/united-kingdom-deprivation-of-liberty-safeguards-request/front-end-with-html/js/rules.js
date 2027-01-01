@@ -15,18 +15,18 @@ export function evaluateScore(data) {
   }
   {
     const val = String(dols.continuousSupervision ?? '');
-    if (!val) missingItems.push("Cheshire West Acid Test Part 1 \u2014 Subject to continuous supervision and control");
+    if (!val) missingItems.push("Subject to continuous supervision and control");
   else if (val === "yes") {
     rawScore += 2;
-    firedRules.push({ id: "R-DOLS-SUP", instrument: "uk-mca-dols", points: 2, band: '', category: "acid-test", description: "Continuous supervision and control present (+2)." });
+    firedRules.push({ id: "R-DOLS-SUP", instrument: "uk-mca-dols", points: 2, band: '', category: "restriction", description: "Continuous supervision and control present (+2)." });
   }
   }
   {
     const val = String(dols.notFreeToLeave ?? '');
-    if (!val) missingItems.push("Cheshire West Acid Test Part 2 \u2014 Not free to leave (would be prevented if attempting to leave)");
+    if (!val) missingItems.push("Not free to leave (would be prevented if attempting to leave)");
   else if (val === "yes") {
     rawScore += 2;
-    firedRules.push({ id: "R-DOLS-FTL", instrument: "uk-mca-dols", points: 2, band: '', category: "acid-test", description: "Person is not free to leave (+2)." });
+    firedRules.push({ id: "R-DOLS-FTL", instrument: "uk-mca-dols", points: 2, band: '', category: "restriction", description: "Person is not free to leave (+2)." });
   }
   }
   {

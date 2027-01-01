@@ -13,7 +13,7 @@ Public-domain implementation of the Janssens Acute Gout Diagnostic Rule (Janssen
 
 ## Scoring and grading
 
-Sums 7 weighted items (0–13 in 0.5-point steps): **Low probability (<=4.0)**, **Intermediate — aspirate joint (4.5–7.5)**, **High probability (>=8.0)**.
+Sums 7 weighted items (0–13 in 0.5-point steps): **Low probability (<=4.0)**, **Intermediate — aspirate joint (4.5–7.5)**, **High probability (>=8.0)**. A septic arthritis caveat is flagged for any red joint, and for any score of 4.5 or more.
 
 ## Wizard steps
 

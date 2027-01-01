@@ -1,0 +1,36 @@
+{
+  "cases": [
+    {
+      "name": "2 is mild",
+      "source": "Westley CR, Cotton EK, Brooks JG. Am J Dis Child 1978;132:484-7",
+      "working": "stridor 2",
+      "set": {
+        "croup.stridor": "2",
+        "croup.retractions": "0",
+        "croup.airEntry": "0",
+        "croup.cyanosis": "0",
+        "croup.consciousness": "0"
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "mild-croup"
+      }
+    },
+    {
+      "name": "5 is moderate",
+      "source": "Westley CR, Cotton EK, Brooks JG. Am J Dis Child 1978;132:484-7",
+      "working": "stridor 2 + retractions 2 + air entry 1",
+      "set": {
+        "croup.stridor": "2",
+        "croup.retractions": "2",
+        "croup.airEntry": "1",
+        "croup.cyanosis": "0",
+        "croup.consciousness": "0"
+      },
+      "expected": {
+        "score": 5,
+        "riskBand": "moderate-croup"
+      }
+    }
+  ]
+}

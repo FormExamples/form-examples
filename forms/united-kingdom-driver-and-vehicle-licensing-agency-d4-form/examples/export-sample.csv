@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,d4.visionStandardMet,d4.neurologicalClear,d4.cardiacBpClear,d4.sleepApnoeaControlled,d4.diabetesStatus,d4.psychiatricSubstanceClear,d4.musculoskeletalClear,note.clinicalNotes
+Dr P. Hughes,doctor,2026-08-22T09:00,occupational-health,DVLA-6301,yes,yes,yes,yes,none-or-diet,yes,yes,Full Group 2 D4 examination normal; BP 126/78 mmHg.

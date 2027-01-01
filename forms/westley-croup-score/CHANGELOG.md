@@ -27,8 +27,8 @@ file only records changes scoped to the **Westley Croup Severity Score** form.
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
-  regressions, FHIR mapping fixes._
+
+- Altered consciousness or cyanosis alone now grades impending respiratory failure, whatever the total score.
 
 ### Security
 - _Pending — record fixes affecting PHI handling, audit logging, or access

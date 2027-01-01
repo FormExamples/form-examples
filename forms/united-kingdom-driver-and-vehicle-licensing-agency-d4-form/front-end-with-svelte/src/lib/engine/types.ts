@@ -13,6 +13,7 @@ export interface AssessmentData {
     neurologicalClear: string;
     cardiacBpClear: string;
     sleepApnoeaControlled: string;
+    diabetesStatus: string;
     psychiatricSubstanceClear: string;
     musculoskeletalClear: string;
   };

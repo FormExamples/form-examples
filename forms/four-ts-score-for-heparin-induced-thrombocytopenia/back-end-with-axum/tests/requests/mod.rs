@@ -10,3 +10,4 @@ mod four_ts_hit_score;
 mod four_ts_hit_score_grade;
 mod four_ts_hit_score_grade_rule;
 mod four_ts_hit_score_grade_flag;
+mod live_parent;

@@ -2,14 +2,13 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Organization from '#lib/components/steps/Step1Organization.svelte';
   import Step2Manifesto from '#lib/components/steps/Step2Manifesto.svelte';
@@ -75,12 +74,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the six sections; the 0–16 score and readiness band are computed as you go.
   </p>
-  <Progress label="Scorecard sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Scorecard sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Scorecard sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -95,12 +97,24 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Agile consulting scorecard" onsubmit={submit}>
-    <Step1Organization />
-    <Step2Manifesto />
-    <Step3PrinciplesA />
-    <Step4PrinciplesB />
-    <Step5PrinciplesC />
-    <Step6ScoreAndSignoff />
+    <div class="contents" data-step="1">
+      <Step1Organization />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Manifesto />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3PrinciplesA />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4PrinciplesB />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5PrinciplesC />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6ScoreAndSignoff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute score &amp; view report</Button>

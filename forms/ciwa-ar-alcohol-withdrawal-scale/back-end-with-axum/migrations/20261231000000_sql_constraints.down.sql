@@ -1,0 +1,18 @@
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_headache_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_visual_disturbances_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_auditory_disturbances_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_tactile_disturbances_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_agitation_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_anxiety_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_paroxysmal_sweats_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_tremor_check";
+ALTER TABLE "ciwa_ar_scales" DROP CONSTRAINT IF EXISTS "ciwa_ar_scales_nausea_vomiting_check";
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_nausea_vomiting_check" CHECK (nausea_vomiting IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_tremor_check" CHECK (tremor IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_paroxysmal_sweats_check" CHECK (paroxysmal_sweats IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_anxiety_check" CHECK (anxiety IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_agitation_check" CHECK (agitation IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_tactile_disturbances_check" CHECK (tactile_disturbances IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_auditory_disturbances_check" CHECK (auditory_disturbances IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_visual_disturbances_check" CHECK (visual_disturbances IN ('0', '2', '4', '7', '')) NOT VALID;
+ALTER TABLE "ciwa_ar_scales" ADD CONSTRAINT "ciwa_ar_scales_headache_check" CHECK (headache IN ('0', '2', '4', '7', '')) NOT VALID;

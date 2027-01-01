@@ -1,0 +1,2 @@
+context.clinicianName,context.clinicianRole,context.assessedAt,context.careSetting,identification.patientIdentifier,ra.tenderJointCount28,ra.swollenJointCount28,ra.esrMmHr,ra.patientGlobalVasMm,note.clinicalNotes
+Dr A. Singh,doctor,2026-08-22T10:00,rheumatology,RHE-5301,0,0,10,10,Sustained remission on methotrexate.

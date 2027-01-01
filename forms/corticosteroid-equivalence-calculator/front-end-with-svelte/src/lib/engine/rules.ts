@@ -28,9 +28,11 @@ export function evaluateSteroid(data: Partial<AssessmentData>) {
   if (weeks === null) missingItems.push('Course duration (weeks)');
 
   let predEquivMg: number | null = null;
+  let predEquivExact: number | null = null;
   if (agent && agent in TO_PRED && dose !== null) {
     const meta = TO_PRED[agent];
-    predEquivMg = Math.round(dose * meta.mult * 10) / 10;
+    predEquivExact = Math.round(dose * meta.mult * 1e9) / 1e9;
+    predEquivMg = Math.round(predEquivExact * 10) / 10;
     const hydroEq = Math.round(predEquivMg * 4);
     const dexEq = Math.round((predEquivMg / 6.67) * 100) / 100;
     firedRules.push({
@@ -42,5 +44,5 @@ export function evaluateSteroid(data: Partial<AssessmentData>) {
       description: `Equivalent to ${predEquivMg} mg/day prednisolone (~${hydroEq} mg hydrocortisone, ~${dexEq} mg dexamethasone; ${meta.label}).`
     });
   }
-  return { predEquivMg, durationWeeks: weeks, firedRules, missingItems };
+  return { predEquivMg, predEquivExact, durationWeeks: weeks, firedRules, missingItems };
 }

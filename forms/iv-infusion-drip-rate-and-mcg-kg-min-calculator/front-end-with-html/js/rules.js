@@ -19,8 +19,10 @@ export function evaluateInfusion(data) {
   let mlPerHr = null;
   let concMcgPerMl = null;
   if (wt !== null && dose !== null && drugMg !== null && volMl !== null) {
-    concMcgPerMl = Math.round(((drugMg * 1000) / volMl) * 10) / 10;
-    mlPerHr = Math.round(((dose * wt * 60) / concMcgPerMl) * 100) / 100;
+    // Never compute from a rounded concentration: round only what is shown.
+    const exactConc = (drugMg * 1000) / volMl;
+    concMcgPerMl = Number(exactConc.toPrecision(4));
+    mlPerHr = Math.round(((dose * wt * 60) / exactConc) * 100) / 100;
     firedRules.push({
       id: 'R-INF-RATE',
       instrument: 'iv-mcg-kg-min',

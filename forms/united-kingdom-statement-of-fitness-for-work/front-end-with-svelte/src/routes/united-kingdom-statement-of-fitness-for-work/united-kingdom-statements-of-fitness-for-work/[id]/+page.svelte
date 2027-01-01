@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { store } from '#lib/stores/fitnote.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeFitNote } from '#lib/engine/grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleFitNotes } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Issuer from '#lib/components/steps/Step1Issuer.svelte';
   import Step2Patient from '#lib/components/steps/Step2Patient.svelte';
@@ -94,12 +93,15 @@
     Complete the ten sections; the fitness category, period compliance, validity, and recommendation
     are computed on submit.
   </p>
-  <Progress label="Fit-note sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Fit-note sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Fit-note sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={store.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -114,16 +116,36 @@
   <RestoreBanner show={store.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="UK Statement of Fitness for Work" onsubmit={submit}>
-    <Step1Issuer />
-    <Step2Patient />
-    <Step3Assessment />
-    <Step4Diagnosis />
-    <Step5FitnessForWork />
-    <Step6Adaptations />
-    <Step7Comments />
-    <Step8Period />
-    <Step9FollowUp />
-    <Step10SignOff />
+    <div class="contents" data-step="1">
+      <Step1Issuer />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2Patient />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3Assessment />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4Diagnosis />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5FitnessForWork />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6Adaptations />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7Comments />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8Period />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9FollowUp />
+    </div>
+    <div class="contents" data-step="10">
+      <Step10SignOff />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute grade &amp; view report</Button>

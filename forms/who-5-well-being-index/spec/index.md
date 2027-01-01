@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-Public-domain implementation of the WHO-5 Well-Being Index (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.
+Implementation of the WHO-5 Well-Being Index, © World Health Organization, licensed CC BY-NC-SA 3.0 IGO (non-commercial use with attribution) (WHO Regional Office for Europe, 1998; Topp et al., Psychother Psychosom 2015) measuring positive subjective wellbeing over the past 2 weeks.
 
 ## 2. Data Model
 
@@ -20,5 +20,5 @@ Allowed flag categories: `depression-screening-positive`, `reduced-wellbeing`, `
 
 ## 5. References
 
-- World Health Organization Regional Office for Europe. Wellbeing Measures in Primary Health Care / The DepCare Project. Copenhagen: WHO; 1998. (Public domain, free for all uses.)
+- World Health Organization Regional Office for Europe. Wellbeing Measures in Primary Health Care / The DepCare Project. Copenhagen: WHO; 1998. (© World Health Organization; licensed CC BY-NC-SA 3.0 IGO: non-commercial use, with attribution.)
 - Topp CW, Østergaard SD, Søndergaard S, Bech P. The WHO-5 Well-Being Index: A Systematic Review of the Literature. Psychother Psychosom. 2015;84(3):167–176.

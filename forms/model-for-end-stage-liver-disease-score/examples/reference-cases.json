@@ -1,0 +1,71 @@
+{
+  "cases": [
+    {
+      "name": "MELD-Na",
+      "source": "OPTN policy 9.1 (MELD-Na, 2016); Kim WR et al. Gastroenterology 2021;161:1887-95 (MELD 3.0)",
+      "working": "MELD(i) = 10 x (0.957 ln 2 + 0.378 ln 3 + 1.12 ln 2 + 0.643), then the sodium term for Na 130: 28",
+      "set": {
+        "context.meldVariant": "meld-na",
+        "identification.sex": "male",
+        "identification.ageBand": "40-64",
+        "bilirubin.bilirubin": 3,
+        "bilirubin.bilirubinUnit": "mg/dL",
+        "inr.inr": 2,
+        "renal.creatinine": 2,
+        "renal.creatinineUnit": "mg/dL",
+        "renal.dialysisSessionsPastWeek": 0,
+        "renal.cvvhd24h": "no",
+        "sodium.sodium": 130,
+        "albumin.albumin": 2.5
+      },
+      "expected": {
+        "meldScore": 28
+      }
+    },
+    {
+      "name": "dialysis sets creatinine to 4",
+      "source": "OPTN policy 9.1 (MELD-Na, 2016); Kim WR et al. Gastroenterology 2021;161:1887-95 (MELD 3.0)",
+      "working": "two sessions in the week: creatinine 4, sodium 137: 32",
+      "set": {
+        "context.meldVariant": "meld-na",
+        "identification.sex": "male",
+        "identification.ageBand": "40-64",
+        "bilirubin.bilirubin": 3,
+        "bilirubin.bilirubinUnit": "mg/dL",
+        "inr.inr": 2,
+        "renal.creatinine": 1.2,
+        "renal.creatinineUnit": "mg/dL",
+        "renal.dialysisSessionsPastWeek": 3,
+        "renal.cvvhd24h": "no",
+        "sodium.sodium": 137,
+        "albumin.albumin": 2.5
+      },
+      "expected": {
+        "meldScore": 32,
+        "dialysisRuleApplied": true
+      }
+    },
+    {
+      "name": "MELD 3.0 for a woman",
+      "source": "OPTN policy 9.1 (MELD-Na, 2016); Kim WR et al. Gastroenterology 2021;161:1887-95 (MELD 3.0)",
+      "working": "1.33 + 4.56 ln 3 + 0.82 x 7 - 0.24 x 7 ln 3 + 9.09 ln 2 + 11.14 ln 2 + 1.85 x 1 - 1.83 x 1 x ln 2 + 6 = 31",
+      "set": {
+        "context.meldVariant": "meld-3",
+        "identification.sex": "female",
+        "identification.ageBand": "40-64",
+        "bilirubin.bilirubin": 3,
+        "bilirubin.bilirubinUnit": "mg/dL",
+        "inr.inr": 2,
+        "renal.creatinine": 2,
+        "renal.creatinineUnit": "mg/dL",
+        "renal.dialysisSessionsPastWeek": 0,
+        "renal.cvvhd24h": "no",
+        "sodium.sodium": 130,
+        "albumin.albumin": 2.5
+      },
+      "expected": {
+        "meldScore": 31
+      }
+    }
+  ]
+}

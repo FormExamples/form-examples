@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `ciwa_ar_alcohol_withdrawal_scale` with relational t
 
 Scores nine symptoms 0–7 (nausea/vomiting, tremor, paroxysmal sweats, anxiety, agitation, tactile/auditory/visual disturbances, headache) plus orientation 0–4 (total 0–67). **Absent/Mild (0–9, complete only)**, **Moderate (10–19)**, **Severe (>=20)**.
 
+Each of the nine symptoms is scored with any whole number from 0 to 7; a tactile, auditory or visual rating of 4 or more raises the perceptual disturbance flag.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

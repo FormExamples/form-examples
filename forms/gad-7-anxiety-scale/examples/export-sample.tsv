@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	gad.q1Nervous	gad.q2UncontrollableWorry	gad.q3ExcessiveWorry	gad.q4TroubleRelaxing	gad.q5Restless	gad.q6Irritable	gad.q7Afraid	note.clinicalNotes
+Dr R. Chen	doctor	2026-08-22T10:15	primary-care	MH-4601	0	0	0	0	0	0	0	Routine anxiety screen.

@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	s42.hasCareNeeds	s42.experiencingAbuseOrNeglect	s42.unableToProtectSelf	s42.abuseType	risk.immediateDanger	risk.suspectedCrime	risk.othersAtRisk	risk.coercionOrDuress	msp.adultConsentGiven	msp.desiredOutcome	note.clinicalNotes
+S. Davies (Social Worker)	other	2026-08-22T14:00	community	NHS-6601	no	no	no		no	no	no	no	yes	Stop unauthorized bank withdrawals and appoint advocate.	Concerns raised during routine home visit.

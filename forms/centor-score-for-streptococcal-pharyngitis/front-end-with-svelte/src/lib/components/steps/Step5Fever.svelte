@@ -47,7 +47,7 @@
       id="fever-measuredTemperatureCelsius"
       aria-describedby="fever-measuredTemperatureCelsius-desc"
       label="Measured temperature in Celsius"
-      min={30}
+      min={25}
       max={45}
       step={0.1}
       bind:value={f.measuredTemperatureCelsius}

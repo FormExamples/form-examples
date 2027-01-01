@@ -2,15 +2,14 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { assessment } from '#lib/stores/assessment.svelte.js';
+  import FormProgress from '#lib/components/ui/FormProgress.svelte';
   import RestoreBanner from '#lib/components/ui/RestoreBanner.svelte';
   import { gradeAssessment } from '#lib/engine/mh-grader.js';
-  import { steps, TOTAL_STEPS } from '#lib/config/steps.js';
+  import { steps } from '#lib/config/steps.js';
   import { sampleAssessments } from '#lib/data/sample-reports.js';
 
   import Form from '@lilydesignsystem/svelte-headless/Form';
-  import { Button, ErrorSummary, Progress } from '@lilydesignsystem/svelte-headless';
-  import StepList from '@lilydesignsystem/svelte-headless/StepList';
-  import StepListItem from '@lilydesignsystem/svelte-headless/StepListItem';
+  import { Button, ErrorSummary } from '@lilydesignsystem/svelte-headless';
 
   import Step1Demographics from '#lib/components/steps/Step1Demographics.svelte';
   import Step2PhqDepression from '#lib/components/steps/Step2PhqDepression.svelte';
@@ -78,12 +77,15 @@
   <p class="mt-1 text-sm text-base-content/70">
     Complete the nine sections; the PHQ-9 / GAD-7 scores and flagged issues are computed on submit.
   </p>
-  <Progress label="Assessment sections" value={TOTAL_STEPS} max={TOTAL_STEPS} />
-  <StepList label="Assessment sections" current={TOTAL_STEPS}>
-    {#each steps as step (step.number)}
-      <StepListItem status="finished" label={step.title}>{step.shortTitle}</StepListItem>
-    {/each}
-  </StepList>
+  <FormProgress
+    label="Assessment sections"
+    steps={steps.map((step) => ({
+      number: step.number,
+      name: step.shortTitle,
+      title: step.title
+    }))}
+    data={assessment.data}
+  />
 
   {#if errors.length > 0}
     <ErrorSummary title="Please fix the following before submitting" class="mb-6">
@@ -98,15 +100,33 @@
   <RestoreBanner show={assessment.hadDraftAtLoad} onDiscard={startOver} />
 
   <Form novalidate label="Mental health assessment" onsubmit={submit}>
-    <Step1Demographics />
-    <Step2PhqDepression />
-    <Step3GadAnxiety />
-    <Step4MoodAffect />
-    <Step5RiskAssessment />
-    <Step6SubstanceUse />
-    <Step7CurrentMedications />
-    <Step8TreatmentHistory />
-    <Step9SocialFunctional />
+    <div class="contents" data-step="1">
+      <Step1Demographics />
+    </div>
+    <div class="contents" data-step="2">
+      <Step2PhqDepression />
+    </div>
+    <div class="contents" data-step="3">
+      <Step3GadAnxiety />
+    </div>
+    <div class="contents" data-step="4">
+      <Step4MoodAffect />
+    </div>
+    <div class="contents" data-step="5">
+      <Step5RiskAssessment />
+    </div>
+    <div class="contents" data-step="6">
+      <Step6SubstanceUse />
+    </div>
+    <div class="contents" data-step="7">
+      <Step7CurrentMedications />
+    </div>
+    <div class="contents" data-step="8">
+      <Step8TreatmentHistory />
+    </div>
+    <div class="contents" data-step="9">
+      <Step9SocialFunctional />
+    </div>
 
     <div class="button-group">
       <Button type="submit" data-variant="primary">Compute scores &amp; view report</Button>

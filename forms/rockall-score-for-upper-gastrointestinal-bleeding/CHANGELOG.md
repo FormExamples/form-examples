@@ -27,7 +27,9 @@ file only records changes scoped to the **Rockall Score for Upper Gastrointestin
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- High-risk endoscopic stigmata with a score of 2 or less are reported as intermediate risk, not low.
+- A shocked patient with a score of 2 or less is reported as intermediate risk, not low.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

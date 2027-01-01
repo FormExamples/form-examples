@@ -12,6 +12,7 @@
 
   <Field label="Assessment rationale" inputId="note-clinicalNotes">
     <TextAreaInput
+      autoResize
       id="note-clinicalNotes"
       label="Assessment rationale"
       placeholder=""

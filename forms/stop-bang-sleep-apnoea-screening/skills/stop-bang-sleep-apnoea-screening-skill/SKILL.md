@@ -5,7 +5,7 @@ description: "Explains what the STOP-BANG Sleep Apnoea Screening Questionnaire f
 
 # STOP-BANG Sleep Apnoea Screening Questionnaire
 
-Public-domain implementation of the STOP-BANG questionnaire (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
+Implementation of the STOP-Bang questionnaire, © University Health Network, all rights reserved (permission is needed to use it); (Chung et al., Anesthesiology 2008 / 2012) — pairing directly with Sleep Study Test Request/Result and Pre-Operative Assessment.
 
 This skill is the end-user-facing guide to this specific form; for cross-form concepts and terminology shared across the monorepo, use `form-examples-skill`. For implementation work on this form's code, use `stop-bang-sleep-apnoea-screening-maintainer-skill` instead.
 

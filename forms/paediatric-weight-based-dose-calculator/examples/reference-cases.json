@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "name": "two doses a day",
+      "source": "British National Formulary for Children: dose by body weight, not above the adult maximum",
+      "working": "20 x 40 / 2 = 400 mg; 250 mg in 5 mL gives 8 mL",
+      "set": {
+        "dose.weightKg": 20,
+        "dose.mgPerKgPerDay": 40,
+        "dose.dosesPerDay": 2,
+        "dose.adultMaxSingleDoseMg": 500,
+        "dose.suspensionMgPer5Ml": 250
+      },
+      "expected": {
+        "score": 8
+      }
+    },
+    {
+      "name": "capped at the adult maximum",
+      "source": "British National Formulary for Children: dose by body weight, not above the adult maximum",
+      "working": "60 x 50 / 3 = 1000 mg, capped to 500 mg = 10 mL",
+      "set": {
+        "dose.weightKg": 60,
+        "dose.mgPerKgPerDay": 50,
+        "dose.dosesPerDay": 3,
+        "dose.adultMaxSingleDoseMg": 500,
+        "dose.suspensionMgPer5Ml": 250
+      },
+      "expected": {
+        "score": 10,
+        "riskBand": "capped-at-adult-maximum"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::unnecessary_struct_initialization)]
 #![allow(clippy::unused_async)]
+use crate::support::patch::{PATCH_ATTEMPTS, concurrent_write};
 use crate::support::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -475,7 +476,14 @@ impl Params {
 
     /// Update the row with this id, if there is one.
     #[allow(clippy::too_many_lines)] // One bind per column.
-    async fn update(&self, db: &PgPool, id: Uuid) -> sqlx::Result<Option<Model>> {
+    /// Write every column of the row. With `unchanged_since`, write only if the
+    /// row has not been written since then.
+    async fn update(
+        &self,
+        db: &PgPool,
+        id: Uuid,
+        unchanged_since: Option<DateTimeWithTimeZone>,
+    ) -> sqlx::Result<Option<Model>> {
         sqlx::query_as(
             "UPDATE inpatient_clinical_notes SET status = $2, note_type = $3, \
             hospital_name = $4, ward_name = $5, bed_number = $6, note_at = $7, \
@@ -522,7 +530,7 @@ impl Params {
             $115, author_override_acuity = $116, author_override_reason = $117, \
             attestation_text = $118, electronic_signature = $119, signed_at = $120, \
             patient_id = $121, author_id = $122, responsible_consultant_id = $123, \
-            updated_at = now() WHERE id = $1 AND deleted_at IS NULL RETURNING *",
+            updated_at = now() WHERE id = $1 AND deleted_at IS NULL AND ($124::timestamptz IS NULL OR updated_at = $124) RETURNING *",
         )
         .bind(id)
         .bind(&self.status)
@@ -647,6 +655,7 @@ impl Params {
         .bind(self.patient_id)
         .bind(self.author_id)
         .bind(self.responsible_consultant_id)
+        .bind(unchanged_since)
         .fetch_optional(db)
         .await
     }
@@ -1185,11 +1194,18 @@ pub async fn merge_patch(
     State(ctx): State<AppContext>,
     Json(patch): Json<PatchParams>,
 ) -> Result<Response> {
-    let existing = load_item(&ctx, id).await?;
-    let merged = patch.apply_to(existing);
-    merged.validate().map_err(|e| unprocessable(&e))?;
-    let item = merged.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
-    format::json(item)
+    // Write only over the row that was read. If another write got there first,
+    // read again and reapply, so that concurrent patches do not undo each other.
+    for _ in 0..PATCH_ATTEMPTS {
+        let existing = load_item(&ctx, id).await?;
+        let read_at = existing.updated_at;
+        let merged = patch.clone().apply_to(existing);
+        merged.validate().map_err(|e| unprocessable(&e))?;
+        if let Some(item) = merged.update(&db(&ctx), id, Some(read_at)).await? {
+            return format::json(item);
+        }
+    }
+    Err(concurrent_write())
 }
 
 /// Update the inpatient clinical note record identified by `id`.
@@ -1200,7 +1216,7 @@ pub async fn update(
     Json(params): Json<Params>,
 ) -> Result<Response> {
     params.validate().map_err(|e| unprocessable(&e))?;
-    let item = params.update(&db(&ctx), id).await?.ok_or(Error::NotFound)?;
+    let item = params.update(&db(&ctx), id, None).await?.ok_or(Error::NotFound)?;
     format::json(item)
 }
 

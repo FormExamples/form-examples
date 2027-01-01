@@ -28,7 +28,7 @@
       "expected": {
         "score": 0.25,
         "riskBand": "low-probability-fibrosis",
-        "recommendedAction": "Low probability of significant fibrosis/cirrhosis (APRI 0.25 < 0.50) — routine follow-up and modifiable liver-risk reduction.",
+        "recommendedAction": "APRI 0.25, not above the WHO 2024 significant-fibrosis cut-off of 0.5 — this does not exclude fibrosis; routine follow-up and modifiable liver-risk reduction.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -46,8 +46,8 @@
       }
     },
     {
-      "name": "indeterminate-0-83",
-      "description": "AST 60 (ULN 40), Plt 180 -> APRI 0.83.",
+      "name": "significant-0-83",
+      "description": "AST 60 (ULN 40), Plt 180 -> APRI 0.83 (significant fibrosis).",
       "state": {
         "context": {
           "clinicianName": "Dr G. Patel",
@@ -69,8 +69,8 @@
       },
       "expected": {
         "score": 0.83,
-        "riskBand": "indeterminate-fibrosis",
-        "recommendedAction": "Indeterminate fibrosis range (APRI 0.83; 0.5–1.49) — pair with FIB-4 and second-tier elastography (FibroScan).",
+        "riskBand": "significant-fibrosis-likely",
+        "recommendedAction": "APRI 0.83 > 0.5, the WHO 2024 cut-off for significant fibrosis (F2 or above) — assess for antiviral therapy and arrange FibroScan / hepatology review.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -88,8 +88,8 @@
       }
     },
     {
-      "name": "significant-1-67",
-      "description": "AST 80 (ULN 40), Plt 120 -> APRI 1.67.",
+      "name": "cirrhosis-1-67",
+      "description": "AST 80 (ULN 40), Plt 120 -> APRI 1.67 (cirrhosis).",
       "state": {
         "context": {
           "clinicianName": "Dr G. Patel",
@@ -111,8 +111,8 @@
       },
       "expected": {
         "score": 1.67,
-        "riskBand": "significant-fibrosis-likely",
-        "recommendedAction": "Significant hepatic fibrosis likely (APRI 1.67; 1.5–1.99) — arrange FibroScan / specialist hepatology evaluation.",
+        "riskBand": "high-probability-cirrhosis",
+        "recommendedAction": "APRI 1.67 > 1.0, the WHO 2024 cut-off for cirrhosis (F4) — interpret with clinical findings; prioritize hepatology referral, antiviral therapy, and HCC/variceal surveillance.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -131,7 +131,7 @@
             "id": "F-APRI-CIRR-001",
             "category": "advanced-fibrosis-cirrhosis-alert",
             "priority": "high",
-            "description": "APRI 1.67 (>= 1.5) indicates high probability of significant fibrosis / cirrhosis (WHO >= 2.0 cirrhosis cutoff).",
+            "description": "APRI 1.67 (> 1.0) meets the WHO 2024 cut-off for cirrhosis (F4).",
             "suggestedAction": "Refer to hepatology for transient elastography (FibroScan), antiviral therapy assessment, and HCC/variceal surveillance if cirrhosis confirmed."
           }
         ]
@@ -162,7 +162,7 @@
       "expected": {
         "score": 3,
         "riskBand": "high-probability-cirrhosis",
-        "recommendedAction": "High probability of cirrhosis (APRI 3 >= 2.0; WHO viral hepatitis cutoff) — prioritize hepatology referral, antiviral therapy, and HCC/variceal screening.",
+        "recommendedAction": "APRI 3 > 1.0, the WHO 2024 cut-off for cirrhosis (F4) — interpret with clinical findings; prioritize hepatology referral, antiviral therapy, and HCC/variceal surveillance.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -181,7 +181,7 @@
             "id": "F-APRI-CIRR-001",
             "category": "advanced-fibrosis-cirrhosis-alert",
             "priority": "high",
-            "description": "APRI 3 (>= 1.5) indicates high probability of significant fibrosis / cirrhosis (WHO >= 2.0 cirrhosis cutoff).",
+            "description": "APRI 3 (> 1.0) meets the WHO 2024 cut-off for cirrhosis (F4).",
             "suggestedAction": "Refer to hepatology for transient elastography (FibroScan), antiviral therapy assessment, and HCC/variceal surveillance if cirrhosis confirmed."
           }
         ]
@@ -230,6 +230,224 @@
             "suggestedAction": "Provide serum AST (U/L), lab AST ULN (U/L), and platelets (×10^9/L)."
           }
         ]
+      }
+    },
+    {
+      "name": "exactly-0-50",
+      "description": "APRI exactly 0.50 is not above the significant-fibrosis cut-off.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "APR-1601"
+        },
+        "labs": {
+          "astUL": 24,
+          "astUpperLimitNormalUL": 40,
+          "platelets10e9L": 120
+        },
+        "note": {
+          "clinicalNotes": "APRI exactly 0.50 is not above the significant-fibrosis cut-off."
+        }
+      },
+      "expected": {
+        "score": 0.5,
+        "riskBand": "low-probability-fibrosis",
+        "recommendedAction": "APRI 0.5, not above the WHO 2024 significant-fibrosis cut-off of 0.5 — this does not exclude fibrosis; routine follow-up and modifiable liver-risk reduction.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APRI-CALC",
+            "instrument": "who-apri",
+            "points": 50,
+            "band": "",
+            "category": "liver-fibrosis",
+            "description": "APRI = 0.5 ((AST 24 / ULN 40) ÷ Platelets 120 × 100)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "just-over-0-50",
+      "description": "APRI 0.51 is above the significant-fibrosis cut-off.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "APR-1601"
+        },
+        "labs": {
+          "astUL": 51,
+          "astUpperLimitNormalUL": 40,
+          "platelets10e9L": 250
+        },
+        "note": {
+          "clinicalNotes": "APRI 0.51 is above the significant-fibrosis cut-off."
+        }
+      },
+      "expected": {
+        "score": 0.51,
+        "riskBand": "significant-fibrosis-likely",
+        "recommendedAction": "APRI 0.51 > 0.5, the WHO 2024 cut-off for significant fibrosis (F2 or above) — assess for antiviral therapy and arrange FibroScan / hepatology review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APRI-CALC",
+            "instrument": "who-apri",
+            "points": 51,
+            "band": "",
+            "category": "liver-fibrosis",
+            "description": "APRI = 0.51 ((AST 51 / ULN 40) ÷ Platelets 250 × 100)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "exactly-1-00",
+      "description": "APRI exactly 1.00 is not above the cirrhosis cut-off.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "APR-1601"
+        },
+        "labs": {
+          "astUL": 48,
+          "astUpperLimitNormalUL": 40,
+          "platelets10e9L": 120
+        },
+        "note": {
+          "clinicalNotes": "APRI exactly 1.00 is not above the cirrhosis cut-off."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "significant-fibrosis-likely",
+        "recommendedAction": "APRI 1 > 0.5, the WHO 2024 cut-off for significant fibrosis (F2 or above) — assess for antiviral therapy and arrange FibroScan / hepatology review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APRI-CALC",
+            "instrument": "who-apri",
+            "points": 100,
+            "band": "",
+            "category": "liver-fibrosis",
+            "description": "APRI = 1 ((AST 48 / ULN 40) ÷ Platelets 120 × 100)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "cirrhosis-1-20",
+      "description": "APRI 1.20 is above the WHO 2024 cirrhosis cut-off.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "APR-1601"
+        },
+        "labs": {
+          "astUL": 48,
+          "astUpperLimitNormalUL": 40,
+          "platelets10e9L": 100
+        },
+        "note": {
+          "clinicalNotes": "APRI 1.20 is above the WHO 2024 cirrhosis cut-off."
+        }
+      },
+      "expected": {
+        "score": 1.2,
+        "riskBand": "high-probability-cirrhosis",
+        "recommendedAction": "APRI 1.2 > 1.0, the WHO 2024 cut-off for cirrhosis (F4) — interpret with clinical findings; prioritize hepatology referral, antiviral therapy, and HCC/variceal surveillance.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APRI-CALC",
+            "instrument": "who-apri",
+            "points": 120,
+            "band": "",
+            "category": "liver-fibrosis",
+            "description": "APRI = 1.2 ((AST 48 / ULN 40) ÷ Platelets 100 × 100)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-APRI-CIRR-001",
+            "category": "advanced-fibrosis-cirrhosis-alert",
+            "priority": "high",
+            "description": "APRI 1.2 (> 1.0) meets the WHO 2024 cut-off for cirrhosis (F4).",
+            "suggestedAction": "Refer to hepatology for transient elastography (FibroScan), antiviral therapy assessment, and HCC/variceal surveillance if cirrhosis confirmed."
+          }
+        ]
+      }
+    },
+    {
+      "name": "just-over-0-50-three-places",
+      "description": "APRI 0.504: shown to three places so that it does not read as 0.50.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr G. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T13:30",
+          "careSetting": "hepatology"
+        },
+        "identification": {
+          "patientIdentifier": "APR-1601"
+        },
+        "labs": {
+          "astUL": 48.4,
+          "astUpperLimitNormalUL": 40,
+          "platelets10e9L": 240
+        },
+        "note": {
+          "clinicalNotes": "Chronic HBV non-invasive fibrosis monitoring."
+        }
+      },
+      "expected": {
+        "score": 0.504,
+        "riskBand": "significant-fibrosis-likely",
+        "recommendedAction": "APRI 0.504 > 0.5, the WHO 2024 cut-off for significant fibrosis (F2 or above) — assess for antiviral therapy and arrange FibroScan / hepatology review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-APRI-CALC",
+            "instrument": "who-apri",
+            "points": 50,
+            "band": "",
+            "category": "liver-fibrosis",
+            "description": "APRI = 0.504 ((AST 48.4 / ULN 40) ÷ Platelets 240 × 100)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

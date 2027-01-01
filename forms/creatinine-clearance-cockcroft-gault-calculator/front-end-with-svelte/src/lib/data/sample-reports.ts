@@ -36,7 +36,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'Pharm R. Patel',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T10:00',
         careSetting: 'pharmacy'
       },
@@ -59,7 +59,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'Pharm R. Patel',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T10:00',
         careSetting: 'pharmacy'
       },
@@ -82,7 +82,7 @@ export const sampleAssessments: { id: string; data: AssessmentData }[] = [
     data: {
       context: {
         clinicianName: 'Pharm R. Patel',
-        clinicianRole: 'pharmacist',
+        clinicianRole: 'other',
         assessedAt: '2026-08-22T10:00',
         careSetting: 'pharmacy'
       },

@@ -229,6 +229,57 @@
           }
         ]
       }
+    },
+    {
+      "name": "das28-just-above-5-1",
+      "description": "DAS28 just above 5.1.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr A. Singh",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "rheumatology"
+        },
+        "identification": {
+          "patientIdentifier": "RHE-5301"
+        },
+        "ra": {
+          "tenderJointCount28": 0,
+          "swollenJointCount28": 3,
+          "esrMmHr": 99,
+          "patientGlobalVasMm": 100
+        },
+        "note": {
+          "clinicalNotes": "Sustained remission on methotrexate."
+        }
+      },
+      "expected": {
+        "score": 5.102,
+        "riskBand": "high-disease-activity",
+        "recommendedAction": "High disease activity (DAS28 > 5.1) — treat-to-target escalation required; evaluate biologic/tsDMARD eligibility and reassess in 1–3 months.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-DAS28-ESR",
+            "instrument": "das28-esr",
+            "points": 51,
+            "band": "",
+            "category": "disease-activity",
+            "description": "DAS28-ESR = 5.102 (TJC28=0, SJC28=3, ESR=99 mm/hr, GH=100 mm)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-DAS28-BIO-001",
+            "category": "biologic-escalation-threshold",
+            "priority": "high",
+            "description": "DAS28-ESR 5.102 (> 5.1) meets high rheumatoid arthritis disease activity threshold (NICE TA375 biologic eligibility criterion).",
+            "suggestedAction": "Escalate DMARD / biologic therapy per EULAR treat-to-target guidelines and consider bridging corticosteroid."
+          }
+        ]
+      }
     }
   ]
 }

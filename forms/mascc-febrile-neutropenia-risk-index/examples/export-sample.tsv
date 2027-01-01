@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	mascc.burdenOfIllness	mascc.noHypotension	mascc.noCopd	mascc.solidTumourOrNoFungal	mascc.noDehydrationIv	mascc.outpatientStatus	mascc.ageUnder60	note.clinicalNotes
+Dr R. Adams	doctor	2026-08-22T13:00	acute-oncology	MSC-1501	no-or-mild	yes	yes	yes	yes	yes	yes	Well-appearing outpatient solid-tumour febrile neutropenia.

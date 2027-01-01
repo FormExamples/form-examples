@@ -9,7 +9,7 @@
       "state": {
         "context": {
           "clinicianName": "RN E. Ward",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "vascular-clinic"
         },
@@ -51,7 +51,7 @@
       "state": {
         "context": {
           "clinicianName": "RN E. Ward",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "vascular-clinic"
         },
@@ -93,7 +93,7 @@
       "state": {
         "context": {
           "clinicianName": "RN E. Ward",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "vascular-clinic"
         },
@@ -143,7 +143,7 @@
       "state": {
         "context": {
           "clinicianName": "RN E. Ward",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "vascular-clinic"
         },
@@ -193,7 +193,7 @@
       "state": {
         "context": {
           "clinicianName": "RN E. Ward",
-          "clinicianRole": "nurse",
+          "clinicianRole": "nurse-practitioner",
           "assessedAt": "2026-08-22T10:00",
           "careSetting": "vascular-clinic"
         },
@@ -230,6 +230,98 @@
             "suggestedAction": "Provide left brachial, right brachial, and highest ipsilateral ankle systolic pressures."
           }
         ]
+      }
+    },
+    {
+      "name": "just-below-0-5",
+      "description": "57/115 = 0.496: severe, do not compress.",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "vascular-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAS-8001"
+        },
+        "doppler": {
+          "leftBrachialMmHg": 115,
+          "rightBrachialMmHg": 110,
+          "highestAnkleMmHg": 57
+        },
+        "note": {
+          "clinicalNotes": "Triphasic pedal signals, venous leg ulcer safe for compression."
+        }
+      },
+      "expected": {
+        "score": 0.496,
+        "riskBand": "severe-pad-cli",
+        "recommendedAction": "Severe PAD / critical limb ischaemia (ABPI < 0.50) — CONTRAINDICATION to compression; urgent Vascular Surgery referral and antiplatelet/statin secondary prevention.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABPI-CALC",
+            "instrument": "abpi-doppler",
+            "points": 50,
+            "band": "",
+            "category": "ankle-brachial-index",
+            "description": "ABPI = 0.496 (highest ankle 57 / highest brachial 115 mmHg)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ABPI-CLI-001",
+            "category": "critical-limb-ischaemia",
+            "priority": "high",
+            "description": "ABPI 0.496 (< 0.50) indicates severe peripheral arterial disease / critical limb-threatening ischaemia — DO NOT apply compression bandaging.",
+            "suggestedAction": "Refer urgently to Vascular Surgery (same-day if rest pain or tissue loss) and withhold all compression therapy."
+          }
+        ]
+      }
+    },
+    {
+      "name": "just-below-0-9",
+      "description": "94/105 = 0.895: below 0.90.",
+      "state": {
+        "context": {
+          "clinicianName": "RN E. Ward",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "vascular-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "VAS-8001"
+        },
+        "doppler": {
+          "leftBrachialMmHg": 105,
+          "rightBrachialMmHg": 100,
+          "highestAnkleMmHg": 94
+        },
+        "note": {
+          "clinicalNotes": "Triphasic pedal signals, venous leg ulcer safe for compression."
+        }
+      },
+      "expected": {
+        "score": 0.895,
+        "riskBand": "mild-moderate-pad",
+        "recommendedAction": "Mild-to-moderate PAD (ABPI 0.50–0.89) — initiate secondary cardiovascular risk reduction (statin, clopidogrel, smoking cessation, supervised exercise); avoid full compression if < 0.80.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ABPI-CALC",
+            "instrument": "abpi-doppler",
+            "points": 90,
+            "band": "",
+            "category": "ankle-brachial-index",
+            "description": "ABPI = 0.895 (highest ankle 94 / highest brachial 105 mmHg)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

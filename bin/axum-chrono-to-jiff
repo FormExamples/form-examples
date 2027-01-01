@@ -109,15 +109,19 @@ def rewrite_source(path: str, text: str) -> str:
     return text
 
 
+# The crate name as a word: a column such as chronological_age_weeks is not chrono.
+CHRONO_WORD = re.compile(r"\bchrono\b")
+
+
 def locked(crate: str) -> bool:
     return re.search(r'^name = "jiff-sqlx"\n', open(f"{crate}/Cargo.lock").read(), re.M) is not None
 
 
 def drift(crate: str) -> str | None:
-    if JIFF_DEPS not in open(f"{crate}/Cargo.toml").read() or "chrono" in open(f"{crate}/Cargo.toml").read():
+    if JIFF_DEPS not in open(f"{crate}/Cargo.toml").read() or CHRONO_WORD.search(open(f"{crate}/Cargo.toml").read()):
         return "Cargo.toml still names chrono, or lacks jiff and jiff-sqlx"
     for path in sources(crate):
-        if "chrono" in (text := open(path).read()) or re.search(r"\bUtc\b|NaiveDate|NaiveTime|FixedOffset", text):
+        if CHRONO_WORD.search(text := open(path).read()) or re.search(r"\bUtc\b|NaiveDate|NaiveTime|FixedOffset", text):
             return f"{os.path.relpath(path, crate)} still uses chrono"
     if not locked(crate):
         return "Cargo.lock has no jiff-sqlx"

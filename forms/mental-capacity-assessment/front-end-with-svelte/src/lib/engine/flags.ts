@@ -18,6 +18,21 @@ export function detectFlaggedIssues(
         'Provide communication aids, interpreter, timing adjustment, or simplified information before concluding lack of capacity.'
     });
   }
+  if (
+    ev.failedFunctional > 0 &&
+    (ev.impairmentPresent === 'no' || ev.causativeNexus === 'no') &&
+    ev.practicableStepsTaken !== 'no'
+  ) {
+    flags.push({
+      id: 'F-MCA-NEXUS-001',
+      category: 'other',
+      priority: 'high',
+      description:
+        'Unable to decide on the functional test, without an established link to an impairment of the mind or brain.',
+      suggestedAction:
+        'Review the diagnostic stage, consider coercion or undue influence, and seek safeguarding or legal advice before acting on the decision.'
+    });
+  }
   if (riskBand === 'lacks-capacity') {
     flags.push({
       id: 'F-MCA-BEST-INT-001',

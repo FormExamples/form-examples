@@ -181,6 +181,148 @@
           }
         ]
       }
+    },
+    {
+      "name": "just-below-ideal",
+      "description": "65 kg against an ideal of 70.5 kg is below ideal.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "IBW-8301"
+        },
+        "body": {
+          "heightCm": 175,
+          "actualWeightKg": 65,
+          "sex": "male"
+        },
+        "note": {
+          "clinicalNotes": "Lung-protective ventilation setup."
+        }
+      },
+      "expected": {
+        "score": 70.5,
+        "riskBand": "use-actual-body-weight-underweight",
+        "recommendedAction": "Actual weight is below IBW (-8%) — use Actual Body Weight for drug dosing and PBW (70.5 kg; 6 mL/kg = 423 mL) for ventilation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IBW-DEVINE",
+            "instrument": "devine-ibw",
+            "points": 71,
+            "band": "",
+            "category": "body-weight-metrics",
+            "description": "Devine IBW/PBW = 70.5 kg; Adjusted BW = 65 kg; ARDS 6 mL/kg PBW tidal volume = 423 mL (-8% vs IBW)."
+          }
+        ],
+        "flaggedIssues": []
+      }
+    },
+    {
+      "name": "short-stature",
+      "description": "150 cm is below the 5 ft start of the Devine equation.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "IBW-8301"
+        },
+        "body": {
+          "heightCm": 150,
+          "actualWeightKg": 48,
+          "sex": "male"
+        },
+        "note": {
+          "clinicalNotes": "Lung-protective ventilation setup."
+        }
+      },
+      "expected": {
+        "score": 47.8,
+        "riskBand": "aligned-with-ibw",
+        "recommendedAction": "Actual weight aligns with Devine IBW (47.8 kg); ARDS lung-protective tidal volume (6 mL/kg PBW) = 287 mL.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IBW-DEVINE",
+            "instrument": "devine-ibw",
+            "points": 48,
+            "band": "",
+            "category": "body-weight-metrics",
+            "description": "Devine IBW/PBW = 47.8 kg; Adjusted BW = 47.9 kg; ARDS 6 mL/kg PBW tidal volume = 287 mL (+0% vs IBW)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-IBW-HEIGHT-001",
+            "category": "other",
+            "priority": "medium",
+            "description": "Height 150 cm is below 152.4 cm (5 ft), where the Devine equation starts: IBW/PBW, adjusted weight and tidal volume are an extrapolation.",
+            "suggestedAction": "Confirm the measured height and unit, and check the dose and tidal volume against a short-stature or paediatric reference."
+          }
+        ]
+      }
+    },
+    {
+      "name": "exactly-one-point-two-times-ideal",
+      "description": "Well above 1.2 times ideal body weight.",
+      "state": {
+        "context": {
+          "clinicianName": "Dr R. Patel",
+          "clinicianRole": "doctor",
+          "assessedAt": "2026-08-22T11:30",
+          "careSetting": "icu"
+        },
+        "identification": {
+          "patientIdentifier": "IBW-8301"
+        },
+        "body": {
+          "heightCm": 175,
+          "actualWeightKg": 85,
+          "sex": "male"
+        },
+        "note": {
+          "clinicalNotes": "Lung-protective ventilation setup."
+        }
+      },
+      "expected": {
+        "score": 70.5,
+        "riskBand": "use-adjusted-body-weight",
+        "recommendedAction": "Actual weight exceeds IBW by +21% — use Adjusted BW (76.3 kg) for hydrophilic drug dosing and PBW (70.5 kg; 6 mL/kg = 423 mL) for mechanical ventilation.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-IBW-DEVINE",
+            "instrument": "devine-ibw",
+            "points": 71,
+            "band": "",
+            "category": "body-weight-metrics",
+            "description": "Devine IBW/PBW = 70.5 kg; Adjusted BW = 76.3 kg; ARDS 6 mL/kg PBW tidal volume = 423 mL (+21% vs IBW)."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-IBW-ADJ-001",
+            "category": "adjusted-weight-dosing",
+            "priority": "medium",
+            "description": "Actual weight is >= 20% above Ideal Body Weight (+21%) — use Adjusted Body Weight (76.3 kg) for aminoglycosides/dosing and PBW (70.5 kg -> 423 mL) for ventilation.",
+            "suggestedAction": "Never set ventilator tidal volume from actual body weight in obese patients; use PBW (6 mL/kg)."
+          }
+        ]
+      }
     }
   ]
 }

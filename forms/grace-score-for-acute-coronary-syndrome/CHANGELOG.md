@@ -27,7 +27,8 @@ file only records changes scoped to the **GRACE Score for Acute Coronary Syndrom
 - _Pending._
 
 ### Fixed
-- _Pending — record corrections to scoring rules, schema fixes, front-end
+-- Cardiac arrest, Killip class II to IV, or a systolic pressure below 90, is reported as at least intermediate risk, not low.
+ _Pending — record corrections to scoring rules, schema fixes, front-end
   regressions, FHIR mapping fixes._
 
 ### Security

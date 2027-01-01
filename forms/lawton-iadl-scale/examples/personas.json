@@ -307,6 +307,109 @@
           }
         ]
       }
+    },
+    {
+      "name": "some-help-still-scores",
+      "description": "Five activities with some help.",
+      "state": {
+        "context": {
+          "clinicianName": "OT K. Patel",
+          "clinicianRole": "other",
+          "assessedAt": "2026-08-22T11:00",
+          "careSetting": "geriatric-clinic"
+        },
+        "identification": {
+          "patientIdentifier": "GER-2201"
+        },
+        "iadl": {
+          "telephone": "assisted",
+          "shopping": "independent",
+          "foodPreparation": "independent",
+          "housekeeping": "assisted",
+          "laundry": "assisted",
+          "transportation": "assisted",
+          "medications": "independent",
+          "finances": "assisted"
+        },
+        "note": {
+          "clinicalNotes": "Manages home, medications, and finances independently."
+        }
+      },
+      "expected": {
+        "score": 8,
+        "riskBand": "high-function-independent",
+        "recommendedAction": "High instrumental ADL function (7–8/8) — able to live independently in the community with minimal or no formal support.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-LAWTON-01",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "1. Ability to use telephone: some help (+1)."
+          },
+          {
+            "id": "R-LAWTON-02",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "2. Shopping: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-03",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "3. Food preparation: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-04",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "4. Housekeeping: some help (+1)."
+          },
+          {
+            "id": "R-LAWTON-05",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "5. Laundry: some help (+1)."
+          },
+          {
+            "id": "R-LAWTON-06",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "6. Mode of transportation: some help (+1)."
+          },
+          {
+            "id": "R-LAWTON-07",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "7. Responsibility for own medications: independent (+1)."
+          },
+          {
+            "id": "R-LAWTON-08",
+            "instrument": "lawton-iadl",
+            "points": 1,
+            "band": "",
+            "category": "iadl",
+            "description": "8. Ability to handle finances: some help (+1)."
+          }
+        ],
+        "flaggedIssues": []
+      }
     }
   ]
 }

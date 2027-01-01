@@ -10,3 +10,4 @@ mod sepsis_six_bundle;
 mod sepsis_six_bundle_grade;
 mod sepsis_six_bundle_grade_rule;
 mod sepsis_six_bundle_grade_flag;
+mod live_parent;

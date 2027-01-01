@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	adl.feeding	adl.bathing	adl.grooming	adl.dressing	adl.bowels	adl.bladder	adl.toiletUse	adl.transfers	adl.mobility	adl.stairs	note.clinicalNotes
+OT M. Davies	other	2026-08-22T10:00	geriatric-ward	GER-2101	10	5	5	10	10	10	10	15	15	10	Fully independent in personal ADLs.

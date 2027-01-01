@@ -78,8 +78,8 @@
       },
       "expected": {
         "score": 4,
-        "riskBand": "partially-controlled",
-        "recommendedAction": "Optimize ICS-containing therapy, address inhaler technique and triggers, issue updated PAAP, and review in 4–8 weeks.",
+        "riskBand": "high-risk-uncontrolled",
+        "recommendedAction": "Uncontrolled asthma by NICE NG245 (an exacerbation needing oral corticosteroids, emergency attendance or admission) — check adherence, technique and triggers, step up treatment and arrange review.",
         "complete": true,
         "provisional": false,
         "missingItems": [],
@@ -118,6 +118,13 @@
           }
         ],
         "flaggedIssues": [
+          {
+            "id": "F-ASTHMA-EXAC-002",
+            "category": "other",
+            "priority": "medium",
+            "description": "One course of oral corticosteroids in the past 12 months: asthma is uncontrolled by NICE NG245.",
+            "suggestedAction": "Review triggers, adherence and treatment step."
+          },
           {
             "id": "F-ASTHMA-PAAP-001",
             "category": "missing-action-plan",
@@ -314,6 +321,116 @@
             "suggestedAction": "Complete all scored items and re-evaluate."
           }
         ]
+      }
+    },
+    {
+      "name": "one-steroid-course",
+      "description": "One oral corticosteroid course.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse R. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7101"
+        },
+        "control": {
+          "rcpDifficultySleeping": "no",
+          "rcpDaytimeSymptoms": "no",
+          "rcpActivityInterference": "no"
+        },
+        "risk": {
+          "sabaOveruse": "no",
+          "oralSteroidCourses": "one",
+          "edOrHospitalAdmission": "no"
+        },
+        "care": {
+          "inhalerTechniqueSatisfactory": "yes",
+          "actionPlanCurrent": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Stable on low-dose MART."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "high-risk-uncontrolled",
+        "recommendedAction": "Uncontrolled asthma by NICE NG245 (an exacerbation needing oral corticosteroids, emergency attendance or admission) — check adherence, technique and triggers, step up treatment and arrange review.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ASTHMA-OCS-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "exacerbation-history",
+            "description": "One oral corticosteroid course in past 12 months."
+          }
+        ],
+        "flaggedIssues": [
+          {
+            "id": "F-ASTHMA-EXAC-002",
+            "category": "other",
+            "priority": "medium",
+            "description": "One course of oral corticosteroids in the past 12 months: asthma is uncontrolled by NICE NG245.",
+            "suggestedAction": "Review triggers, adherence and treatment step."
+          }
+        ]
+      }
+    },
+    {
+      "name": "night-waking-only",
+      "description": "Night waking and nothing else.",
+      "state": {
+        "context": {
+          "clinicianName": "Nurse R. Green",
+          "clinicianRole": "nurse-practitioner",
+          "assessedAt": "2026-08-22T10:00",
+          "careSetting": "primary-care"
+        },
+        "identification": {
+          "patientIdentifier": "NHS-7101"
+        },
+        "control": {
+          "rcpDifficultySleeping": "yes",
+          "rcpDaytimeSymptoms": "no",
+          "rcpActivityInterference": "no"
+        },
+        "risk": {
+          "sabaOveruse": "no",
+          "oralSteroidCourses": "none",
+          "edOrHospitalAdmission": "no"
+        },
+        "care": {
+          "inhalerTechniqueSatisfactory": "yes",
+          "actionPlanCurrent": "yes"
+        },
+        "note": {
+          "clinicalNotes": "Stable on low-dose MART."
+        }
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "partially-controlled",
+        "recommendedAction": "Optimize ICS-containing therapy, address inhaler technique and triggers, issue updated PAAP, and review in 4–8 weeks.",
+        "complete": true,
+        "provisional": false,
+        "missingItems": [],
+        "firedRules": [
+          {
+            "id": "R-ASTHMA-RCP-01",
+            "instrument": "asthma-annual-review",
+            "points": 1,
+            "band": "",
+            "category": "symptom-control",
+            "description": "Difficulty sleeping because of asthma symptoms (RCP3Q +1)."
+          }
+        ],
+        "flaggedIssues": []
       }
     }
   ]

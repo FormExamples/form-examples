@@ -12,6 +12,8 @@ Stored in PostgreSQL schema `paediatric_weight_based_dose_calculator` with relat
 
 Computes `Single Dose (mg) = min((Weight × mg/kg/day) / Doses_per_day, Adult_Max_Single_Dose)` and `Volume (mL) = (Single_Dose / Strength_mg_per_5mL) × 5`.
 
+The volume is computed from the unrounded dose, and both are shown to three significant figures. A volume below 0.1 mL cannot be measured accurately: no band is given, and a high-priority flag (`F-PED-VOL-001`) is raised.
+
 An unanswered scored item is never treated as normal or reassuring. When any required scored item is missing, the engine withholds a reassuring band, sets `complete: false` and `provisional: true`, lists the unanswered items in `missingItems`, and raises an `incomplete-assessment` safety flag.
 
 ## 4. Safety Flags

@@ -348,6 +348,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 1. Ability to use telephone
@@ -369,6 +370,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 4. Housekeeping
@@ -376,6 +378,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 5. Laundry
@@ -383,6 +386,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 6. Mode of transportation
@@ -397,6 +401,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 8. Ability to handle finances
@@ -462,6 +467,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 1. Ability to use telephone
@@ -483,6 +489,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 4. Housekeeping
@@ -490,6 +497,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 5. Laundry
@@ -497,6 +505,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 6. Mode of transportation
@@ -511,6 +520,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 8. Ability to handle finances
@@ -573,6 +583,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 1. Ability to use telephone
@@ -594,6 +605,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 4. Housekeeping
@@ -601,6 +613,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 5. Laundry
@@ -608,6 +621,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 6. Mode of transportation
@@ -622,6 +636,7 @@ components:
           type: string
           enum:
             - independent
+            - assisted
             - dependent
             - ""
           description: 8. Ability to handle finances

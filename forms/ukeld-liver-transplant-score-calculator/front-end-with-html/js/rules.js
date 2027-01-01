@@ -19,8 +19,12 @@ export function evaluateUkeld(data) {
     // NHSBT bounds: Cr capped 400 umol/L, Na bounded 112-150 mmol/L
     const crClamped = Math.min(400, Math.max(1, cr));
     const naClamped = Math.min(150, Math.max(112, na));
-    const raw = 5.395 * Math.log(inr) + 1.485 * Math.log(crClamped) + 3.13 * Math.log(bili) - 81.565 * Math.log(naClamped) + 435.8;
+    const raw = 5.395 * Math.log(inr) + 1.485 * Math.log(crClamped) + 3.13 * Math.log(bili) - 81.565 * Math.log(naClamped) + 435;
+    // Bands compare the unrounded value; the displayed whole number never crosses a threshold.
     ukeld = Math.round(raw);
+    for (const limit of [49, 60]) {
+      if (raw < limit && ukeld >= limit) ukeld = limit - 1;
+    }
     firedRules.push({
       id: 'R-UKELD-CALC',
       instrument: 'nhsbt-ukeld',

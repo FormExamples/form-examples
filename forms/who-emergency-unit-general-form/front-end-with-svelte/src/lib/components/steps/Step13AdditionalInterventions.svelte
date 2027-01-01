@@ -16,7 +16,7 @@
   <h3 class="mb-2 text-base font-semibold text-base-content">Fluids and medications given</h3>
   <TextInput label="Time (24h)" name="medsTime" type="time" bind:value={m.time} />
   <div class="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
-    <NumberInput label="IVF" name="ivfMls" bind:value={m.ivfMls} unit="mL" min={0} step={10} />
+    <NumberInput label="IVF" name="medsIvfMls" bind:value={m.ivfMls} unit="mL" min={0} step={10} />
     <TextInput label="IVF type (NS / LR / Other)" name="ivfType" bind:value={m.ivfType} />
   </div>
   <TextInput

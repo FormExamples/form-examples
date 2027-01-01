@@ -61,10 +61,12 @@
       <span class="mr-2 font-medium text-base-content/80">Band</span>
       <select class="select inline-block w-auto" bind:value={bandFilter}>
         <option value="">All</option>
-        <option value="low-probability-fibrosis">Low Fibrosis Risk (&lt;0.50)</option>
-        <option value="indeterminate-fibrosis">Indeterminate (0.50–1.49)</option>
-        <option value="significant-fibrosis-likely">Significant Fibrosis (1.50–1.99)</option>
-        <option value="high-probability-cirrhosis">High Probability Cirrhosis (&gt;=2.00)</option>
+        <option value="low-probability-fibrosis">Low Fibrosis Risk (APRI 0.50 or below)</option>
+        <option value="indeterminate-fibrosis">Indeterminate (not used since WHO 2024)</option>
+        <option value="significant-fibrosis-likely">
+          Significant Fibrosis (above 0.50, up to 1.00)
+        </option>
+        <option value="high-probability-cirrhosis">High Probability Cirrhosis (above 1.00)</option>
       </select>
     </label>
   </div>

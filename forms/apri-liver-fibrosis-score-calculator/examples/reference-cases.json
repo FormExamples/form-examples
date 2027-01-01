@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "name": "exactly 1.0 is not yet cirrhosis",
+      "source": "Wai CT et al. Hepatology 2003;38:518-26; WHO hepatitis B guidelines 2024",
+      "working": "(60 / 40) x 100 / 150 = 1.0; cirrhosis is above 1.0",
+      "set": {
+        "labs.astUL": 60,
+        "labs.astUpperLimitNormalUL": 40,
+        "labs.platelets10e9L": 150
+      },
+      "expected": {
+        "score": 1,
+        "riskBand": "significant-fibrosis-likely"
+      }
+    },
+    {
+      "name": "2.0 is high probability of cirrhosis",
+      "source": "Wai CT et al. Hepatology 2003;38:518-26; WHO hepatitis B guidelines 2024",
+      "working": "(80 / 40) x 100 / 100 = 2.0",
+      "set": {
+        "labs.astUL": 80,
+        "labs.astUpperLimitNormalUL": 40,
+        "labs.platelets10e9L": 100
+      },
+      "expected": {
+        "score": 2,
+        "riskBand": "high-probability-cirrhosis"
+      }
+    }
+  ]
+}

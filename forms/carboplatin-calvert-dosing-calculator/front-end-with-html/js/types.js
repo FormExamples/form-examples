@@ -3,7 +3,7 @@
 export const BAND_LABELS = {
   "standard-calvert-dose": "Standard Calvert Dose",
   "capped-at-gfr-125-limit": "Capped at GFR 125 mL/min",
-  "severe-renal-hold-review": "Severe Renal Hold (GFR <20)"
+  "severe-renal-hold-review": "Severe Renal Hold (GFR <30)"
 };
 
 export const BAND_SEVERITIES = {

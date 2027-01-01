@@ -1,0 +1,2 @@
+context.clinicianName	context.clinicianRole	context.assessedAt	context.careSetting	identification.patientIdentifier	phq.q1Anhedonia	phq.q2DepressedMood	phq.q3Sleep	phq.q4Fatigue	phq.q5Appetite	phq.q6Guilt	phq.q7Concentration	phq.q8Psychomotor	phq.q9SelfHarm	note.clinicalNotes
+Dr R. Chen	doctor	2026-08-22T10:00	primary-care	MH-4501	0	0	0	0	0	0	0	0	0	Routine mood screen.

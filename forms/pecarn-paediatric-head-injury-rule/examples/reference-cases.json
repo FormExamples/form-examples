@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "name": "altered mental status needs CT",
+      "source": "Kuppermann N et al. Lancet 2009;374:1160-70",
+      "working": "a high-risk predictor",
+      "set": {
+        "identification.ageGroup": "under-2",
+        "highRisk.gcsUnder15OrAms": "yes",
+        "highRisk.palpableSkullFracture": "no",
+        "highRisk.basilarSkullFractureSign": "no",
+        "intermediate.nonFrontalHaematoma": "no",
+        "intermediate.locFiveSecOrMore": "no",
+        "intermediate.notActingNormallyPerParent": "no",
+        "intermediate.anyLoc": "no",
+        "intermediate.historyOfVomiting": "no",
+        "intermediate.severeHeadache": "no",
+        "intermediate.severeMechanism": "no"
+      },
+      "expected": {
+        "riskBand": "high-risk-ct-recommended"
+      }
+    },
+    {
+      "name": "an intermediate predictor means observation or CT",
+      "source": "Kuppermann N et al. Lancet 2009;374:1160-70",
+      "working": "haematoma under 2, vomiting at 2 and over",
+      "set": {
+        "identification.ageGroup": "2-and-older",
+        "highRisk.gcsUnder15OrAms": "no",
+        "highRisk.palpableSkullFracture": "no",
+        "highRisk.basilarSkullFractureSign": "no",
+        "intermediate.nonFrontalHaematoma": "yes",
+        "intermediate.locFiveSecOrMore": "no",
+        "intermediate.notActingNormallyPerParent": "no",
+        "intermediate.anyLoc": "no",
+        "intermediate.historyOfVomiting": "yes",
+        "intermediate.severeHeadache": "no",
+        "intermediate.severeMechanism": "no"
+      },
+      "expected": {
+        "riskBand": "intermediate-obs-or-ct"
+      }
+    },
+    {
+      "name": "no predictor needs no CT",
+      "source": "Kuppermann N et al. Lancet 2009;374:1160-70",
+      "working": "all absent",
+      "set": {
+        "identification.ageGroup": "under-2",
+        "highRisk.gcsUnder15OrAms": "no",
+        "highRisk.palpableSkullFracture": "no",
+        "highRisk.basilarSkullFractureSign": "no",
+        "intermediate.nonFrontalHaematoma": "no",
+        "intermediate.locFiveSecOrMore": "no",
+        "intermediate.notActingNormallyPerParent": "no",
+        "intermediate.anyLoc": "no",
+        "intermediate.historyOfVomiting": "no",
+        "intermediate.severeHeadache": "no",
+        "intermediate.severeMechanism": "no"
+      },
+      "expected": {
+        "riskBand": "very-low-risk-no-ct"
+      }
+    }
+  ]
+}
