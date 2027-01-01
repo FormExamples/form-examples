@@ -5,28 +5,138 @@ use uk_nhs_digital_technology_assessment_criteria::app::App;
 use serde_json::Value;
 use serial_test::serial;
 
+/// Words the column rules allow, to try where any other text is refused.
+const WORDS: &[&str] = &[
+    "a",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "accessibility",
+    "app",
+    "approved",
+    "b",
+    "b1",
+    "b2",
+    "b3",
+    "b4",
+    "c",
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "c5",
+    "c6",
+    "c7",
+    "class-i",
+    "class-iia",
+    "class-iib",
+    "class-iii",
+    "clinical-decision-support",
+    "clinical-safety",
+    "clinical-safety-officer",
+    "commissioner",
+    "company",
+    "completeness",
+    "conditional",
+    "critical",
+    "d",
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8",
+    "d9",
+    "data-protection",
+    "digital-lead",
+    "does-not-meet",
+    "draft",
+    "e",
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "f",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "g",
+    "g1",
+    "g2",
+    "g3",
+    "g4",
+    "g5",
+    "g6",
+    "g7",
+    "incomplete",
+    "info",
+    "information-governance-lead",
+    "information-security-lead",
+    "interoperability",
+    "meets",
+    "met",
+    "no",
+    "not-a-medical-device",
+    "not-applicable",
+    "not-met",
+    "other",
+    "partially-met",
+    "procurement-lead",
+    "rejected",
+    "remote-monitoring",
+    "reviewed",
+    "software-as-a-service",
+    "submitted",
+    "technical-security",
+    "unknown",
+    "value-proposition",
+    "warning",
+    "wearable-integrated",
+    "web-service",
+    "yes",
+];
+
 /// Whether a string is a date or a date-time.
 fn is_date(text: &str) -> bool {
     text.len() >= 10 && text.as_bytes()[4] == b'-' && text[..4].parse::<u16>().is_ok()
 }
 
-/// A different value of the same kind, for a field a test may try to change.
-/// Identifiers and nulls are left alone.
-fn another(value: &Value) -> Option<Value> {
+/// Different values of the same kind, to try in turn on a field a test may
+/// change: a column's rules refuse some of them. Identifiers and nulls are left
+/// alone.
+fn others(value: &Value) -> Vec<Value> {
     match value {
-        Value::Bool(flag) => Some(Value::from(!flag)),
-        Value::Number(number) => number
-            .as_i64()
-            .map(|whole| Value::from(whole + 1))
-            .or_else(|| number.as_f64().map(|real| Value::from(real + 1.0))),
-        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => None,
-        Value::String(text) if is_date(text) => Some(Value::from(if text.contains('T') {
+        Value::Bool(flag) => vec![Value::from(!flag)],
+        Value::Number(number) => match number.as_i64() {
+            Some(whole) => vec![Value::from(whole + 1), Value::from(whole - 1)],
+            None => number
+                .as_f64()
+                .map(|real| vec![Value::from(real + 1.0), Value::from(real - 1.0)])
+                .unwrap_or_default(),
+        },
+        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => Vec::new(),
+        Value::String(text) if is_date(text) => vec![Value::from(if text.contains('T') {
             "2001-02-03T04:05:06Z"
         } else {
             "2001-02-03"
-        })),
-        Value::String(text) => Some(Value::from(format!("{text}x"))),
-        _ => None,
+        })],
+        Value::String(text) => std::iter::once(format!("{text}x"))
+            .chain(WORDS.iter().filter(|word| *word != text).map(ToString::to_string))
+            .map(Value::from)
+            .collect(),
+        _ => Vec::new(),
     }
 }
 
@@ -71,18 +181,23 @@ async fn change(request: &TestServer, url: &str, field: &str, value: &Value) -> 
 async fn exercise_writes(request: &TestServer, url: &str, original: &serde_json::Map<String, Value>) {
     let mut changes: Vec<(String, Value, Value)> = Vec::new();
     for (field, value) in original {
-        let Some(new) = another(value) else { continue };
-        if change(request, url, field, &new).await != 200 {
-            continue;
+        for new in others(value) {
+            if change(request, url, field, &new).await != 200 {
+                continue;
+            }
+            let row = read(request, url).await;
+            assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
+            changes.push((field.clone(), value.clone(), new));
+            break;
         }
-        let row = read(request, url).await;
-        assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
-        changes.push((field.clone(), value.clone(), new));
         if changes.len() == 2 {
             break;
         }
     }
-    assert!(!changes.is_empty(), "PATCH {url} could change no field");
+    // A link row holds only identifiers, and an unset column gives no value to
+    // start from: then there is nothing to change.
+    let changeable = original.values().any(|value| !others(value).is_empty());
+    assert!(!changes.is_empty() || !changeable, "PATCH {url} could change no field");
 
     if let Some((field, value, _)) = changes.iter().find(|(_, value, _)| value.is_string()) {
         let nul = Value::from("a\u{0}b");

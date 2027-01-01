@@ -5,28 +5,260 @@ use medical_operation_note::app::App;
 use serde_json::Value;
 use serial_test::serial;
 
+/// Words the column rules allow, to try where any other text is refused.
+const WORDS: &[&str] = &[
+    "0",
+    "GMC",
+    "GPhC",
+    "HCPC",
+    "I",
+    "II",
+    "III",
+    "IIIa",
+    "IIIb",
+    "IV",
+    "IVa",
+    "IVb",
+    "NMC",
+    "V",
+    "VI",
+    "amended",
+    "anaesthetic",
+    "anaesthetic-assistant",
+    "anaesthetic-event",
+    "anaesthetic-registrar",
+    "anaphylaxis",
+    "aqueous-chlorhexidine",
+    "aqueous-iodine",
+    "arrhythmia",
+    "arthroscopic",
+    "as-tolerated",
+    "asa",
+    "awake-fibreoptic",
+    "awareness",
+    "bilateral",
+    "biliary-drain",
+    "biobank",
+    "biobank-tube",
+    "biopsy",
+    "blood-loss",
+    "bone",
+    "breast-implant",
+    "cardiac-arrest",
+    "cardiac-arrhythmia",
+    "cardiac-device",
+    "cepod",
+    "chest-drain",
+    "chlorhexidine-alcohol",
+    "circulating-nurse",
+    "clavien-dindo",
+    "clip",
+    "closed-suction",
+    "cochlear-implant",
+    "combined-ga-regional",
+    "complicated",
+    "composite",
+    "consultant-anaesthetist",
+    "consultant-surgeon",
+    "conversion",
+    "counts",
+    "critical",
+    "critical-care",
+    "csf-bottle",
+    "culture-bottle",
+    "cytology",
+    "cytology-fixative",
+    "cytology-fluid",
+    "datix-required",
+    "day-case",
+    "day-case-discharge",
+    "declined",
+    "draft",
+    "elective",
+    "emergency",
+    "emergency-no-consent",
+    "endoscopic",
+    "endoscopy",
+    "enhanced-care",
+    "enhanced-monitoring",
+    "equipment-failure",
+    "ett",
+    "expedited",
+    "face-mask",
+    "failed-intubation",
+    "female",
+    "first-assistant",
+    "fluid",
+    "fluids",
+    "foreign-body",
+    "formalin",
+    "foundation-trainee",
+    "frozen-section",
+    "frozen-section-bag",
+    "general",
+    "haemorrhage",
+    "hdu",
+    "high",
+    "high-risk",
+    "histology-pot",
+    "histopathology",
+    "hypotension",
+    "hypoxia",
+    "icd",
+    "icu",
+    "immediate",
+    "infection-suspected",
+    "intersex",
+    "jackknife",
+    "jackson-pratt",
+    "laparoscopic",
+    "lasting-power-of-attorney",
+    "lateral-left",
+    "lateral-right",
+    "lead-anaesthetist",
+    "lead-surgeon",
+    "left",
+    "lens",
+    "liquid-nitrogen",
+    "lithotomy",
+    "lloyd-davies",
+    "local",
+    "low",
+    "mac",
+    "male",
+    "malignant-hyperthermia",
+    "massive",
+    "mdt",
+    "medical-student",
+    "medication-error",
+    "medium",
+    "mesh",
+    "microbiology",
+    "midline",
+    "mild",
+    "minimal",
+    "moderate",
+    "na",
+    "nbm",
+    "nerve-injury",
+    "neuraxial",
+    "neutral",
+    "never-event",
+    "ng-tube",
+    "no",
+    "none",
+    "none-fresh",
+    "normal",
+    "observer",
+    "obstetric",
+    "odp",
+    "open",
+    "open-corrugated",
+    "other",
+    "pacemaker",
+    "pack",
+    "pacu",
+    "penrose",
+    "percutaneous",
+    "performed-primary",
+    "performed-secondary",
+    "pigtail",
+    "pin",
+    "planned-primary",
+    "planned-secondary",
+    "plate",
+    "positioning-pressure",
+    "povidone-iodine",
+    "prone",
+    "prosthetic-joint",
+    "pus",
+    "rectal-tube",
+    "redivac",
+    "regional",
+    "research",
+    "resection",
+    "respiratory-arrest",
+    "reverse-trendelenburg",
+    "right",
+    "robotic",
+    "rod",
+    "routine",
+    "routine-recovery",
+    "rpmi",
+    "saline",
+    "screw",
+    "scrub-nurse",
+    "second-assistant",
+    "sedation",
+    "severe",
+    "signed",
+    "sips",
+    "sitting",
+    "soft",
+    "staple",
+    "stent",
+    "sterile-pot",
+    "stone",
+    "submitted",
+    "supine",
+    "supraglottic",
+    "suprapubic-catheter",
+    "surgical-airway",
+    "surgical-registrar",
+    "suture",
+    "suxamethonium-apnoea",
+    "swab",
+    "theatre-coordinator",
+    "thoracoscopic",
+    "tissue",
+    "transfusion",
+    "transluminal",
+    "trauma",
+    "trendelenburg",
+    "unknown",
+    "unplanned",
+    "urgent",
+    "urgent-review",
+    "urinary-catheter",
+    "vascular-graft",
+    "vascular-injury",
+    "verbal",
+    "visceral-injury",
+    "ward",
+    "wire",
+    "written",
+    "yes",
+];
+
 /// Whether a string is a date or a date-time.
 fn is_date(text: &str) -> bool {
     text.len() >= 10 && text.as_bytes()[4] == b'-' && text[..4].parse::<u16>().is_ok()
 }
 
-/// A different value of the same kind, for a field a test may try to change.
-/// Identifiers and nulls are left alone.
-fn another(value: &Value) -> Option<Value> {
+/// Different values of the same kind, to try in turn on a field a test may
+/// change: a column's rules refuse some of them. Identifiers and nulls are left
+/// alone.
+fn others(value: &Value) -> Vec<Value> {
     match value {
-        Value::Bool(flag) => Some(Value::from(!flag)),
-        Value::Number(number) => number
-            .as_i64()
-            .map(|whole| Value::from(whole + 1))
-            .or_else(|| number.as_f64().map(|real| Value::from(real + 1.0))),
-        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => None,
-        Value::String(text) if is_date(text) => Some(Value::from(if text.contains('T') {
+        Value::Bool(flag) => vec![Value::from(!flag)],
+        Value::Number(number) => match number.as_i64() {
+            Some(whole) => vec![Value::from(whole + 1), Value::from(whole - 1)],
+            None => number
+                .as_f64()
+                .map(|real| vec![Value::from(real + 1.0), Value::from(real - 1.0)])
+                .unwrap_or_default(),
+        },
+        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => Vec::new(),
+        Value::String(text) if is_date(text) => vec![Value::from(if text.contains('T') {
             "2001-02-03T04:05:06Z"
         } else {
             "2001-02-03"
-        })),
-        Value::String(text) => Some(Value::from(format!("{text}x"))),
-        _ => None,
+        })],
+        Value::String(text) => std::iter::once(format!("{text}x"))
+            .chain(WORDS.iter().filter(|word| *word != text).map(ToString::to_string))
+            .map(Value::from)
+            .collect(),
+        _ => Vec::new(),
     }
 }
 
@@ -71,18 +303,23 @@ async fn change(request: &TestServer, url: &str, field: &str, value: &Value) -> 
 async fn exercise_writes(request: &TestServer, url: &str, original: &serde_json::Map<String, Value>) {
     let mut changes: Vec<(String, Value, Value)> = Vec::new();
     for (field, value) in original {
-        let Some(new) = another(value) else { continue };
-        if change(request, url, field, &new).await != 200 {
-            continue;
+        for new in others(value) {
+            if change(request, url, field, &new).await != 200 {
+                continue;
+            }
+            let row = read(request, url).await;
+            assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
+            changes.push((field.clone(), value.clone(), new));
+            break;
         }
-        let row = read(request, url).await;
-        assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
-        changes.push((field.clone(), value.clone(), new));
         if changes.len() == 2 {
             break;
         }
     }
-    assert!(!changes.is_empty(), "PATCH {url} could change no field");
+    // A link row holds only identifiers, and an unset column gives no value to
+    // start from: then there is nothing to change.
+    let changeable = original.values().any(|value| !others(value).is_empty());
+    assert!(!changes.is_empty() || !changeable, "PATCH {url} could change no field");
 
     if let Some((field, value, _)) = changes.iter().find(|(_, value, _)| value.is_string()) {
         let nul = Value::from("a\u{0}b");

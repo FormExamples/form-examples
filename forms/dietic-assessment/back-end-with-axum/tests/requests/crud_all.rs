@@ -5,28 +5,297 @@ use dietic_assessment::app::App;
 use serde_json::Value;
 use serial_test::serial;
 
+/// Words the column rules allow, to try where any other text is refused.
+const WORDS: &[&str] = &[
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "AfN",
+    "GMC",
+    "HCPC",
+    "NMC",
+    "absent",
+    "action",
+    "acute",
+    "allergy",
+    "alone",
+    "anaphylaxis",
+    "angular-cheilitis",
+    "assistant-practitioner",
+    "avoidance-by-choice",
+    "bariatric",
+    "basic",
+    "bed-bound",
+    "bowel-resection",
+    "breastfeeding",
+    "brittle",
+    "bruising",
+    "care-home",
+    "care-home-catering",
+    "care-worker",
+    "carer",
+    "clinically-diagnosed",
+    "community",
+    "complementary",
+    "composite",
+    "confident",
+    "contact",
+    "contemplation",
+    "cost",
+    "critical",
+    "critical-care",
+    "cultural",
+    "day-centre",
+    "declined",
+    "decreased",
+    "delivery",
+    "demonstration",
+    "dentures-fitting",
+    "dentures-loose",
+    "depressed",
+    "diabetes",
+    "diabetic",
+    "dietary-counselling",
+    "dietetic-assistant",
+    "dietetic-student",
+    "dietetic-treatment-plan",
+    "dietitian",
+    "difficult",
+    "digital",
+    "discharge",
+    "dislike",
+    "draft",
+    "dry",
+    "easily-plucked",
+    "easy",
+    "eating-disorders",
+    "edentulous",
+    "elimination-and-reintroduction",
+    "enteral-feed",
+    "enteral-nutrition",
+    "enteral-tube",
+    "environmental",
+    "estimated",
+    "ethical",
+    "fail",
+    "fair",
+    "family",
+    "female",
+    "flaky",
+    "fluctuating",
+    "fluid-overload",
+    "food",
+    "food-first-fortification",
+    "full",
+    "full-time",
+    "gaining",
+    "gastrectomy",
+    "gastroenterology",
+    "gastrostomy",
+    "general",
+    "general-practice",
+    "general-practitioner",
+    "gestational",
+    "glim",
+    "glossitis",
+    "gluten-free",
+    "good",
+    "halal",
+    "harris-benedict",
+    "henry",
+    "herbal",
+    "high",
+    "high-energy-high-protein",
+    "highest",
+    "home-enteral-feeding",
+    "home-visit",
+    "homeless",
+    "hospital-consultant",
+    "increased",
+    "independent",
+    "indirect-calorimetry",
+    "inherited-metabolic",
+    "initial",
+    "inpatient-ward",
+    "intersex",
+    "intolerance",
+    "intramuscular",
+    "intravenous",
+    "jejunostomy",
+    "kcal-per-kg",
+    "ketogenic",
+    "kosher",
+    "large",
+    "lightly-active",
+    "limited",
+    "losing",
+    "low",
+    "low-fodmap",
+    "low-potassium",
+    "low-residue",
+    "low-sodium",
+    "maintenance",
+    "male",
+    "meal-service",
+    "meals-on-wheels",
+    "measured",
+    "medical-advice",
+    "medication",
+    "medium",
+    "mifflin-st-jeor",
+    "mild",
+    "mild-dehydration",
+    "mineral",
+    "moderate",
+    "moderate-dehydration",
+    "moderately-active",
+    "must",
+    "nasogastric",
+    "nasojejunal",
+    "night-shift",
+    "no",
+    "no-intervention",
+    "none",
+    "normal",
+    "not-applicable",
+    "not-done",
+    "not-pregnant",
+    "nrs-2002",
+    "nurse",
+    "nutrition-nurse",
+    "nutritionist",
+    "observe-and-rescreen",
+    "oesophagectomy",
+    "omnivore",
+    "oncology",
+    "oral",
+    "oral-food-challenge",
+    "oral-nutritional-supplement",
+    "oral-nutritional-supplements",
+    "oral-thrush",
+    "other",
+    "outpatient-clinic",
+    "over-the-counter",
+    "paediatrics",
+    "parenteral-nutrition",
+    "part-time",
+    "partial",
+    "pass",
+    "patient",
+    "pescatarian",
+    "poor",
+    "poor-wound-healing",
+    "precontemplation",
+    "prefer-not-to-say",
+    "pregnant",
+    "preparation",
+    "prescription",
+    "prompting",
+    "reduced",
+    "refeeding",
+    "relapse",
+    "religious",
+    "renal",
+    "retired",
+    "review",
+    "reviewed",
+    "ridged",
+    "routine-care",
+    "sarcf",
+    "schofield",
+    "scoff",
+    "sedentary",
+    "self-referral",
+    "self-reported",
+    "severe",
+    "severe-dehydration",
+    "shared-house",
+    "shift-work",
+    "skin-prick-test",
+    "small",
+    "social-care",
+    "some",
+    "some-missing",
+    "specialist-dietitian",
+    "specialist-programme",
+    "specific-ige",
+    "speech-and-language-therapy",
+    "spoon-shaped",
+    "stable",
+    "stoma-formation",
+    "stomatitis",
+    "student",
+    "subcutaneous",
+    "submitted",
+    "supported-living",
+    "telephone",
+    "texture-modification",
+    "thin",
+    "topical",
+    "type-1",
+    "type-2",
+    "unable",
+    "unable-to-work",
+    "unemployed",
+    "unknown",
+    "unstageable",
+    "urgent",
+    "urgent-referral",
+    "variable",
+    "varies",
+    "vegan",
+    "vegetarian",
+    "verbal",
+    "very-active",
+    "video",
+    "visual",
+    "vitamin",
+    "walking-aid",
+    "ward-team",
+    "weight-management",
+    "well-hydrated",
+    "wheelchair",
+    "whipple",
+    "with-family",
+    "with-partner",
+    "written",
+    "yes",
+];
+
 /// Whether a string is a date or a date-time.
 fn is_date(text: &str) -> bool {
     text.len() >= 10 && text.as_bytes()[4] == b'-' && text[..4].parse::<u16>().is_ok()
 }
 
-/// A different value of the same kind, for a field a test may try to change.
-/// Identifiers and nulls are left alone.
-fn another(value: &Value) -> Option<Value> {
+/// Different values of the same kind, to try in turn on a field a test may
+/// change: a column's rules refuse some of them. Identifiers and nulls are left
+/// alone.
+fn others(value: &Value) -> Vec<Value> {
     match value {
-        Value::Bool(flag) => Some(Value::from(!flag)),
-        Value::Number(number) => number
-            .as_i64()
-            .map(|whole| Value::from(whole + 1))
-            .or_else(|| number.as_f64().map(|real| Value::from(real + 1.0))),
-        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => None,
-        Value::String(text) if is_date(text) => Some(Value::from(if text.contains('T') {
+        Value::Bool(flag) => vec![Value::from(!flag)],
+        Value::Number(number) => match number.as_i64() {
+            Some(whole) => vec![Value::from(whole + 1), Value::from(whole - 1)],
+            None => number
+                .as_f64()
+                .map(|real| vec![Value::from(real + 1.0), Value::from(real - 1.0)])
+                .unwrap_or_default(),
+        },
+        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => Vec::new(),
+        Value::String(text) if is_date(text) => vec![Value::from(if text.contains('T') {
             "2001-02-03T04:05:06Z"
         } else {
             "2001-02-03"
-        })),
-        Value::String(text) => Some(Value::from(format!("{text}x"))),
-        _ => None,
+        })],
+        Value::String(text) => std::iter::once(format!("{text}x"))
+            .chain(WORDS.iter().filter(|word| *word != text).map(ToString::to_string))
+            .map(Value::from)
+            .collect(),
+        _ => Vec::new(),
     }
 }
 
@@ -71,18 +340,23 @@ async fn change(request: &TestServer, url: &str, field: &str, value: &Value) -> 
 async fn exercise_writes(request: &TestServer, url: &str, original: &serde_json::Map<String, Value>) {
     let mut changes: Vec<(String, Value, Value)> = Vec::new();
     for (field, value) in original {
-        let Some(new) = another(value) else { continue };
-        if change(request, url, field, &new).await != 200 {
-            continue;
+        for new in others(value) {
+            if change(request, url, field, &new).await != 200 {
+                continue;
+            }
+            let row = read(request, url).await;
+            assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
+            changes.push((field.clone(), value.clone(), new));
+            break;
         }
-        let row = read(request, url).await;
-        assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
-        changes.push((field.clone(), value.clone(), new));
         if changes.len() == 2 {
             break;
         }
     }
-    assert!(!changes.is_empty(), "PATCH {url} could change no field");
+    // A link row holds only identifiers, and an unset column gives no value to
+    // start from: then there is nothing to change.
+    let changeable = original.values().any(|value| !others(value).is_empty());
+    assert!(!changes.is_empty() || !changeable, "PATCH {url} could change no field");
 
     if let Some((field, value, _)) = changes.iter().find(|(_, value, _)| value.is_string()) {
         let nul = Value::from("a\u{0}b");

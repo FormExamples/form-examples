@@ -3117,8 +3117,8 @@
     },
     "hand-worked-curb-65": {
       "summary": "CURB-65 Assessment Report Generated 9/3/2026, 12:00:00 PM CURB-65 SCORE 4 of 5 High risk Criteria Criterion Value Point Confusion (C) Absent 0 point Urea > 7 mm",
-      "report": "IWuy5F1_GpBG-UeZtm47oyF7HMdIJqb6fOKtWdEa9D4",
-      "oracle": "aXe01xVvW3NfPiUw04i2DPLXLP0SS_CK5Q0kHMm8pns"
+      "report": "OekIS9XNq4KELgbw2_7V4jsXJQEHhhv8gw5QwNLdWBQ",
+      "oracle": "Yk1yKAFPLLmhhI3UFLdYb4Cq3N6cI2XiMRXGmXqFLro"
     },
     "crb-65-urea-not-measured": {
       "summary": "CURB-65 Assessment Report Generated 9/3/2026, 12:00:00 PM CRB-65 SCORE 1 of 4 Intermediate risk Criteria Criterion Value Point Confusion (C) Absent 0 point Urea",
@@ -3134,6 +3134,16 @@
       "summary": "CURB-65 Assessment Report Generated 9/3/2026, 12:00:00 PM CURB-65 SCORE At least 3 of 5 High risk (provisional) Criteria Criterion Value Point Confusion (C) Pre",
       "report": "9AoezxJNKvvOGTQmzssgslfxKNnhmRHFWqgKNfrc7IY",
       "oracle": "rainePNOnPaJKXJCdVBjp4uGI4wyuq_aPrptTF0L5Cc"
+    },
+    "confused-never-low": {
+      "summary": "CURB-65 Assessment Report Generated 9/3/2026, 12:00:00 PM CURB-65 SCORE 1 of 5 Intermediate risk Criteria Criterion Value Point Confusion (C) Present 1 point Ur",
+      "report": "-IN5RUsi2RuCoMtXr_Szg4RMjLcqrCkxpGyfACih7BU",
+      "oracle": "CMrAau9xLQZVF_OZlhd4LFylfwKYhgNsq21icu8hBxM"
+    },
+    "low-diastolic-only": {
+      "summary": "CURB-65 Assessment Report Generated 9/3/2026, 12:00:00 PM CURB-65 SCORE 1 of 5 Low risk Criteria Criterion Value Point Confusion (C) Absent 0 point Urea > 7 mmo",
+      "report": "ITiSJz1Ayq-EtN4IpIMU7X_xKEnDTMOD-m6nnX3pCjo",
+      "oracle": "MzkwMFzvDlkrZGXnqnq10NPqlFWCgV2IzuhFKIQALJw"
     }
   },
   "cystoscopy-test-request": {
@@ -5336,6 +5346,11 @@
       "summary": "GRACE Assessment Report Generated 9/3/2026, 12:00:00 PM GRACE SCORE At least 116 points At least intermediate risk Mortality band Horizon Band In-hospital morta",
       "report": "bGfvo6Up4DwobeoavZWr7AvU0_aCzjOgP2js_AofL2k",
       "oracle": "E8N5p2Croy3udb_o3XqjvWC5V2y8mHB8Utgv7BClG0Y"
+    },
+    "heart-failure-never-low": {
+      "summary": "GRACE Assessment Report Generated 9/3/2026, 12:00:00 PM GRACE SCORE 95 points Intermediate risk Mortality band Horizon Band In-hospital mortality Low Limits: 10",
+      "report": "uOEvvMZKVyxLtebtgWRd1WOIdPqXkysMv9cz2iVKOmI",
+      "oracle": "-4CBDnw2z6Cx_eyw2jTX9WpKpWyCBFVBqdAAir70PnY"
     }
   },
   "gynecology-assessment": {
@@ -5399,24 +5414,24 @@
   },
   "hba1c-to-estimated-average-glucose-calculator": {
     "normal-36": {
-      "summary": "HbA1c & eAG report Score: 6 — Normal (<42 mmol/mol / <6.0%) Normal glycaemic range (HbA1c 36 mmol/mol = 5.4%; eAG 6 mmol/L) — routine preventive care. Flagged i",
-      "report": "hT_W1cNqWuEo8Bjy-I-WdEgO0GCsMysAyQCLwU_gsxE",
-      "oracle": "n85yRSFEM0c3XZSwvl6kch4WVP7Uei0p7EavUKeh9tk"
+      "summary": "HbA1c & eAG report Score: 6.1 — Normal (<42 mmol/mol / <6.0%) Normal glycaemic range (HbA1c 36 mmol/mol = 5.4%; eAG 6.1 mmol/L) — routine preventive care. Flagg",
+      "report": "oJaot4gZ7X29FbLYUPgM79QMBJTIJVwn7eQKzbLuweE",
+      "oracle": "RbkaMvKbXHbLiRCaJVaoMgr8d2ElPc4Bk7Z5Ic7OPJ0"
     },
     "prediabetes-45": {
       "summary": "HbA1c & eAG report Score: 7.4 — Prediabetes (42–47 mmol/mol) Non-diabetic hyperglycaemia / prediabetes (HbA1c 45 mmol/mol = 6.3%) — refer to structured Diabetes",
-      "report": "KBOF-0JKTsHfgcD6Upa81B7eqDIvkLtZsjpn6ZbzElA",
-      "oracle": "Rngo_sAUJZXoJqZ1qKh6dZ39yl06e5Fbu2FjHtLmLdE"
+      "report": "li1QArGGrPE8xfTpYWoU06D4zEEheMyx6Ld9fMrz-W4",
+      "oracle": "oD6WIlZvxzNw7T9DLO7pGhW6DBdyPvLHs9cjLClwMjI"
     },
     "diabetes-58": {
       "summary": "HbA1c & eAG report Score: 9.3 — Diabetes Range (48–74 mmol/mol) Diabetes diagnostic range (HbA1c 58 mmol/mol = 7.5%; eAG 9.3 mmol/L) — confirm with repeat test ",
-      "report": "vFTmwRHXrpbc2wMy1kIjVyoFkJbF2dYMRyQjUCV2YIw",
-      "oracle": "d1rWqO439uvr4oln4nNtCW0EWq9I_jGXVanRIHuQ0Gs"
+      "report": "T6BzDMw97g8P-59siFIvc6fnZdI_SNfwgOAq3wUBxSI",
+      "oracle": "0_XVkeWlq_8WNrvbPIQn_QQUUlChtyjNStI5uWA-RFc"
     },
     "marked-84-rbc-flag": {
       "summary": "HbA1c & eAG report Score: 13 — Markedly Elevated (>=75 mmol/mol) HbA1c 84 mmol/mol is markedly raised but unreliable here — check capillary glucose and ketones ",
-      "report": "_JU45_wiHQF-L5uQ7r4uXAJ3sVWzZL90KAc1TIXR0-4",
-      "oracle": "qwByLodVvJtV3n-w74Z6ORfxNojSY73p3gCAHXXNJL8"
+      "report": "Enk-2NhFyuyx59EF9fKW5z2RM7O_SPnojBIFhKH4NZw",
+      "oracle": "jkz1dlFJ2qKtXLf1-sLEIqIhJt3neb2zX7FmF8Ol2PI"
     },
     "incomplete-blank": {
       "summary": "HbA1c & eAG report Score: Incomplete — Incomplete Complete all required scored items to determine the recommended action. Flagged issues (1) [Low] Missing HbA1c",
@@ -5424,19 +5439,19 @@
       "oracle": "741rEoE8KJKu5PIsjoJlJQKH0j8sT5JHIkV_83RdmAg"
     },
     "unreliable-36-not-normal": {
-      "summary": "HbA1c & eAG report Score: 6 — Not classified HbA1c 36 mmol/mol cannot be classified because HbA1c is unreliable here — do not treat it as normal; confirm with f",
-      "report": "7KKY9LeH_6CmK43NdDzRJDysgyKgdGeDXln02J5-wi4",
-      "oracle": "7hP3ch79cF2cmJAX1GYcii26y9z0JNUNSCNhfgpo1W4"
+      "summary": "HbA1c & eAG report Score: 6.1 — Not classified HbA1c 36 mmol/mol cannot be classified because HbA1c is unreliable here — do not treat it as normal; confirm with",
+      "report": "a8JLG8j0OoyhwtzHBJq9oT_b2RfoKyUKq_yp1-Y4XNc",
+      "oracle": "HcVylXRpGaB__qVfTA-6W21li5QYdSqnXmKvcH2-gZQ"
     },
     "unreliable-45-not-classified": {
       "summary": "HbA1c & eAG report Score: 7.4 — Not classified HbA1c 45 mmol/mol cannot be classified because HbA1c is unreliable here — do not treat it as normal; confirm with",
-      "report": "tXYdjtBurLhMLFO2RutfzEGH4g6ZCUGX7u1_zyHozsY",
-      "oracle": "rbOk-yMJdSU7WvjcZm_szPQ0uqmfTZGiPY-XVpbxszA"
+      "report": "SqOqQtZOz5UMvTVKgnHu5RkC6MK0lr2qGmYzw1nuqls",
+      "oracle": "HqJjrBbT_e7YjCAD5IXtFed1G87GbZ5g_0ZjGFKpFAo"
     },
     "unreliable-58-warning": {
       "summary": "HbA1c & eAG report Score: 9.3 — Diabetes Range (48–74 mmol/mol) HbA1c 58 mmol/mol is in the diabetes range but is unreliable here — do not diagnose or titrate f",
-      "report": "I3iQ5udVOcgF5XR9j4O9UGuS0dxqYYQVphE-52WVEAE",
-      "oracle": "i1VKOzdc8rBlxoNuhzhkqBmhWBtMPEpdIcb02rREkrY"
+      "report": "dvf1cogah6YOzcTgQGlR-Go1DC-2LgWBBMP29CwpdWo",
+      "oracle": "g7ZaSf34YaCRkriA49bbqrwffZHXiCPZkqv29382-Dw"
     }
   },
   "health-screening-questionnaire": {
@@ -7367,6 +7382,11 @@
       "summary": "MEWS Observation Report Generated 9/3/2026, 12:00:00 PM AGGREGATE MEWS At least 5 of 14 High (provisional) Parameters Parameter Value Sub-score Systolic blood p",
       "report": "fMZFZ972XcS2YXl7SRt1wvhXaG2owvhGNNK1ZdJplcE",
       "oracle": "hU1PG-Q_HO6KT0zDkok0F88M87a7ARD9ChN_NX0imKY"
+    },
+    "drowsy-never-low": {
+      "summary": "MEWS Observation Report Generated 9/3/2026, 12:00:00 PM AGGREGATE MEWS 1 of 14 Medium (MEWS 2-4) Parameters Parameter Value Sub-score Systolic blood pressure 12",
+      "report": "WxEsKjv0q-agCtPiVNOl9Tnijopua5B4aBnt1an3Kh4",
+      "oracle": "lm8xjXDzWaFHvwVLd7F3hmpcvSN9BMJoD0-4poRqbRU"
     }
   },
   "modified-rankin-scale": {
@@ -9862,6 +9882,26 @@
       "summary": "Rockall Score Report Generated 9/3/2026, 12:00:00 PM ROCKALL SCORE Clinical: No total yet (full score pending endoscopy) Incomplete Parameters Parameter Value P",
       "report": "DtfaFuoHFL8AUNBhRnXH4nB5N25tDVNQNsFw-PyKv5s",
       "oracle": "epqKL1r68Udh9G9cZ8lx2IW-ZfxVjRDzjVowv4874Ao"
+    },
+    "shock-never-low": {
+      "summary": "Rockall Score Report Generated 9/3/2026, 12:00:00 PM ROCKALL SCORE 1 of 11 (clinical: 1 of 7) Intermediate risk Parameters Parameter Value Points Age 45 years 0",
+      "report": "pVaD1Uj_xIdmjiC2aVSsoXjWd8-w0zKPVWuWzJIV9P8",
+      "oracle": "gQZ2X3bmshi96D69IUtUlLIQ3nZJiJOnmf-x9n8anGo"
+    },
+    "stigmata-never-low": {
+      "summary": "Rockall Score Report Generated 9/3/2026, 12:00:00 PM ROCKALL SCORE 2 of 11 (clinical: 0 of 7) Intermediate risk Parameters Parameter Value Points Age 45 years 0",
+      "report": "KNnl_c3THWWkqz_B3snzyXc65QwJDZTHyYnfGp3DRzs",
+      "oracle": "MfwNlV4WJF6ZJOd2MfRX5GknC_WO9ub1ZblBkcP8G4o"
+    },
+    "age-boundary-80": {
+      "summary": "Rockall Score Report Generated 9/3/2026, 12:00:00 PM ROCKALL SCORE 2 of 11 (clinical: 2 of 7) Low risk Parameters Parameter Value Points Age 80 years 2 points S",
+      "report": "NkGxFB_9LaJc5-8FgUxM_RSTeTfI2snjHHUBkpLgxq8",
+      "oracle": "FIJBmVrJF7CsfdOj7aWC-JYSjKDHw9tg3TOLc2esUDE"
+    },
+    "age-boundary-60": {
+      "summary": "Rockall Score Report Generated 9/3/2026, 12:00:00 PM ROCKALL SCORE 3 of 11 (clinical: 3 of 7) Intermediate risk Parameters Parameter Value Points Age 60 years 1",
+      "report": "ariJqo2afXB8SXbN5SnEuxlE_Dfv98rcfYPzYvpeGjE",
+      "oracle": "NHviHrgTQLM7AcUq4lad6x8Pt38rHJg1E81SwyJW6Zg"
     }
   },
   "sbar-clinical-handover": {

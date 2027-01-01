@@ -5,28 +5,210 @@ use perioperative_optimization::app::App;
 use serde_json::Value;
 use serial_test::serial;
 
+/// Words the column rules allow, to try where any other text is refused.
+const WORDS: &[&str] = &[
+    "4at",
+    "GMC",
+    "GPhC",
+    "HCPC",
+    "NMC",
+    "absent",
+    "accept-unoptimized-risk",
+    "action-required",
+    "allergy",
+    "alone",
+    "amt",
+    "anaesthetist",
+    "anaphylaxis",
+    "atrial-fibrillation",
+    "avoidance-by-choice",
+    "bed-bound",
+    "bilateral",
+    "breastfeeding",
+    "cancel",
+    "care-home",
+    "clinic",
+    "clinically-diagnosed",
+    "complementary",
+    "contact",
+    "controlled",
+    "crutches",
+    "current",
+    "daily",
+    "defer-and-optimize",
+    "defer-surgery",
+    "diet-only",
+    "dietitian",
+    "draft",
+    "elective",
+    "elimination-and-reintroduction",
+    "emergency",
+    "empty",
+    "environmental",
+    "expedited",
+    "fair",
+    "female",
+    "flutter",
+    "food",
+    "former",
+    "frail",
+    "frame",
+    "full",
+    "full-stomach",
+    "general-practitioner",
+    "gestational",
+    "glp1-agonist",
+    "good",
+    "heart-block",
+    "herbal",
+    "high",
+    "home-visit",
+    "homeless",
+    "impaired",
+    "in-progress",
+    "informal",
+    "inhaled",
+    "insufficient-time",
+    "insulin",
+    "intermediate",
+    "intersex",
+    "intolerance",
+    "intramuscular",
+    "intravenous",
+    "left",
+    "lightly-active",
+    "limited",
+    "live-in",
+    "low",
+    "low-risk",
+    "major",
+    "major-plus",
+    "male",
+    "mdt-review",
+    "medication",
+    "medium",
+    "midline",
+    "mild",
+    "mineral",
+    "minor",
+    "mmse",
+    "moca",
+    "moderate",
+    "moderately-active",
+    "na",
+    "negative",
+    "never",
+    "no",
+    "none",
+    "normal",
+    "not-applicable",
+    "not-done",
+    "not-pregnant",
+    "online-portal",
+    "optimization-in-progress",
+    "optimization-required",
+    "optimized",
+    "oral",
+    "oral-agents",
+    "oral-and-insulin",
+    "oral-food-challenge",
+    "other",
+    "over-the-counter",
+    "paced",
+    "partial",
+    "partly-controlled",
+    "perioperative-physician",
+    "pharmacist",
+    "physiotherapist",
+    "poor",
+    "positive",
+    "pre-admission",
+    "pre-assessment",
+    "pre-frail",
+    "prefer-not-to-say",
+    "pregnant",
+    "prehabilitation",
+    "prehabilitation-therapist",
+    "preoperative-assessment-nurse",
+    "prescription",
+    "proceed",
+    "proceed-with-prehabilitation",
+    "ready",
+    "referral",
+    "review",
+    "reviewed",
+    "right",
+    "robust",
+    "scheduled",
+    "sedentary",
+    "self-referral",
+    "self-reported",
+    "severe",
+    "shared-house",
+    "sinus",
+    "skin-prick-test",
+    "some",
+    "specialist-nurse",
+    "specific-ige",
+    "stick",
+    "subcutaneous",
+    "submitted",
+    "supported-living",
+    "surgeon",
+    "surgical-team",
+    "telephone",
+    "topical",
+    "transdermal",
+    "twice-daily",
+    "type-1",
+    "type-2",
+    "unable",
+    "uncontrolled",
+    "unknown",
+    "urgent",
+    "very-active",
+    "video",
+    "vitamin",
+    "waiting-list",
+    "waiting-list-office",
+    "weekly",
+    "wheelchair",
+    "with-family",
+    "with-partner",
+    "yes",
+    "yes-easily",
+    "yes-with-difficulty",
+];
+
 /// Whether a string is a date or a date-time.
 fn is_date(text: &str) -> bool {
     text.len() >= 10 && text.as_bytes()[4] == b'-' && text[..4].parse::<u16>().is_ok()
 }
 
-/// A different value of the same kind, for a field a test may try to change.
-/// Identifiers and nulls are left alone.
-fn another(value: &Value) -> Option<Value> {
+/// Different values of the same kind, to try in turn on a field a test may
+/// change: a column's rules refuse some of them. Identifiers and nulls are left
+/// alone.
+fn others(value: &Value) -> Vec<Value> {
     match value {
-        Value::Bool(flag) => Some(Value::from(!flag)),
-        Value::Number(number) => number
-            .as_i64()
-            .map(|whole| Value::from(whole + 1))
-            .or_else(|| number.as_f64().map(|real| Value::from(real + 1.0))),
-        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => None,
-        Value::String(text) if is_date(text) => Some(Value::from(if text.contains('T') {
+        Value::Bool(flag) => vec![Value::from(!flag)],
+        Value::Number(number) => match number.as_i64() {
+            Some(whole) => vec![Value::from(whole + 1), Value::from(whole - 1)],
+            None => number
+                .as_f64()
+                .map(|real| vec![Value::from(real + 1.0), Value::from(real - 1.0)])
+                .unwrap_or_default(),
+        },
+        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => Vec::new(),
+        Value::String(text) if is_date(text) => vec![Value::from(if text.contains('T') {
             "2001-02-03T04:05:06Z"
         } else {
             "2001-02-03"
-        })),
-        Value::String(text) => Some(Value::from(format!("{text}x"))),
-        _ => None,
+        })],
+        Value::String(text) => std::iter::once(format!("{text}x"))
+            .chain(WORDS.iter().filter(|word| *word != text).map(ToString::to_string))
+            .map(Value::from)
+            .collect(),
+        _ => Vec::new(),
     }
 }
 
@@ -71,18 +253,23 @@ async fn change(request: &TestServer, url: &str, field: &str, value: &Value) -> 
 async fn exercise_writes(request: &TestServer, url: &str, original: &serde_json::Map<String, Value>) {
     let mut changes: Vec<(String, Value, Value)> = Vec::new();
     for (field, value) in original {
-        let Some(new) = another(value) else { continue };
-        if change(request, url, field, &new).await != 200 {
-            continue;
+        for new in others(value) {
+            if change(request, url, field, &new).await != 200 {
+                continue;
+            }
+            let row = read(request, url).await;
+            assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
+            changes.push((field.clone(), value.clone(), new));
+            break;
         }
-        let row = read(request, url).await;
-        assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
-        changes.push((field.clone(), value.clone(), new));
         if changes.len() == 2 {
             break;
         }
     }
-    assert!(!changes.is_empty(), "PATCH {url} could change no field");
+    // A link row holds only identifiers, and an unset column gives no value to
+    // start from: then there is nothing to change.
+    let changeable = original.values().any(|value| !others(value).is_empty());
+    assert!(!changes.is_empty() || !changeable, "PATCH {url} could change no field");
 
     if let Some((field, value, _)) = changes.iter().find(|(_, value, _)| value.is_string()) {
         let nul = Value::from("a\u{0}b");

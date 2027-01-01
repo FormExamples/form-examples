@@ -5,28 +5,145 @@ use mental_state_examination::app::App;
 use serde_json::Value;
 use serial_test::serial;
 
+/// Words the column rules allow, to try where any other text is refused.
+const WORDS: &[&str] = &[
+    "18-25",
+    "26-39",
+    "40-64",
+    "65-plus",
+    "GMC",
+    "GPhC",
+    "HCPC",
+    "NMC",
+    "absent",
+    "accepts",
+    "active-no-plan",
+    "active-with-plan",
+    "agitation",
+    "ambivalent",
+    "anxious",
+    "auditory",
+    "avoidant",
+    "blunted",
+    "circumstantial",
+    "complete",
+    "congruent",
+    "crisis",
+    "dishevelled",
+    "disorientated-person",
+    "disorientated-place",
+    "disorientated-time",
+    "dysarthric",
+    "elevated",
+    "euthymic",
+    "excessive",
+    "female",
+    "flat",
+    "flight-of-ideas",
+    "fluent",
+    "full",
+    "global",
+    "global-impairment",
+    "good",
+    "gp",
+    "grandiose",
+    "guarded",
+    "gustatory",
+    "hesitant",
+    "high",
+    "hostile",
+    "impaired",
+    "incongruent",
+    "inpatient",
+    "intact",
+    "intense",
+    "intent",
+    "intersex",
+    "irritable",
+    "liaison",
+    "linear",
+    "long-term-impaired",
+    "loosening",
+    "loud",
+    "low",
+    "male",
+    "mental-health-nurse",
+    "mild-concern",
+    "moderate",
+    "multiple",
+    "mute",
+    "nihilistic",
+    "no",
+    "no-concern",
+    "non-reactive",
+    "none",
+    "normal",
+    "not-applicable",
+    "olfactory",
+    "orientated",
+    "other",
+    "outpatient",
+    "partial",
+    "passive",
+    "persecutory",
+    "poverty",
+    "present",
+    "pressured",
+    "primary-care",
+    "psychiatrist",
+    "quiet",
+    "rapid",
+    "reactive",
+    "recent-acts",
+    "reduced",
+    "reference",
+    "refuses",
+    "restricted",
+    "retardation",
+    "short-term-impaired",
+    "significant-concern",
+    "slow",
+    "tactile",
+    "tangential",
+    "thought-block",
+    "thoughts",
+    "under-18",
+    "unknown",
+    "visual",
+    "well-kempt",
+    "withdrawn",
+    "yes",
+];
+
 /// Whether a string is a date or a date-time.
 fn is_date(text: &str) -> bool {
     text.len() >= 10 && text.as_bytes()[4] == b'-' && text[..4].parse::<u16>().is_ok()
 }
 
-/// A different value of the same kind, for a field a test may try to change.
-/// Identifiers and nulls are left alone.
-fn another(value: &Value) -> Option<Value> {
+/// Different values of the same kind, to try in turn on a field a test may
+/// change: a column's rules refuse some of them. Identifiers and nulls are left
+/// alone.
+fn others(value: &Value) -> Vec<Value> {
     match value {
-        Value::Bool(flag) => Some(Value::from(!flag)),
-        Value::Number(number) => number
-            .as_i64()
-            .map(|whole| Value::from(whole + 1))
-            .or_else(|| number.as_f64().map(|real| Value::from(real + 1.0))),
-        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => None,
-        Value::String(text) if is_date(text) => Some(Value::from(if text.contains('T') {
+        Value::Bool(flag) => vec![Value::from(!flag)],
+        Value::Number(number) => match number.as_i64() {
+            Some(whole) => vec![Value::from(whole + 1), Value::from(whole - 1)],
+            None => number
+                .as_f64()
+                .map(|real| vec![Value::from(real + 1.0), Value::from(real - 1.0)])
+                .unwrap_or_default(),
+        },
+        Value::String(text) if uuid::Uuid::parse_str(text).is_ok() => Vec::new(),
+        Value::String(text) if is_date(text) => vec![Value::from(if text.contains('T') {
             "2001-02-03T04:05:06Z"
         } else {
             "2001-02-03"
-        })),
-        Value::String(text) => Some(Value::from(format!("{text}x"))),
-        _ => None,
+        })],
+        Value::String(text) => std::iter::once(format!("{text}x"))
+            .chain(WORDS.iter().filter(|word| *word != text).map(ToString::to_string))
+            .map(Value::from)
+            .collect(),
+        _ => Vec::new(),
     }
 }
 
@@ -71,18 +188,23 @@ async fn change(request: &TestServer, url: &str, field: &str, value: &Value) -> 
 async fn exercise_writes(request: &TestServer, url: &str, original: &serde_json::Map<String, Value>) {
     let mut changes: Vec<(String, Value, Value)> = Vec::new();
     for (field, value) in original {
-        let Some(new) = another(value) else { continue };
-        if change(request, url, field, &new).await != 200 {
-            continue;
+        for new in others(value) {
+            if change(request, url, field, &new).await != 200 {
+                continue;
+            }
+            let row = read(request, url).await;
+            assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
+            changes.push((field.clone(), value.clone(), new));
+            break;
         }
-        let row = read(request, url).await;
-        assert!(stored(&new, &row[field]), "PATCH {url} did not store {field}={new}: {}", row[field]);
-        changes.push((field.clone(), value.clone(), new));
         if changes.len() == 2 {
             break;
         }
     }
-    assert!(!changes.is_empty(), "PATCH {url} could change no field");
+    // A link row holds only identifiers, and an unset column gives no value to
+    // start from: then there is nothing to change.
+    let changeable = original.values().any(|value| !others(value).is_empty());
+    assert!(!changes.is_empty() || !changeable, "PATCH {url} could change no field");
 
     if let Some((field, value, _)) = changes.iter().find(|(_, value, _)| value.is_string()) {
         let nul = Value::from("a\u{0}b");
