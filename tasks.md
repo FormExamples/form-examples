@@ -16,54 +16,51 @@ bin/axum-sql-columns --check --all && bin/axum-check-constraints --check --all
 bin/axum-soft-delete --check --all && bin/axum-entity-routes --check --all
 ```
 
-## Remaining work, 31 December 2026
+## Remaining work, 2 January 2027
 
-From [`docs/audits/2026-12-31.md`](docs/audits/2026-12-31.md) (audited at
-`d92c5df256`), which has the evidence, the full list and the red-first test for
-each fix. Uncommitted work on `audit-2026-12-31` may already address some of
-these. Tick an item only once its fix is committed and CI passes.
+Release [v3.2.0](https://github.com/FormExamples/form-examples/releases/tag/v3.2.0)
+(`322661e104`) fixed the findings of
+[`docs/audits/2026-12-31.md`](docs/audits/2026-12-31.md). CI passed on that
+commit in [pull request 114](https://github.com/FormExamples/form-examples/pull/114),
+the site was deployed from it, and the three workplace crates were published at
+0.1.6. The items below are still open.
 
-### CI and release
+### Clinical review
 
-- [ ] Jiff gate: match the word `chrono`, not `chronological_age_weeks`. The
-      failure hides 32 later drift steps, so rerun them all.
-- [ ] `TextAreaInput` needs `autoResize` (`bin/svelte-lily-components --check --all`).
-- [ ] PIP Svelte report: give each rule a unique id (`each_key_duplicate`).
-- [ ] FHIR persona bundles: no empty `coding.code`; fail the generator's `--check` on one.
-- [ ] Browser expectations for the new forms in `e2e/fixtures/browser-reports.json`.
-- [ ] Export samples for the new forms (nightly `bin/generate-export-samples --check`).
-- [ ] Get a green CI run on all 496 forms, and make the site deploy require one.
-- [ ] Release a fixed version: the v3.1.0 commit (`8630bbbb9d`) failed CI.
+- [ ] Have a clinician review the scoring changes in v3.2.0, starting with the
+      choices in [`docs/clinical-review.md`](docs/clinical-review.md), including
+      the danger signs that now raise the band in Rockall, MEWS, CURB-65 and GRACE.
+- [ ] Have a clinician review the forms added since v3.0.0.
+- [ ] Re-read each case in `examples/reference-cases.json` against its
+      publication. Apart from SCORE2-Diabetes and PREVENT, they were worked from
+      an AI tool's knowledge of the method.
 
-### Safety (P0)
+### Repository and site settings (maintainer)
 
-- [ ] Enforce number ranges in both stacks, imports included (audit P0-2).
-- [ ] Fix the engines that return wrong or falsely reassuring results (audit P0-3),
-      with a hand-written, cited expected result for each.
-- [ ] Take off the public site any DoLS, PIP, MME or dosing calculator that cannot
-      be corrected quickly.
-- [ ] QRISK3 audit trail: bound the request id, fail closed, make the table
-      append-only and exempt the real health routes (audit P0-4).
+- [ ] Protect `main`, with CI required.
+- [ ] Turn on secret scanning.
+- [ ] Decide what `formexamples.com` should serve. On 2 January 2027 its DNS
+      pointed to 217.160.0.28, not GitHub Pages, HTTPS failed the TLS handshake,
+      and the Pages repository had no custom domain set.
+      [`formexamples.github.io`](https://formexamples.github.io/) served the release.
 
-### Gates, wiring and claims (P1, P2)
+### CI
 
-- [ ] Give each instrument a cited worked example that `--update` cannot rewrite.
-- [ ] Cover the new forms in Svelte scoring tests, cleared-answer checks, the
-      blank-form bands and the mutation baseline.
-- [ ] Make the input-immutability, duplicate-rule-id, CRUD-write and
-      clinical-promotion checks able to fail.
-- [ ] Fix the always-full Svelte progress bar, unused answers, lost concurrent
-      PATCH updates, records attached to a soft-deleted patient and the QRISK3
-      dashboard's missing `Authorization` header.
-- [ ] Correct the departures from cited instruments and the claims that do not
-      match the code (audit P1 tables).
-- [ ] Clear the P2 hygiene items.
+- [ ] Confirm that the CI run on `main` after the release is green, and the next
+      scheduled run, which also runs the nightly browser and mutation gates. The
+      scheduled runs of 31 December and 1 January failed on the code before v3.2.0.
+- [ ] Make the site deploy require a green CI run.
 
-### Maintainer decisions
+### Engineering
 
-- [ ] Clinical review of the 113 new forms; none is in `docs/clinical-review.md`.
-- [ ] Protect `main` and turn on secret scanning.
-- [ ] Merge `audit-2026-12-31` once it is green (`AI_STATEMENT.md` §6).
+- [ ] Stop `bin/test`, `bin/test-form` and `bin/axum-fixture-checks` using the
+      PostgreSQL server on port 5432 unless asked to. They create and read
+      databases on whatever server is there.
+- [ ] Shrink `etc/persona-options-baseline.tsv` (persona answers that the Svelte
+      form does not offer) and `etc/unread-answers-baseline.tsv` (answers that no
+      engine reads).
+- [ ] Decide whether the sedation, biopsy and gestation answers should be graded.
+      They are recorded and say that they are not.
 
 ## Scoring handoff, 29 December 2026 (next batch)
 
