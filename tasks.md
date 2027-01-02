@@ -38,7 +38,9 @@ the site was deployed from it, and the three workplace crates were published at
 ### Repository and site settings (maintainer)
 
 - [ ] Protect `main`, with CI required.
-- [ ] Turn on secret scanning.
+- [x] Turn on secret scanning and push protection.
+- [ ] Review [secret scanning alert 1](https://github.com/FormExamples/form-examples/security/secret-scanning/1)
+      and revoke the token if it is real. It is in old build output, outside `main`.
 - [ ] Decide what `formexamples.com` should serve. On 2 January 2027 its DNS
       pointed to 217.160.0.28, not GitHub Pages, HTTPS failed the TLS handshake,
       and the Pages repository had no custom domain set.
@@ -46,16 +48,17 @@ the site was deployed from it, and the three workplace crates were published at
 
 ### CI
 
-- [ ] Confirm that the CI run on `main` after the release is green, and the next
-      scheduled run, which also runs the nightly browser and mutation gates. The
+- [ ] Confirm that the next scheduled CI run on `main` is green (the runs after
+      the release were), which also runs the nightly browser and mutation gates. The
       scheduled runs of 31 December and 1 January failed on the code before v3.2.0.
 - [ ] Make the site deploy require a green CI run.
 
 ### Engineering
 
-- [ ] Stop `bin/test`, `bin/test-form` and `bin/axum-fixture-checks` using the
-      PostgreSQL server on port 5432 unless asked to. They create and read
-      databases on whatever server is there.
+- [x] Stop `bin/test`, `bin/test-form` and `bin/axum-fixture-checks` using the
+      PostgreSQL server on port 5432 unless asked to.
+- [ ] Do the same for `bin/test-coverage`, which creates databases on
+      `localhost:5432` when no server is named.
 - [ ] Shrink `etc/persona-options-baseline.tsv` (persona answers that the Svelte
       form does not offer) and `etc/unread-answers-baseline.tsv` (answers that no
       engine reads).

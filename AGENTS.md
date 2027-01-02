@@ -312,7 +312,7 @@ bin/axum-check-constraints --check --all # sql/ CHECK constraints migrated into 
 bin/axum-sql-constraints --check --all # every crate's CHECKs, lengths, NOT NULLs and defaults end up as sql/ says
 bin/axum-api-namespace --check --all  # every domain route under /api/<slug>/, per spec/form-namespacing/
 bin/axum-request-validation --check --all # Params derive Validate from column types; add/update answer 422 naming the field
-bin/axum-fixture-checks --check --all    # fixtures and test rows satisfy those CHECKs (needs Postgres)
+bin/axum-fixture-checks --check --all    # fixtures and test rows satisfy those CHECKs (needs Postgres, named by PGPORT)
 bin/axum-entity-routes --check --all # every SQL table reachable over HTTP
 bin/axum-sql-columns --check --all   # every sql/ column in its crate, under its sql/ name
 bin/sql-grade-provisional-columns --check --all # provisional + missing_items on all 367 SQL grade tables

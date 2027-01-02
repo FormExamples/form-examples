@@ -453,3 +453,33 @@ test('the properties gate rejects a low-risk band beside a high-priority flag', 
   assert.equal(lowBandBesideHighFlag({ result: { riskBand: 'low-function-dependent' }, flags: high }), null);
   assert.equal(lowBandBesideHighFlag({ result: { riskBand: 'low' }, flags: [{ priority: 'low' }] }), null);
 });
+
+test('local gates leave PostgreSQL alone until a server is named', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'form-gates-db-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const log = path.join(dir, 'calls');
+  for (const name of ['cargo', 'pg_isready', 'psql']) {
+    fs.writeFileSync(path.join(dir, name), '#!/bin/sh\necho "' + name + ' $DB_URL" >> "' + log + '"\n', { mode: 0o755 });
+  }
+  const env = { ...process.env, PATH: dir + path.delimiter + process.env.PATH };
+  for (const name of ['DB_URL', 'PGHOST', 'PGPORT', 'PGUSER', 'PGPASSWORD', 'TEST_FORM_SKIP_CARGO']) delete env[name];
+  const run = (tool, args, extra) => {
+    fs.rmSync(log, { force: true });
+    const r = spawnSync(tool, args, { cwd: root, encoding: 'utf8', env: { ...env, ...extra } });
+    return { ...r, calls: fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : '' };
+  };
+
+  const unnamed = run('bin/test-form', ['apgar-score'], {});
+  assert.equal(unnamed.status, 0, unnamed.stderr);
+  assert.equal(unnamed.calls, '');
+  assert.match(unnamed.stderr, /skipping cargo test/);
+
+  const named = run('bin/test-form', ['apgar-score'], { PGPORT: '5433' });
+  assert.equal(named.status, 0, named.stderr);
+  assert.match(named.calls, /cargo postgres:\/\/postgres@localhost:5433\/apgar_score_test\n/);
+
+  const checks = run('bin/axum-fixture-checks', ['--check', 'apgar-score'], {});
+  assert.notEqual(checks.status, 0);
+  assert.match(checks.stderr, /PGPORT/);
+  assert.equal(checks.calls, '');
+});

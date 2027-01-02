@@ -149,9 +149,13 @@ Per crate, `cargo deny --all-features check` (run in CI as part of the
 sharded Rust job) verifies the supply-chain policy: licenses, security
 advisories, banned crates, and trusted sources.
 
-The SQL apply gate and the Axum tests need a Postgres reachable via `PGHOST` /
-`PGPORT` / `PGUSER` (default `localhost:5432`, user `postgres`). A throwaway local
-instance:
+The SQL apply gate, the fixture checks and the Axum tests need a Postgres
+reachable via `PGHOST` / `PGPORT` / `PGUSER`. `bin/test` and `bin/test-form` run
+the Axum tests only when `PGPORT` or `DB_URL` is set, and
+`bin/axum-fixture-checks` needs `PGPORT`: the tests recreate a database schema,
+so name a server that holds nothing you want to keep. Each test database,
+`<form_snake_case>_test`, must already exist. `DB_URL` names one database, so
+use it with `bin/test-form`, not `bin/test`. A throwaway local instance:
 
 ```sh
 PGDATA=$(mktemp -d)/data; SOCK=$(mktemp -d)

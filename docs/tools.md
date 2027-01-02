@@ -854,7 +854,8 @@ a constraint refuses and puts in the first one it allows: the first non-empty
 value of an `IN (...)` list, the lowest bound of a range, a value cut to its
 column's length, or NULL where nothing else fits. Postgres judges every value, so the semantics are exact, NULL
 included. It needs no tables, only a connection, through PGHOST, PGPORT and
-PGUSER (default 127.0.0.1, 5432, postgres).
+PGUSER (default 127.0.0.1 and postgres). PGPORT has no default, so that it
+never connects to a server nobody named.
 
 A row it cannot satisfy is listed for a person to fix. `--check` changes
 nothing, lists every refused value, and exits non-zero if there is one.

@@ -9,7 +9,8 @@ a constraint refuses and puts in the first one it allows: the first non-empty
 value of an `IN (...)` list, the lowest bound of a range, a value cut to its
 column's length, or NULL where nothing else fits. Postgres judges every value, so the semantics are exact, NULL
 included. It needs no tables, only a connection, through PGHOST, PGPORT and
-PGUSER (default 127.0.0.1, 5432, postgres).
+PGUSER (default 127.0.0.1 and postgres). PGPORT has no default, so that it
+never connects to a server nobody named.
 
 A row it cannot satisfy is listed for a person to fix. `--check` changes
 nothing, lists every refused value, and exits non-zero if there is one.
@@ -206,7 +207,7 @@ class Judge:
     def __init__(self):
         self.args = ["psql", "-X", "-q", "-A", "-t", "-F", "|",
                      "-h", os.environ.get("PGHOST", "127.0.0.1"),
-                     "-p", os.environ.get("PGPORT", "5432"),
+                     "-p", os.environ["PGPORT"],
                      "-U", os.environ.get("PGUSER", "postgres"), "-d", "postgres"]
 
     def holds(self, questions: list[tuple[str, dict[str, tuple[str, str]]]]) -> list[bool | None]:
@@ -295,6 +296,8 @@ def main() -> int:
     args = parser.parse_args()
     if not args.all and not args.slugs:
         parser.error("name forms, or pass --all")
+    if not os.environ.get("PGPORT"):
+        parser.error("set PGPORT (and PGHOST) to the Postgres server to use")
     crates = [c if c.name == "back-end-with-axum" else c / "back-end-with-axum"
               for c in ac.crates(Path(args.root), args.slugs, args.all)]
     judge = Judge()
